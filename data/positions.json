@@ -17008,7 +17008,7 @@
             {
               "date": "2026-10-05",
               "date_libelle": "5 oct. 2026",
-              "libelle": "Cofica Bail",
+              "libelle": "LOA Tesla (Cofica Bail)",
               "details": [
                 "Référence : 88023063210355"
               ],
@@ -17022,7 +17022,8 @@
               "statut": "comptable",
               "compte": "perso",
               "compte_libelle": "perso",
-              "note_classification": "Cofica Bail — probable échéance de LOA / financement véhicule. Classé en Transport.",
+              "note_classification": "LOA de la Tesla (Cofica Bail), 486,32 € par mois. Confirmé par le titulaire le 25/11/2026. Charge fixe, catégorie Transport.",
+              "libelle_releve": "Cofica Bail",
               "produit": "compte_courant"
             },
             {
@@ -17568,7 +17569,7 @@
             {
               "date": "2026-11-05",
               "date_libelle": "5 nov. 2026",
-              "libelle": "Cofica Bail",
+              "libelle": "LOA Tesla (Cofica Bail)",
               "details": [
                 "Référence : 88023063210355"
               ],
@@ -17582,7 +17583,8 @@
               "statut": "comptable",
               "compte": "perso",
               "compte_libelle": "perso",
-              "note_classification": "Cofica Bail — probable échéance de LOA / financement véhicule. Classé en Transport.",
+              "note_classification": "LOA de la Tesla (Cofica Bail), 486,32 € par mois. Confirmé par le titulaire le 25/11/2026. Charge fixe, catégorie Transport.",
+              "libelle_releve": "Cofica Bail",
               "produit": "compte_courant"
             },
             {
@@ -17736,6 +17738,60 @@
               "statut": "comptable",
               "compte": "joint",
               "compte_libelle": "joint"
+            }
+          ]
+        },
+        {
+          "id": "credit_revolut",
+          "poste": "Crédit Revolut (remboursement)",
+          "n_operations": 2,
+          "debit_eur": 339.2,
+          "credit_eur": 0.0,
+          "observe_eur": 339.2,
+          "observe_usd": 371.22,
+          "projection_eur": 339.2,
+          "projection_usd": 371.22,
+          "objectif": null,
+          "compte_dans_total_depenses": true,
+          "detail": "2 opérations · 2 perso · mensualité 169,60 € du crédit Revolut 23 500 € — charge fixe",
+          "operations": [
+            {
+              "date": "2026-10-09",
+              "date_libelle": "9 oct. 2026",
+              "libelle": "Crédit Revolut (remboursement)",
+              "details": [],
+              "sens": "debit",
+              "montant_eur": 169.6,
+              "montant_usd": 185.61,
+              "categorie": "credit_revolut",
+              "categorie_libelle": "Crédit Revolut (remboursement)",
+              "type": "depense",
+              "page": 2,
+              "statut": "comptable",
+              "compte": "perso",
+              "compte_libelle": "perso",
+              "note_classification": "Mensualité du crédit Revolut 23 500 € (169,60 €). Confirmé par le titulaire le 25/11/2026. Catégorie « Crédit Revolut (remboursement) », charge fixe.",
+              "libelle_releve": "repayment",
+              "produit": "compte_courant"
+            },
+            {
+              "date": "2026-11-09",
+              "date_libelle": "9 nov. 2026",
+              "libelle": "Crédit Revolut (remboursement)",
+              "details": [],
+              "sens": "debit",
+              "montant_eur": 169.6,
+              "montant_usd": 185.61,
+              "categorie": "credit_revolut",
+              "categorie_libelle": "Crédit Revolut (remboursement)",
+              "type": "depense",
+              "page": 4,
+              "statut": "comptable",
+              "compte": "perso",
+              "compte_libelle": "perso",
+              "note_classification": "Mensualité du crédit Revolut 23 500 € (169,60 €). Confirmé par le titulaire le 25/11/2026. Catégorie « Crédit Revolut (remboursement) », charge fixe.",
+              "libelle_releve": "repayment",
+              "produit": "compte_courant"
             }
           ]
         },
@@ -17962,16 +18018,16 @@
         {
           "id": "abonnements",
           "poste": "Abonnements",
-          "n_operations": 31,
-          "debit_eur": 1136.3,
+          "n_operations": 30,
+          "debit_eur": 1050.35,
           "credit_eur": 132.56,
-          "observe_eur": 1003.74,
-          "observe_usd": 1098.49,
-          "projection_eur": 1003.74,
-          "projection_usd": 1098.49,
+          "observe_eur": 917.79,
+          "observe_usd": 1004.43,
+          "projection_eur": 917.79,
+          "projection_usd": 1004.43,
           "objectif": null,
           "compte_dans_total_depenses": true,
-          "detail": "31 opérations · 23 joint, 8 perso · crédits Apple déduits (132,56 €)",
+          "detail": "30 opérations · 22 joint, 8 perso · crédits Apple déduits (132,56 €)",
           "operations": [
             {
               "date": "2026-10-02",
@@ -18378,7 +18434,7 @@
             {
               "date": "2026-11-04",
               "date_libelle": "4 nov. 2026",
-              "libelle": "Apple",
+              "libelle": "Grok Heavy (via Apple)",
               "details": [
                 "À : Apple.com/bill, Itunes.com",
                 "Carte : 416598******7711"
@@ -18393,32 +18449,8 @@
               "statut": "comptable",
               "compte": "joint",
               "compte_libelle": "joint",
-              "note_classification": "Facture Apple.com/bill. Les crédits Apple du même mois sont déduits du net Abonnements. Le 219,99 € du 4/11 n'est pas l'abonnement Grok d'octobre (114,99 €)."
-            },
-            {
-              "date": "2026-11-05",
-              "date_libelle": "5 nov. 2026",
-              "libelle": "MailPoet",
-              "details": [
-                "Taux Revolut : 1,00 € = 1,12 $",
-                "À : Mailpoet, Dublin",
-                "Carte : 416598******7711"
-              ],
-              "sens": "debit",
-              "montant_eur": 85.95,
-              "montant_usd": 94.06,
-              "categorie": "abonnements",
-              "categorie_libelle": "Abonnements",
-              "type": "depense",
-              "page": 13,
-              "statut": "comptable",
-              "compte": "joint",
-              "compte_libelle": "joint",
-              "devise_origine": {
-                "montant": 96.0,
-                "devise": "USD"
-              },
-              "note_classification": "MailPoet (Dublin) — extension e-mail WordPress, probable activité pro Air Glow."
+              "note_classification": "Abonnement Grok Heavy prélevé via Apple.com/bill (219,99 € le 4/11/2026). Confirmé par le titulaire le 25/11/2026 : libellé « Grok Heavy (via Apple) », catégorie Abonnements.",
+              "libelle_releve": "Apple"
             },
             {
               "date": "2026-11-06",
@@ -18955,16 +18987,16 @@
         {
           "id": "loisirs",
           "poste": "Loisirs / restaurants",
-          "n_operations": 22,
-          "debit_eur": 409.43,
+          "n_operations": 23,
+          "debit_eur": 430.36,
           "credit_eur": 0.0,
-          "observe_eur": 409.43,
-          "observe_usd": 448.08,
-          "projection_eur": 409.43,
-          "projection_usd": 448.08,
+          "observe_eur": 430.36,
+          "observe_usd": 470.99,
+          "projection_eur": 430.36,
+          "projection_usd": 470.99,
           "objectif": null,
           "compte_dans_total_depenses": true,
-          "detail": "22 opérations · 22 joint",
+          "detail": "23 opérations · 22 joint, 1 perso",
           "operations": [
             {
               "date": "2026-10-11",
@@ -19004,6 +19036,33 @@
               "compte": "joint",
               "compte_libelle": "joint",
               "note_classification": "Strasbourg Evene 6,00 € — loisir / événement."
+            },
+            {
+              "date": "2026-10-16",
+              "date_libelle": "16 oct. 2026",
+              "libelle": "Cadeau / pot de naissance (travail)",
+              "details": [
+                "Taux Revolut = 1,00€ = 1,12$ (taux ECB x 1,00€ = 1,12$)                              23,36$",
+                "À : Paypal *bastos_67, 4029357733, LUX",
+                "Carte : 516794******5361"
+              ],
+              "sens": "debit",
+              "montant_eur": 20.93,
+              "montant_usd": 22.91,
+              "categorie": "loisirs",
+              "categorie_libelle": "Loisirs / restaurants",
+              "type": "depense",
+              "page": 2,
+              "statut": "comptable",
+              "compte": "perso",
+              "compte_libelle": "perso",
+              "devise_origine": {
+                "montant": 1.12,
+                "devise": "USD"
+              },
+              "note_classification": "Pot de naissance au travail (PayPal *bastos_67). Confirmé par le titulaire le 25/11/2026. Catégorie Loisirs.",
+              "libelle_releve": "Bastos 67",
+              "produit": "compte_courant"
             },
             {
               "date": "2026-10-20",
@@ -20796,7 +20855,7 @@
               "statut": "comptable",
               "compte": "perso",
               "compte_libelle": "perso",
-              "note_classification": "Virement vers le compte [IBAN masqué] à son nom. Transfert interne, pas une dépense.",
+              "note_classification": "Versement du capital du crédit Revolut 23 500 € vers [IBAN masqué] (23 430,00 € + 4,34 € = 23 434,34 €). Confirmé par le titulaire le 25/11/2026 : ce n'est ni un revenu ni une dépense. La mensualité est 169,60 €.",
               "produit": "compte_courant"
             },
             {
@@ -20817,7 +20876,7 @@
               "statut": "comptable",
               "compte": "perso",
               "compte_libelle": "perso",
-              "note_classification": "Virement vers le compte [IBAN masqué] à son nom. Transfert interne, pas une dépense.",
+              "note_classification": "Versement du capital du crédit Revolut 23 500 € vers [IBAN masqué] (23 430,00 € + 4,34 € = 23 434,34 €). Confirmé par le titulaire le 25/11/2026 : ce n'est ni un revenu ni une dépense. La mensualité est 169,60 €.",
               "produit": "compte_courant"
             },
             {
@@ -22019,16 +22078,16 @@
         {
           "id": "autres",
           "poste": "Autres",
-          "n_operations": 8,
-          "debit_eur": 450.76,
+          "n_operations": 6,
+          "debit_eur": 415.43,
           "credit_eur": 0.0,
-          "observe_eur": 450.76,
-          "observe_usd": 493.31,
-          "projection_eur": 450.76,
-          "projection_usd": 493.31,
+          "observe_eur": 415.43,
+          "observe_usd": 454.65,
+          "projection_eur": 415.43,
+          "projection_usd": 454.65,
           "objectif": null,
           "compte_dans_total_depenses": true,
-          "detail": "8 opérations · 7 joint, 1 perso",
+          "detail": "6 opérations · 6 joint",
           "operations": [
             {
               "date": "2026-10-07",
@@ -22111,32 +22170,6 @@
               "note_classification": "X Corp Advertising, Dublin — publicité. Probable dépense professionnelle — à confirmer."
             },
             {
-              "date": "2026-10-16",
-              "date_libelle": "16 oct. 2026",
-              "libelle": "Bastos 67",
-              "details": [
-                "Taux Revolut = 1,00€ = 1,12$ (taux ECB x 1,00€ = 1,12$)                              23,36$",
-                "À : Paypal *bastos_67, 4029357733, LUX",
-                "Carte : 516794******5361"
-              ],
-              "sens": "debit",
-              "montant_eur": 20.93,
-              "montant_usd": 22.91,
-              "categorie": "autres",
-              "categorie_libelle": "Autres",
-              "type": "depense",
-              "page": 2,
-              "statut": "comptable",
-              "compte": "perso",
-              "compte_libelle": "perso",
-              "devise_origine": {
-                "montant": 1.12,
-                "devise": "USD"
-              },
-              "note_classification": "PayPal *bastos_67 (Luxembourg). Catégorie Autres en attendant confirmation.",
-              "produit": "compte_courant"
-            },
-            {
               "date": "2026-10-17",
               "date_libelle": "17 oct. 2026",
               "libelle": "Cci Alsace Eurom",
@@ -22175,42 +22208,22 @@
               "compte": "joint",
               "compte_libelle": "joint",
               "note_classification": "Libellé tronqué (Cb Nx000018, Strasbourg)."
-            },
-            {
-              "date": "2026-11-21",
-              "date_libelle": "21 nov. 2026",
-              "libelle": "Dualhook",
-              "details": [
-                "À : Dualhook.com, Antwerpen",
-                "Carte : 416598******7711"
-              ],
-              "sens": "debit",
-              "montant_eur": 14.4,
-              "montant_usd": 15.76,
-              "categorie": "autres",
-              "categorie_libelle": "Autres",
-              "type": "depense",
-              "page": 17,
-              "statut": "comptable",
-              "compte": "joint",
-              "compte_libelle": "joint",
-              "note_classification": "Dualhook.com, Anvers."
             }
           ]
         },
         {
           "id": "air_glow_pub",
           "poste": "Air Glow, pub (pro)",
-          "n_operations": 26,
-          "debit_eur": 159.92,
+          "n_operations": 28,
+          "debit_eur": 260.27,
           "credit_eur": 0.0,
-          "observe_eur": 159.92,
-          "observe_usd": 175.02,
-          "projection_eur": 159.92,
-          "projection_usd": 175.02,
+          "observe_eur": 260.27,
+          "observe_usd": 284.84,
+          "projection_eur": 260.27,
+          "projection_usd": 284.84,
           "objectif": null,
           "compte_dans_total_depenses": false,
-          "detail": "26 opérations · 26 joint · publicité Facebook / Meta, exclue des dépenses personnelles",
+          "detail": "28 opérations · 28 joint · Facebook / Meta, MailPoet (annuel) et Dualhook — exclus des dépenses personnelles",
           "operations": [
             {
               "date": "2026-10-08",
@@ -22838,6 +22851,31 @@
               "note_classification": "Publicité Facebook / Meta, Air Glow (pro). Exclue des dépenses personnelles, comme en octobre."
             },
             {
+              "date": "2026-11-05",
+              "date_libelle": "5 nov. 2026",
+              "libelle": "MailPoet",
+              "details": [
+                "Taux Revolut : 1,00 € = 1,12 $",
+                "À : Mailpoet, Dublin",
+                "Carte : 416598******7711"
+              ],
+              "sens": "debit",
+              "montant_eur": 85.95,
+              "montant_usd": 94.06,
+              "categorie": "air_glow_pub",
+              "categorie_libelle": "Air Glow, pub (pro)",
+              "type": "depense_pro",
+              "page": 13,
+              "statut": "comptable",
+              "compte": "joint",
+              "compte_libelle": "joint",
+              "devise_origine": {
+                "montant": 96.0,
+                "devise": "USD"
+              },
+              "note_classification": "MailPoet — abonnement annuel pour la publicité Air Glow. Confirmé par le titulaire le 25/11/2026. Catégorie « Air Glow, pub (pro) », exclu des dépenses personnelles."
+            },
+            {
               "date": "2026-11-07",
               "date_libelle": "7 nov. 2026",
               "libelle": "Facebook",
@@ -22861,14 +22899,34 @@
                 "devise": "USD"
               },
               "note_classification": "Publicité Facebook / Meta, Air Glow (pro). Exclue des dépenses personnelles, comme en octobre."
+            },
+            {
+              "date": "2026-11-21",
+              "date_libelle": "21 nov. 2026",
+              "libelle": "Dualhook",
+              "details": [
+                "À : Dualhook.com, Antwerpen",
+                "Carte : 416598******7711"
+              ],
+              "sens": "debit",
+              "montant_eur": 14.4,
+              "montant_usd": 15.76,
+              "categorie": "air_glow_pub",
+              "categorie_libelle": "Air Glow, pub (pro)",
+              "type": "depense_pro",
+              "page": 17,
+              "statut": "comptable",
+              "compte": "joint",
+              "compte_libelle": "joint",
+              "note_classification": "Dualhook.com — publicité Air Glow. Confirmé par le titulaire le 25/11/2026. Catégorie « Air Glow, pub (pro) », exclu des dépenses personnelles."
             }
           ]
         }
       ],
       "totaux": {
-        "depenses_eur": 13040.15,
-        "depenses_usd": 14271.14,
-        "depenses_note": "Somme nette des catégories de dépenses personnelles des deux comptes (virements internes, épargne, investissement, financement, remboursements et dépenses pro Air Glow pub exclus). Les virements perso → joint (et l'inverse) ne sont comptés qu'une fois, et uniquement en transferts internes. Les crédits Apple.com/bill du même mois sont déduits des Abonnements.",
+        "depenses_eur": 13279.0,
+        "depenses_usd": 14532.54,
+        "depenses_note": "Somme nette des catégories de dépenses personnelles des deux comptes (virements internes, épargne, investissement, capital du crédit Revolut, remboursements d'assurance et dépenses pro Air Glow pub exclus). Les virements perso → joint (et l'inverse) ne sont comptés qu'une fois, et uniquement en transferts internes. Les crédits Apple.com/bill du même mois sont déduits des Abonnements.",
         "interets_epargne_eur": 0.48,
         "interets_epargne_usd": 0.53,
         "remboursements_eur": 586.65,
@@ -22878,21 +22936,21 @@
         "virements_internes_entrants_usd": 24765.28,
         "virements_internes_sortants_eur": 61885.07,
         "virements_internes_sortants_usd": 67727.02,
-        "air_glow_pub_eur": 159.92,
-        "air_glow_pub_usd": 175.02,
-        "air_glow_pub_note": "Sous-total des paiements Facebook / Meta pour la publicité Air Glow (159.92 €, 26 paiements sur les deux mois). Exclu du total des dépenses personnelles, sur confirmation du titulaire le 25/11/2026 à 13 h 07.",
+        "air_glow_pub_eur": 260.27,
+        "air_glow_pub_usd": 284.84,
+        "air_glow_pub_note": "Sous-total publicité Air Glow (260.27 €, 28 opérations) : paiements Facebook / Meta, MailPoet (abonnement annuel) et Dualhook. Exclu du total des dépenses personnelles, sur confirmation du titulaire le 25/11/2026.",
         "emprunt_entrant_eur": 23500.0,
         "emprunt_entrant_usd": 25718.4,
-        "remboursements_emprunt_eur": 339.2,
-        "remboursements_emprunt_usd": 371.22,
-        "financement_note": "Prêt personnel Revolut 23 500 € le 6/11 (pas un revenu). Le jour même, 23 434,34 € sont virés vers le compte [IBAN masqué] (transfert interne). Deux « repayment » de 169,60 € (9/10 et 9/11) sont traités comme remboursement d'emprunt, exclus des dépenses de consommation, à confirmer.",
+        "remboursements_emprunt_eur": 0.0,
+        "remboursements_emprunt_usd": 0.0,
+        "financement_note": "Crédit Revolut 23 500 € le 6/11 (confirmé par le titulaire le 25/11/2026) : ce n'est ni un revenu ni une dépense. Le capital (23 434,34 €) est viré le jour même vers [IBAN masqué] (transfert interne). La mensualité de 169,60 € figure dans la catégorie « Crédit Revolut (remboursement) ».",
         "octobre": {
-          "depenses_eur": 6082.27,
-          "depenses_usd": 6656.44
+          "depenses_eur": 6251.87,
+          "depenses_usd": 6842.05
         },
         "novembre_1_25": {
-          "depenses_eur": 6957.88,
-          "depenses_usd": 7614.7
+          "depenses_eur": 7027.13,
+          "depenses_usd": 7690.49
         },
         "n_operations_fusionnees": 445,
         "n_transferts_dedoublonnes": 36,
@@ -22945,7 +23003,25 @@
             "montant_eur": 133.28,
             "montant_usd": 145.86
           }
-        ]
+        ],
+        "credit_revolut": {
+          "libelle": "Crédit Revolut 23 500 €",
+          "capital_eur": 23500.0,
+          "capital_usd": 25718.4,
+          "versement_capital_eur": 23434.34,
+          "versement_capital_usd": 25646.54,
+          "mensualite_eur": 169.6,
+          "mensualite_usd": 185.61,
+          "n_echeances": 2,
+          "echeances_eur": 339.2,
+          "echeances_usd": 371.22,
+          "note": "Crédit Revolut 23 500 €, confirmé par le titulaire le 25/11/2026. Ni un revenu ni une dépense. Mensualité 169,60 €. Le capital 23 434,34 € a été viré le 6/11 vers [IBAN masqué]."
+        },
+        "loa_tesla_mensualite_eur": 486.32,
+        "loa_tesla_mensualite_usd": 532.23,
+        "charges_fixes_credit_mensuel_eur": 655.92,
+        "charges_fixes_credit_mensuel_usd": 717.84,
+        "charges_fixes_credit_note": "Charges fixes de crédit : LOA Tesla (Cofica Bail) 486,32 €/mois + crédit Revolut 169,60 €/mois = 655,92 €/mois."
       },
       "remboursements_operations": [
         {
@@ -23894,24 +23970,6 @@
       ],
       "financement_operations": [
         {
-          "date": "2026-10-09",
-          "date_libelle": "9 oct. 2026",
-          "libelle": "repayment",
-          "details": [],
-          "sens": "debit",
-          "montant_eur": 169.6,
-          "montant_usd": 185.61,
-          "categorie": "financement",
-          "categorie_libelle": "financement_sortant",
-          "type": "financement_sortant",
-          "page": 2,
-          "statut": "comptable",
-          "compte": "perso",
-          "compte_libelle": "perso",
-          "note_classification": "Libellé « repayment » 169,60 € (9/10 et 9/11). Probable échéance de crédit Revolut. Exclu des dépenses de consommation.",
-          "produit": "compte_courant"
-        },
-        {
           "date": "2026-11-06",
           "date_libelle": "6 nov. 2026",
           "libelle": "Personal loan",
@@ -23926,25 +23984,7 @@
           "statut": "comptable",
           "compte": "perso",
           "compte_libelle": "perso",
-          "note_classification": "Prêt personnel Revolut 23 500 €. Ce n'est pas un revenu. Le jour même, 23 434,34 € partent vers le compte [IBAN masqué].",
-          "produit": "compte_courant"
-        },
-        {
-          "date": "2026-11-09",
-          "date_libelle": "9 nov. 2026",
-          "libelle": "repayment",
-          "details": [],
-          "sens": "debit",
-          "montant_eur": 169.6,
-          "montant_usd": 185.61,
-          "categorie": "financement",
-          "categorie_libelle": "financement_sortant",
-          "type": "financement_sortant",
-          "page": 4,
-          "statut": "comptable",
-          "compte": "perso",
-          "compte_libelle": "perso",
-          "note_classification": "Libellé « repayment » 169,60 € (9/10 et 9/11). Probable échéance de crédit Revolut. Exclu des dépenses de consommation.",
+          "note_classification": "Crédit Revolut 23 500 € (confirmé par le titulaire le 25/11/2026). Ce n'est ni un revenu ni une dépense. Mensualité 169,60 € (libellé « repayment »). Le jour même, 23 434,34 € sont virés vers [IBAN masqué] (transfert interne, pas une dépense).",
           "produit": "compte_courant"
         }
       ],
@@ -23978,30 +24018,6 @@
           "question": "Remboursement d'impôt, de frais scolaires, ou autre versement de la DGFIP ?"
         },
         {
-          "sujet": "Cofica Bail 486,32 € (5/10 et 5/11)",
-          "montant_eur": 486.32,
-          "classification": "transport",
-          "question": "Confirmer qu'il s'agit bien d'une échéance de LOA / crédit véhicule ?"
-        },
-        {
-          "sujet": "repayment 169,60 € (9/10 et 9/11)",
-          "montant_eur": 169.6,
-          "classification": "financement (exclu des dépenses perso)",
-          "question": "Remboursement d'un crédit Revolut (lié au Personal loan ou à un autre crédit) ?"
-        },
-        {
-          "sujet": "Bastos 67 (PayPal) 20,93 €",
-          "montant_eur": 20.93,
-          "classification": "autres",
-          "question": "Tabac, commerçant, ou autre dépense ?"
-        },
-        {
-          "sujet": "Personal loan Revolut 23 500 € (6/11/2026)",
-          "montant_eur": 23500.0,
-          "classification": "financement",
-          "question": "Confirmer qu'il s'agit bien d'un prêt Revolut, et l'usage du virement de 23 434,34 € vers le compte [IBAN masqué] (clôturé le 16/11, solde résiduel 47,89 € reçu sur le joint)."
-        },
-        {
           "sujet": "Paiement envoyé par M FRANCKY VETSCH 2,00 €",
           "montant_eur": 2.0,
           "classification": "à confirmer (non inclus dans les revenus)",
@@ -24014,18 +24030,6 @@
           "question": "Recharge depuis une carte personnelle (*3356) ? Ce n'est pas compté en revenu."
         },
         {
-          "sujet": "Apple.com/bill 219,99 € le 4/11/2026",
-          "montant_eur": 219.99,
-          "classification": "abonnements",
-          "question": "Objet de cette facture Apple (autre abonnement, achat, renouvellement) ? Ce n'est pas le Grok 114,99 € d'octobre."
-        },
-        {
-          "sujet": "MailPoet 85,95 € le 5/11/2026",
-          "montant_eur": 85.95,
-          "classification": "abonnements",
-          "question": "Outil pro Air Glow (comme WordPress) ? Le laisser dans les abonnements perso, ou le sortir comme dépense pro ?"
-        },
-        {
           "sujet": "Cb Nx000018 28,85 € (Strasbourg, 15/11)",
           "montant_eur": 28.85,
           "classification": "autres",
@@ -24036,12 +24040,6 @@
           "montant_eur": 920.0,
           "classification": "virements_internes_entrants",
           "question": "Recharges depuis une carte personnelle (*0225) ? Ce n'est pas compté en revenu."
-        },
-        {
-          "sujet": "Dualhook.com 14,40 € (Anvers, 21/11)",
-          "montant_eur": 14.4,
-          "classification": "autres",
-          "question": "Commerçant / objet de l'achat ?"
         },
         {
           "sujet": "Fritz Schmitt 23,20 € (Ottrott, 24/11)",
