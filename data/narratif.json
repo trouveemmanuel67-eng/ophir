@@ -8,7 +8,8 @@
     "Veille du 27 novembre 2026 : signal Iran (rationnement électrique sous pression US) recoupé avec AFP et The Washington Post ; notes de banques et d’analystes, calendrier (OPEC+ le 29/11, Fed les 8-9/12), articles datés de la presse financière, et exemples passés d’acteurs avec intérêt déclaré (lettres d’investisseurs, rapports short, 13F, passages TV). Google Trends n’a pas été interrogeable de façon fiable au moment de cette mise à jour.",
     "Le stade (naissant / en montée / déjà grand public) est une appréciation éditoriale selon le type de source, pas une mesure d’audience. La date d’arrivée dans les médias traditionnels est une estimation liée à un catalyseur connu, pas une prédiction.",
     "Un acteur n’est relié à un récit en cours que si une source le documente. En l’absence de position déclarée récente, c’est indiqué « non trouvé ». Aucun chiffre n’est inventé.",
-    "Rafraîchissement prévu chaque semaine : relancer `python3 src/build_narratif.py --veille` pour collecter les titres récents, puis mettre à jour `data/narratif.json` à la main (jugement éditorial), valider avec `python3 src/build_narratif.py`, et reconstruire le site."
+    "Rafraîchissement prévu chaque semaine : relancer `python3 src/build_narratif.py --veille` pour collecter les titres récents, puis mettre à jour `data/narratif.json` à la main (jugement éditorial), valider avec `python3 src/build_narratif.py`, et reconstruire le site.",
+    "Chaque récit doit porter un bloc « si le récit prend » (listes susceptibles de monter / de baisser, tickers de la watchlist APEX et des positions, notes /250, lien TradingView, mention « en position » et, pour un short, que la baisse lui profite), une ligne « Manipulation possible » (à qui profite le récit, scénario inverse s’il est gonflé ou faux), et un « But probable » (hypothèse : faire acheter ou faire vendre, avec qui serait en face). Si le récit est déjà grand public, ajouter une lecture à contre-courant (le mouvement est peut-être déjà dans les prix). Interdit : inventer une note, citer un actif explicitement exclu, présenter ces listes comme un conseil ou un ordre."
   ],
   "narratifs": [
     {
@@ -59,7 +60,108 @@
             "url": "https://www.washingtonpost.com/world/2026/11/26/tehran-imposes-austerity-under-us-pressure-iranians-frustrations-grow/"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire acheter",
+        "secteurs": [
+          "pétrole",
+          "or",
+          "uranium"
+        ],
+        "en_face": "Hypothèse, pas un fait : pendant que le public se rabat sur l’énergie et l’or, d’autres peuvent vendre les actions de risque, ou déjà être longs sur ces refuges."
+      },
+      "manipulation": {
+        "qui": "Ceux déjà longs sur le pétrole, l’or ou l’uranium, et les relais qui transforment des coupures électriques iraniennes en récit d’escalade (Ormuz).",
+        "inverse": "Si le récit est gonflé (pas de tension sur Ormuz), pétrole, or, argent et URNU peuvent retracer ; les actions de risque reprennent."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Valeur refuge si le récit d’escalade prend."
+          },
+          {
+            "ticker": "XAG",
+            "nom": "Argent",
+            "tv": "OANDA:XAGUSD",
+            "note": 226,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Même réflexe refuge que l’or, souvent plus volatil."
+          },
+          {
+            "ticker": "URNU",
+            "nom": "Global X Uranium",
+            "tv": "XETR:URNU",
+            "note": 156,
+            "en_position": true,
+            "sens": "long",
+            "raison": "L’uranium est cité si la sécurité énergétique devient le récit."
+          },
+          {
+            "ticker": "MAU",
+            "nom": "Maurel et Prom",
+            "tv": "EURONEXT:MAU",
+            "note": 172,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Producteur de pétrole : une peur sur l’offre le soutient."
+          },
+          {
+            "ticker": "WTI",
+            "nom": "Pétrole WTI",
+            "tv": "NYMEX:CL1!",
+            "note": 35,
+            "en_position": false,
+            "sens": null,
+            "raison": "Premier prix visé si Ormuz entre dans le récit."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "GOOGL",
+            "nom": "Alphabet",
+            "tv": "NASDAQ:GOOGL",
+            "note": 137,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Action de risque : un choc géopolitique pèse souvent sur la tech."
+          },
+          {
+            "ticker": "AVGO",
+            "nom": "Broadcom",
+            "tv": "NASDAQ:AVGO",
+            "note": 165,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Semi cyclique, sensible à un repli des marchés."
+          },
+          {
+            "ticker": "AMD",
+            "nom": "AMD",
+            "tv": "NASDAQ:AMD",
+            "note": 110,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Semi de risque : un recul des marchés accompagnerait la peur."
+          },
+          {
+            "ticker": "NFLX",
+            "nom": "Netflix",
+            "tv": "NASDAQ:NFLX",
+            "note": 165,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Valeur de croissance, souvent vendue en premier en risque off."
+          }
+        ]
+      }
     },
     {
       "id": "opec-surplus-2027",
@@ -99,7 +201,89 @@
             "url": "https://www.bloomberg.com/news/articles/2026-11-26/opec-considers-sticking-with-current-oil-quotas-delegates-say"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "pétrole",
+          "énergie"
+        ],
+        "en_face": "Hypothèse, pas un fait : un consensus « surplus 2027 » arrange les déjà shorts pétrole ; en face, l’OPEC+ ou des longs auraient intérêt à un rebond si le récit est excessif."
+      },
+      "manipulation": {
+        "qui": "Les notes de banques qui ancrent un surplus 2027 (ici MUFG, reprise Bloomberg) et les déjà positionnés à la baisse sur le pétrole.",
+        "inverse": "Si le récit est faux ou si le Moyen-Orient se tend, WTI, Brent, MAU et les ETC pétrole rebondissent ; un short sur un raffineur (MPC) alors souffre."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "BKNG",
+            "nom": "Booking",
+            "tv": "NASDAQ:BKNG",
+            "note": 136,
+            "en_position": false,
+            "sens": null,
+            "raison": "Un pétrole moins cher allège le coût du voyage."
+          },
+          {
+            "ticker": "ABNB",
+            "nom": "Airbnb",
+            "tv": "NASDAQ:ABNB",
+            "note": 98,
+            "en_position": false,
+            "sens": null,
+            "raison": "Même logique voyage et consommation discrétionnaire."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "WTI",
+            "nom": "Pétrole WTI",
+            "tv": "NYMEX:CL1!",
+            "note": 35,
+            "en_position": false,
+            "sens": null,
+            "raison": "Prix directement visé par un récit de surplus."
+          },
+          {
+            "ticker": "BRENT",
+            "nom": "Pétrole Brent",
+            "tv": "TVC:UKOIL",
+            "note": 33,
+            "en_position": false,
+            "sens": null,
+            "raison": "Référence internationale, même direction que le WTI."
+          },
+          {
+            "ticker": "MAU",
+            "nom": "Maurel et Prom",
+            "tv": "EURONEXT:MAU",
+            "note": 172,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Producteur : un pétrole plus bas pèse sur le titre."
+          },
+          {
+            "ticker": "MPC",
+            "nom": "Marathon Petroleum",
+            "tv": "NYSE:MPC",
+            "note": null,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Raffineur et énergie US : un repli du complexe pétrolier le tire souvent vers le bas."
+          },
+          {
+            "ticker": "CRUD",
+            "nom": "ETC pétrole WTI",
+            "tv": "LSE:CRUD",
+            "note": 90,
+            "en_position": false,
+            "sens": null,
+            "raison": "ETC de la watchlist qui suit le WTI."
+          }
+        ]
+      }
     },
     {
       "id": "fed-recession-decembre",
@@ -150,7 +334,98 @@
             "url": "https://invezz.com/news/2026/11/26/fed-rate-hike-odds-rise-to-almost-100-can-ai-selloff-force-a-rethink/"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "actions US",
+          "tech"
+        ],
+        "en_face": "Hypothèse, pas un fait : des voix très médiatisées avant le FOMC et des déjà shorts actions ; en face, ceux qui rachètent si la Fed déçoit la peur."
+      },
+      "manipulation": {
+        "qui": "Les mises en garde très relayées avant le FOMC (ex. Ackman) et les déjà shorts sur les actions US, qui ont intérêt à un récit d’« erreur de la Fed ».",
+        "inverse": "Si la Fed est moins restrictive que craint, tech et actions US rebondissent ; or et shorts actions souffrent."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si la peur d’une erreur de la Fed l’emporte."
+          },
+          {
+            "ticker": "IUSU",
+            "nom": "Treasuries US courts",
+            "tv": "XETR:IUSU",
+            "note": 60,
+            "en_position": false,
+            "sens": null,
+            "raison": "Duration courte : souvent moins exposée qu’une action si la peur monte."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "NVDA",
+            "nom": "NVIDIA",
+            "tv": "NASDAQ:NVDA",
+            "note": 180,
+            "en_position": false,
+            "sens": null,
+            "raison": "Tête de la tech US, première visée par un récit de resserrement."
+          },
+          {
+            "ticker": "GOOGL",
+            "nom": "Alphabet",
+            "tv": "NASDAQ:GOOGL",
+            "note": 137,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Grande tech déjà en portefeuille, sensible aux taux et à la croissance."
+          },
+          {
+            "ticker": "LRCX",
+            "nom": "Lam Research",
+            "tv": "NASDAQ:LRCX",
+            "note": 208,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Semi cyclique, très lié au cycle d’investissement."
+          },
+          {
+            "ticker": "XHYG",
+            "nom": "HY euro",
+            "tv": "XETR:XHYG",
+            "note": 152,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Crédit spéculatif : une peur de récession élargit les spreads."
+          },
+          {
+            "ticker": "AMD",
+            "nom": "AMD",
+            "tv": "NASDAQ:AMD",
+            "note": 110,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Semi de croissance : un récit de resserrement pèse sur le titre."
+          },
+          {
+            "ticker": "CAT",
+            "nom": "Caterpillar",
+            "tv": "NYSE:CAT",
+            "note": 162,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Cyclique industriel, sensible à un scénario de récession."
+          }
+        ]
+      }
     },
     {
       "id": "achat-repli-ia",
@@ -193,7 +468,89 @@
             "url": "https://www.cnbc.com/2026/11/20/cathie-woods-ark-invest-was-a-big-buyer-of-anthropic-during-debut.html"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire acheter",
+        "secteurs": [
+          "IA",
+          "semi-conducteurs"
+        ],
+        "en_face": "Hypothèse, pas un fait : banques et gérants déjà longs (note « plancher », ARK) ont besoin d’acheteurs ; en face, ceux qui vendent encore la reprise."
+      },
+      "manipulation": {
+        "qui": "Les notes sell-side d’« achat de la baisse » (Goldman repris par Fortune) et les gérants déjà longs sur l’IA (ARK / Cathie Wood), qui ont intérêt à un retour des acheteurs.",
+        "inverse": "Si le plancher est trop tôt, NVDA, LRCX, AVGO, MU et GOOGL peuvent retomber ; un short IA (AMD) en profite alors."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "NVDA",
+            "nom": "NVIDIA",
+            "tv": "NASDAQ:NVDA",
+            "note": 180,
+            "en_position": false,
+            "sens": null,
+            "raison": "Épicentre du récit « racheter le repli IA »."
+          },
+          {
+            "ticker": "LRCX",
+            "nom": "Lam Research",
+            "tv": "NASDAQ:LRCX",
+            "note": 208,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Équipementier semi, dans le sillage d’un rebond IA."
+          },
+          {
+            "ticker": "AVGO",
+            "nom": "Broadcom",
+            "tv": "NASDAQ:AVGO",
+            "note": 165,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Semi et IA déjà en portefeuille."
+          },
+          {
+            "ticker": "MU",
+            "nom": "Micron",
+            "tv": "NASDAQ:MU",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Mémoires, souvent entraînées par le même flux."
+          },
+          {
+            "ticker": "GOOGL",
+            "nom": "Alphabet",
+            "tv": "NASDAQ:GOOGL",
+            "note": 137,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Hyperscaler : un retour d’appétit pour l’IA le soutient."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Si l’euphorie revient, une partie de l’argent quitte les refuges."
+          },
+          {
+            "ticker": "AMD",
+            "nom": "AMD",
+            "tv": "NASDAQ:AMD",
+            "note": 110,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Un rebond des semis IA irait contre le short."
+          }
+        ]
+      }
     },
     {
       "id": "credit-prive-banques",
@@ -244,7 +601,80 @@
             "url": "https://news.bloomberglaw.com/banking-law/ecb-to-probe-riskier-private-credit-hedge-fund-links-at-banks"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "crédit privé",
+          "banques"
+        ],
+        "en_face": "Hypothèse, pas un fait : ceux déjà à l’abri (qualité, or) ou shorts crédit ; en face, les maisons de crédit privé ont intérêt à calmer le récit."
+      },
+      "manipulation": {
+        "qui": "Régulateurs et notes qui mettent en avant les défauts et les liens banques–non-banques ; les déjà protégés ou shorts crédit. Une maison de crédit privé (ex. employeur d’un économiste très cité) a plutôt intérêt inverse.",
+        "inverse": "Si la peur est excessive, XHYG et les banques rebondissent ; l’or et les Treasuries de refuge peuvent rendre une partie du mouvement."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si le crédit privé devient un récit de crise."
+          },
+          {
+            "ticker": "IS04",
+            "nom": "Treasuries US longs",
+            "tv": "XETR:IS04",
+            "note": 60,
+            "en_position": false,
+            "sens": null,
+            "raison": "Fuite vers la qualité souveraine US, si les taux le permettent."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "XHYG",
+            "nom": "HY euro",
+            "tv": "XETR:XHYG",
+            "note": 152,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Haut rendement euro : un élargissement des spreads le fait baisser."
+          },
+          {
+            "ticker": "BNP",
+            "nom": "BNP Paribas",
+            "tv": "EURONEXT:BNP",
+            "note": 72,
+            "en_position": false,
+            "sens": null,
+            "raison": "Banque européenne exposée au crédit, visée par un récit de contagion."
+          },
+          {
+            "ticker": "GLE",
+            "nom": "Société Générale",
+            "tv": "EURONEXT:GLE",
+            "note": 81,
+            "en_position": false,
+            "sens": null,
+            "raison": "Même logique banques françaises."
+          },
+          {
+            "ticker": "ACA",
+            "nom": "Crédit Agricole",
+            "tv": "EURONEXT:ACA",
+            "note": 92,
+            "en_position": false,
+            "sens": null,
+            "raison": "Même logique banques françaises."
+          }
+        ]
+      }
     },
     {
       "id": "effet-richesse-recession",
@@ -285,7 +715,100 @@
             "url": "https://fortune.com/2026/11/21/goldman-sachs-sp-500-correction-ai-unwind-bottom-three-conditions-hedge-funds-positioning/"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "actions US",
+          "consommation",
+          "tech"
+        ],
+        "en_face": "Hypothèse, pas un fait : vendeurs à découvert et tribunes de « krach déjà là » ; en face, les acheteurs de long terme si la peur est déjà dans les cours."
+      },
+      "manipulation": {
+        "qui": "Les tribunes « la bulle IA a éclaté » largement reprises (Fortune et économistes cités) et les déjà shorts actions, qui ont intérêt à un récit de récession par effet richesse.",
+        "inverse": "Si le krach n’a pas lieu, tech, conso et cycliques rebondissent ; or et Treasuries longs rendent une partie du mouvement, et les shorts actions souffrent."
+      },
+      "contrarien": "Le pessimisme des tribunes peut déjà être dans les prix si les marchés ont beaucoup baissé ; cela peut devenir un contre-indicateur, sans nier un vrai risque sur la croissance.",
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si l’effet richesse devient un récit de récession."
+          },
+          {
+            "ticker": "IS04",
+            "nom": "Treasuries US longs",
+            "tv": "XETR:IS04",
+            "note": 60,
+            "en_position": false,
+            "sens": null,
+            "raison": "Duration longue recherchée si la croissance, plus que l’inflation, fait peur."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "NVDA",
+            "nom": "NVIDIA",
+            "tv": "NASDAQ:NVDA",
+            "note": 180,
+            "en_position": false,
+            "sens": null,
+            "raison": "Tête de l’IA : premier levier d’un récit d’effet richesse."
+          },
+          {
+            "ticker": "GOOGL",
+            "nom": "Alphabet",
+            "tv": "NASDAQ:GOOGL",
+            "note": 137,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Grande tech, sensible à un repli des marchés US."
+          },
+          {
+            "ticker": "NFLX",
+            "nom": "Netflix",
+            "tv": "NASDAQ:NFLX",
+            "note": 165,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Conso discrétionnaire : un effet richesse inverse la pèse."
+          },
+          {
+            "ticker": "CAT",
+            "nom": "Caterpillar",
+            "tv": "NYSE:CAT",
+            "note": 162,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Cyclique industriel, sensible à un scénario de récession."
+          },
+          {
+            "ticker": "COST",
+            "nom": "Costco",
+            "tv": "NASDAQ:COST",
+            "note": 15,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Distribution US : un récit d’effet richesse pèse sur la conso."
+          },
+          {
+            "ticker": "AMD",
+            "nom": "AMD",
+            "tv": "NASDAQ:AMD",
+            "note": 110,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Semi de croissance, entraîné par un krach IA."
+          }
+        ]
+      }
     },
     {
       "id": "bureaux-refinancement",
@@ -326,7 +849,80 @@
             "url": "https://www.colliers.com/fr-fr/etudes/2026-etude-financement"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "bureaux",
+          "banques"
+        ],
+        "en_face": "Hypothèse, pas un fait : shorts de foncières et acheteurs opportunistes d’immeubles décotés ; le public peut vendre tout l’immobilier, eux visent surtout les bureaux."
+      },
+      "manipulation": {
+        "qui": "Ceux qui ont intérêt à monétiser une « nouvelle crise immobilière » (shorts de foncières, acheteurs de bureaux à prix cassé) si le sujet passe de superviseurs à la télévision.",
+        "inverse": "Si le refinancement passe mieux que craint, Gecina et les banques rebondissent ; il faudra alors séparer les bureaux du reste de l’immobilier."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si le refinancement des bureaux devient un récit de crise."
+          },
+          {
+            "ticker": "IS04",
+            "nom": "Treasuries US longs",
+            "tv": "XETR:IS04",
+            "note": 60,
+            "en_position": false,
+            "sens": null,
+            "raison": "Qualité souveraine, si le crédit immobilier pro fait peur."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "GFC",
+            "nom": "Gecina",
+            "tv": "EURONEXT:GFC",
+            "note": 35,
+            "en_position": false,
+            "sens": null,
+            "raison": "Foncière de bureaux française, au cœur d’un mur de refinancement."
+          },
+          {
+            "ticker": "URW",
+            "nom": "Unibail-Rodamco-Westfield",
+            "tv": "EURONEXT:URW",
+            "note": 70,
+            "en_position": false,
+            "sens": null,
+            "raison": "Foncière commerciale, souvent emportée par un récit « immo en crise »."
+          },
+          {
+            "ticker": "BNP",
+            "nom": "BNP Paribas",
+            "tv": "EURONEXT:BNP",
+            "note": 72,
+            "en_position": false,
+            "sens": null,
+            "raison": "Banque prêteuse sur l’immobilier commercial."
+          },
+          {
+            "ticker": "GLE",
+            "nom": "Société Générale",
+            "tv": "EURONEXT:GLE",
+            "note": 81,
+            "en_position": false,
+            "sens": null,
+            "raison": "Même exposition bancaire au crédit immobilier pro."
+          }
+        ]
+      }
     },
     {
       "id": "ia-ne-rapporte-pas",
@@ -370,7 +966,90 @@
             "url": "https://fortune.com/2026/11/21/goldman-sachs-sp-500-correction-ai-unwind-bottom-three-conditions-hedge-funds-positioning/"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "IA",
+          "semi-conducteurs"
+        ],
+        "en_face": "Hypothèse, pas un fait : shorts et rapports déjà publics (puts, enquêtes) ; le grand public vend souvent après la baisse, eux peuvent déjà être en place."
+      },
+      "manipulation": {
+        "qui": "Les déjà shorts IA (ex. puts très médiatisés, enquêtes relayées) et les médias qui ont transformé « l’IA ne rapporte pas » en récit grand public.",
+        "inverse": "Si le doute est déjà tout entier dans les prix, NVDA, LRCX, AVGO, MU et GOOGL peuvent rebondir ; un short IA (AMD) alors souffre."
+      },
+      "contrarien": "Récit déjà grand public (Fortune, CNBC…). Le mouvement est peut-être déjà dans les prix ; un excès de peur peut précéder un rebond, sans en faire un signal d’achat.",
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si la peur sur l’IA s’intensifie encore."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "NVDA",
+            "nom": "NVIDIA",
+            "tv": "NASDAQ:NVDA",
+            "note": 180,
+            "en_position": false,
+            "sens": null,
+            "raison": "Cible principale du récit « l’IA ne rapporte pas »."
+          },
+          {
+            "ticker": "LRCX",
+            "nom": "Lam Research",
+            "tv": "NASDAQ:LRCX",
+            "note": 208,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Équipementier semi, entraîné si les capex IA sont remis en cause."
+          },
+          {
+            "ticker": "AVGO",
+            "nom": "Broadcom",
+            "tv": "NASDAQ:AVGO",
+            "note": 165,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Semi IA déjà en portefeuille."
+          },
+          {
+            "ticker": "GOOGL",
+            "nom": "Alphabet",
+            "tv": "NASDAQ:GOOGL",
+            "note": 137,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Hyperscaler dont les dépenses IA sont au cœur du doute."
+          },
+          {
+            "ticker": "MU",
+            "nom": "Micron",
+            "tv": "NASDAQ:MU",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Mémoires liées au cycle d’investissement IA."
+          },
+          {
+            "ticker": "AMD",
+            "nom": "AMD",
+            "tv": "NASDAQ:AMD",
+            "note": 110,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Concurrent semi IA : une nouvelle vague de peur pèse sur le titre."
+          }
+        ]
+      }
     },
     {
       "id": "dette-france-oat",
@@ -412,7 +1091,99 @@
             "url": "https://www.lesechos.fr/finance-marches/marches-financiers/dette-le-taux-demprunt-a-dix-ans-de-la-france-a-son-plus-haut-depuis-2002-2254465"
           }
         }
-      ]
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "OAT",
+          "banques françaises"
+        ],
+        "en_face": "Hypothèse, pas un fait : ceux qui se rabattent sur le Bund ou l’or pendant que le public vend la France ; les enchères d’OAT trouvent encore preneur."
+      },
+      "manipulation": {
+        "qui": "Les relais grand public d’une « crise de la dette » (déjà sur BFM) et ceux qui se positionnent sur un écartement du spread OAT–Bund.",
+        "inverse": "Si le récit est gonflé alors que les enchères restent demandées, OAT, banques françaises et XHYG peuvent se reprendre ; le Bund rend une partie de sa prime de refuge."
+      },
+      "contrarien": "Récit déjà grand public en France. Les enchères ont encore trouvé preneur : le mouvement est peut-être déjà dans les prix des OAT. Ce n’est pas un conseil d’acheter de la dette longue.",
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "IS0L",
+            "nom": "Bund / dette allemande",
+            "tv": "XETR:IS0L",
+            "note": 86,
+            "en_position": false,
+            "sens": null,
+            "raison": "Fuite vers l’Allemagne si le spread OAT–Bund s’écarte."
+          },
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si la peur souverain euro revient en boucle."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "EUNH",
+            "nom": "Souverains zone euro",
+            "tv": "XETR:EUNH",
+            "note": 104,
+            "en_position": false,
+            "sens": null,
+            "raison": "Panier d’États euro, dont la France : un écartement des spreads le pèse."
+          },
+          {
+            "ticker": "CAC",
+            "nom": "ETF CAC 40",
+            "tv": "EURONEXT:CAC",
+            "note": 63,
+            "en_position": false,
+            "sens": null,
+            "raison": "Le marché actions France suit souvent un récit de dette."
+          },
+          {
+            "ticker": "BNP",
+            "nom": "BNP Paribas",
+            "tv": "EURONEXT:BNP",
+            "note": 72,
+            "en_position": false,
+            "sens": null,
+            "raison": "Banque française, sensible au souverain et au spread."
+          },
+          {
+            "ticker": "GLE",
+            "nom": "Société Générale",
+            "tv": "EURONEXT:GLE",
+            "note": 81,
+            "en_position": false,
+            "sens": null,
+            "raison": "Même exposition banques France."
+          },
+          {
+            "ticker": "ACA",
+            "nom": "Crédit Agricole",
+            "tv": "EURONEXT:ACA",
+            "note": 92,
+            "en_position": false,
+            "sens": null,
+            "raison": "Même exposition banques France."
+          },
+          {
+            "ticker": "XHYG",
+            "nom": "HY euro",
+            "tv": "XETR:XHYG",
+            "note": 152,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Crédit d’entreprise euro, souvent entraîné par un stress souverain."
+          }
+        ]
+      }
     }
   ],
   "acteurs": [

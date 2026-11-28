@@ -69,14 +69,83 @@ function narSourcesHtml(arr){
   }).join('');
   return list?`<ul class="nar-ul nar-src">${list}</ul>`:'';
 }
+
+function narBand(n){
+  if(n==null||n==='') return '#6b6b6b';
+  const x=Number(n);
+  if(!isFinite(x)) return '#6b6b6b';
+  return x>=190?'#00e5ff':x>=130?'#22c55e':x>=70?'#ff8c1a':x>=10?'#ff2d2d':'#9d54ff';
+}
+function narTvUrl(tv){
+  const s=String(tv||'');
+  if(!s) return '';
+  return 'https://www.tradingview.com/chart/lGi0h59c/?symbol='+encodeURIComponent(s);
+}
+function narChip(a, sensListe){
+  const tk=narEsc(a.ticker||'');
+  const nom=a.nom?narEsc(a.nom):'';
+  const raison=narEsc(a.raison||'');
+  const note=(a.note==null||a.note==='')?'':String(a.note);
+  const noteTxt=note?(note+' / 250'):'note non trouvée';
+  const tip=[nom, raison, noteTxt].filter(Boolean).join(' · ');
+  const col=note?narBand(Number(a.note)):'#6b6b6b';
+  const noteHtml=`<span class="nar-note" style="background:${col}">${note?narEsc(note):'—'}</span>`;
+  let mark='';
+  if(a.en_position){
+    if(a.sens==='short'){
+      const msg=(sensListe==='monter')
+        ? 'en position · short : une hausse lui est défavorable'
+        : 'en position · short : la baisse lui profite';
+      mark=`<span class="nar-mark nar-short">${narEsc(msg)}</span>`;
+    }else{
+      mark='<span class="nar-mark">en position</span>';
+    }
+  }
+  const inner=`${noteHtml}<span class="nar-tk">${tk}</span>${mark}`;
+  const href=narTvUrl(a.tv);
+  if(href){
+    return `<a class="nar-chip" href="${narEsc(href)}" target="_blank" rel="noopener noreferrer" title="${tip}">${inner}</a>`;
+  }
+  return `<span class="nar-chip nar-chip-off" title="${tip}">${inner}</span>`;
+}
+function narFluxHtml(n){
+  const s=n.si_le_recit_prend||{};
+  const up=(s.monter||[]).map(a=>narChip(a,'monter')).join('');
+  const dn=(s.baisser||[]).map(a=>narChip(a,'baisser')).join('');
+  if(!up&&!dn) return '';
+  const av=s.avertissement||'Si le récit prend. Estimation, pas un conseil.';
+  return `<div class="nar-flux">
+      <p class="nar-flux-h">${narEsc(av)}</p>
+      ${up?`<div class="nar-col"><p class="nar-up">↑ Susceptibles de monter</p><div class="nar-chips">${up}</div></div>`:''}
+      ${dn?`<div class="nar-col"><p class="nar-dn">↓ Susceptibles de baisser</p><div class="nar-chips">${dn}</div></div>`:''}
+    </div>`;
+}
+function narButHtml(n){
+  const b=n.but_probable;
+  if(!b||!b.action) return '';
+  const secs=(b.secteurs||[]).join(', ');
+  const lab=`But probable (hypothèse) : ${b.action} → ${secs}`;
+  const tip='Hypothèse, pas un fait. '+(b.en_face||'');
+  return `<p class="nar-but" title="${narEsc(tip)}">${narEsc(lab)}</p>`;
+}
+function narManipHtml(n){
+  const m=n.manipulation;
+  if(!m||(!m.qui&&!m.inverse)) return '';
+  const bits=[];
+  if(m.qui) bits.push('Profite à : '+m.qui);
+  if(m.inverse) bits.push(m.inverse);
+  return `<p class="nar-manip"><span class="nar-k">Manipulation possible</span><span class="nar-t">${narEsc(bits.join(' · '))}</span></p>`;
+}
+function narContrarienHtml(n){
+  if(!n.contrarien) return '';
+  return `<p class="nar-ctr">À contre-courant : ${narEsc(n.contrarien)}</p>`;
+}
 function narCardHtml(n, D){
   const id=narEsc(n.id);
   const typ=n.type==='Bulle-euphorie'?'euph':'peur';
   const typLab=n.type==='Bulle-euphorie'?'Bulle':'Peur';
   const acteurs=(n.acteurs||[]).map(a=>narActeurNom(D,a)).filter(Boolean);
-  const secteurs=(n.secteurs||[]).join(' · ');
   const detail=`<div class="nar-det-in">
-      ${secteurs?`<p class="nar-k">Secteurs</p><p class="nar-t">${narEsc(secteurs)}${n.actifs&&n.actifs.length?' · '+narEsc(n.actifs.join(', ')):''}</p>`:''}
       ${n.risque?`<p class="nar-k">Risque</p><p class="nar-t">${narEsc(n.risque)}</p>`:''}
       ${acteurs.length?`<p class="nar-k">Acteurs liés</p><p class="nar-t">${narEsc(acteurs.join(' · '))}</p>`:''}
       <p class="nar-k">Signaux d’avance</p>
@@ -89,7 +158,11 @@ function narCardHtml(n, D){
     </div>
     <p class="nar-titre">${narEsc(n.titre)}</p>
     <p class="nar-when">Arrivée estimée : ${narEsc(n.arrivee_estimee||'—')}</p>
+    ${narButHtml(n)}
     ${n.lecture?`<p class="nar-lec">${narEsc(n.lecture)}</p>`:''}
+    ${narFluxHtml(n)}
+    ${narContrarienHtml(n)}
+    ${narManipHtml(n)}
     <details class="nar-det"><summary>Voir le détail</summary>${detail}</details>
   </article>`;
 }
@@ -146,6 +219,24 @@ function narStyle(){
 #narCard h2{white-space:normal;line-height:1.3}
 #mes-pos:not(.is-expanded) #narCard.pos-collapsed .nar-next-full{display:none}
 #mes-pos:not(.is-expanded) #narCard.pos-collapsed h2{white-space:nowrap}
+.nar-but{font-size:11px;line-height:1.3;color:#e6c27a;margin:5px 0 0;font-weight:650}
+.nar-flux{margin:7px 0 0}
+.nar-flux-h{font-size:10px;color:var(--mut,#9a9a9a);margin:0 0 5px;font-weight:500}
+.nar-col{margin:0 0 6px}
+.nar-up,.nar-dn{font-size:10px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;margin:0 0 4px}
+.nar-up{color:#4ade80}
+.nar-dn{color:#f87171}
+.nar-chips{display:flex;flex-wrap:wrap;gap:4px}
+.nar-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 6px 2px 2px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#eee;text-decoration:none;font-size:11px;line-height:1.2;overflow:hidden}
+.nar-chip:hover{border-color:rgba(169,205,245,.45);background:rgba(255,255,255,.1)}
+.nar-chip-off{cursor:default}
+.nar-note{display:inline-block;min-width:1.7em;padding:1px 4px;border-radius:999px;font-size:10px;font-weight:750;color:#111;text-align:center;font-variant-numeric:tabular-nums}
+.nar-tk{font-weight:750;letter-spacing:.02em}
+.nar-mark{font-size:9.5px;color:var(--acc2,#e6c27a);font-weight:650;white-space:nowrap}
+.nar-short{color:#fbbf24}
+.nar-ctr{font-size:11.5px;line-height:1.35;color:#e6c27a;margin:6px 0 0}
+.nar-manip{margin:6px 0 0}
+.nar-manip .nar-t{display:block}
 `;
   const st=document.createElement('style');
   st.id='narStyle';

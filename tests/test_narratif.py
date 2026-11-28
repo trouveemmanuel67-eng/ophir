@@ -58,6 +58,17 @@ def test_affichage_compact_et_ancre():
     assert "narWantedByHash" in JS
     assert "narratif" in JS
     assert "Mise à jour" in JS
+    assert "Susceptibles de monter" in JS
+    assert "Susceptibles de baisser" in JS
+    assert "Manipulation possible" in JS
+    assert "But probable (hypothèse)" in JS
+    assert "si_le_recit_prend" in JS
+    assert "narFluxHtml" in JS
+    assert "lGi0h59c" in JS
+    # visible sans déplier : les blocs sont hors de <details>
+    flux_idx = JS.index("narFluxHtml(n)")
+    det_idx = JS.index("<details class=\"nar-det\">")
+    assert flux_idx < det_idx
 
 
 def test_donnees_sourcées_sans_xrp():
@@ -80,9 +91,31 @@ def test_donnees_sourcées_sans_xrp():
             assert url.startswith("http"), (n["id"], s)
         for aid in n.get("acteurs") or []:
             assert aid in actor_ids
+        but = n.get("but_probable") or {}
+        assert but.get("action") in ("faire acheter", "faire vendre"), n["id"]
+        assert but.get("secteurs") and but.get("en_face"), n["id"]
+        assert str(but["en_face"]).lower().startswith("hypothèse"), n["id"]
+        manip = n.get("manipulation") or {}
+        assert manip.get("qui") and manip.get("inverse"), n["id"]
+        flux = n.get("si_le_recit_prend") or {}
+        assert flux.get("monter") and flux.get("baisser"), n["id"]
+        for sens in ("monter", "baisser"):
+            for a in flux[sens]:
+                assert a.get("ticker") and a.get("raison"), (n["id"], a)
+        if n["stade"] == "déjà grand public":
+            assert n.get("contrarien"), n["id"]
     for a in DATA["acteurs"]:
         assert a.get("signaux_alerte")
         assert a.get("exemples")
         for e in a["exemples"]:
             url = (e.get("source") or {}).get("url") or ""
             assert url.startswith("http"), (a["id"], e)
+
+
+def test_generateur_exige_les_blocs_flux():
+    gen = (ROOT / "src" / "build_narratif.py").read_text(encoding="utf-8")
+    assert "si_le_recit_prend" in gen
+    assert "but_probable" in gen
+    assert "manipulation" in gen
+    assert "enrich_actif" in gen
+    assert "BUT_ACTIONS" in gen
