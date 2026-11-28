@@ -47,6 +47,7 @@ MENSUALITE_MAX = 1500
 DUREE_ANS = 25
 TAUX_ACTUEL_25A = 3.57  # CL/CSA, prêts 25 ans, octobre 2026
 TAUX_ACTUEL_MOY = 3.49  # CL/CSA, taux moyen, octobre 2026
+EMPRUNT_MIN = 250_000  # emprunt planifié, minimum, sur 25 ans (t711u)
 SOFTMAX_T = 20.0  # température en points de score
 
 # Appartements 4 pièces anciens, estimations Figaro au 01/10/2026 (€/m²).
@@ -98,6 +99,35 @@ def mensualite(cap: float, rate_pa: float, years: int = DUREE_ANS) -> float:
     if i <= 0:
         return cap / n
     return cap * i / (1 - (1 + i) ** (-n))
+
+
+def emprunt_planifie(prix: float) -> float:
+    """Emprunt retenu : au moins 250 000 €, ou le prix typique s'il est plus élevé."""
+    return max(EMPRUNT_MIN, float(prix))
+
+
+def couts_credit(cap: float, rate_pa: float, years: int = DUREE_ANS):
+    """Mensualité, coût total remboursé et intérêts, hors assurance.
+
+    À capital et durée fixés, mensualité et coût total vont de pair :
+    coût total = mensualité × 12 × durée, intérêts = coût total − capital.
+    """
+    mens = mensualite(cap, rate_pa, years)
+    total = mens * years * 12
+    return mens, total, total - cap
+
+
+def arrondi_credit(cap: float, rate_pa: float, years: int = DUREE_ANS):
+    """Entiers affichés : intérêts = coût total arrondi − capital arrondi."""
+    mens, total, _ = couts_credit(cap, rate_pa, years)
+    cap_i = int(round(cap))
+    total_i = int(round(total))
+    return {
+        "emprunt": cap_i,
+        "mensualite_emprunt": int(round(mens)),
+        "cout_total_emprunt": total_i,
+        "interets_emprunt": total_i - cap_i,
+    }
 
 
 def softmax(scores, T=SOFTMAX_T):
@@ -191,8 +221,15 @@ def score_prix(kind: str, delta_pct: float) -> int:
 
 
 def score_acces(prix: float, taux: float) -> int:
-    """60 pts si la mensualité ≤ 65 % du plafond, 0 si elle atteint 1 500 €."""
-    mens = mensualite(prix, taux)
+    """60 pts si la mensualité du crédit planifié ≤ 65 % du plafond, 0 à 1 500 €.
+
+    Le crédit retenu est max(250 000 €, prix typique) sur 25 ans, hors assurance.
+    À emprunt donné, mensualité et coût total (intérêts inclus) sont liés :
+    une baisse de taux améliore ce score, une hausse de prix pèse à part
+    (critère prix au m²). Les deux peuvent donc se compenser.
+    Si le prix typique dépasse 250 000 €, l'emprunt suit le prix.
+    """
+    mens, _, _ = couts_credit(emprunt_planifie(prix), taux)
     ratio = mens / MENSUALITE_MAX
     if ratio >= 1:
         return 0
@@ -240,6 +277,7 @@ def score_period(kind: str, scen: str, i: int, prix0: float):
     total = sp + sa + sv + sm + dpe
     mens = mensualite(prix, taux)
     cap = capital(MENSUALITE_MAX, taux)
+    credit = arrondi_credit(emprunt_planifie(prix), taux)
     b, hx = band(total)
     return {
         "periode": PERIODS[i],
@@ -249,6 +287,7 @@ def score_period(kind: str, scen: str, i: int, prix0: float):
         "prix_typique": int(round(prix)),
         "mensualite_typique": int(round(mens)),
         "budget_accessible": int(round(cap)),
+        **credit,
         "volume_index": vol,
         "marge_pct": marge,
         "points": {
@@ -317,6 +356,10 @@ def build_bien(kind: str, prix0: float, prix_m2: int, titre: str, resume_ctx: st
     budgets_best = [par_scen[s]["periodes"][i_best]["budget_accessible"] for s in SCENARIOS]
     notes_best = {s: par_scen[s]["periodes"][i_best]["note"] for s in SCENARIOS}
     mens_now = int(round(mensualite(prix0, TAUX_ACTUEL_25A)))
+    credit_now = arrondi_credit(emprunt_planifie(prix0), TAUX_ACTUEL_25A)
+    mens_e_best = [par_scen[s]["periodes"][i_best]["mensualite_emprunt"] for s in SCENARIOS]
+    total_e_best = [par_scen[s]["periodes"][i_best]["cout_total_emprunt"] for s in SCENARIOS]
+    inter_e_best = [par_scen[s]["periodes"][i_best]["interets_emprunt"] for s in SCENARIOS]
 
     return {
         "id": kind,
@@ -326,6 +369,10 @@ def build_bien(kind: str, prix0: float, prix_m2: int, titre: str, resume_ctx: st
         "mensualite_typique_actuelle": mens_now,
         "taux_actuel_25a": TAUX_ACTUEL_25A,
         "budget_accessible_actuel": cap_now,
+        "emprunt_planifie_actuel": credit_now["emprunt"],
+        "mensualite_emprunt_actuelle": credit_now["mensualite_emprunt"],
+        "cout_total_emprunt_actuel": credit_now["cout_total_emprunt"],
+        "interets_emprunt_actuels": credit_now["interets_emprunt"],
         "meilleure_periode": best["periode"],
         "meilleure_label": best["label"],
         "meilleure_proba_pct": best["proba_pct"],
@@ -335,6 +382,14 @@ def build_bien(kind: str, prix0: float, prix_m2: int, titre: str, resume_ctx: st
         "budget_accessible_fenetre": int(round(sum(budgets_best) / 3)),
         "budget_accessible_fenetre_min": min(budgets_best),
         "budget_accessible_fenetre_max": max(budgets_best),
+        "mensualite_emprunt_fenetre": int(round(sum(mens_e_best) / 3)),
+        "mensualite_emprunt_fenetre_min": min(mens_e_best),
+        "mensualite_emprunt_fenetre_max": max(mens_e_best),
+        "cout_total_emprunt_fenetre": int(round(sum(total_e_best) / 3)),
+        "cout_total_emprunt_fenetre_min": min(total_e_best),
+        "cout_total_emprunt_fenetre_max": max(total_e_best),
+        "interets_emprunt_fenetre_min": min(inter_e_best),
+        "interets_emprunt_fenetre_max": max(inter_e_best),
         "note_fenetre_par_scenario": notes_best,
         "meilleure_saison": "novembre à février",
         "frise": mix,
@@ -396,10 +451,14 @@ def build():
         "contrainte": {
             "mensualite_max": MENSUALITE_MAX,
             "duree_ans": DUREE_ANS,
+            "emprunt_min": EMPRUNT_MIN,
             "hors_assurance": True,
             "frais_ancien_pct": 8,
             "note_frais": (
-                "Budget = capital empruntable à 1 500 €/mois sur 25 ans, hors assurance. "
+                "Le crédit retenu pour le score et l’affichage est un emprunt minimum de 250 000 € sur 25 ans, hors assurance. "
+                "Si le prix typique dépasse 250 000 €, l’emprunt suit le prix. "
+                "Le budget max est le capital empruntable à 1 500 €/mois sur 25 ans, hors assurance : "
+                "c’est déjà une capacité d’emprunt, et les 250 000 € restent en dessous au taux actuel. "
                 "L’assurance (souvent 0,25 à 0,40 % du capital par an) réduit la capacité. "
                 "Les frais d’achat en ancien (environ 7 à 8 %) et les travaux se paient en plus, typiquement avec l’apport."
             ),
@@ -437,7 +496,12 @@ def build():
             "formules": {
                 "capital": "C = M × (1 − (1+i)^(−n)) / i, i = taux annuel / 12, n = 300, M = 1 500 €",
                 "prix": "points = base (25 appartements / 15 fermes) + jusqu’à 45 pts pour 8 % de baisse supplémentaire depuis fin 2026",
-                "accessibilite": "60 pts si mensualité typique ≤ 65 % de 1 500 €, 0 si elle atteint ou dépasse 1 500 €",
+                "accessibilite": (
+                    "60 pts si la mensualité du crédit planifié (min. 250 000 € sur 25 ans, hors assurance) "
+                    "≤ 65 % de 1 500 €, 0 si elle atteint ou dépasse 1 500 €. "
+                    "À emprunt donné, mensualité et coût total (intérêts inclus) vont de pair. "
+                    "Le prix au m² pèse à part : une baisse de taux peut compenser une hausse de prix, et inversement."
+                ),
                 "volume": "10 pts à un indice 115, 50 pts à un indice 75 (100 = niveau fin 2026)",
                 "marge": "0 pt à 2 % de marge, 40 pts à 10 % ou plus",
                 "dpe": "barème fixe par semestre, pic au 1er semestre 2028 (interdiction de louer les F)",
@@ -512,7 +576,7 @@ def build():
             "Les bases DVF publiques ne couvrent pas le Bas-Rhin (livre foncier d’Alsace-Moselle). Les prix signés viennent des notaires, avec un décalage de quelques mois.",
             "Les prix au m² des 4 pièces par commune sont des estimations Figaro Immobilier (représentativité variable, parfois 1/5), pas des médianes notariales de 4 pièces. Les médianes notariales portent sur l’ensemble des appartements.",
             "Les chemins de taux après 2027 et tous les chemins de prix sont des hypothèses de scénarios, pas des prévisions d’un institut. Crédit Logement/CSA n’a publié une anticipation que jusqu’à fin 2027.",
-            "Le budget de 1 500 €/mois est hors assurance, hors frais d’achat et hors travaux. Pour un corps de ferme, le coût de rénovation (surtout DPE) peut dépasser l’écart de prix.",
+            "Le crédit affiché (mensualité et coût total) porte sur un emprunt minimum de 250 000 € sur 25 ans, hors assurance, hors frais d’achat et hors travaux. Le budget max reste le capital empruntable à 1 500 €/mois. Pour un corps de ferme, le coût de rénovation (surtout DPE) peut dépasser l’écart de prix.",
             "La surface de 85 m² pour un 4 pièces est une hypothèse de travail (la médiane de tous les appartements de la CUS est 68 m² en 2025).",
             "La ZFE et la démographie sont rappelées comme contexte, elles n’entrent pas dans le score.",
         ],

@@ -25,6 +25,17 @@ function immoCourt(periode){
   if(!m) return periode||'';
   return m[1].slice(2)+'\u00a0S'+m[2];
 }
+function immoCreditTip(bien){
+  if(!bien) return '';
+  return 'Emprunt minimum 250\u00a0000\u00a0€ sur 25 ans, hors assurance, hors frais d’achat, hors travaux. '
+    +'Aujourd’hui à '+immoTaux(bien.taux_actuel_25a)+' (Crédit Logement/CSA, octobre 2026) : '
+    +immoEur(bien.mensualite_emprunt_actuelle)+'/mois, coût total '+immoEur(bien.cout_total_emprunt_actuel)
+    +' dont '+immoEur(bien.interets_emprunt_actuels)+' d’intérêts. '
+    +'À la meilleure fenêtre ('+(bien.meilleure_label||'')+') : mensualité de '
+    +immoEur(bien.mensualite_emprunt_fenetre_min)+' à '+immoEur(bien.mensualite_emprunt_fenetre_max)+'/mois, '
+    +'coût total de '+immoEur(bien.cout_total_emprunt_fenetre_min)+' à '+immoEur(bien.cout_total_emprunt_fenetre_max)
+    +', selon le scénario. Estimation, pas une certitude.';
+}
 
 function immoFrise(bien){
   const best=bien.meilleure_periode;
@@ -55,6 +66,11 @@ function immoCarte(bien){
       <div><span>Taux 25 ans</span><b>${immoTaux(bien.taux_actuel_25a)}</b></div>
       <div><span>Budget max</span><b>${immoEur(bien.budget_accessible_actuel)}</b></div>
     </div>
+    <div class="immo-kpis immo-credit" title="${immoEsc(immoCreditTip(bien))}">
+      <div><span>Mensualité 250\u00a0k€</span><b>${immoEur(bien.mensualite_emprunt_actuelle)}/mois</b></div>
+      <div><span>Coût total du crédit</span><b>${immoEur(bien.cout_total_emprunt_actuel)}</b></div>
+    </div>
+    <p class="immo-credit-n">Emprunt min. 250\u00a0000\u00a0€ sur 25 ans, hors assurance.</p>
     <p class="immo-resume">${immoEsc(bien.resume)}</p>
   </article>`;
 }
@@ -84,7 +100,9 @@ function immoPopHtml(bien){
     <table class="immo-tab"><thead><tr><th>Scénario</th><th>Meilleure fenêtre</th><th>Proba.</th><th>Note</th></tr></thead><tbody>${lignes}</tbody></table>
     <p class="immo-t">Le mélange donne le même poids aux trois. Crédit Logement/CSA (octobre 2026) penche plutôt vers une remontée des taux en 2027.</p>
     <p class="immo-k">Score sur 250</p>
-    <p class="immo-t">Prix ${pts.prix||70} · mensualité ${pts.accessibilite||60} · volumes ${pts.volume||50} · négociation ${pts.marge||40} · DPE ${pts.dpe||30}. Lecture à contre-courant : plus de points quand peu de gens veulent acheter.</p>
+    <p class="immo-t">Prix ${pts.prix||70} · mensualité du crédit ${pts.accessibilite||60} · volumes ${pts.volume||50} · négociation ${pts.marge||40} · DPE ${pts.dpe||30}. Le prix au m² et le coût du crédit (mensualité et intérêts) pèsent côte à côte : une baisse de taux peut compenser une hausse de prix, et inversement. Lecture à contre-courant : plus de points quand peu de gens veulent acheter.</p>
+    <p class="immo-k">Crédit (hors assurance)</p>
+    <p class="immo-t">Emprunt minimum 250\u00a0000\u00a0€ sur 25 ans. Aujourd’hui : ${immoEur(bien.mensualite_emprunt_actuelle)}/mois, coût total ${immoEur(bien.cout_total_emprunt_actuel)} dont ${immoEur(bien.interets_emprunt_actuels)} d’intérêts, à ${immoTaux(bien.taux_actuel_25a)} (Crédit Logement/CSA, octobre 2026). À la meilleure fenêtre : mensualité de ${immoEur(bien.mensualite_emprunt_fenetre_min)} à ${immoEur(bien.mensualite_emprunt_fenetre_max)}/mois, coût total de ${immoEur(bien.cout_total_emprunt_fenetre_min)} à ${immoEur(bien.cout_total_emprunt_fenetre_max)} (moyenne ${immoEur(bien.cout_total_emprunt_fenetre)}). Le budget max (${immoEur(bien.budget_accessible_actuel)} aujourd’hui) est le capital empruntable à 1\u00a0500\u00a0€/mois : les 250\u00a0000\u00a0€ restent en dessous au taux actuel.</p>
     <p class="immo-k">Bien typique et budget</p>
     <p class="immo-t">${immoEsc(refLigne)} Budget max à 1\u00a0500\u00a0€/mois sur 25 ans, aujourd’hui ${immoEur(bien.budget_accessible_actuel)}, autour de la meilleure fenêtre ${immoEur(bien.budget_accessible_fenetre)} (de ${immoEur(bien.budget_accessible_fenetre_min)} à ${immoEur(bien.budget_accessible_fenetre_max)} selon le scénario). Hors assurance, hors frais d’achat, hors travaux.</p>
     ${bien.id==='ferme'&&cons.dpe?`<p class="immo-t">${immoEsc(cons.dpe)}</p>`:''}
