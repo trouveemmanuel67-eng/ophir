@@ -6,8 +6,13 @@ Méthode de rafraîchissement (chaque semaine) :
    Collecte des titres récents (flux RSS publics +, si possible, Google Trends).
    N'écrit pas les récits : le jugement éditorial reste humain.
 2. Mettre à jour `data/narratif.json` (6 à 10 récits, acteurs, sources datées,
-   liens, « non trouvé » si un chiffre manque). Interdit : inventer un chiffre,
-   mentionner XRP, promettre un rendement, donner un ordre.
+   liens, « non trouvé » si un chiffre manque). Chaque récit doit avoir :
+   `but_probable` (hypothèse : « faire acheter » ou « faire vendre », secteurs,
+   `en_face`), `manipulation` (`qui`, `inverse`), et `si_le_recit_prend`
+   (`monter` / `baisser` : ticker, raison ; notes /250 et TV sont complétés
+   par ce script). Si le récit est déjà grand public : champ `contrarien`.
+   Interdit : inventer un chiffre, citer un actif explicitement exclu,
+   promettre un rendement, donner un ordre.
 3. `python3 src/build_narratif.py` pour valider le JSON.
 4. Reconstruire le site (`python3 src/build.py`) puis pousser.
 
@@ -29,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "narratif.json"
 TYPES = {"Peur", "Bulle-euphorie"}
 STADES = {"naissant", "en montée", "déjà grand public"}
+BUT_ACTIONS = {"faire acheter", "faire vendre"}
 XRP_RE = re.compile(r"\bxrp\b", re.I)
 
 RSS_FEEDS = [
@@ -55,6 +61,136 @@ def _has_source(obj: dict) -> bool:
     src = obj.get("source") or {}
     url = (src.get("url") or obj.get("url") or "").strip()
     return url.startswith("http://") or url.startswith("https://")
+
+
+
+def _note_index() -> dict:
+    """ticker (majuscule) -> {tv, nom, note} depuis les données APEX déjà publiées."""
+    out: dict = {}
+
+    def add(ticker, tv=None, nom=None, note=None, overwrite=False):
+        if not ticker:
+            return
+        k = str(ticker).upper().replace("-CFD", "")
+        cur = out.setdefault(k, {})
+        if tv and (overwrite or not cur.get("tv")):
+            cur["tv"] = tv
+        if nom and (overwrite or not cur.get("nom")):
+            cur["nom"] = nom
+        if note is not None and note != "" and (overwrite or cur.get("note") is None):
+            try:
+                cur["note"] = int(round(float(note)))
+            except (TypeError, ValueError):
+                pass
+
+    bars = ROOT / "data" / "apex_bars.json"
+    if bars.exists():
+        data = json.loads(bars.read_text(encoding="utf-8"))
+        for tv, rec in (data.get("bars") or {}).items():
+            a10 = rec.get("apex10") or {}
+            total = a10.get("total")
+            tick = tv.split(":")[-1] if ":" in tv else tv
+            # métaux au comptant
+            alias = {"XAUUSD": "XAU", "XAGUSD": "XAG", "XPTUSD": "XPT", "XPDUSD": "XPD"}
+            tick = alias.get(tick, tick)
+            add(tick, tv=tv, note=total)
+
+    site = ROOT / "data" / "apex_achat_v2_site.json"
+    if site.exists():
+        data = json.loads(site.read_text(encoding="utf-8"))
+        for tv, rec in (data.get("by_tv") or {}).items():
+            add(rec.get("ticker") or tv.split(":")[-1], tv=rec.get("tv") or tv,
+                nom=rec.get("nom"), note=rec.get("total"), overwrite=True)
+
+    en = ROOT / "data" / "energie.json"
+    if en.exists():
+        data = json.loads(en.read_text(encoding="utf-8"))
+        for a in data.get("assets") or []:
+            a10 = a.get("apex10") or {}
+            key = (a.get("key") or "").upper()
+            sym = (a.get("sym") or "").split(".")[0]
+            nom = a.get("nom")
+            tv = a.get("tv")
+            total = a10.get("total")
+            if key in {"WTI", "BRENT"}:
+                add(key, tv=tv, nom=nom, note=total, overwrite=True)
+            add(sym, tv=tv, nom=nom, note=total)
+
+    ob = ROOT / "data" / "obligations.json"
+    if ob.exists():
+        data = json.loads(ob.read_text(encoding="utf-8"))
+        for s in data.get("segments") or []:
+            a10 = s.get("apex10") or {}
+            sym = (s.get("sym") or "").replace(".DE", "").replace(".PA", "")
+            add(sym, tv=s.get("tv"), nom=s.get("nom"), note=a10.get("total"), overwrite=True)
+
+    # alias usuels
+    if "CL1!" in out and "WTI" not in out:
+        out["WTI"] = dict(out["CL1!"])
+    if "UKOIL" in out and "BRENT" not in out:
+        out["BRENT"] = dict(out["UKOIL"])
+    if "VK" in out:
+        out.setdefault("VACD", dict(out["VK"]))
+    if "GOLD" in out and "XAU" not in out:
+        out["XAU"] = dict(out["GOLD"])
+    return out
+
+
+def _pos_index() -> dict:
+    """ticker -> {en_position, sens, tv} depuis data/positions.json."""
+    path = ROOT / "data" / "positions.json"
+    out: dict = {}
+    if not path.exists():
+        return out
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for p in data.get("positions") or []:
+        if (p.get("type") or "") == "cash" or (p.get("tab") or "") == "liquidites":
+            continue
+        raw = str(p.get("ticker") or "")
+        tick = raw.upper().replace("-CFD", "")
+        if not tick or tick.startswith("CASH") or tick == "PEA":
+            continue
+        sens = p.get("sens") or ("short" if str(raw).upper().endswith("-CFD") and p.get("sens") == "short" else None)
+        if p.get("sens") in {"long", "short"}:
+            sens = p.get("sens")
+        elif (p.get("type") or "") == "cfd":
+            sens = p.get("sens") or "long"
+        else:
+            sens = "long"
+        tv = p.get("tv_note") or p.get("fiche_tv") or ""
+        if tv == "pas de note":
+            tv = ""
+        rec = {"en_position": True, "sens": sens, "tv": tv if ":" in str(tv) else ""}
+        out[tick] = rec
+        # alias positions
+        if tick == "VACD" and p.get("fiche_tv"):
+            out.setdefault("VK", dict(rec))
+    return out
+
+
+def enrich_actif(a: dict, notes: dict, positions: dict) -> dict:
+    """Complète tv, nom, note, en_position, sens sans inventer une note."""
+    if not isinstance(a, dict):
+        fail("actif invalide dans si_le_recit_prend")
+    tick = str(a.get("ticker") or "").upper()
+    if not tick:
+        fail("actif sans ticker dans si_le_recit_prend")
+    a["ticker"] = tick
+    n = notes.get(tick) or {}
+    pos = positions.get(tick) or {}
+    if not a.get("tv"):
+        a["tv"] = pos.get("tv") or n.get("tv") or ""
+    if not a.get("nom") and n.get("nom"):
+        a["nom"] = n["nom"]
+    if a.get("note") is None and n.get("note") is not None:
+        a["note"] = n["note"]
+    if "en_position" not in a or a.get("en_position") is None:
+        a["en_position"] = bool(pos)
+    if not a.get("sens") and pos.get("sens"):
+        a["sens"] = pos["sens"]
+    if not a.get("raison"):
+        fail(f"{tick}: raison manquante (quelques mots pour le survol)")
+    return a
 
 
 def validate(path: Path = DATA) -> dict:
@@ -95,6 +231,29 @@ def validate(path: Path = DATA) -> dict:
         for aid in n.get("acteurs") or []:
             if aid not in actor_ids:
                 fail(f"{nid}: acteur inconnu {aid!r}")
+        but = n.get("but_probable") or {}
+        if but.get("action") not in BUT_ACTIONS:
+            fail(f"{nid}: but_probable.action invalide {but.get('action')!r}")
+        if not (but.get("secteurs") and but.get("en_face")):
+            fail(f"{nid}: but_probable.secteurs ou en_face manquant")
+        if not str(but.get("en_face")).lower().startswith("hypothèse"):
+            fail(f"{nid}: but_probable.en_face doit être présenté comme une hypothèse")
+        manip = n.get("manipulation") or {}
+        if not (manip.get("qui") and manip.get("inverse")):
+            fail(f"{nid}: manipulation.qui ou inverse manquant")
+        flux = n.get("si_le_recit_prend") or {}
+        if not (flux.get("monter") and flux.get("baisser")):
+            fail(f"{nid}: si_le_recit_prend.monter ou baisser manquant")
+        notes = getattr(validate, "_notes", None)
+        positions = getattr(validate, "_positions", None)
+        if notes is None:
+            validate._notes = _note_index()
+            validate._positions = _pos_index()
+            notes, positions = validate._notes, validate._positions
+        for sens in ("monter", "baisser"):
+            flux[sens] = [enrich_actif(a, notes, positions) for a in flux[sens]]
+        if n.get("stade") == "déjà grand public" and not n.get("contrarien"):
+            fail(f"{nid}: lecture à contre-courant obligatoire quand le récit est déjà grand public")
     acts = d.get("acteurs") or []
     if len(acts) < 3:
         fail("au moins 3 acteurs sont attendus")
@@ -182,10 +341,15 @@ def veille() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Valide ou alimente l'onglet Narratif")
     ap.add_argument("--veille", action="store_true", help="Collecte RSS / trends, n'écrit pas le JSON")
+    ap.add_argument("--enrich", action="store_true",
+                    help="Complète notes, TV et « en position » puis réécrit data/narratif.json")
     args = ap.parse_args(argv)
     if args.veille:
         return veille()
-    validate()
+    d = validate()
+    if args.enrich:
+        DATA.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("écrit", DATA)
     return 0
 
 
