@@ -335,7 +335,13 @@ function attachAvgSent(target,kids){
   xs.forEach(s=>{if(s.cle&&keys.indexOf(s.cle)<0)keys.push(s.cle);});
   const val=xs.reduce((a,s)=>a+Number(s.valeur),0)/xs.length;
   const nom=keys.length===1?(xs[0].nom):('moyenne de '+xs.length);
-  target.sentiment={cle:keys.length===1?keys[0]:'moyenne',nom:nom,valeur:Math.round(val*10)/10,zone:sentZone(val),moyenne:true,n:xs.length,repli_cnn:false};
+  const ps=xs.map(s=>s.points).filter(p=>p!=null&&Number.isFinite(Number(p))).map(Number);
+  let pts=null;
+  if(ps.length===xs.length){
+    const uniq=[...new Set(ps)];
+    pts=uniq.length===1?uniq[0]:Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);
+  }
+  target.sentiment={cle:keys.length===1?keys[0]:'moyenne',nom:nom,valeur:Math.round(val*10)/10,zone:sentZone(val),points:pts,moyenne:true,n:xs.length,repli_cnn:false};
   return target;
 }
 

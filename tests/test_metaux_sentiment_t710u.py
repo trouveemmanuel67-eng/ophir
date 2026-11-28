@@ -28,6 +28,8 @@ def test_barre_affiche_valeur_et_points():
     bar = av.split("function dualBarPilot")[1].split("function apex100NoteHTML")[0]
     assert "sPtsTxt" in bar
     assert "${fgTxt} ${sl}${sPtsTxt}" in bar
+    att = av.split("function attachAvgSent")[1].split("function apexV2FromAvg")[0]
+    assert "points:pts" in att
 
 
 def test_score_ignore_cnn_et_prend_maison():
