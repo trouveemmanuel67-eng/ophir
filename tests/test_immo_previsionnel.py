@@ -48,6 +48,11 @@ def test_cartes_compactes_et_detail_au_survol():
         "mouseenter",
         "aria-expanded",
         "novembre à février",
+        "immo-credit",
+        "hors assurance",
+        "Mensualité 250",
+        "Coût total du crédit",
+        "immoCreditTip",
     ):
         assert token in JS
     assert DATA["biens"]["ferme"]["titre"] == "Corps de ferme"
@@ -65,6 +70,8 @@ def test_json_structure_et_sources():
     assert "pas une prévision certaine" in DATA["avertissement"].lower() or "pas une prévision certaine" in DATA["avertissement"]
     assert DATA["methode"]["score_max"] == 250
     assert DATA["contrainte"]["mensualite_max"] == 1500
+    assert DATA["contrainte"]["duree_ans"] == 25
+    assert DATA["contrainte"]["emprunt_min"] == 250000
     assert DATA["contrainte"]["hors_assurance"] is True
     assert set(DATA["biens"]) == {"ferme", "appart"}
     assert len(DATA["sources"]) >= 8
@@ -105,6 +112,11 @@ def test_dix_periodes_trois_scenarios_proba():
                 assert pts["volume"] <= 50
                 assert pts["marge"] <= 40
                 assert pts["dpe"] <= 30
+                assert p["emprunt"] >= 250000
+                assert p["cout_total_emprunt"] == p["mensualite_emprunt"] * 300 or abs(
+                    p["cout_total_emprunt"] - p["emprunt"] - p["interets_emprunt"]
+                ) == 0
+                assert p["interets_emprunt"] == p["cout_total_emprunt"] - p["emprunt"]
 
 
 def test_meilleure_fenetre_ferme_2028s1_tous_scenarios():
@@ -131,6 +143,19 @@ def test_formules_capital_et_softmax():
     probs = m.softmax([100, 120, 180])
     assert abs(sum(probs) - 1) < 1e-12
     assert probs[2] > probs[1] > probs[0]
+    # Crédit planifié : 250 000 € sur 25 ans à 3,57 % (CL/CSA octobre 2026).
+    assert m.emprunt_planifie(230000) == 250000
+    assert m.emprunt_planifie(260000) == 260000
+    mens250, total250, inter250 = m.couts_credit(250000, 3.57, 25)
+    assert 1260 < mens250 < 1262
+    assert abs(total250 - mens250 * 300) < 1e-6
+    assert abs(inter250 - (total250 - 250000)) < 1e-6
+    # À emprunt fixé, une baisse de taux réduit le coût total.
+    assert m.couts_credit(250000, 3.00, 25)[1] < total250
+    arr = m.arrondi_credit(250000, 3.57, 25)
+    assert arr["emprunt"] == 250000
+    assert arr["interets_emprunt"] == arr["cout_total_emprunt"] - arr["emprunt"]
+    assert arr["mensualite_emprunt"] == 1261
 
 
 def test_echelle_couleurs():
@@ -160,6 +185,16 @@ def test_budget_sous_contrainte_et_prix_sources():
     assert a["mensualite_typique_actuelle"] < 1500
     # Le budget à la fenêtre reste du même ordre, selon les taux du semestre.
     assert 250000 < f["budget_accessible_fenetre"] < 350000
+    # L'emprunt planifié de 250 000 € tient dans le budget max actuel (~297 392 €).
+    assert f["emprunt_planifie_actuel"] == 250000
+    assert a["emprunt_planifie_actuel"] == 250000
+    assert f["mensualite_emprunt_actuelle"] == a["mensualite_emprunt_actuelle"] == 1261
+    assert f["cout_total_emprunt_actuel"] == a["cout_total_emprunt_actuel"]
+    assert f["interets_emprunt_actuels"] == f["cout_total_emprunt_actuel"] - 250000
+    assert f["mensualite_emprunt_actuelle"] < 1500
+    assert f["emprunt_planifie_actuel"] < f["budget_accessible_actuel"]
+    assert f["mensualite_emprunt_fenetre_min"] <= f["mensualite_emprunt_fenetre"] <= f["mensualite_emprunt_fenetre_max"]
+    assert f["cout_total_emprunt_fenetre_min"] <= f["cout_total_emprunt_fenetre"] <= f["cout_total_emprunt_fenetre_max"]
 
 
 def test_json_regenerable():

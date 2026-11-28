@@ -10,9 +10,10 @@
   "contrainte": {
     "mensualite_max": 1500,
     "duree_ans": 25,
+    "emprunt_min": 250000,
     "hors_assurance": true,
     "frais_ancien_pct": 8,
-    "note_frais": "Budget = capital empruntable à 1 500 €/mois sur 25 ans, hors assurance. L’assurance (souvent 0,25 à 0,40 % du capital par an) réduit la capacité. Les frais d’achat en ancien (environ 7 à 8 %) et les travaux se paient en plus, typiquement avec l’apport.",
+    "note_frais": "Le crédit retenu pour le score et l’affichage est un emprunt minimum de 250 000 € sur 25 ans, hors assurance. Si le prix typique dépasse 250 000 €, l’emprunt suit le prix. Le budget max est le capital empruntable à 1 500 €/mois sur 25 ans, hors assurance : c’est déjà une capacité d’emprunt, et les 250 000 € restent en dessous au taux actuel. L’assurance (souvent 0,25 à 0,40 % du capital par an) réduit la capacité. Les frais d’achat en ancien (environ 7 à 8 %) et les travaux se paient en plus, typiquement avec l’apport.",
     "apport": "L’apport est prévu d’ici 2 à 3 ans (vers 2028-2029). Cela recoupe la fenêtre de marché la plus probable, mais le montant d’apport n’est pas chiffré ici."
   },
   "taux_actuel": {
@@ -39,7 +40,7 @@
     "formules": {
       "capital": "C = M × (1 − (1+i)^(−n)) / i, i = taux annuel / 12, n = 300, M = 1 500 €",
       "prix": "points = base (25 appartements / 15 fermes) + jusqu’à 45 pts pour 8 % de baisse supplémentaire depuis fin 2026",
-      "accessibilite": "60 pts si mensualité typique ≤ 65 % de 1 500 €, 0 si elle atteint ou dépasse 1 500 €",
+      "accessibilite": "60 pts si la mensualité du crédit planifié (min. 250 000 € sur 25 ans, hors assurance) ≤ 65 % de 1 500 €, 0 si elle atteint ou dépasse 1 500 €. À emprunt donné, mensualité et coût total (intérêts inclus) vont de pair. Le prix au m² pèse à part : une baisse de taux peut compenser une hausse de prix, et inversement.",
       "volume": "10 pts à un indice 115, 50 pts à un indice 75 (100 = niveau fin 2026)",
       "marge": "0 pt à 2 % de marge, 40 pts à 10 % ou plus",
       "dpe": "barème fixe par semestre, pic au 1er semestre 2028 (interdiction de louer les F)"
@@ -55,29 +56,41 @@
       "mensualite_typique_actuelle": 1160,
       "taux_actuel_25a": 3.57,
       "budget_accessible_actuel": 297392,
+      "emprunt_planifie_actuel": 250000,
+      "mensualite_emprunt_actuelle": 1261,
+      "cout_total_emprunt_actuel": 378289,
+      "interets_emprunt_actuels": 128289,
       "meilleure_periode": "2028-S1",
       "meilleure_label": "2028 1er sem.",
-      "meilleure_proba_pct": 60.1,
-      "meilleure_note": 218,
+      "meilleure_proba_pct": 57.1,
+      "meilleure_note": 198,
       "meilleure_bande": "cyan",
       "meilleure_hex": "#00e5ff",
       "budget_accessible_fenetre": 300506,
       "budget_accessible_fenetre_min": 287174,
       "budget_accessible_fenetre_max": 316315,
+      "mensualite_emprunt_fenetre": 1250,
+      "mensualite_emprunt_fenetre_min": 1186,
+      "mensualite_emprunt_fenetre_max": 1306,
+      "cout_total_emprunt_fenetre": 374963,
+      "cout_total_emprunt_fenetre_min": 355658,
+      "cout_total_emprunt_fenetre_max": 391748,
+      "interets_emprunt_fenetre_min": 105658,
+      "interets_emprunt_fenetre_max": 141748,
       "note_fenetre_par_scenario": {
-        "baisse": 199,
-        "statu_quo": 222,
-        "remontee": 233
+        "baisse": 182,
+        "statu_quo": 202,
+        "remontee": 209
       },
       "meilleure_saison": "novembre à février",
       "frise": [
         {
           "periode": "2027-S1",
           "label": "2027 1er sem.",
-          "proba_pct": 1.4,
-          "note": 141,
-          "bande": "vert",
-          "hex": "#22c55e",
+          "proba_pct": 1.7,
+          "note": 127,
+          "bande": "orange",
+          "hex": "#ff8c1a",
           "taux_par_scenario": {
             "baisse": 3.4,
             "statu_quo": 3.57,
@@ -92,8 +105,8 @@
         {
           "periode": "2027-S2",
           "label": "2027 2e sem.",
-          "proba_pct": 12.9,
-          "note": 187,
+          "proba_pct": 14.1,
+          "note": 169,
           "bande": "vert",
           "hex": "#22c55e",
           "taux_par_scenario": {
@@ -110,8 +123,8 @@
         {
           "periode": "2028-S1",
           "label": "2028 1er sem.",
-          "proba_pct": 60.1,
-          "note": 218,
+          "proba_pct": 57.1,
+          "note": 198,
           "bande": "cyan",
           "hex": "#00e5ff",
           "taux_par_scenario": {
@@ -128,10 +141,10 @@
         {
           "periode": "2028-S2",
           "label": "2028 2e sem.",
-          "proba_pct": 20.0,
-          "note": 195,
-          "bande": "cyan",
-          "hex": "#00e5ff",
+          "proba_pct": 20.4,
+          "note": 176,
+          "bande": "vert",
+          "hex": "#22c55e",
           "taux_par_scenario": {
             "baisse": 2.9,
             "statu_quo": 3.55,
@@ -146,8 +159,8 @@
         {
           "periode": "2029-S1",
           "label": "2029 1er sem.",
-          "proba_pct": 3.5,
-          "note": 160,
+          "proba_pct": 4.0,
+          "note": 144,
           "bande": "vert",
           "hex": "#22c55e",
           "taux_par_scenario": {
@@ -164,10 +177,10 @@
         {
           "periode": "2029-S2",
           "label": "2029 2e sem.",
-          "proba_pct": 1.0,
-          "note": 134,
-          "bande": "vert",
-          "hex": "#22c55e",
+          "proba_pct": 1.2,
+          "note": 121,
+          "bande": "orange",
+          "hex": "#ff8c1a",
           "taux_par_scenario": {
             "baisse": 2.75,
             "statu_quo": 3.55,
@@ -182,8 +195,8 @@
         {
           "periode": "2030-S1",
           "label": "2030 1er sem.",
-          "proba_pct": 0.5,
-          "note": 121,
+          "proba_pct": 0.6,
+          "note": 108,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -200,8 +213,8 @@
         {
           "periode": "2030-S2",
           "label": "2030 2e sem.",
-          "proba_pct": 0.3,
-          "note": 109,
+          "proba_pct": 0.4,
+          "note": 98,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -218,8 +231,8 @@
         {
           "periode": "2031-S1",
           "label": "2031 1er sem.",
-          "proba_pct": 0.2,
-          "note": 100,
+          "proba_pct": 0.3,
+          "note": 90,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -236,8 +249,8 @@
         {
           "periode": "2031-S2",
           "label": "2031 2e sem.",
-          "proba_pct": 0.1,
-          "note": 94,
+          "proba_pct": 0.2,
+          "note": 85,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -257,8 +270,8 @@
           "label": "Baisse des taux",
           "meilleure_periode": "2028-S1",
           "meilleure_label": "2028 1er sem.",
-          "meilleure_proba_pct": 65.4,
-          "meilleure_note": 199,
+          "meilleure_proba_pct": 62.2,
+          "meilleure_note": 182,
           "periodes": [
             {
               "periode": "2027-S1",
@@ -268,20 +281,24 @@
               "prix_typique": 227700,
               "mensualite_typique": 1128,
               "budget_accessible": 302861,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1238,
+              "cout_total_emprunt": 371457,
+              "interets_emprunt": 121457,
               "volume_index": 96,
               "marge_pct": 7.0,
               "points": {
                 "prix": 22,
-                "accessibilite": 43,
+                "accessibilite": 30,
                 "volume": 29,
                 "marge": 25,
                 "dpe": 12,
-                "total": 131
+                "total": 118
               },
-              "note": 131,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 2.2
+              "note": 118,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 2.5
             },
             {
               "periode": "2027-S2",
@@ -291,20 +308,24 @@
               "prix_typique": 223100,
               "mensualite_typique": 1081,
               "budget_accessible": 309483,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1212,
+              "cout_total_emprunt": 363509,
+              "interets_emprunt": 113509,
               "volume_index": 92,
               "marge_pct": 8.0,
               "points": {
                 "prix": 36,
-                "accessibilite": 48,
+                "accessibilite": 33,
                 "volume": 33,
                 "marge": 30,
                 "dpe": 25,
-                "total": 172
+                "total": 157
               },
-              "note": 172,
+              "note": 157,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 17.0
+              "proba_pct": 17.8
             },
             {
               "periode": "2028-S1",
@@ -314,20 +335,24 @@
               "prix_typique": 218500,
               "mensualite_typique": 1036,
               "budget_accessible": 316315,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1186,
+              "cout_total_emprunt": 355658,
+              "interets_emprunt": 105658,
               "volume_index": 90,
               "marge_pct": 8.5,
               "points": {
                 "prix": 49,
-                "accessibilite": 53,
+                "accessibilite": 36,
                 "volume": 35,
                 "marge": 32,
                 "dpe": 30,
-                "total": 199
+                "total": 182
               },
-              "note": 199,
-              "bande": "cyan",
-              "hex": "#00e5ff",
-              "proba_pct": 65.4
+              "note": 182,
+              "bande": "vert",
+              "hex": "#22c55e",
+              "proba_pct": 62.2
             },
             {
               "periode": "2028-S2",
@@ -337,20 +362,24 @@
               "prix_typique": 223100,
               "mensualite_typique": 1046,
               "budget_accessible": 319811,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1173,
+              "cout_total_emprunt": 351770,
+              "interets_emprunt": 101770,
               "volume_index": 96,
               "marge_pct": 7.0,
               "points": {
                 "prix": 36,
-                "accessibilite": 52,
+                "accessibilite": 37,
                 "volume": 29,
                 "marge": 25,
                 "dpe": 22,
-                "total": 164
+                "total": 149
               },
-              "note": 164,
+              "note": 149,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 11.4
+              "proba_pct": 11.9
             },
             {
               "periode": "2029-S1",
@@ -360,20 +389,24 @@
               "prix_typique": 227700,
               "mensualite_typique": 1056,
               "budget_accessible": 323363,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1160,
+              "cout_total_emprunt": 347906,
+              "interets_emprunt": 97906,
               "volume_index": 102,
               "marge_pct": 6.0,
               "points": {
                 "prix": 22,
-                "accessibilite": 51,
+                "accessibilite": 39,
                 "volume": 23,
                 "marge": 20,
                 "dpe": 15,
-                "total": 131
+                "total": 119
               },
-              "note": 131,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 2.2
+              "note": 119,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 2.7
             },
             {
               "periode": "2029-S2",
@@ -383,20 +416,24 @@
               "prix_typique": 232300,
               "mensualite_typique": 1072,
               "budget_accessible": 325160,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1153,
+              "cout_total_emprunt": 345983,
+              "interets_emprunt": 95983,
               "volume_index": 106,
               "marge_pct": 5.2,
               "points": {
                 "prix": 13,
-                "accessibilite": 49,
+                "accessibilite": 40,
                 "volume": 19,
                 "marge": 16,
                 "dpe": 10,
-                "total": 107
+                "total": 98
               },
-              "note": 107,
+              "note": 98,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.7
+              "proba_pct": 0.9
             },
             {
               "periode": "2030-S1",
@@ -406,20 +443,24 @@
               "prix_typique": 234600,
               "mensualite_typique": 1076,
               "budget_accessible": 326972,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1147,
+              "cout_total_emprunt": 344067,
+              "interets_emprunt": 94067,
               "volume_index": 108,
               "marge_pct": 4.8,
               "points": {
                 "prix": 11,
-                "accessibilite": 48,
+                "accessibilite": 40,
                 "volume": 17,
                 "marge": 14,
                 "dpe": 8,
-                "total": 98
+                "total": 90
               },
-              "note": 98,
+              "note": 90,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.4
+              "proba_pct": 0.6
             },
             {
               "periode": "2030-S2",
@@ -429,20 +470,24 @@
               "prix_typique": 236900,
               "mensualite_typique": 1087,
               "budget_accessible": 326972,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1147,
+              "cout_total_emprunt": 344067,
+              "interets_emprunt": 94067,
               "volume_index": 108,
               "marge_pct": 4.6,
               "points": {
                 "prix": 9,
-                "accessibilite": 47,
+                "accessibilite": 40,
                 "volume": 17,
                 "marge": 13,
                 "dpe": 6,
-                "total": 92
+                "total": 85
               },
-              "note": 92,
+              "note": 85,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.3
+              "proba_pct": 0.5
             },
             {
               "periode": "2031-S1",
@@ -452,20 +497,24 @@
               "prix_typique": 239200,
               "mensualite_typique": 1103,
               "budget_accessible": 325160,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1153,
+              "cout_total_emprunt": 345983,
+              "interets_emprunt": 95983,
               "volume_index": 106,
               "marge_pct": 4.5,
               "points": {
                 "prix": 8,
-                "accessibilite": 45,
+                "accessibilite": 40,
                 "volume": 19,
                 "marge": 12,
                 "dpe": 5,
-                "total": 89
+                "total": 84
               },
-              "note": 89,
+              "note": 84,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.3
+              "proba_pct": 0.5
             },
             {
               "periode": "2031-S2",
@@ -475,20 +524,24 @@
               "prix_typique": 241500,
               "mensualite_typique": 1120,
               "budget_accessible": 323363,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1160,
+              "cout_total_emprunt": 347906,
+              "interets_emprunt": 97906,
               "volume_index": 106,
               "marge_pct": 4.5,
               "points": {
                 "prix": 6,
-                "accessibilite": 43,
+                "accessibilite": 39,
                 "volume": 19,
                 "marge": 12,
                 "dpe": 5,
-                "total": 85
+                "total": 81
               },
-              "note": 85,
+              "note": 81,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.2
+              "proba_pct": 0.4
             }
           ]
         },
@@ -496,8 +549,8 @@
           "label": "Statu quo",
           "meilleure_periode": "2028-S1",
           "meilleure_label": "2028 1er sem.",
-          "meilleure_proba_pct": 63.8,
-          "meilleure_note": 222,
+          "meilleure_proba_pct": 61.1,
+          "meilleure_note": 202,
           "periodes": [
             {
               "periode": "2027-S1",
@@ -507,20 +560,24 @@
               "prix_typique": 225400,
               "mensualite_typique": 1137,
               "budget_accessible": 297392,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1261,
+              "cout_total_emprunt": 378289,
+              "interets_emprunt": 128289,
               "volume_index": 94,
               "marge_pct": 7.5,
               "points": {
                 "prix": 29,
-                "accessibilite": 41,
+                "accessibilite": 27,
                 "volume": 31,
                 "marge": 28,
                 "dpe": 12,
-                "total": 141
+                "total": 127
               },
-              "note": 141,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 1.1
+              "note": 127,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 1.4
             },
             {
               "periode": "2027-S2",
@@ -530,20 +587,24 @@
               "prix_typique": 220800,
               "mensualite_typique": 1114,
               "budget_accessible": 297392,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1261,
+              "cout_total_emprunt": 378289,
+              "interets_emprunt": 128289,
               "volume_index": 88,
               "marge_pct": 9.0,
               "points": {
                 "prix": 42,
-                "accessibilite": 44,
+                "accessibilite": 27,
                 "volume": 37,
                 "marge": 35,
                 "dpe": 25,
-                "total": 183
+                "total": 166
               },
-              "note": 183,
+              "note": 166,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 9.1
+              "proba_pct": 10.1
             },
             {
               "periode": "2028-S1",
@@ -553,20 +614,24 @@
               "prix_typique": 213900,
               "mensualite_typique": 1077,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 84,
               "marge_pct": 10.0,
               "points": {
                 "prix": 63,
-                "accessibilite": 48,
+                "accessibilite": 28,
                 "volume": 41,
                 "marge": 40,
                 "dpe": 30,
-                "total": 222
+                "total": 202
               },
-              "note": 222,
+              "note": 202,
               "bande": "cyan",
               "hex": "#00e5ff",
-              "proba_pct": 63.8
+              "proba_pct": 61.1
             },
             {
               "periode": "2028-S2",
@@ -576,20 +641,24 @@
               "prix_typique": 216200,
               "mensualite_typique": 1088,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 86,
               "marge_pct": 9.0,
               "points": {
                 "prix": 56,
-                "accessibilite": 47,
+                "accessibilite": 28,
                 "volume": 39,
                 "marge": 35,
                 "dpe": 22,
-                "total": 199
+                "total": 180
               },
-              "note": 199,
-              "bande": "cyan",
-              "hex": "#00e5ff",
-              "proba_pct": 20.2
+              "note": 180,
+              "bande": "vert",
+              "hex": "#22c55e",
+              "proba_pct": 20.3
             },
             {
               "periode": "2029-S1",
@@ -599,20 +668,24 @@
               "prix_typique": 220800,
               "mensualite_typique": 1111,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 90,
               "marge_pct": 7.5,
               "points": {
                 "prix": 42,
-                "accessibilite": 44,
+                "accessibilite": 28,
                 "volume": 35,
                 "marge": 28,
                 "dpe": 15,
-                "total": 164
+                "total": 148
               },
-              "note": 164,
+              "note": 148,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 3.5
+              "proba_pct": 4.1
             },
             {
               "periode": "2029-S2",
@@ -622,20 +695,24 @@
               "prix_typique": 223100,
               "mensualite_typique": 1123,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 94,
               "marge_pct": 6.5,
               "points": {
                 "prix": 36,
-                "accessibilite": 43,
+                "accessibilite": 28,
                 "volume": 31,
                 "marge": 22,
                 "dpe": 10,
-                "total": 142
+                "total": 127
               },
-              "note": 142,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 1.2
+              "note": 127,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 1.4
             },
             {
               "periode": "2030-S1",
@@ -645,20 +722,24 @@
               "prix_typique": 225400,
               "mensualite_typique": 1134,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 96,
               "marge_pct": 5.8,
               "points": {
                 "prix": 29,
-                "accessibilite": 42,
+                "accessibilite": 28,
                 "volume": 29,
                 "marge": 19,
                 "dpe": 8,
-                "total": 127
+                "total": 113
               },
-              "note": 127,
+              "note": 113,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.6
+              "proba_pct": 0.7
             },
             {
               "periode": "2030-S2",
@@ -668,20 +749,24 @@
               "prix_typique": 227700,
               "mensualite_typique": 1146,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 98,
               "marge_pct": 5.4,
               "points": {
                 "prix": 22,
-                "accessibilite": 40,
+                "accessibilite": 28,
                 "volume": 27,
                 "marge": 17,
                 "dpe": 6,
-                "total": 112
+                "total": 100
               },
-              "note": 112,
+              "note": 100,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.3
+              "proba_pct": 0.4
             },
             {
               "periode": "2031-S1",
@@ -691,17 +776,21 @@
               "prix_typique": 230000,
               "mensualite_typique": 1158,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 99,
               "marge_pct": 5.2,
               "points": {
                 "prix": 15,
-                "accessibilite": 39,
+                "accessibilite": 28,
                 "volume": 26,
                 "marge": 16,
                 "dpe": 5,
-                "total": 101
+                "total": 90
               },
-              "note": 101,
+              "note": 90,
               "bande": "orange",
               "hex": "#ff8c1a",
               "proba_pct": 0.2
@@ -714,20 +803,24 @@
               "prix_typique": 232300,
               "mensualite_typique": 1169,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 100,
               "marge_pct": 5.1,
               "points": {
                 "prix": 13,
-                "accessibilite": 38,
+                "accessibilite": 28,
                 "volume": 25,
                 "marge": 15,
                 "dpe": 5,
-                "total": 96
+                "total": 86
               },
-              "note": 96,
+              "note": 86,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.1
+              "proba_pct": 0.2
             }
           ]
         },
@@ -735,8 +828,8 @@
           "label": "Remontée des taux",
           "meilleure_periode": "2028-S1",
           "meilleure_label": "2028 1er sem.",
-          "meilleure_proba_pct": 51.6,
-          "meilleure_note": 233,
+          "meilleure_proba_pct": 47.7,
+          "meilleure_note": 209,
           "periodes": [
             {
               "periode": "2027-S1",
@@ -746,20 +839,24 @@
               "prix_typique": 223100,
               "mensualite_typique": 1159,
               "budget_accessible": 288689,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1299,
+              "cout_total_emprunt": 389692,
+              "interets_emprunt": 139692,
               "volume_index": 90,
               "marge_pct": 8.0,
               "points": {
                 "prix": 36,
-                "accessibilite": 39,
+                "accessibilite": 23,
                 "volume": 35,
                 "marge": 30,
                 "dpe": 12,
-                "total": 152
+                "total": 136
               },
-              "note": 152,
+              "note": 136,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 0.9
+              "proba_pct": 1.2
             },
             {
               "periode": "2027-S2",
@@ -769,20 +866,24 @@
               "prix_typique": 216200,
               "mensualite_typique": 1141,
               "budget_accessible": 284179,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1320,
+              "cout_total_emprunt": 395878,
+              "interets_emprunt": 145878,
               "volume_index": 82,
               "marge_pct": 10.0,
               "points": {
                 "prix": 56,
-                "accessibilite": 41,
+                "accessibilite": 21,
                 "volume": 43,
                 "marge": 40,
                 "dpe": 25,
-                "total": 205
+                "total": 185
               },
-              "note": 205,
-              "bande": "cyan",
-              "hex": "#00e5ff",
-              "proba_pct": 12.7
+              "note": 185,
+              "bande": "vert",
+              "hex": "#22c55e",
+              "proba_pct": 14.4
             },
             {
               "periode": "2028-S1",
@@ -792,20 +893,24 @@
               "prix_typique": 209300,
               "mensualite_typique": 1093,
               "budget_accessible": 287174,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1306,
+              "cout_total_emprunt": 391748,
+              "interets_emprunt": 141748,
               "volume_index": 78,
               "marge_pct": 11.0,
               "points": {
                 "prix": 70,
-                "accessibilite": 46,
+                "accessibilite": 22,
                 "volume": 47,
                 "marge": 40,
                 "dpe": 30,
-                "total": 233
+                "total": 209
               },
-              "note": 233,
+              "note": 209,
               "bande": "cyan",
               "hex": "#00e5ff",
-              "proba_pct": 51.6
+              "proba_pct": 47.7
             },
             {
               "periode": "2028-S2",
@@ -815,20 +920,24 @@
               "prix_typique": 211600,
               "mensualite_typique": 1094,
               "budget_accessible": 290216,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1292,
+              "cout_total_emprunt": 387642,
+              "interets_emprunt": 137642,
               "volume_index": 82,
               "marge_pct": 10.0,
               "points": {
                 "prix": 70,
-                "accessibilite": 46,
+                "accessibilite": 24,
                 "volume": 43,
                 "marge": 40,
                 "dpe": 22,
-                "total": 221
+                "total": 199
               },
-              "note": 221,
+              "note": 199,
               "bande": "cyan",
               "hex": "#00e5ff",
-              "proba_pct": 28.3
+              "proba_pct": 28.9
             },
             {
               "periode": "2029-S1",
@@ -838,20 +947,24 @@
               "prix_typique": 216200,
               "mensualite_typique": 1106,
               "budget_accessible": 293305,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1279,
+              "cout_total_emprunt": 383560,
+              "interets_emprunt": 133560,
               "volume_index": 88,
               "marge_pct": 8.5,
               "points": {
                 "prix": 56,
-                "accessibilite": 45,
+                "accessibilite": 25,
                 "volume": 37,
                 "marge": 32,
                 "dpe": 15,
-                "total": 185
+                "total": 165
               },
-              "note": 185,
+              "note": 165,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 4.7
+              "proba_pct": 5.3
             },
             {
               "periode": "2029-S2",
@@ -861,20 +974,24 @@
               "prix_typique": 220800,
               "mensualite_typique": 1117,
               "budget_accessible": 296441,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1265,
+              "cout_total_emprunt": 379502,
+              "interets_emprunt": 129502,
               "volume_index": 92,
               "marge_pct": 7.0,
               "points": {
                 "prix": 42,
-                "accessibilite": 44,
+                "accessibilite": 27,
                 "volume": 33,
                 "marge": 25,
                 "dpe": 10,
-                "total": 154
+                "total": 137
               },
-              "note": 154,
+              "note": 137,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 1.0
+              "proba_pct": 1.3
             },
             {
               "periode": "2030-S1",
@@ -884,20 +1001,24 @@
               "prix_typique": 223100,
               "mensualite_typique": 1123,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 95,
               "marge_pct": 6.0,
               "points": {
                 "prix": 36,
-                "accessibilite": 43,
+                "accessibilite": 28,
                 "volume": 30,
                 "marge": 20,
                 "dpe": 8,
-                "total": 137
+                "total": 122
               },
-              "note": 137,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 0.4
+              "note": 122,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 0.6
             },
             {
               "periode": "2030-S2",
@@ -907,20 +1028,24 @@
               "prix_typique": 225400,
               "mensualite_typique": 1128,
               "budget_accessible": 299626,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1252,
+              "cout_total_emprunt": 375468,
+              "interets_emprunt": 125468,
               "volume_index": 97,
               "marge_pct": 5.5,
               "points": {
                 "prix": 29,
-                "accessibilite": 42,
+                "accessibilite": 28,
                 "volume": 28,
                 "marge": 18,
                 "dpe": 6,
-                "total": 123
+                "total": 109
               },
-              "note": 123,
+              "note": 109,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.2
+              "proba_pct": 0.3
             },
             {
               "periode": "2031-S1",
@@ -930,20 +1055,24 @@
               "prix_typique": 227700,
               "mensualite_typique": 1140,
               "budget_accessible": 299626,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1252,
+              "cout_total_emprunt": 375468,
+              "interets_emprunt": 125468,
               "volume_index": 99,
               "marge_pct": 5.2,
               "points": {
                 "prix": 22,
-                "accessibilite": 41,
+                "accessibilite": 28,
                 "volume": 26,
                 "marge": 16,
                 "dpe": 5,
-                "total": 110
+                "total": 97
               },
-              "note": 110,
+              "note": 97,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 0.1
+              "proba_pct": 0.2
             },
             {
               "periode": "2031-S2",
@@ -953,17 +1082,21 @@
               "prix_typique": 230000,
               "mensualite_typique": 1145,
               "budget_accessible": 301237,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1245,
+              "cout_total_emprunt": 373460,
+              "interets_emprunt": 123460,
               "volume_index": 100,
               "marge_pct": 5.0,
               "points": {
                 "prix": 15,
-                "accessibilite": 41,
+                "accessibilite": 29,
                 "volume": 25,
                 "marge": 15,
                 "dpe": 5,
-                "total": 101
+                "total": 89
               },
-              "note": 101,
+              "note": 89,
               "bande": "orange",
               "hex": "#ff8c1a",
               "proba_pct": 0.1
@@ -972,7 +1105,7 @@
         }
       },
       "resume_contexte": "Référence : maison ancienne médiane du secteur Haguenau / Niederbronn en 2025.",
-      "resume": "La fenêtre la plus favorable se dessine au 2028 1er sem. (environ 60 % de chance d’être la meilleure). C’est autour de l’interdiction de louer les F, avec des taux encore hauts. Estimation, pas une certitude."
+      "resume": "La fenêtre la plus favorable se dessine au 2028 1er sem. (environ 57 % de chance d’être la meilleure). C’est autour de l’interdiction de louer les F, avec des taux encore hauts. Estimation, pas une certitude."
     },
     "appart": {
       "id": "appart",
@@ -982,27 +1115,39 @@
       "mensualite_typique_actuelle": 1168,
       "taux_actuel_25a": 3.57,
       "budget_accessible_actuel": 297392,
+      "emprunt_planifie_actuel": 250000,
+      "mensualite_emprunt_actuelle": 1261,
+      "cout_total_emprunt_actuel": 378289,
+      "interets_emprunt_actuels": 128289,
       "meilleure_periode": "2028-S1",
       "meilleure_label": "2028 1er sem.",
-      "meilleure_proba_pct": 26.2,
-      "meilleure_note": 144,
+      "meilleure_proba_pct": 24.3,
+      "meilleure_note": 130,
       "meilleure_bande": "vert",
       "meilleure_hex": "#22c55e",
       "budget_accessible_fenetre": 300506,
       "budget_accessible_fenetre_min": 287174,
       "budget_accessible_fenetre_max": 316315,
+      "mensualite_emprunt_fenetre": 1250,
+      "mensualite_emprunt_fenetre_min": 1186,
+      "mensualite_emprunt_fenetre_max": 1306,
+      "cout_total_emprunt_fenetre": 374963,
+      "cout_total_emprunt_fenetre_min": 355658,
+      "cout_total_emprunt_fenetre_max": 391748,
+      "interets_emprunt_fenetre_min": 105658,
+      "interets_emprunt_fenetre_max": 141748,
       "note_fenetre_par_scenario": {
-        "baisse": 111,
-        "statu_quo": 142,
-        "remontee": 179
+        "baisse": 102,
+        "statu_quo": 128,
+        "remontee": 159
       },
       "meilleure_saison": "novembre à février",
       "frise": [
         {
           "periode": "2027-S1",
           "label": "2027 1er sem.",
-          "proba_pct": 11.5,
-          "note": 121,
+          "proba_pct": 10.7,
+          "note": 108,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1019,10 +1164,10 @@
         {
           "periode": "2027-S2",
           "label": "2027 2e sem.",
-          "proba_pct": 16.2,
-          "note": 134,
-          "bande": "vert",
-          "hex": "#22c55e",
+          "proba_pct": 15.6,
+          "note": 121,
+          "bande": "orange",
+          "hex": "#ff8c1a",
           "taux_par_scenario": {
             "baisse": 3.2,
             "statu_quo": 3.57,
@@ -1037,8 +1182,8 @@
         {
           "periode": "2028-S1",
           "label": "2028 1er sem.",
-          "proba_pct": 26.2,
-          "note": 144,
+          "proba_pct": 24.3,
+          "note": 130,
           "bande": "vert",
           "hex": "#22c55e",
           "taux_par_scenario": {
@@ -1055,10 +1200,10 @@
         {
           "periode": "2028-S2",
           "label": "2028 2e sem.",
-          "proba_pct": 17.7,
-          "note": 136,
-          "bande": "vert",
-          "hex": "#22c55e",
+          "proba_pct": 17.4,
+          "note": 123,
+          "bande": "orange",
+          "hex": "#ff8c1a",
           "taux_par_scenario": {
             "baisse": 2.9,
             "statu_quo": 3.55,
@@ -1073,8 +1218,8 @@
         {
           "periode": "2029-S1",
           "label": "2029 1er sem.",
-          "proba_pct": 9.8,
-          "note": 124,
+          "proba_pct": 10.1,
+          "note": 112,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1091,8 +1236,8 @@
         {
           "periode": "2029-S2",
           "label": "2029 2e sem.",
-          "proba_pct": 5.9,
-          "note": 114,
+          "proba_pct": 6.6,
+          "note": 104,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1109,8 +1254,8 @@
         {
           "periode": "2030-S1",
           "label": "2030 1er sem.",
-          "proba_pct": 4.4,
-          "note": 108,
+          "proba_pct": 5.0,
+          "note": 98,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1127,8 +1272,8 @@
         {
           "periode": "2030-S2",
           "label": "2030 2e sem.",
-          "proba_pct": 3.3,
-          "note": 103,
+          "proba_pct": 4.0,
+          "note": 94,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1145,8 +1290,8 @@
         {
           "periode": "2031-S1",
           "label": "2031 1er sem.",
-          "proba_pct": 2.6,
-          "note": 98,
+          "proba_pct": 3.3,
+          "note": 90,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1163,8 +1308,8 @@
         {
           "periode": "2031-S2",
           "label": "2031 2e sem.",
-          "proba_pct": 2.4,
-          "note": 96,
+          "proba_pct": 3.0,
+          "note": 88,
           "bande": "orange",
           "hex": "#ff8c1a",
           "taux_par_scenario": {
@@ -1184,8 +1329,8 @@
           "label": "Baisse des taux",
           "meilleure_periode": "2027-S1",
           "meilleure_label": "2027 1er sem.",
-          "meilleure_proba_pct": 24.5,
-          "meilleure_note": 115,
+          "meilleure_proba_pct": 21.3,
+          "meilleure_note": 104,
           "periodes": [
             {
               "periode": "2027-S1",
@@ -1195,20 +1340,24 @@
               "prix_typique": 230382,
               "mensualite_typique": 1141,
               "budget_accessible": 302861,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1238,
+              "cout_total_emprunt": 371457,
+              "interets_emprunt": 121457,
               "volume_index": 98,
               "marge_pct": 5.0,
               "points": {
                 "prix": 28,
-                "accessibilite": 41,
+                "accessibilite": 30,
                 "volume": 27,
                 "marge": 15,
                 "dpe": 4,
-                "total": 115
+                "total": 104
               },
-              "note": 115,
+              "note": 104,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 24.5
+              "proba_pct": 21.3
             },
             {
               "periode": "2027-S2",
@@ -1218,20 +1367,24 @@
               "prix_typique": 231540,
               "mensualite_typique": 1122,
               "budget_accessible": 309483,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1212,
+              "cout_total_emprunt": 363509,
+              "interets_emprunt": 113509,
               "volume_index": 100,
               "marge_pct": 4.6,
               "points": {
                 "prix": 25,
-                "accessibilite": 43,
+                "accessibilite": 33,
                 "volume": 25,
                 "marge": 13,
                 "dpe": 8,
-                "total": 114
+                "total": 104
               },
-              "note": 114,
+              "note": 104,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 23.3
+              "proba_pct": 21.3
             },
             {
               "periode": "2028-S1",
@@ -1241,20 +1394,24 @@
               "prix_typique": 233855,
               "mensualite_typique": 1109,
               "budget_accessible": 316315,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1186,
+              "cout_total_emprunt": 355658,
+              "interets_emprunt": 105658,
               "volume_index": 104,
               "marge_pct": 4.2,
               "points": {
                 "prix": 22,
-                "accessibilite": 45,
+                "accessibilite": 36,
                 "volume": 21,
                 "marge": 11,
                 "dpe": 12,
-                "total": 111
+                "total": 102
               },
-              "note": 111,
+              "note": 102,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 20.1
+              "proba_pct": 19.2
             },
             {
               "periode": "2028-S2",
@@ -1264,20 +1421,24 @@
               "prix_typique": 236171,
               "mensualite_typique": 1108,
               "budget_accessible": 319811,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1173,
+              "cout_total_emprunt": 351770,
+              "interets_emprunt": 101770,
               "volume_index": 108,
               "marge_pct": 4.0,
               "points": {
                 "prix": 19,
-                "accessibilite": 45,
+                "accessibilite": 37,
                 "volume": 17,
                 "marge": 10,
                 "dpe": 10,
-                "total": 101
+                "total": 93
               },
-              "note": 101,
+              "note": 93,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 12.2
+              "proba_pct": 12.3
             },
             {
               "periode": "2029-S1",
@@ -1287,20 +1448,24 @@
               "prix_typique": 239644,
               "mensualite_typique": 1112,
               "budget_accessible": 323363,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1160,
+              "cout_total_emprunt": 347906,
+              "interets_emprunt": 97906,
               "volume_index": 110,
               "marge_pct": 3.8,
               "points": {
                 "prix": 14,
-                "accessibilite": 44,
+                "accessibilite": 39,
                 "volume": 15,
                 "marge": 9,
                 "dpe": 6,
-                "total": 88
+                "total": 83
               },
-              "note": 88,
+              "note": 83,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 6.4
+              "proba_pct": 7.4
             },
             {
               "periode": "2029-S2",
@@ -1310,20 +1475,24 @@
               "prix_typique": 243117,
               "mensualite_typique": 1122,
               "budget_accessible": 325160,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1153,
+              "cout_total_emprunt": 345983,
+              "interets_emprunt": 95983,
               "volume_index": 112,
               "marge_pct": 3.6,
               "points": {
                 "prix": 9,
-                "accessibilite": 43,
+                "accessibilite": 40,
                 "volume": 13,
                 "marge": 8,
                 "dpe": 4,
-                "total": 77
+                "total": 74
               },
-              "note": 77,
+              "note": 74,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 3.7
+              "proba_pct": 4.7
             },
             {
               "periode": "2030-S1",
@@ -1333,20 +1502,24 @@
               "prix_typique": 245432,
               "mensualite_typique": 1126,
               "budget_accessible": 326972,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1147,
+              "cout_total_emprunt": 344067,
+              "interets_emprunt": 94067,
               "volume_index": 112,
               "marge_pct": 3.5,
               "points": {
                 "prix": 6,
-                "accessibilite": 43,
+                "accessibilite": 40,
                 "volume": 13,
                 "marge": 8,
                 "dpe": 3,
-                "total": 73
+                "total": 70
               },
-              "note": 73,
+              "note": 70,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 3.0
+              "proba_pct": 3.9
             },
             {
               "periode": "2030-S2",
@@ -1356,20 +1529,24 @@
               "prix_typique": 247748,
               "mensualite_typique": 1137,
               "budget_accessible": 326972,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1147,
+              "cout_total_emprunt": 344067,
+              "interets_emprunt": 94067,
               "volume_index": 110,
               "marge_pct": 3.5,
               "points": {
                 "prix": 3,
-                "accessibilite": 42,
+                "accessibilite": 40,
                 "volume": 15,
                 "marge": 8,
                 "dpe": 2,
-                "total": 70
+                "total": 68
               },
-              "note": 70,
-              "bande": "orange",
-              "hex": "#ff8c1a",
-              "proba_pct": 2.6
+              "note": 68,
+              "bande": "rouge",
+              "hex": "#ff2d2d",
+              "proba_pct": 3.5
             },
             {
               "periode": "2031-S1",
@@ -1379,6 +1556,10 @@
               "prix_typique": 250063,
               "mensualite_typique": 1154,
               "budget_accessible": 325160,
+              "emprunt": 250063,
+              "mensualite_emprunt": 1154,
+              "cout_total_emprunt": 346071,
+              "interets_emprunt": 96008,
               "volume_index": 108,
               "marge_pct": 3.6,
               "points": {
@@ -1392,7 +1573,7 @@
               "note": 67,
               "bande": "rouge",
               "hex": "#ff2d2d",
-              "proba_pct": 2.2
+              "proba_pct": 3.3
             },
             {
               "periode": "2031-S2",
@@ -1402,6 +1583,10 @@
               "prix_typique": 252379,
               "mensualite_typique": 1171,
               "budget_accessible": 323363,
+              "emprunt": 252379,
+              "mensualite_emprunt": 1171,
+              "cout_total_emprunt": 351216,
+              "interets_emprunt": 98837,
               "volume_index": 108,
               "marge_pct": 3.6,
               "points": {
@@ -1415,7 +1600,7 @@
               "note": 65,
               "bande": "rouge",
               "hex": "#ff2d2d",
-              "proba_pct": 2.0
+              "proba_pct": 3.0
             }
           ]
         },
@@ -1423,8 +1608,8 @@
           "label": "Statu quo",
           "meilleure_periode": "2028-S1",
           "meilleure_label": "2028 1er sem.",
-          "meilleure_proba_pct": 22.4,
-          "meilleure_note": 142,
+          "meilleure_proba_pct": 21.3,
+          "meilleure_note": 128,
           "periodes": [
             {
               "periode": "2027-S1",
@@ -1434,20 +1619,24 @@
               "prix_typique": 229225,
               "mensualite_typique": 1156,
               "budget_accessible": 297392,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1261,
+              "cout_total_emprunt": 378289,
+              "interets_emprunt": 128289,
               "volume_index": 96,
               "marge_pct": 5.2,
               "points": {
                 "prix": 31,
-                "accessibilite": 39,
+                "accessibilite": 27,
                 "volume": 29,
                 "marge": 16,
                 "dpe": 4,
-                "total": 119
+                "total": 107
               },
-              "note": 119,
+              "note": 107,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 7.1
+              "proba_pct": 7.5
             },
             {
               "periode": "2027-S2",
@@ -1457,20 +1646,24 @@
               "prix_typique": 226909,
               "mensualite_typique": 1144,
               "budget_accessible": 297392,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1261,
+              "cout_total_emprunt": 378289,
+              "interets_emprunt": 128289,
               "volume_index": 94,
               "marge_pct": 5.5,
               "points": {
                 "prix": 36,
-                "accessibilite": 41,
+                "accessibilite": 27,
                 "volume": 31,
                 "marge": 18,
                 "dpe": 8,
-                "total": 134
+                "total": 120
               },
-              "note": 134,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 15.0
+              "note": 120,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 14.3
             },
             {
               "periode": "2028-S1",
@@ -1480,20 +1673,24 @@
               "prix_typique": 225752,
               "mensualite_typique": 1136,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 94,
               "marge_pct": 5.7,
               "points": {
                 "prix": 39,
-                "accessibilite": 42,
+                "accessibilite": 28,
                 "volume": 31,
                 "marge": 18,
                 "dpe": 12,
-                "total": 142
+                "total": 128
               },
-              "note": 142,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 22.4
+              "note": 128,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 21.3
             },
             {
               "periode": "2028-S2",
@@ -1503,20 +1700,24 @@
               "prix_typique": 225752,
               "mensualite_typique": 1136,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 95,
               "marge_pct": 5.5,
               "points": {
                 "prix": 39,
-                "accessibilite": 42,
+                "accessibilite": 28,
                 "volume": 30,
                 "marge": 18,
                 "dpe": 10,
-                "total": 139
+                "total": 125
               },
-              "note": 139,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 19.3
+              "note": 125,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 18.3
             },
             {
               "periode": "2029-S1",
@@ -1526,17 +1727,21 @@
               "prix_typique": 226909,
               "mensualite_typique": 1142,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 96,
               "marge_pct": 5.3,
               "points": {
                 "prix": 36,
-                "accessibilite": 41,
+                "accessibilite": 28,
                 "volume": 29,
                 "marge": 16,
                 "dpe": 6,
-                "total": 128
+                "total": 115
               },
-              "note": 128,
+              "note": 115,
               "bande": "orange",
               "hex": "#ff8c1a",
               "proba_pct": 11.1
@@ -1549,20 +1754,24 @@
               "prix_typique": 228067,
               "mensualite_typique": 1148,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 97,
               "marge_pct": 5.2,
               "points": {
                 "prix": 33,
-                "accessibilite": 40,
+                "accessibilite": 28,
                 "volume": 28,
                 "marge": 16,
                 "dpe": 4,
-                "total": 121
+                "total": 109
               },
-              "note": 121,
+              "note": 109,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 7.8
+              "proba_pct": 8.2
             },
             {
               "periode": "2030-S1",
@@ -1572,20 +1781,24 @@
               "prix_typique": 229225,
               "mensualite_typique": 1154,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 98,
               "marge_pct": 5.1,
               "points": {
                 "prix": 31,
-                "accessibilite": 40,
+                "accessibilite": 28,
                 "volume": 27,
                 "marge": 15,
                 "dpe": 3,
-                "total": 116
+                "total": 104
               },
-              "note": 116,
+              "note": 104,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 6.1
+              "proba_pct": 6.4
             },
             {
               "periode": "2030-S2",
@@ -1595,20 +1808,24 @@
               "prix_typique": 230382,
               "mensualite_typique": 1160,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 99,
               "marge_pct": 5.1,
               "points": {
                 "prix": 28,
-                "accessibilite": 39,
+                "accessibilite": 28,
                 "volume": 26,
                 "marge": 15,
                 "dpe": 2,
-                "total": 110
+                "total": 99
               },
-              "note": 110,
+              "note": 99,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 4.5
+              "proba_pct": 5.0
             },
             {
               "periode": "2031-S1",
@@ -1618,20 +1835,24 @@
               "prix_typique": 231540,
               "mensualite_typique": 1165,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 100,
               "marge_pct": 5.0,
               "points": {
                 "prix": 25,
-                "accessibilite": 38,
+                "accessibilite": 28,
                 "volume": 25,
                 "marge": 15,
                 "dpe": 2,
-                "total": 105
+                "total": 95
               },
-              "note": 105,
+              "note": 95,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 3.5
+              "proba_pct": 4.1
             },
             {
               "periode": "2031-S2",
@@ -1641,20 +1862,24 @@
               "prix_typique": 232698,
               "mensualite_typique": 1171,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 100,
               "marge_pct": 5.0,
               "points": {
                 "prix": 23,
-                "accessibilite": 38,
+                "accessibilite": 28,
                 "volume": 25,
                 "marge": 15,
                 "dpe": 2,
-                "total": 103
+                "total": 93
               },
-              "note": 103,
+              "note": 93,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 3.2
+              "proba_pct": 3.7
             }
           ]
         },
@@ -1662,8 +1887,8 @@
           "label": "Remontée des taux",
           "meilleure_periode": "2028-S1",
           "meilleure_label": "2028 1er sem.",
-          "meilleure_proba_pct": 35.8,
-          "meilleure_note": 179,
+          "meilleure_proba_pct": 32.1,
+          "meilleure_note": 159,
           "periodes": [
             {
               "periode": "2027-S1",
@@ -1673,20 +1898,24 @@
               "prix_typique": 226909,
               "mensualite_typique": 1179,
               "budget_accessible": 288689,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1299,
+              "cout_total_emprunt": 389692,
+              "interets_emprunt": 139692,
               "volume_index": 92,
               "marge_pct": 5.5,
               "points": {
                 "prix": 36,
-                "accessibilite": 37,
+                "accessibilite": 23,
                 "volume": 33,
                 "marge": 18,
                 "dpe": 4,
-                "total": 128
+                "total": 114
               },
-              "note": 128,
+              "note": 114,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 2.8
+              "proba_pct": 3.4
             },
             {
               "periode": "2027-S2",
@@ -1696,20 +1925,24 @@
               "prix_typique": 222278,
               "mensualite_typique": 1173,
               "budget_accessible": 284179,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1320,
+              "cout_total_emprunt": 395878,
+              "interets_emprunt": 145878,
               "volume_index": 86,
               "marge_pct": 6.5,
               "points": {
                 "prix": 48,
-                "accessibilite": 37,
+                "accessibilite": 21,
                 "volume": 39,
                 "marge": 22,
                 "dpe": 8,
-                "total": 154
+                "total": 138
               },
-              "note": 154,
+              "note": 138,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 10.3
+              "proba_pct": 11.2
             },
             {
               "periode": "2028-S1",
@@ -1719,20 +1952,24 @@
               "prix_typique": 217648,
               "mensualite_typique": 1137,
               "budget_accessible": 287174,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1306,
+              "cout_total_emprunt": 391748,
+              "interets_emprunt": 141748,
               "volume_index": 84,
               "marge_pct": 7.0,
               "points": {
                 "prix": 59,
-                "accessibilite": 42,
+                "accessibilite": 22,
                 "volume": 41,
                 "marge": 25,
                 "dpe": 12,
-                "total": 179
+                "total": 159
               },
-              "note": 179,
+              "note": 159,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 35.8
+              "proba_pct": 32.1
             },
             {
               "periode": "2028-S2",
@@ -1742,20 +1979,24 @@
               "prix_typique": 218805,
               "mensualite_typique": 1131,
               "budget_accessible": 290216,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1292,
+              "cout_total_emprunt": 387642,
+              "interets_emprunt": 137642,
               "volume_index": 86,
               "marge_pct": 6.5,
               "points": {
                 "prix": 56,
-                "accessibilite": 42,
+                "accessibilite": 24,
                 "volume": 39,
                 "marge": 22,
                 "dpe": 10,
-                "total": 169
+                "total": 151
               },
-              "note": 169,
+              "note": 151,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 21.7
+              "proba_pct": 21.5
             },
             {
               "periode": "2029-S1",
@@ -1765,20 +2006,24 @@
               "prix_typique": 219963,
               "mensualite_typique": 1125,
               "budget_accessible": 293305,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1279,
+              "cout_total_emprunt": 383560,
+              "interets_emprunt": 133560,
               "volume_index": 90,
               "marge_pct": 6.0,
               "points": {
                 "prix": 53,
-                "accessibilite": 43,
+                "accessibilite": 25,
                 "volume": 35,
                 "marge": 20,
                 "dpe": 6,
-                "total": 157
+                "total": 139
               },
-              "note": 157,
+              "note": 139,
               "bande": "vert",
               "hex": "#22c55e",
-              "proba_pct": 11.9
+              "proba_pct": 11.8
             },
             {
               "periode": "2029-S2",
@@ -1788,20 +2033,24 @@
               "prix_typique": 222278,
               "mensualite_typique": 1125,
               "budget_accessible": 296441,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1265,
+              "cout_total_emprunt": 379502,
+              "interets_emprunt": 129502,
               "volume_index": 94,
               "marge_pct": 5.5,
               "points": {
                 "prix": 48,
-                "accessibilite": 43,
+                "accessibilite": 27,
                 "volume": 31,
                 "marge": 18,
                 "dpe": 4,
-                "total": 144
+                "total": 128
               },
-              "note": 144,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 6.2
+              "note": 128,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 6.8
             },
             {
               "periode": "2030-S1",
@@ -1811,20 +2060,24 @@
               "prix_typique": 223436,
               "mensualite_typique": 1125,
               "budget_accessible": 298028,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1258,
+              "cout_total_emprunt": 377482,
+              "interets_emprunt": 127482,
               "volume_index": 96,
               "marge_pct": 5.2,
               "points": {
                 "prix": 45,
-                "accessibilite": 43,
+                "accessibilite": 28,
                 "volume": 29,
                 "marge": 16,
                 "dpe": 3,
-                "total": 136
+                "total": 121
               },
-              "note": 136,
-              "bande": "vert",
-              "hex": "#22c55e",
-              "proba_pct": 4.2
+              "note": 121,
+              "bande": "orange",
+              "hex": "#ff8c1a",
+              "proba_pct": 4.8
             },
             {
               "periode": "2030-S2",
@@ -1834,20 +2087,24 @@
               "prix_typique": 224594,
               "mensualite_typique": 1124,
               "budget_accessible": 299626,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1252,
+              "cout_total_emprunt": 375468,
+              "interets_emprunt": 125468,
               "volume_index": 98,
               "marge_pct": 5.0,
               "points": {
                 "prix": 42,
-                "accessibilite": 43,
+                "accessibilite": 28,
                 "volume": 27,
                 "marge": 15,
                 "dpe": 2,
-                "total": 129
+                "total": 114
               },
-              "note": 129,
+              "note": 114,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 2.9
+              "proba_pct": 3.4
             },
             {
               "periode": "2031-S1",
@@ -1857,20 +2114,24 @@
               "prix_typique": 225752,
               "mensualite_typique": 1130,
               "budget_accessible": 299626,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1252,
+              "cout_total_emprunt": 375468,
+              "interets_emprunt": 125468,
               "volume_index": 100,
               "marge_pct": 5.0,
               "points": {
                 "prix": 39,
-                "accessibilite": 42,
+                "accessibilite": 28,
                 "volume": 25,
                 "marge": 15,
                 "dpe": 2,
-                "total": 123
+                "total": 109
               },
-              "note": 123,
+              "note": 109,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 2.2
+              "proba_pct": 2.6
             },
             {
               "periode": "2031-S2",
@@ -1880,26 +2141,30 @@
               "prix_typique": 226909,
               "mensualite_typique": 1130,
               "budget_accessible": 301237,
+              "emprunt": 250000,
+              "mensualite_emprunt": 1245,
+              "cout_total_emprunt": 373460,
+              "interets_emprunt": 123460,
               "volume_index": 100,
               "marge_pct": 5.0,
               "points": {
                 "prix": 36,
-                "accessibilite": 42,
+                "accessibilite": 29,
                 "volume": 25,
                 "marge": 15,
                 "dpe": 2,
-                "total": 120
+                "total": 107
               },
-              "note": 120,
+              "note": 107,
               "bande": "orange",
               "hex": "#ff8c1a",
-              "proba_pct": 1.9
+              "proba_pct": 2.4
             }
           ]
         }
       },
       "resume_contexte": "Référence : moyenne des appartements 4 pièces anciens (6 communes à 15 km au nord).",
-      "resume": "La fenêtre la plus favorable se dessine au 2028 1er sem. (environ 26 % de chance d’être la meilleure). Les 4 pièces du nord ont déjà baissé ; des taux encore hauts peuvent creuser un peu plus le prix. Estimation, pas une certitude."
+      "resume": "La fenêtre la plus favorable se dessine au 2028 1er sem. (environ 24 % de chance d’être la meilleure). Les 4 pièces du nord ont déjà baissé ; des taux encore hauts peuvent creuser un peu plus le prix. Estimation, pas une certitude."
     }
   },
   "references": {
@@ -2013,7 +2278,7 @@
     "Les bases DVF publiques ne couvrent pas le Bas-Rhin (livre foncier d’Alsace-Moselle). Les prix signés viennent des notaires, avec un décalage de quelques mois.",
     "Les prix au m² des 4 pièces par commune sont des estimations Figaro Immobilier (représentativité variable, parfois 1/5), pas des médianes notariales de 4 pièces. Les médianes notariales portent sur l’ensemble des appartements.",
     "Les chemins de taux après 2027 et tous les chemins de prix sont des hypothèses de scénarios, pas des prévisions d’un institut. Crédit Logement/CSA n’a publié une anticipation que jusqu’à fin 2027.",
-    "Le budget de 1 500 €/mois est hors assurance, hors frais d’achat et hors travaux. Pour un corps de ferme, le coût de rénovation (surtout DPE) peut dépasser l’écart de prix.",
+    "Le crédit affiché (mensualité et coût total) porte sur un emprunt minimum de 250 000 € sur 25 ans, hors assurance, hors frais d’achat et hors travaux. Le budget max reste le capital empruntable à 1 500 €/mois. Pour un corps de ferme, le coût de rénovation (surtout DPE) peut dépasser l’écart de prix.",
     "La surface de 85 m² pour un 4 pièces est une hypothèse de travail (la médiane de tous les appartements de la CUS est 68 m² en 2025).",
     "La ZFE et la démographie sont rappelées comme contexte, elles n’entrent pas dans le score."
   ]
