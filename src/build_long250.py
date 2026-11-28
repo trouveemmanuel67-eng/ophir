@@ -102,11 +102,19 @@ def recalc_moyennes_metaux(M=None):
             continue
         hy, att = hype_from_instruments(items)
         mm, mmdet = mm40_from_instruments(items)
-        r['apex10'] = avg_rec(
+        rec = avg_rec(
             notes,
             'Moyenne des notes −50 à 250 des instruments visibles (ETC retenu, métal au comptant, minières), hors titres sans note.',
             'instruments', hype=hy, attention=att, mm40=mm, mm40_det=mmdet,
         )
+        kids = [x['apex10'] for x in items if x and isinstance((x.get('apex10') or {}).get('sentiment'), dict)]
+        if kids:
+            try:
+                from apply_sentiment import attach_avg_sent
+            except ImportError:
+                from src.apply_sentiment import attach_avg_sent
+            attach_avg_sent(rec, kids)
+        r['apex10'] = rec
     if close:
         save('metaux.json', M)
     return M
@@ -133,7 +141,6 @@ def metaux():
         if isinstance(r.get('list_note'), str):
             for a, b in LIST_NOTE_FIX.items():
                 r['list_note'] = r['list_note'].replace(a, b)
-    fgv = L.fg()
     for r in M.get('rows') or []:
         metal = METAL.get(r.get('tv'))
         notes = []
@@ -147,7 +154,7 @@ def metaux():
                 continue
             av = (it.get('av') or {}).get('score') if isinstance(it.get('av'), dict) else None
             before = note(it.get('apex10'))
-            rec = score_instrument(it, metal=metal, av=av, fg=fgv)
+            rec = score_instrument(it, metal=metal, av=av)
             if rec.get('note') is None and before is not None and not rec.get('erreur'):
                 continue
             it['apex10'] = rec
@@ -160,7 +167,15 @@ def metaux():
             ml2 = r.get('mlist') or {}
             hy, att = hype_from_instruments([ml2.get('head')] + list(ml2.get('items') or []))
             mm, mmdet = mm40_from_instruments([ml2.get('head')] + list(ml2.get('items') or []))
-            r['apex10'] = avg_rec(notes, 'Moyenne des notes −50 à 250 des instruments visibles (ETC retenu, métal au comptant, minières), hors titres sans note.', 'instruments', hype=hy, attention=att, mm40=mm, mm40_det=mmdet)
+            rec_avg = avg_rec(notes, 'Moyenne des notes −50 à 250 des instruments visibles (ETC retenu, métal au comptant, minières), hors titres sans note.', 'instruments', hype=hy, attention=att, mm40=mm, mm40_det=mmdet)
+            kids = [x['apex10'] for x in [ml2.get('head')] + list(ml2.get('items') or []) if x and isinstance((x.get('apex10') or {}).get('sentiment'), dict)]
+            if kids:
+                try:
+                    from apply_sentiment import attach_avg_sent
+                except ImportError:
+                    from src.apply_sentiment import attach_avg_sent
+                attach_avg_sent(rec_avg, kids)
+            r['apex10'] = rec_avg
     save('metaux.json', M)
 
 

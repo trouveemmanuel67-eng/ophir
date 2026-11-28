@@ -68,10 +68,11 @@ def test_notes_lignes_metaux_json():
     got = {r["nom"]: r["apex10"]["note"] for r in mt["rows"]}
     # APE-25 : portail cyan retiré, ETC Hype 45 + Qualité 45
     # t507u : un seul ETC par métal → moyenne ETC retenu + comptant + minières
-    assert got["Or"] == 149
+    # t710u : sentiment maison du métal (plus le CNN 17,7 → +30) ; or/argent +10 pts
+    assert got["Or"] == 158
     assert got["Argent"] == 226
-    assert got["Platine"] == 209
-    assert got["Palladium"] == 224
+    assert got["Platine"] == 205
+    assert got["Palladium"] == 221
     for r in mt["rows"]:
         a = r["apex10"]
         assert a["scale"] == 250

@@ -115,12 +115,45 @@ def structure_points(closes, highs=None, lows=None):
     }
 
 
+def _signed(v):
+    v = int(v)
+    return ('+' + str(v)) if v > 0 else (str(v).replace('-', '−') if v < 0 else '0')
+
+
+def _sent_ligne(fg, sent_pl, fg_pts):
+    """Libellé « Sentiment Or (GC) 10 : +40 », ou None si le critère est absent."""
+    if not (fg and fg.get('ok')):
+        return None
+    nom = (fg.get('court') or (sent_pl or {}).get('nom') or '').strip()
+    lab = ('Sentiment ' + nom).strip()
+    val = fg.get('value')
+    vs = '' if val is None else f" {int(round(float(val)))}"
+    return f"{lab}{vs} : {_signed(fg_pts)}"
+
+
+def _is_house_fg(fg):
+    """True si fg est déjà le sentiment maison (pas le CNN, repère hors note)."""
+    if not isinstance(fg, dict) or not fg.get('ok'):
+        return False
+    if fg.get('role') == 'repere_hors_note':
+        return False
+    pl = fg.get('payload') or {}
+    if pl.get('repli_cnn') or pl.get('cle') == 'cnn':
+        return False
+    src = str(fg.get('source') or '')
+    if 'CNN' in src or fg.get('official'):
+        return False
+    if pl and pl.get('valeur') is not None:
+        return True
+    return fg.get('value') is not None and bool(fg.get('court'))
+
+
 def _ligne(parts, total):
     bits = []
     for lab, pts in parts:
         if pts is None:
             continue
-        if isinstance(pts, str) and pts.startswith('MM40'):
+        if isinstance(pts, str):
             bits.append(pts)
             continue
         if lab == 'F&G':
@@ -193,16 +226,23 @@ def score_instrument(obj, metal=None, av=None, fg=None):
         cap.append('sans_fond')
 
     sent_pl = None
-    if fg is None:
+    # t710u : L.fg() est le CNN, repère hors note. La note prend le sentiment maison du métal.
+    if not _is_house_fg(fg):
         from . import sentiment as S
         metal_cle = {'Or': 'metal:or', 'Argent': 'metal:argent', 'Platine': 'metal:platine', 'Palladium': 'metal:palladium'}.get(metal)
-        k, recs = S.of(tv=obj.get('tv'), classe=metal_cle)
+        # Le métal de la ligne prime : une minière présente sur deux métaux (ex. SBSW)
+        # prend le sentiment de la carte où elle est affichée, pas le premier mapping TV.
+        if metal_cle:
+            k, recs = S.resolve(metal_cle)
+        else:
+            k, recs = S.of(tv=obj.get('tv'))
         sent_pl = S.payload(k, recs)
         fg = {'ok': bool(sent_pl), 'points': (sent_pl or {}).get('points') or 0,
               'value': (sent_pl or {}).get('valeur'), 'court': (sent_pl or {}).get('nom')}
     fg_pts = int(fg['points']) if fg and fg.get('ok') else 0
     if sent_pl is None and isinstance(fg, dict):
         sent_pl = fg.get('payload')
+    sent_txt = _sent_ligne(fg, sent_pl, fg_pts)
     # HYPE : métaux purs (comptant) 90 ; ETC 45 (attention du métal sous-jacent, grille crypto) ;
     # minières : pas de HYPE (fondamental 90). APE-25 : Qualité ETC 45 (justETF) complète l'ETC à 250.
     hype_pts = None
@@ -239,7 +279,7 @@ def score_instrument(obj, metal=None, av=None, fg=None):
         ('RSI', rsi_pts), ('MACD', macd_pts), ('Fibo', fibo_pts), ('CCI', cci_pts),
         *( [('Fond.', extra)] if has_fond else [] ),
         *( [('Qualité ETC', qual_pts)] if kind == 'etc' else [] ),
-        ('Sentiment ' + ((fg or {}).get('court') or (sent_pl or {}).get('nom') or ''), fg_pts if fg and fg.get('ok') else None),
+        (None, sent_txt),
         *( [('Hype', hype_pts if hype_pts is not None else '—')] if kind in ('spot', 'etc') else [] ),
         *( [('MM40 hebdo', (mm40_det or {}).get('texte') or mm40_hebdo_texte((mm40_det or {}).get('ecart'), mm40_pts))] if mm40_det else [] ),
     ]
@@ -285,6 +325,7 @@ def score_instrument(obj, metal=None, av=None, fg=None):
         'ligne': texte,
         'fg_points': fg_pts if fg and fg.get('ok') else None,
         'fg_value': fg.get('value') if fg and fg.get('ok') else None,
+        'sentiment': sent_pl,
         'weekly_used': used,
         'date_cloture': closed[-1]['date'],
         'm': mdict if has_fond else None,
