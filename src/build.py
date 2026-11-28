@@ -109,6 +109,12 @@ mp=_mp.read_text() if _mp.exists() else ''
 t=t.replace('__DATA_MARCHE_PRIVE__', esc(mp) if mp else 'null')
 _mpjs=_P(B+'src/marche_prive.js')
 t=t.replace('/*__MARCHE_PRIVE_JS__*/', _mpjs.read_text() if _mpjs.exists() else '')
+_scn=_P(B+'data/scenarios.json')
+scn=_scn.read_text() if _scn.exists() else ''
+t=t.replace('__DATA_SCENARIOS__', esc(scn) if scn else 'null')
+_scnjs=_P(B+'src/scenarios.js')
+t=t.replace('/*__SCENARIOS_JS__*/', _scnjs.read_text() if _scnjs.exists() else '')
+
 
 
 

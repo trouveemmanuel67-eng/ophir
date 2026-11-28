@@ -6,18 +6,18 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="ophir-build" content="aa95f2e-20261128-112200">
+<meta name="ophir-build" content="7342e41-20261128-214055">
 <title>APEX INDICATOR INVESTMENT</title>
 <meta name="description" content="APEX Indicator Investment — notes et indicateurs de marché.">
 <meta name="theme-color" content="#0a1128">
 <meta name="apple-mobile-web-app-title" content="APEX">
 <meta name="application-name" content="APEX">
-<link rel="icon" href="favicon.ico?v=aa95f2e-20261128-112200" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=aa95f2e-20261128-112200">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=aa95f2e-20261128-112200">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=aa95f2e-20261128-112200">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=aa95f2e-20261128-112200">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=aa95f2e-20261128-112200">
+<link rel="icon" href="favicon.ico?v=7342e41-20261128-214055" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=7342e41-20261128-214055">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=7342e41-20261128-214055">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=7342e41-20261128-214055">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=7342e41-20261128-214055">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=7342e41-20261128-214055">
 <meta property="og:type" content="website">
 <meta property="og:title" content="APEX INDICATOR INVESTMENT">
 <meta property="og:description" content="APEX Indicator Investment — notes et indicateurs de marché.">
@@ -48,9 +48,9 @@ body{color:var(--txt);font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-
 *::-webkit-scrollbar-thumb:active{background-color:var(--scroll-thumb-active)}
 *::-webkit-scrollbar-button,*::-webkit-scrollbar-button:single-button,*::-webkit-scrollbar-button:start:decrement,*::-webkit-scrollbar-button:end:increment,*::-webkit-scrollbar-button:vertical:start:increment,*::-webkit-scrollbar-button:vertical:end:decrement{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
-#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=aa95f2e-20261128-112200");background-image:image-set(url("assets/bg/accueil.webp?v=aa95f2e-20261128-112200") type("image/webp"),url("assets/bg/accueil.jpg?v=aa95f2e-20261128-112200") type("image/jpeg"))}
-body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=aa95f2e-20261128-112200");background-image:image-set(url("assets/bg/analyse.webp?v=aa95f2e-20261128-112200") type("image/webp"),url("assets/bg/analyse.jpg?v=aa95f2e-20261128-112200") type("image/jpeg"))}
-body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=aa95f2e-20261128-112200");background-image:image-set(url("assets/bg/outils.webp?v=aa95f2e-20261128-112200") type("image/webp"),url("assets/bg/outils.jpg?v=aa95f2e-20261128-112200") type("image/jpeg"))}
+#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=7342e41-20261128-214055");background-image:image-set(url("assets/bg/accueil.webp?v=7342e41-20261128-214055") type("image/webp"),url("assets/bg/accueil.jpg?v=7342e41-20261128-214055") type("image/jpeg"))}
+body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=7342e41-20261128-214055");background-image:image-set(url("assets/bg/analyse.webp?v=7342e41-20261128-214055") type("image/webp"),url("assets/bg/analyse.jpg?v=7342e41-20261128-214055") type("image/jpeg"))}
+body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=7342e41-20261128-214055");background-image:image-set(url("assets/bg/outils.webp?v=7342e41-20261128-214055") type("image/webp"),url("assets/bg/outils.jpg?v=7342e41-20261128-214055") type("image/jpeg"))}
 #hbg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #hh{text-align:left;padding:8px 12px 4px;position:relative}
 #hh .hh-top{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;position:relative}
@@ -584,6 +584,105 @@ body{display:flex;flex-direction:column;min-height:100vh}
 
 
 
+
+/* ===== Onglet Scénarios ===== */
+.sc-intro{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mut)}
+.sc-mut{margin:6px 0 0;font-size:11px;line-height:1.4;color:var(--mut)}
+.sc-warn{margin-top:12px}
+.sc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sc-chip{font:inherit;font-size:12px;font-weight:650;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;cursor:pointer}
+.sc-chip.on{background:linear-gradient(90deg,rgba(157,84,255,.35),rgba(0,229,255,.30));border-color:#00e5ff}
+.sc-chip.off{opacity:.45;cursor:default}
+.sc-chip small{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.sc-soon{margin-top:12px;font-size:13px;color:var(--mut)}
+.sc-head{margin-top:12px}
+.sc-head h3{margin:0;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.sc-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:#e8e8e8}
+.sc-head small{display:block;margin-top:3px;font-size:11px;color:var(--mut)}
+.sc-gauge{margin-top:10px;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.sc-g-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sc-g-t{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.sc-g-v{font-size:13px;color:var(--mut)}
+.sc-g-v b{font-size:30px;font-weight:800;color:#ff8c1a;letter-spacing:-.04em}
+.sc-g-bar{position:relative;height:10px;margin:8px 0 2px;border-radius:6px;background:linear-gradient(90deg,#9d54ff 0%,#ff2d2d 22%,#ff8c1a 42%,#22c55e 64%,#00e5ff 100%)}
+.sc-g-bar i{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.sc-g-sc{display:flex;justify-content:space-between;font-size:9px;color:var(--mut);letter-spacing:.03em}
+.sc-g-r{margin:6px 0 0;font-size:13px;font-weight:650;color:#fff}
+.sc-det{margin-top:6px}
+.sc-det summary,.sc-blk summary{cursor:pointer;list-style:none}
+.sc-det summary::-webkit-details-marker,.sc-blk summary::-webkit-details-marker{display:none}
+.sc-det summary{font-size:12px;color:var(--mut)}
+.sc-det summary::after{content:" ▾";font-size:10px}
+.sc-det[open] summary::after{content:" ▴"}
+.sc-crit{list-style:none;margin:6px 0 0;padding:0}
+.sc-crit li{margin:0 0 7px;font-size:12px;line-height:1.4;color:#d8d8d8}
+.sc-crit li b{color:#fff}
+.sc-crit li i{font-style:normal;font-size:11px;color:var(--mut);margin-left:4px}
+.sc-crit li p{margin:2px 0 0 18px}
+.sc-ic{display:inline-block;width:16px;font-size:13px}
+.sc-c-ok .sc-ic{color:#22c55e}.sc-c-mi .sc-ic{color:#ff8c1a}.sc-c-ko .sc-ic{color:#ff2d2d}
+.sc-verdict{margin:10px 0 0;font-size:13px;line-height:1.4;color:#e8e8e8;font-weight:600}
+.sc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.sc-k{display:flex;flex-direction:column;justify-content:flex-start;font:inherit;text-align:left;color:#fff;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);border-left-width:3px;border-radius:8px;padding:6px 8px;cursor:pointer;min-width:0}
+.sc-k-ok{border-left-color:#22c55e}.sc-k-mi{border-left-color:#ff8c1a}.sc-k-ko{border-left-color:#ff2d2d}
+.sc-k.sel{background:rgba(0,229,255,.10);border-color:#00e5ff}
+.sc-k span{display:block;font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-k b{display:block;margin-top:2px;font-size:15px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-k small{display:block;margin-top:1px;font-size:10px;line-height:1.25;color:var(--mut)}
+.sc-kdet{margin-top:6px;border:1px solid rgba(0,229,255,.45);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;color:#e8e8e8;background:rgba(0,229,255,.06)}
+.sc-kdet[hidden]{display:none}
+.sc-leg{margin:6px 0 0;font-size:10px;color:var(--mut)}
+.sc-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-0.5px}
+.sc-leg i.sc-k-ok{background:#22c55e}.sc-leg i.sc-k-mi{background:#ff8c1a}.sc-leg i.sc-k-ko{background:#ff2d2d}
+.sc-contr{margin-top:10px;border:1px solid rgba(0,229,255,.35);border-radius:10px;padding:8px 10px;background:linear-gradient(90deg,rgba(157,84,255,.10),rgba(0,229,255,.08))}
+.sc-c-h{font-size:12px;color:var(--mut)}.sc-c-h b{color:#fff}
+.sc-cts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.sc-ct{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 8px;min-width:0}
+.sc-ct span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.sc-ct b{font-size:20px;font-weight:800;color:#9d54ff;letter-spacing:-.03em;margin-right:5px}
+.sc-ct em{font-style:normal;font-size:10px;color:#c9a6ff}
+.sc-ct p{margin:3px 0 0;font-size:11px;line-height:1.35;color:#d0d0d0}
+.sc-blk{margin-top:8px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.03)}
+.sc-blk>summary{display:flex;align-items:center;gap:8px;padding:9px 12px}
+.sc-blk>summary::after{content:"▾";margin-left:auto;font-size:11px;color:var(--mut)}
+.sc-blk[open]>summary::after{content:"▴"}
+.sc-bn{font-size:15px;color:#00e5ff}
+.sc-bt{font-size:14px;font-weight:750;color:#fff}
+.sc-br{font-size:11px;color:var(--mut);white-space:nowrap}
+.sc-bb{padding:0 12px 10px}
+.sc-ul{margin:0;padding-left:16px}
+.sc-ul li{margin:0 0 6px;font-size:12px;line-height:1.4;color:#d8d8d8}
+.sc-ul li b{color:#fff}
+.sc-risk li{color:#e6c27a}
+.sc-s{display:inline-block;min-width:14px;margin-left:2px;padding:0 3px;border-radius:4px;font-size:9px;font-weight:700;line-height:14px;text-align:center;color:#00e5ff;background:rgba(0,229,255,.12);text-decoration:none;vertical-align:1px}
+.sc-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc-cols h4,.sc-bb h4{margin:8px 0 4px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.sc-up{color:#7fd1a8}.sc-dn{color:#e88f8f}.sc-nt{color:var(--mut)}
+.sc-al{list-style:none;margin:0;padding:0}
+.sc-al li{display:flex;gap:8px;margin:0 0 7px;font-size:12px;line-height:1.35;color:#e8e8e8}
+.sc-al p{margin:1px 0 0;font-size:11px;color:var(--mut)}
+.sc-n{flex:none;min-width:30px;height:20px;padding:0 4px;border-radius:5px;font-size:12px;font-weight:800;line-height:20px;text-align:center;color:#06121a}
+.sc-n0{background:rgba(255,255,255,.14);color:#fff}
+.sc-pos{display:inline-block;margin-left:4px;padding:0 6px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;background:rgba(255,255,255,.12)}
+.sc-pos0{color:var(--mut);font-weight:500;background:none;padding:0}
+.sc-lev{font-style:normal;font-size:9px;font-weight:800;color:#ff8c1a;border:1px solid #ff8c1a;border-radius:4px;padding:0 4px;text-transform:uppercase}
+.sc-sgs{display:flex;flex-direction:column;gap:6px}
+.sc-sg{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 8px}
+.sc-sg-n{font-size:12px;color:#fff}
+.sc-sg-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 0}
+.sc-sg-n em{margin-left:auto;font-style:normal;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.sc-sg-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;font-size:11px;line-height:1.35;color:#d8d8d8}
+.sc-sg-r span{display:block;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.sc-sg-r .sc-up,.sc-sg-r .sc-dn{color:#d8d8d8}
+.sc-sg-r .sc-up span{color:#7fd1a8}.sc-sg-r .sc-dn span{color:#e88f8f}
+.sc-src{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.4}
+.sc-src a{color:#a9cdf5;text-decoration:none}.sc-src b{color:#00e5ff}
+@media(max-width:700px){
+  .sc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sc-cts{grid-template-columns:1fr}
+  .sc-cols{grid-template-columns:1fr}
+}
+
 /* ===== Onglet Marché privé ===== */
 .mp-intro,.mp-legende{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
 .mp-legende{font-size:12px}
@@ -924,7 +1023,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rg-btn:hover,body.rg-on .rg-btn{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .rg-btn:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:2px}
 
-#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=aa95f2e-20261128-112200");background-image:image-set(url("assets/bg/outils.webp?v=aa95f2e-20261128-112200") type("image/webp"),url("assets/bg/outils.jpg?v=aa95f2e-20261128-112200") type("image/jpeg"))}
+#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=7342e41-20261128-214055");background-image:image-set(url("assets/bg/outils.webp?v=7342e41-20261128-214055") type("image/webp"),url("assets/bg/outils.jpg?v=7342e41-20261128-214055") type("image/jpeg"))}
 #bdg-page:before,#rg-page:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #bdg-page>*,#rg-page>*{position:relative;z-index:1}
 body.bdg-on{overflow:hidden}
@@ -1133,7 +1232,7 @@ body.bdg-on .rg-btn[aria-expanded="true"],#bdgBtn.rg-btn[aria-expanded="true"],b
   .bdg-moy-th span:nth-child(3),.bdg-moy-row > :nth-child(3){display:none}
 }
 
-#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=aa95f2e-20261128-112200");background-image:image-set(url("assets/bg/outils.webp?v=aa95f2e-20261128-112200") type("image/webp"),url("assets/bg/outils.jpg?v=aa95f2e-20261128-112200") type("image/jpeg"))}
+#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=7342e41-20261128-214055");background-image:image-set(url("assets/bg/outils.webp?v=7342e41-20261128-214055") type("image/webp"),url("assets/bg/outils.jpg?v=7342e41-20261128-214055") type("image/jpeg"))}
 body.rg-on{overflow:hidden}
 body.rg-on #rg-page{display:flex}
 body.rg-on #rg-page[hidden]{display:flex}
@@ -1794,8 +1893,8 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
   <div class="hh-top">
     <h1>
       <picture>
-        <source type="image/webp" srcset="apex-logo.webp?v=aa95f2e-20261128-112200 1x, apex-logo@2x.webp?v=aa95f2e-20261128-112200 2x">
-        <img class="brand" src="apex-logo.png?v=aa95f2e-20261128-112200" srcset="apex-logo.png?v=aa95f2e-20261128-112200 1x, apex-logo@2x.png?v=aa95f2e-20261128-112200 2x" width="233" height="256" alt="APEX">
+        <source type="image/webp" srcset="apex-logo.webp?v=7342e41-20261128-214055 1x, apex-logo@2x.webp?v=7342e41-20261128-214055 2x">
+        <img class="brand" src="apex-logo.png?v=7342e41-20261128-214055" srcset="apex-logo.png?v=7342e41-20261128-214055 1x, apex-logo@2x.png?v=7342e41-20261128-214055 2x" width="233" height="256" alt="APEX">
       </picture>
       <span class="brand-sub">Indicator<br>Investment</span>
     </h1>
@@ -6233,7 +6332,7 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
   }
 }
 </script>
-<script type="application/json" id="dataBuild">{"version":"aa95f2e-20261128-112200"}</script>
+<script type="application/json" id="dataBuild">{"version":"7342e41-20261128-214055"}</script>
 <script>
 /* Cache iOS / Pages : le bloc Meilleurs short est embarqué dans index.html.
    Meta no-cache seules ne suffisent pas ; on casse le cache avec ?v= et on recharge si la version distante a changé. */
@@ -6290,7 +6389,7 @@ if(navigator.serviceWorker){
 })();
 </script>
 
-<link rel="preload" href="config/regles.json?v=aa95f2e-20261128-112200" as="fetch" crossorigin>
+<link rel="preload" href="config/regles.json?v=7342e41-20261128-214055" as="fetch" crossorigin>
 
 <script type="application/json" id="dataMaj">{
   "at": "2026-11-27T16:32:44.057294+01:00",
@@ -19316,6 +19415,7 @@ if(navigator.serviceWorker){
   ]
 }
 </script>
+<script type="application/json" id="dataScenarios">{"generated":"2026-11-28 22:00","avertissement":"Scénarios d'anticipation : indications, jamais des certitudes. Ni conseil ni ordre. Aucun rendement n'est promis.","sources":{"1":{"l":"World Gold Council · Gold Demand Trends T3 2026 (03/11/2026)","u":"https://www.gold.org/news-and-events/press-releases/central-bank-buying-and-etf-inflows-support-gold-demand-q3"},"2":{"l":"World Gold Council · Banques centrales T3 2026 (03/11/2026)","u":"https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks"},"3":{"l":"World Gold Council · Gold Market Commentary octobre 2026 (05/11/2026)","u":"https://www.gold.org/goldhub/research/gold-market-commentary-october-2026"},"4":{"l":"World Gold Council · Flux des ETF or, octobre 2026 (05/11/2026)","u":"https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11"},"5":{"l":"GoldPrice.com · clôtures du 27/11/2026 (or, argent)","u":"https://www.goldprice.com/gold-price-today/2026-11-27"},"6":{"l":"Kitco · sondage hebdo et rapport PM du 27/11/2026","u":"https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600"},"7":{"l":"Corgano · bilan du soir 27/11/2026 (10 ans US 4,94 %)","u":"https://corgano.com/evening-market-recap-2026-11-27/"},"8":{"l":"Investing.com · Bitcoin et flux ETF, 28/11/2026","u":"https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"},"9":{"l":"Coinfolytics · Bitcoin −26 % en un mois, sorties ETF 5,78 Md$ (28/11/2026)","u":"https://www.coinfolytics.com/news/bitcoin-falls-26-in-a-month-as-etf-outflows-hit-5-78b"},"10":{"l":"The Block · ETF bitcoin, pire mois (26/11/2026) : Galaxy, 21Shares","u":"https://www.theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814"},"11":{"l":"EconoTimes / Trésor US · dette fédérale 24/11/2026 ; ratio dette/PIB FRED","u":"https://econotimes.com/U-S-Treasury-reports-federal-debt-at-40-79-trillion-on-Nov-24-1780743"},"12":{"l":"Trésor US · Monthly Treasury Statement sept. 2026 (déficit FY2026) ; USAspending (intérêts nets)","u":"https://www.usaspending.us/blog/fy2026-federal-spending-final-numbers"},"13":{"l":"JEC (Sénat US) · mise à jour dette, 06/11/2026 (taux moyen 3,570 %)","u":"https://www.jec.senate.gov/public/vendor/_accounts/JEC-R/debt/Monthly%20Debt%20Update%20mobile.html"},"14":{"l":"CNBC · inflation US octobre 2026 (10/11/2026)","u":"https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html"},"15":{"l":"CNBC · Fed, hausse de décembre (25/11/2026, CME FedWatch 97 %)","u":"https://www.cnbc.com/2026/11/25/fed-december-rate-hike-consumer-impact.html"},"16":{"l":"Eurostat · inflation zone euro octobre 2026 : 4,0 % (18/11/2026)","u":"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap"},"17":{"l":"BCE · décision du 29/10/2026 (taux de dépôt 2,50 %)","u":"https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"},"18":{"l":"Admirals · aperçu BCE 17/12/2026 (sondage Reuters : 71 économistes sur 71)","u":"https://admiralmarkets.com/analytics/traders-blog/ecb-rate-decision-december-2026-preview"},"19":{"l":"CNBC · BNS maintient 0 % (24/09/2026)","u":"https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html"},"20":{"l":"BNS · calendrier : décision du 10/12/2026","u":"https://www.snb.ch/en/services-events/digital-services/event-schedule"},"21":{"l":"Eurostat · dette publique zone euro T2 2026 : 88,8 % du PIB (21/10/2026)","u":"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"},"22":{"l":"Portfolio Terminal (FRED DFII10) · taux réel 10 ans TIPS, novembre 2026","u":"https://portfolio-terminal.com/markets/10-year-tips-real-yield/november-2026"},"23":{"l":"Exa · indice dollar DXY, novembre 2026","u":"https://exa.ai/library/markets/index/mdjx0kb11w5?date=2026-11-28&view=series&from=2026-11-01"},"24":{"l":"Reuters / Investing.com · TIC : avoirs étrangers en Treasuries, sept. 2026","u":"https://www.investing.com/news/economic-indicators/foreign-holdings-of-us-treasuries-dip-in-sept-china-holdings-hit-2008-low-data-show-5037222"},"25":{"l":"Westmetall / FT Mercati · cuivre LME 27/11/2026 ; CNN · record de sept. 2026","u":"https://www.cnn.com/2026/09/10/investing/copper-price-record-high"},"26":{"l":"CNBC · Brent 95,44 $ le 27/11/2026","u":"https://www.cnbc.com/2026/11/27/brent-oil-wti-hormuz-middle-east.html"},"27":{"l":"Investing.com · argent : déficit et sorties d'ETF (SLV 503,5 Moz le 27/11)","u":"https://www.investing.com/analysis/silvers-6th-annual-deficit-masks-a-surplus-as-etf-selling-adds-supply-200691562"},"28":{"l":"Données APEX du site : notes /250, sentiment, positions (27/11/2026)","u":"https://trouveemmanuel67-eng.github.io/ophir/"}},"themes":[{"id":"devaluation","titre":"Dévaluation des monnaies","accroche":"Si l'argent perd de la valeur, on sort de la monnaie : or, argent, bitcoin, actifs réels.","date":"2026-11-28","donnees_au":"27–28/11/2026","verdict":"La thèse est en place, la confirmation par les prix non : les taux réels à 2,73 % écrasent tous les refuges.","jauge":{"score":5,"max":10,"titre":"Avancement du scénario","resume":"Causes présentes, déclencheur absent.","note_methode":"Estimation APEX (5 critères × 0 à 2 points). Ce n'est pas une probabilité de gain ni une prévision.","criteres":[{"nom":"Dettes et déficits non soutenables","pts":2,"etat":"ok","txt":"Dette US 40,79 T$ (121,2 % du PIB), déficit FY2026 de 1,99 T$, intérêts nets 1,05 T$.","s":[11,12]},{"nom":"Banques centrales qui s'adossent à l'or","pts":2,"etat":"ok","txt":"675 t achetées en 9 mois (+6 % sur un an), 321 t au T3, plus haut trimestre depuis fin 2024.","s":[1,2]},{"nom":"Défiance visible envers la dette et le dollar","pts":1,"etat":"mi","txt":"10 ans US à 4,94 % (il a touché son plus haut depuis 2002 le 07/10) mais dollar en hausse (DXY +2 % en nov.) : pas de fuite hors du dollar. Avoirs étrangers en Treasuries : 9,24 T$ contre 9,49 T$ au record de février.","s":[3,7,23,24]},{"nom":"Taux réels bas ou en baisse","pts":0,"etat":"ko","txt":"Taux réel 10 ans à 2,73 % contre 1,79 % il y a un an : le contraire du scénario.","s":[22]},{"nom":"Les prix et les flux confirment","pts":0,"etat":"ko","txt":"Or −32 % du record, argent −39 % depuis janvier, bitcoin −52 % du record, ETF bitcoin US : −5,78 Md$ en novembre (record). Seuls les ETF or européens continuent d'entrer.","s":[4,5,9]}]},"cles":[{"l":"Or","v":"3 652 $","d":"−32 % vs record · −16 % depuis début 2026","c":"ko","s":[5],"h":"Clôture du 27/11 : 3 652,33 $/once (≈ 3 337 € au EUR/USD 1,0946, calcul APEX). Record 5 405 $ le 29/01. Plus bas de la semaine : 3 426 $ (25/11), plus bas depuis août 2025."},{"l":"Argent","v":"43,71 $","d":"−39 % depuis début 2026 · ratio or/argent 83,6","c":"ko","s":[5],"h":"Plus haut sur 52 semaines 118,45 $, plus bas 40,92 $. SLV : 503,5 millions d'onces au 27/11, soit 24,4 M de moins qu'à fin 2025."},{"l":"Bitcoin","v":"59 857 $","d":"−52 % vs record · ETF US −5,78 Md$ en nov.","c":"ko","s":[8,9],"h":"Clôture du 27/11 : 59 857 $. Plus bas en séance 55 300 $ le 21/11 (2 ans). Sorties d'ETF bitcoin US de novembre : record historique (ancien : 4,51 Md$ en juin). Record : 123 482 $ le 03/10/2025 (clôture, données APEX) : −51,5 %."},{"l":"Cuivre","v":"12 312 $/t","d":"−17 % vs record de sept.","c":"mi","s":[25],"h":"LME comptant 12 311,50 $/t le 27/11. Record de septembre autour de 14 850 $/t (IA, tarifs, offre minière limitée)."},{"l":"Taux réel 10 ans","v":"2,73 %","d":"+0,94 pt sur 1 an","c":"ko","s":[22],"h":"TIPS 10 ans : 2,73 % au 25/11 contre 1,79 % fin nov. 2025 ; plus haut de novembre 2,92 % le 16/11 ; 2,60 % fin octobre. C'est le prix du papier : plus il monte, plus les refuges sans rendement souffrent."},{"l":"Dollar (DXY)","v":"103,79","d":"+2,0 % en novembre","c":"mi","s":[23],"h":"DXY 101,80 le 02/11, 103,79 le 26/11 (+1,96 %). Le 27/11, +0,34 % selon Corgano (niveau exact non trouvé)."},{"l":"Dette US","v":"40,79 T$","d":"121 % du PIB · intérêts nets 1,05 T$","c":"ko","s":[11,12],"h":"Dette brute 40,79 T$ au 24/11 (+2,46 T$ sur un an). Intérêts nets FY2026 : 1,052 T$, soit 14,2 % des dépenses, plus que la défense (965 Md$). Zone euro : dette publique 88,8 % du PIB au T2 2026."},{"l":"Banques centrales (or)","v":"675 t","d":"9 mois 2026 · T3 : 321 t","c":"ok","s":[1,2],"h":"321 t au T3 (+42 % sur un an), 675 t cumulées (+6 %). Achats déclarés : seulement 120 t au T3, environ 63 % de la demande n'est pas déclarée. Chine et Pologne : 104 t."},{"l":"Inflation","v":"4,0 %","d":"zone euro oct. · PCE US 3,8 %","c":"ko","s":[16,6],"h":"Zone euro 4,0 % en octobre (énergie +21 %, hors énergie 2,3 %). États-Unis : PCE 3,8 % sur un an en octobre. L'inflation annuelle (IPC) US n'a pas été publiée par le BLS (shutdown 2025)."},{"l":"Fed","v":"3,75–4,00 %","d":"hausse 9/12 · BCE 2,5 % (17/12) · BNS 0 % (10/12)","c":"mi","s":[15,17,18,19,20],"h":"Fed : 3,75–4,00 %, hausse de 25 pb à 97 % pour le 09/12 (50 pb : 10–15 % juste après l'IPC). BCE : dépôt 2,50 %, 2,75 % attendu le 17/12. BNS : 0 %, décision le 10/12 ; probabilité de hausse divergente selon les sources."}],"integre":[{"t":"Hausse de la Fed en décembre","x":"25 pb à 97 % (CME), vers 4,00–4,25 %. Une hausse de 50 pb serait la vraie surprise.","s":[14,15]},{"t":"Hausse de la BCE","x":"2,75 % le 17/12 : 71 économistes sur 71 l'attendent (Reuters).","s":[18]},{"t":"Inflation haute et choc d'énergie","x":"Zone euro 4,0 %, énergie +21 % ; US : PCE 3,8 %. Brent 95,44 $.","s":[16,6,26]},{"t":"Dollar fort, taux longs hauts","x":"10 ans US 4,94 %, taux réel 2,73 % : le marché paie cher le papier.","s":[7,22]},{"t":"Banques centrales acheteuses d'or","x":"675 t depuis janvier : connu. ETF or européens : 18 semaines d'entrées d'affilée à fin octobre.","s":[1,4]}],"non_pense":[{"t":"Une Fed qui monte dans un mur de dette","x":"Coût moyen de la dette 3,57 % contre 4,94 % pour le 10 ans : chaque refinancement alourdit la charge. Intérêts nets +11–12 % en un an. Une Fed qui doit s'arrêter ou pivoter ferait baisser les taux réels d'un coup.","s":[7,12,13]},{"t":"L'acheteur majeur est invisible","x":"Au T3, 321 t estimées contre 120 t déclarées : environ 63 % des achats des banques centrales ne sont pas publiés.","s":[2]},{"t":"Le bitcoin n'est pas un refuge (pour l'instant)","x":"Il a rebondi avec le Nasdaq (+6,5 % le 23/11) puis a tout rendu : il se comporte en actif de croissance, pas en or numérique.","s":[8,9]},{"t":"Le franc suisse, refuge fragilisé","x":"BNS à 0 % pendant que Fed et BCE montent ; franc −3 % pondéré depuis juin (sept.). Décision le 10/12 : une hausse le ferait remonter.","s":[19,20]},{"t":"En euros, l'or protège mieux","x":"Fin octobre : −5,6 % depuis janvier en euros contre −10,4 % en dollars. Le dollar fort amortit la baisse pour un Européen, et l'inverse si le dollar recule.","s":[3]},{"t":"L'énergie masque la monnaie","x":"Zone euro hors énergie : 2,3 % contre 4,0 % au total. Si le pétrole se calme, les taux réels peuvent baisser sans « dévaluation ».","s":[16,26]},{"t":"La fuite des Treasuries est lente","x":"Avoirs étrangers 9,24 T$ (record 9,49 T$ en février). Chine 564 Md$, plus bas depuis 2008 ; Japon plus bas depuis fin 2024. Ce n'est pas une panique.","s":[24]}],"contrarien":{"verdict":"Aucun refuge n'est euphorique : tous sont boudés.","avertissement":"Peur extrême n'est pas un plancher : taux réels et Fed jouent contre. Fin octobre, le WGC jugeait la purge des positions spéculatives incomplète.","items":[{"a":"Or","v":"7,7","e":"Peur extrême","x":"Sentiment APEX métaux (20/11). Sondage Kitco : 43 % des particuliers baissiers.","s":[28,6]},{"a":"Argent","v":"8,4","e":"Peur extrême","x":"Sentiment APEX (20/11). Plus haut 52 semaines : 118 $. L'euphorie était là-haut.","s":[28,5]},{"a":"Bitcoin","v":"12","e":"Peur extrême","x":"Fear & Greed crypto (27/11). Sorties d'ETF record : signature de capitulation.","s":[28,9]}]},"actifs":{"gagnants":[{"n":"Or","note":148,"nl":"APEX métaux","pos":["XAU"],"x":"Cœur du scénario, achats des banques centrales."},{"n":"Argent","note":218,"nl":"APEX métaux","pos":["XAG"],"x":"Plus fort levier, ratio or/argent 83,6."},{"n":"Mineurs d'argent","note":213,"nl":"PAAS 213 · AG 205","pos":[],"x":"Démultiplient l'argent. En watchlist, pas en position."},{"n":"Mineurs d'or","note":142,"nl":"AGI 142 · NEM 108","pos":[],"x":"Levier sur le prix de l'or."},{"n":"Bitcoin","note":189,"nl":"APEX crypto","pos":["RX-BTC"],"x":"Gagnant seulement si le marché le traite en refuge."},{"n":"Ether","note":222,"nl":"APEX crypto","pos":["RX-ETH"],"x":"Même logique, plus risqué."},{"n":"Strategy (MSTR, CFD)","note":139,"nl":"APEX actions","pos":["CFD-MSTR"],"x":"Bitcoin à effet de levier : gain comme perte amplifiés.","levier":true},{"n":"Cuivre · Freeport","note":171,"nl":"FCX","pos":[],"x":"Actif réel, mais cyclique (IA, tarifs)."},{"n":"Uranium · Pétrole (URNU, MAU)","note":172,"nl":"MAU 172","pos":["URNU","XTB-MAU"],"x":"Actifs réels énergétiques."}],"perdants":[{"n":"Obligations nominales longues","pos":[],"x":"Taux qui montent, valeur qui baisse."},{"n":"Liquidités en euros et dollars","pos":["CASH-REV-EUR-REG","CASH-REV-USD-REG","CASH-REV"],"x":"Pouvoir d'achat érodé si l'inflation dépasse le rendement (rendement du cash : non trouvé)."},{"n":"Haut rendement euro (XHYG)","pos":["XHYG"],"x":"Sensible aux spreads si le crédit se tend."}],"hors_these":{"n":"Platine et palladium","pos":["XPT","XPD","CFD-XPD"],"x":"Métaux industriels : exposés au cycle, pas à la monnaie. Notes APEX 205 et 221."},"note":"Positions lues dans ton relevé du site (valeur en $, part du total). CFD en exposition."},"signaux":[{"n":"Taux réel 10 ans (TIPS)","now":"2,73 %","pos":"< 2,45 % (niveau d'août)","neg":"> 3,00 % (sept. : 2,93 %)","s":[22]},{"n":"Fed 08–09/12 et BCE 17/12","now":"+25 pb attendu (97 %)","pos":"pause ou « dernière hausse »","neg":"+50 pb ou ton plus dur","s":[14,15,18]},{"n":"Dollar (DXY) et 10 ans US","now":"103,79 · 4,94 %","pos":"DXY < 101,8 (bas de nov.) ou 10 ans en hausse malgré un dollar en baisse","neg":"DXY > 103,8 (haut de nov.)","s":[7,23]},{"n":"Achats des banques centrales","now":"321 t au T3","pos":"au-dessus de 227 t (moyenne 5 ans)","neg":"sous 227 t","s":[2]},{"n":"Bitcoin : clôture et flux ETF","now":"59 857 $ · −5,78 Md$","pos":"3 séances d'entrées et > 64 500 $","neg":"clôture < 58 525 $","s":[9,10]},{"n":"Or","now":"3 652 $","pos":"> 3 705 $ (résistance)","neg":"< 3 426 $ puis 3 300 $","s":[6]}],"risques":["Si la Fed et la BCE gagnent contre l'inflation, les taux réels dépassent 3 % : l'or peut viser 3 300 $ puis 3 000 $ (niveaux cités par des analystes).","Bitcoin : une clôture sous 58 525 $ ouvrirait un nouveau plus bas ; prix réalisé vers 53 250 $ (21Shares).","Le WGC écarte le parallèle avec 2011–2015, mais une longue période sans refuge reste possible.","Ton CFD MSTR (levier) amplifie une baisse du bitcoin ; le palladium CFD ne couvre pas ce scénario.","Anticipation de comportements, pas une prévision. Aucun rendement n'est promis."],"non_trouve":["Inflation annuelle (IPC) américaine d'octobre : non publiée par le BLS.","EUR/CHF actuel et probabilité de hausse de la BNS : sources divergentes (85 % contre ≈ 25 %), non tranché.","Niveau exact du DXY le 27/11 et plus haut du 10 ans US du 07/10 : non trouvés.","Masse monétaire M2 : donnée non trouvée.","Flux mensuels des ETF argent et flux or de novembre (WGC début décembre) : non trouvés.","Date de publication du WGC pour le T4 2026 : non trouvée.","Rendement des liquidités Revolut : non trouvé."]},{"id":"taux","titre":"Taux","statut":"bientôt"},{"id":"dollar","titre":"Dollar","statut":"bientôt"},{"id":"banques","titre":"Banques régionales","statut":"bientôt"},{"id":"ia","titre":"IA","statut":"bientôt"},{"id":"petrole","titre":"Pétrole","statut":"bientôt"}]}</script>
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -19371,6 +19471,7 @@ const TABS=[
   {id:'placements',label:'Placements',enabled:true,render:el=>renderPlacements(el)},
   {id:'immobilier',label:'Immobilier',enabled:true,render:renderImmobilier},
   {id:'pea',label:'PEA',enabled:true,render:renderPea},
+  {id:'scenarios',label:'Scénarios',enabled:true,render:renderScenarios},
   {id:'marche-prive',label:'Marché privé',enabled:true,render:renderMarchePrive},
 ];
 
@@ -28209,6 +28310,119 @@ function renderMarchePrive(el){
     <p class="mp-legende">${mpEsc(MP.note_legende||'')}</p>
     <p class="src">${mpEsc(MP.revolut||'')}</p>
   </div>`;
+}
+
+/* ===== Onglet Scénarios : anticipation de flux (thème actif : dévaluation des monnaies) ===== */
+const SCN=(()=>{try{return JSON.parse(document.getElementById('dataScenarios').textContent);}catch(e){return {themes:[],sources:{}};}})();
+let scnTheme=null;
+function scEsc(s){return String(s==null?'':s).replace(/ (%|\$|T\$|Md\$|pb)(?![A-Za-zÀ-ÿ])/g,'\u00a0$1').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function scBand(n){return n>=190?'#00e5ff':n>=130?'#22c55e':n>=70?'#ff8c1a':n>=10?'#ff2d2d':'#9d54ff';}
+function scSrc(ids){
+  return (ids||[]).map(i=>{const s=(SCN.sources||{})[i];return s?`<a class="sc-s" href="${scEsc(s.u)}" target="_blank" rel="noopener" title="${scEsc(s.l)}">${i}</a>`:'';}).join('');
+}
+function scPosMap(){
+  const m={};let tot=0;
+  try{const d=JSON.parse(document.getElementById('data11').textContent);(d.positions||[]).forEach(p=>{m[p.id]=p.valeur_usd;});tot=(d.totaux||{}).total_usd||0;}catch(e){}
+  try{const d=JSON.parse(document.getElementById('data13').textContent);(d.positions||[]).forEach(p=>{m[p.id]=p.valeur_usd;});}catch(e){}
+  return {m,tot};
+}
+function scPosTxt(ids,P){
+  if(!ids||!ids.length) return '<span class="sc-pos sc-pos0">pas en position</span>';
+  let v=0,n=0;ids.forEach(i=>{if(P.m[i]!=null){v+=P.m[i];n++;}});
+  if(!n) return '<span class="sc-pos sc-pos0">pas en position</span>';
+  const pct=P.tot?(v/P.tot*100):null;
+  return `<span class="sc-pos">${Math.round(v).toLocaleString('fr-FR')} $${pct!=null?' · '+pct.toFixed(1).replace('.',',')+' %':''}</span>`;
+}
+function scGauge(g){
+  const pct=Math.max(0,Math.min(100,g.score/g.max*100));
+  const rows=(g.criteres||[]).map(c=>{
+    const ic=c.etat==='ok'?'●':c.etat==='mi'?'◐':'○';
+    return `<li class="sc-c-${c.etat}"><span class="sc-ic">${ic}</span><b>${scEsc(c.nom)}</b> <i>${c.pts}/2</i><p>${scEsc(c.txt)} ${scSrc(c.s)}</p></li>`;
+  }).join('');
+  return `<div class="sc-gauge">
+    <div class="sc-g-top"><span class="sc-g-t">${scEsc(g.titre)}</span><span class="sc-g-v"><b>${g.score}</b>/${g.max}</span></div>
+    <div class="sc-g-bar"><i style="left:${pct}%"></i></div>
+    <div class="sc-g-sc"><span>scénario absent</span><span>en cours</span><span>confirmé</span></div>
+    <p class="sc-g-r">${scEsc(g.resume)}</p>
+    <details class="sc-det"><summary>Pourquoi ${g.score}/${g.max} ?</summary><ul class="sc-crit">${rows}</ul><p class="sc-mut">${scEsc(g.note_methode)}</p></details>
+  </div>`;
+}
+function scKpis(th){
+  const t=th.cles.map((k,i)=>`<button type="button" class="sc-k sc-k-${k.c}" data-i="${i}" title="${scEsc(k.h)}">
+    <span>${scEsc(k.l)}</span><b>${scEsc(k.v)}</b><small>${scEsc(k.d)}</small></button>`).join('');
+  return `<div class="sc-kpis">${t}</div><div class="sc-kdet" hidden></div>
+    <p class="sc-leg"><i class="sc-k-ok"></i> favorable au scénario <i class="sc-k-mi"></i> neutre <i class="sc-k-ko"></i> contraire · touche un chiffre pour le détail</p>`;
+}
+function scContr(c){
+  const it=c.items.map(x=>`<div class="sc-ct"><span>${scEsc(x.a)}</span><b>${scEsc(x.v)}</b><em>${scEsc(x.e)}</em><p>${scEsc(x.x)} ${scSrc(x.s)}</p></div>`).join('');
+  return `<div class="sc-contr"><div class="sc-c-h">Lecture à contre-courant · <b>${scEsc(c.verdict)}</b></div><div class="sc-cts">${it}</div><p class="sc-mut">${scEsc(c.avertissement)}</p></div>`;
+}
+function scList(L){
+  return `<ul class="sc-ul">${L.map(x=>`<li><b>${scEsc(x.t)}</b> — <span>${scEsc(x.x)}</span> ${scSrc(x.s)}</li>`).join('')}</ul>`;
+}
+function scActifs(a,P){
+  const g=a.gagnants.map(x=>`<li><span class="sc-n" style="background:${scBand(x.note)}" title="Note APEX /250 · ${scEsc(x.nl)}">${x.note}</span>
+    <div><b>${scEsc(x.n)}</b>${x.levier?' <em class="sc-lev">levier</em>':''} ${scPosTxt(x.pos,P)}<p>${scEsc(x.x)}</p></div></li>`).join('');
+  const l=a.perdants.map(x=>`<li><span class="sc-n sc-n0">▼</span><div><b>${scEsc(x.n)}</b> ${scPosTxt(x.pos,P)}<p>${scEsc(x.x)}</p></div></li>`).join('');
+  const h=a.hors_these;
+  return `<div class="sc-cols"><div><h4 class="sc-up">Gagnants si le scénario avance</h4><ul class="sc-al">${g}</ul></div>
+    <div><h4 class="sc-dn">Perdants ou vulnérables</h4><ul class="sc-al">${l}</ul>
+    <h4 class="sc-nt">Hors thèse</h4><ul class="sc-al"><li><span class="sc-n sc-n0">≠</span><div><b>${scEsc(h.n)}</b> ${scPosTxt(h.pos,P)}<p>${scEsc(h.x)}</p></div></li></ul></div></div>
+    <p class="sc-mut">${scEsc(a.note)}</p>`;
+}
+function scSignaux(th){
+  const r=th.signaux.map(x=>`<div class="sc-sg"><div class="sc-sg-n"><b>${scEsc(x.n)}</b> ${scSrc(x.s)}<em>${scEsc(x.now)}</em></div>
+    <div class="sc-sg-r"><div class="sc-up"><span>Avance si</span>${scEsc(x.pos)}</div><div class="sc-dn"><span>Recule si</span>${scEsc(x.neg)}</div></div></div>`).join('');
+  return `<div class="sc-sgs">${r}</div>
+    <h4 class="sc-nt">Si le scénario est faux</h4><ul class="sc-ul sc-risk">${th.risques.map(x=>`<li>${scEsc(x)}</li>`).join('')}</ul>`;
+}
+function scBlock(num,titre,resume,body,open){
+  return `<details class="sc-blk"${open?' open':''}><summary><span class="sc-bn">${num}</span><span class="sc-bt">${scEsc(titre)}</span><span class="sc-br">${scEsc(resume)}</span></summary><div class="sc-bb">${body}</div></details>`;
+}
+function scTheme(th,P){
+  if(th.statut==='bientôt') return `<div class="sc-soon">Thème « ${scEsc(th.titre)} » : bientôt disponible.</div>`;
+  const srcs=Object.keys(SCN.sources||{}).map(k=>`<li><a href="${scEsc(SCN.sources[k].u)}" target="_blank" rel="noopener"><b>${k}</b> ${scEsc(SCN.sources[k].l)}</a></li>`).join('');
+  return `<div class="sc-head"><h3>${scEsc(th.titre)}</h3><p>${scEsc(th.accroche)}</p><small>Données au ${scEsc(th.donnees_au)}</small></div>
+    ${scGauge(th.jauge)}
+    <p class="sc-verdict">${scEsc(th.verdict)}</p>
+    ${scKpis(th)}
+    ${scContr(th.contrarien)}
+    ${scBlock('①','Déjà intégré par le marché',th.integre.length+' points',scList(th.integre),false)}
+    ${scBlock('②','Ce à quoi il ne pense pas encore',th.non_pense.length+' points',scList(th.non_pense),false)}
+    ${scBlock('③','Gagnants et perdants','watchlist et positions',scActifs(th.actifs,P),false)}
+    ${scBlock('④','Signaux à surveiller et risques',th.signaux.length+' signaux',scSignaux(th),false)}
+    <details class="sc-blk sc-blk-s"><summary><span class="sc-bn">⑤</span><span class="sc-bt">Sources et données non trouvées</span><span class="sc-br">${Object.keys(SCN.sources||{}).length} sources</span></summary>
+      <div class="sc-bb"><ol class="sc-src">${srcs}</ol><h4 class="sc-nt">Non trouvé</h4><ul class="sc-ul">${th.non_trouve.map(x=>`<li>${scEsc(x)}</li>`).join('')}</ul></div></details>`;
+}
+function renderScenarios(el){
+  const T=SCN.themes||[];
+  const act=T.find(t=>t.statut!=='bientôt')||T[0];
+  scnTheme=scnTheme||(act&&act.id);
+  const P=scPosMap();
+  const chips=T.map(t=>`<button type="button" class="sc-chip${t.id===scnTheme?' on':''}${t.statut==='bientôt'?' off':''}" data-id="${scEsc(t.id)}" ${t.statut==='bientôt'?'disabled aria-disabled="true"':''}>${scEsc(t.titre)}${t.statut==='bientôt'?' <small>bientôt</small>':''}</button>`).join('');
+  const draw=()=>{
+    const th=T.find(t=>t.id===scnTheme)||act;
+    el.querySelector('.sc-body').innerHTML=scTheme(th,P);
+    el.querySelectorAll('.sc-chip').forEach(c=>c.classList.toggle('on',c.dataset.id===th.id));
+    const kd=el.querySelector('.sc-kdet');
+    el.querySelectorAll('.sc-k').forEach(b=>b.addEventListener('click',()=>{
+      const k=th.cles[+b.dataset.i];
+      const same=b.classList.contains('sel');
+      el.querySelectorAll('.sc-k').forEach(x=>x.classList.remove('sel'));
+      if(same){kd.hidden=true;return;}
+      b.classList.add('sel');kd.hidden=false;
+      kd.innerHTML=`<b>${scEsc(k.l)}</b> · ${scEsc(k.h)} ${scSrc(k.s)}`;
+    }));
+  };
+  el.innerHTML=`<div class="card sc-wrap no-acc">
+    <h2>Scénarios</h2>
+    <p class="sc-intro">Ce que le marché a déjà intégré, ce à quoi il n'a pas pensé, et qui en profite avant les autres.</p>
+    <div class="sc-chips">${chips}</div>
+    <div class="sc-body"></div>
+    <p class="sc-mut sc-warn">${scEsc(SCN.avertissement||'')}</p>
+  </div>`;
+  el.querySelectorAll('.sc-chip:not(.off)').forEach(c=>c.addEventListener('click',()=>{scnTheme=c.dataset.id;draw();}));
+  draw();
 }
 
 /* ===== Recherche d'actifs (t449u, t458u) : début de mot du nom ou début du ticker ===== */
