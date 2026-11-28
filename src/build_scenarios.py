@@ -109,7 +109,7 @@ THEME_DEVAL = {
    "items": [
      {"a": "Or", "v": "7,7", "e": "Peur extrême", "x": "Sentiment APEX métaux (20/11). Sondage Kitco : 43 % des particuliers baissiers.", "s": [28, 6]},
      {"a": "Argent", "v": "8,4", "e": "Peur extrême", "x": "Sentiment APEX (20/11). Plus haut 52 semaines : 118 $. L'euphorie était là-haut.", "s": [28, 5]},
-     {"a": "Bitcoin", "v": "12", "e": "Peur extrême", "x": "Fear & Greed crypto (27/11). Sorties d'ETF record : signature de capitulation.", "s": [28, 9]},
+     {"a": "Bitcoin", "v": "12", "e": "Peur extrême", "x": "Fear & Greed crypto (27/11). Sorties d'ETF record : peut signaler une capitulation.", "s": [28, 9]},
    ],
  },
  "actifs": {
