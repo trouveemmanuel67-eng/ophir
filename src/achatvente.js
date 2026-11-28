@@ -314,12 +314,17 @@ function sentLookup(cle){
 }
 function houseSentOf(rec){
   const rs=rec&&rec.sentiment;
+  const ptsOf=o=>{
+    if(!o) return null;
+    const n=Number(o.points);
+    return Number.isFinite(n)?n:null;
+  };
   if(rs&&rs.valeur!=null&&rs.cle!=='cnn'&&!rs.repli_cnn){
-    return {valeur:Number(rs.valeur),zone:rs.zone||sentZone(rs.valeur),nom:rs.nom||'secteur',cle:rs.cle};
+    return {valeur:Number(rs.valeur),zone:rs.zone||sentZone(rs.valeur),nom:rs.nom||'secteur',cle:rs.cle,points:ptsOf(rs)};
   }
   if(rs&&rs.cle&&rs.cle!=='cnn'){
     const d=sentLookup(rs.cle);
-    if(d&&d.value!=null) return {valeur:Number(d.value),zone:d.label||sentZone(d.value),nom:rs.nom||d.court||rs.cle,cle:rs.cle};
+    if(d&&d.value!=null) return {valeur:Number(d.value),zone:d.label||sentZone(d.value),nom:rs.nom||d.court||rs.cle,cle:rs.cle,points:ptsOf(rs)||ptsOf(d)};
   }
   return null;
 }
@@ -658,6 +663,8 @@ function dualBarPilot(rec, compact){
   const hTip=hv==null?'H = attention / hype : donnée absente (H compté 0)':('H = hype, attention '+(av_!=null?fmt(av_,1):'(moyenne des actions affichées)')+' → apport '+hTxt+' (à contre-courant)');
   const totTxt=total==null?'–':String(total);
   const fgTxt=Number.isFinite(sv)?fmt(sv,1):'–';
+  const sPts=(rs&&rs.points!=null&&Number.isFinite(Number(rs.points)))?Number(rs.points):null;
+  const sPtsTxt=sPts==null?'':(' '+((sPts>0?'+':'')+String(sPts)).replace('-','−'));
   const fd=(typeof fondOf==='function')?fondOf(rec):(rec&&rec.fond)||null;
   const fcol='#e8c36a';
   const fTxt=fd?(fd.points==null?'–':(String(Math.round(fd.points))+'/'+(fd.max!=null?fd.max:'90'))):'';
@@ -669,11 +676,11 @@ function dualBarPilot(rec, compact){
   const mmTip=mm?('MM40 hebdo '+(mm.points==null?'donnée absente':(mmTxt+(mm.ecart_pct!=null?(' · écart '+((mm.ecart_pct>0?'+': '')+fmt(mm.ecart_pct,1)+' %')):'')))):'';
   const mmPart=mm?`<span class="pilot-mm" title="${mmTip}">MM40 hebdo <b class="sc-t">${mmTxt}</b></span>`:'';
   const avPart=`<span class="pilot-av"><i class="db-dot db-a" style="color:${hex}">AV</i>Total <b class="sc-t" style="color:${hex}">${totTxt}/${mx}</b></span>`;
-  const sPart=rs?`<span class="pilot-s"><i class="db-dot db-s" style="color:${scol}">S</i>${sNom} <b class="sc-t" style="color:${scol}">${fgTxt} ${sl}</b></span>`:`<span class="pilot-s"><i class="db-dot db-s" style="color:#888">S</i>Sentiment <b class="sc-t" style="color:#888">–</b></span>`;
+  const sPart=rs?`<span class="pilot-s"><i class="db-dot db-s" style="color:${scol}">S</i>${sNom} <b class="sc-t" style="color:${scol}">${fgTxt} ${sl}${sPtsTxt}</b></span>`:`<span class="pilot-s"><i class="db-dot db-s" style="color:#888">S</i>Sentiment <b class="sc-t" style="color:#888">–</b></span>`;
   const hPart=`<span class="pilot-h" title="${hTip}"><i class="db-dot db-h" style="color:${hcol}">H</i>Hype <b class="sc-t" style="color:${hcol}">${hTxt}${hAtt?` <small>(${hAtt})</small>`:''}</b></span>`;
   const brkPart=(rec&&rec.ligne)?`<span class="pilot-brk">${rec.ligne}</span>`:'';
   const legParts=[avPart,fPart,sPart,hPart,mmPart,brkPart];
-  const bar=`<div class="db db-pilot ${compact?'db-sm':''}" role="img" aria-label="Score APEX ${totTxt} sur ${mn} à ${mx} ; ${rs?('Sentiment '+(rs.nom||'')):'Sentiment'} ${fgTxt} (${sl}) sur 0 à 100 ; H hype ${hTxt}${fd?' ; F fondamental '+fTxt:''}${mm?' ; MM40 hebdo '+mmTxt:''}">
+  const bar=`<div class="db db-pilot ${compact?'db-sm':''}" role="img" aria-label="Score APEX ${totTxt} sur ${mn} à ${mx} ; ${rs?('Sentiment '+(rs.nom||'')):'Sentiment'} ${fgTxt} (${sl})${sPtsTxt} sur 0 à 100 ; H hype ${hTxt}${fd?' ; F fondamental '+fTxt:''}${mm?' ; MM40 hebdo '+mmTxt:''}">
    <div class="db-tk db-tk1">${tickHTML}</div>
    <div class="db-g"><div class="ind-bar"></div>${bandTicks}
     ${sp!=null?`<div class="db-cur db-s" style="left:${sp}%;color:${scol}" data-p="${sp}" title="S = ${rs?('Sentiment '+(rs.nom||'')):'Sentiment'} ${fgTxt} · ${sl}">S</div>`:''}
