@@ -82,8 +82,19 @@ nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;color:#fff
 }
 @media(min-width:1100px){
   #hh .brand{height:118px}
-  /* logo à gauche, bouton Mes positions → à droite, menu sur une seule ligne au centre */
-  #hh .hh-nav{max-width:calc(100% - 230px - 180px)}
+  /* logo à gauche, outils (RÈGLES / Budget / recherche) à droite, menu au centre */
+  #hh .hh-nav{max-width:calc(100% - 230px - 340px)}
+  nav{flex-wrap:wrap;justify-content:center;gap:5px}
+  nav a{padding:5px 8px;font-size:12.5px}
+}
+/* À 1440 px ou moins, 12 onglets en nowrap touchaient le bouton RÈGLES. */
+@media(min-width:1100px) and (max-width:1440px){
+  #hh .hh-nav{max-width:calc(100% - 210px - 360px)}
+  nav{flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 7px;font-size:12px}
+}
+@media(min-width:1600px){
+  #hh .hh-nav{max-width:calc(100% - 230px - 300px)}
   nav{flex-wrap:nowrap;gap:6px}
   nav a{padding:5px 8px;font-size:12.5px}
 }
@@ -1507,7 +1518,7 @@ body.home-on.pos-open #mes-pos{margin-top:8px}
 .home-table{display:flex;flex-direction:column;gap:3px}
 .home-table-h,a.home-card{
   display:grid;
-  grid-template-columns:minmax(7.4rem,1.05fr) 4.6rem 4.6rem 3.7rem 3.1rem 3.8rem minmax(4.8rem,0.85fr) 2.8rem 2.8rem 2.4rem 3.4rem minmax(5.6rem,0.8fr) 1rem;
+  grid-template-columns:minmax(7.4rem,1.05fr) 5.2rem 4.6rem 3.7rem 3.1rem 3.8rem minmax(4.8rem,0.85fr) 2.8rem 2.8rem 2.4rem 3.4rem minmax(5.6rem,0.8fr) 1rem;
   align-items:center;
   gap:0 6px;
   min-width:0;
@@ -1518,6 +1529,31 @@ a.home-card.card{margin-bottom:0;padding:7px 12px;min-height:0;border-radius:8px
 a.home-card:hover{border-color:rgba(230,194,122,.6);background:rgba(230,194,122,.07);transform:translateX(2px);box-shadow:0 0 0 1px rgba(230,194,122,.15)}
 a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
 .home-card h2{margin:0;font-size:12.5px;letter-spacing:.04em;color:#fff;white-space:normal;overflow:visible;line-height:1.2;hyphens:manual}
+.home-note{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.home-note .home-sig{width:100%}
+.home-sum-note .home-note{gap:4px}
+.home-sum-note .home-note b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:inherit}
+.home-sum-note .home-note small{display:inline;font-size:12px;font-weight:650;color:#d8d0c2;margin-left:4px}
+.home-bar{position:relative;width:100%;height:5px;border-radius:99px;background:linear-gradient(90deg,#9d54ff 0%,#9d54ff 16%,#ff2d2d 24%,#ff2d2d 36%,#ff8c1a 44%,#ff8c1a 56%,#22c55e 64%,#22c55e 76%,#00e5ff 84%,#00e5ff 100%);opacity:.95}
+.home-bar i{position:absolute;top:50%;left:0;width:7px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+.home-bar.is-empty{background:rgba(255,255,255,.12);opacity:.55}
+.home-bar.is-empty i{display:none}
+.home-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;align-items:end}
+.home-sum-k{min-width:0}
+.home-sum-k .l{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:650;margin-bottom:3px}
+.home-sum-k b,.home-sum-k .home-big{font-size:22px;font-weight:750;color:#fff;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.home-sum-k small{display:block;font-size:12px;color:#d8d0c2;margin-top:2px;font-variant-numeric:tabular-nums}
+.home-sum-k b .up,.home-sum-k b .down{font-weight:800}
+.home-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:8px;margin-top:10px}
+a.home-more-card.card{display:flex;flex-direction:column;gap:6px;margin:0;padding:9px 11px 10px;min-height:0;border-radius:8px;color:inherit;text-decoration:none;transition:border-color .15s,background-color .15s,transform .15s,box-shadow .15s}
+a.home-more-card:hover{border-color:rgba(230,194,122,.6);background:rgba(230,194,122,.07);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(230,194,122,.15)}
+a.home-more-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
+a.home-more-card h3{margin:0;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#e6c27a;font-weight:700}
+.home-more-kvs{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.home-more-kv{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;min-width:0}
+.home-more-kv .l{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:650;white-space:nowrap}
+.home-more-kv b{font-size:13px;font-weight:750;color:#fff;text-align:right;line-height:1.25;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
+a.home-more-card .home-go{align-self:flex-end;margin-top:2px;font-size:13px}
 .home-sig{display:flex;align-items:baseline;gap:4px;text-align:left;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0;overflow:hidden}
 .home-sig b{font-size:15px;font-weight:800}.home-card .home-sig.apex10 b{font-size:15px;letter-spacing:0}.home-card .home-sig.apex10 small{font-size:11px;font-weight:650}
 .home-sig em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:650}
@@ -1581,7 +1617,11 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
     padding:8px 10px;
   }
   a.home-card h2{font-size:13px;letter-spacing:.03em}
+  a.home-card .home-note{justify-self:end;align-items:flex-end;min-width:4.8rem}
   a.home-card .home-sig{justify-self:end}
+  .home-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  .home-sum-k b,.home-sum-k .home-big,.home-sum-note .home-note b{font-size:18px}
+  .home-more{grid-template-columns:repeat(2,minmax(0,1fr))}
   a.home-card .home-meta{
     display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;
     grid-column:1/-1;min-width:0;
@@ -1595,6 +1635,9 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
 @media(max-width:600px){
   .home-hero{padding:12px 12px 10px}
   .home-bw{font-size:12px}
+  .home-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  .home-more{grid-template-columns:1fr 1fr;gap:6px}
+  a.home-more-card.card{padding:8px 9px}
 }
 
 
