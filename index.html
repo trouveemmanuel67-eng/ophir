@@ -6,18 +6,18 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="ophir-build" content="c4cb901-20261128-220007">
+<meta name="ophir-build" content="ab25f67-20261129-102306">
 <title>APEX INDICATOR INVESTMENT</title>
 <meta name="description" content="APEX Indicator Investment — notes et indicateurs de marché.">
 <meta name="theme-color" content="#0a1128">
 <meta name="apple-mobile-web-app-title" content="APEX">
 <meta name="application-name" content="APEX">
-<link rel="icon" href="favicon.ico?v=c4cb901-20261128-220007" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=c4cb901-20261128-220007">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=c4cb901-20261128-220007">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=c4cb901-20261128-220007">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=c4cb901-20261128-220007">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=c4cb901-20261128-220007">
+<link rel="icon" href="favicon.ico?v=ab25f67-20261129-102306" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=ab25f67-20261129-102306">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=ab25f67-20261129-102306">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=ab25f67-20261129-102306">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=ab25f67-20261129-102306">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=ab25f67-20261129-102306">
 <meta property="og:type" content="website">
 <meta property="og:title" content="APEX INDICATOR INVESTMENT">
 <meta property="og:description" content="APEX Indicator Investment — notes et indicateurs de marché.">
@@ -48,9 +48,9 @@ body{color:var(--txt);font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-
 *::-webkit-scrollbar-thumb:active{background-color:var(--scroll-thumb-active)}
 *::-webkit-scrollbar-button,*::-webkit-scrollbar-button:single-button,*::-webkit-scrollbar-button:start:decrement,*::-webkit-scrollbar-button:end:increment,*::-webkit-scrollbar-button:vertical:start:increment,*::-webkit-scrollbar-button:vertical:end:decrement{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
-#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=c4cb901-20261128-220007");background-image:image-set(url("assets/bg/accueil.webp?v=c4cb901-20261128-220007") type("image/webp"),url("assets/bg/accueil.jpg?v=c4cb901-20261128-220007") type("image/jpeg"))}
-body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=c4cb901-20261128-220007");background-image:image-set(url("assets/bg/analyse.webp?v=c4cb901-20261128-220007") type("image/webp"),url("assets/bg/analyse.jpg?v=c4cb901-20261128-220007") type("image/jpeg"))}
-body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=c4cb901-20261128-220007");background-image:image-set(url("assets/bg/outils.webp?v=c4cb901-20261128-220007") type("image/webp"),url("assets/bg/outils.jpg?v=c4cb901-20261128-220007") type("image/jpeg"))}
+#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=ab25f67-20261129-102306");background-image:image-set(url("assets/bg/accueil.webp?v=ab25f67-20261129-102306") type("image/webp"),url("assets/bg/accueil.jpg?v=ab25f67-20261129-102306") type("image/jpeg"))}
+body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=ab25f67-20261129-102306");background-image:image-set(url("assets/bg/analyse.webp?v=ab25f67-20261129-102306") type("image/webp"),url("assets/bg/analyse.jpg?v=ab25f67-20261129-102306") type("image/jpeg"))}
+body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=ab25f67-20261129-102306");background-image:image-set(url("assets/bg/outils.webp?v=ab25f67-20261129-102306") type("image/webp"),url("assets/bg/outils.jpg?v=ab25f67-20261129-102306") type("image/jpeg"))}
 #hbg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #hh{text-align:left;padding:8px 12px 4px;position:relative}
 #hh .hh-top{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;position:relative}
@@ -82,8 +82,19 @@ nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;color:#fff
 }
 @media(min-width:1100px){
   #hh .brand{height:118px}
-  /* logo à gauche, bouton Mes positions → à droite, menu sur une seule ligne au centre */
-  #hh .hh-nav{max-width:calc(100% - 230px - 180px)}
+  /* logo à gauche, outils (RÈGLES / Budget / recherche) à droite, menu au centre */
+  #hh .hh-nav{max-width:calc(100% - 230px - 340px)}
+  nav{flex-wrap:wrap;justify-content:center;gap:5px}
+  nav a{padding:5px 8px;font-size:12.5px}
+}
+/* À 1440 px ou moins, 12 onglets en nowrap touchaient le bouton RÈGLES. */
+@media(min-width:1100px) and (max-width:1440px){
+  #hh .hh-nav{max-width:calc(100% - 210px - 360px)}
+  nav{flex-wrap:wrap;gap:4px}
+  nav a{padding:4px 7px;font-size:12px}
+}
+@media(min-width:1600px){
+  #hh .hh-nav{max-width:calc(100% - 230px - 300px)}
   nav{flex-wrap:nowrap;gap:6px}
   nav a{padding:5px 8px;font-size:12.5px}
 }
@@ -1025,7 +1036,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rg-btn:hover,body.rg-on .rg-btn{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .rg-btn:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:2px}
 
-#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=c4cb901-20261128-220007");background-image:image-set(url("assets/bg/outils.webp?v=c4cb901-20261128-220007") type("image/webp"),url("assets/bg/outils.jpg?v=c4cb901-20261128-220007") type("image/jpeg"))}
+#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=ab25f67-20261129-102306");background-image:image-set(url("assets/bg/outils.webp?v=ab25f67-20261129-102306") type("image/webp"),url("assets/bg/outils.jpg?v=ab25f67-20261129-102306") type("image/jpeg"))}
 #bdg-page:before,#rg-page:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #bdg-page>*,#rg-page>*{position:relative;z-index:1}
 body.bdg-on{overflow:hidden}
@@ -1234,7 +1245,7 @@ body.bdg-on .rg-btn[aria-expanded="true"],#bdgBtn.rg-btn[aria-expanded="true"],b
   .bdg-moy-th span:nth-child(3),.bdg-moy-row > :nth-child(3){display:none}
 }
 
-#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=c4cb901-20261128-220007");background-image:image-set(url("assets/bg/outils.webp?v=c4cb901-20261128-220007") type("image/webp"),url("assets/bg/outils.jpg?v=c4cb901-20261128-220007") type("image/jpeg"))}
+#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=ab25f67-20261129-102306");background-image:image-set(url("assets/bg/outils.webp?v=ab25f67-20261129-102306") type("image/webp"),url("assets/bg/outils.jpg?v=ab25f67-20261129-102306") type("image/jpeg"))}
 body.rg-on{overflow:hidden}
 body.rg-on #rg-page{display:flex}
 body.rg-on #rg-page[hidden]{display:flex}
@@ -1507,7 +1518,7 @@ body.home-on.pos-open #mes-pos{margin-top:8px}
 .home-table{display:flex;flex-direction:column;gap:3px}
 .home-table-h,a.home-card{
   display:grid;
-  grid-template-columns:minmax(7.4rem,1.05fr) 4.6rem 4.6rem 3.7rem 3.1rem 3.8rem minmax(4.8rem,0.85fr) 2.8rem 2.8rem 2.4rem 3.4rem minmax(5.6rem,0.8fr) 1rem;
+  grid-template-columns:minmax(7.4rem,1.05fr) 5.2rem 4.6rem 3.7rem 3.1rem 3.8rem minmax(4.8rem,0.85fr) 2.8rem 2.8rem 2.4rem 3.4rem minmax(5.6rem,0.8fr) 1rem;
   align-items:center;
   gap:0 6px;
   min-width:0;
@@ -1518,6 +1529,31 @@ a.home-card.card{margin-bottom:0;padding:7px 12px;min-height:0;border-radius:8px
 a.home-card:hover{border-color:rgba(230,194,122,.6);background:rgba(230,194,122,.07);transform:translateX(2px);box-shadow:0 0 0 1px rgba(230,194,122,.15)}
 a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
 .home-card h2{margin:0;font-size:12.5px;letter-spacing:.04em;color:#fff;white-space:normal;overflow:visible;line-height:1.2;hyphens:manual}
+.home-note{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.home-note .home-sig{width:100%}
+.home-sum-note .home-note{gap:4px}
+.home-sum-note .home-note b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:inherit}
+.home-sum-note .home-note small{display:inline;font-size:12px;font-weight:650;color:#d8d0c2;margin-left:4px}
+.home-bar{position:relative;width:100%;height:5px;border-radius:99px;background:linear-gradient(90deg,#9d54ff 0%,#9d54ff 16%,#ff2d2d 24%,#ff2d2d 36%,#ff8c1a 44%,#ff8c1a 56%,#22c55e 64%,#22c55e 76%,#00e5ff 84%,#00e5ff 100%);opacity:.95}
+.home-bar i{position:absolute;top:50%;left:0;width:7px;height:9px;border-radius:1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+.home-bar.is-empty{background:rgba(255,255,255,.12);opacity:.55}
+.home-bar.is-empty i{display:none}
+.home-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;align-items:end}
+.home-sum-k{min-width:0}
+.home-sum-k .l{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:650;margin-bottom:3px}
+.home-sum-k b,.home-sum-k .home-big{font-size:22px;font-weight:750;color:#fff;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.home-sum-k small{display:block;font-size:12px;color:#d8d0c2;margin-top:2px;font-variant-numeric:tabular-nums}
+.home-sum-k b .up,.home-sum-k b .down{font-weight:800}
+.home-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:8px;margin-top:10px}
+a.home-more-card.card{display:flex;flex-direction:column;gap:6px;margin:0;padding:9px 11px 10px;min-height:0;border-radius:8px;color:inherit;text-decoration:none;transition:border-color .15s,background-color .15s,transform .15s,box-shadow .15s}
+a.home-more-card:hover{border-color:rgba(230,194,122,.6);background:rgba(230,194,122,.07);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(230,194,122,.15)}
+a.home-more-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
+a.home-more-card h3{margin:0;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#e6c27a;font-weight:700}
+.home-more-kvs{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.home-more-kv{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;min-width:0}
+.home-more-kv .l{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:650;white-space:nowrap}
+.home-more-kv b{font-size:13px;font-weight:750;color:#fff;text-align:right;line-height:1.25;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
+a.home-more-card .home-go{align-self:flex-end;margin-top:2px;font-size:13px}
 .home-sig{display:flex;align-items:baseline;gap:4px;text-align:left;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0;overflow:hidden}
 .home-sig b{font-size:15px;font-weight:800}.home-card .home-sig.apex10 b{font-size:15px;letter-spacing:0}.home-card .home-sig.apex10 small{font-size:11px;font-weight:650}
 .home-sig em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:650}
@@ -1581,7 +1617,11 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
     padding:8px 10px;
   }
   a.home-card h2{font-size:13px;letter-spacing:.03em}
+  a.home-card .home-note{justify-self:end;align-items:flex-end;min-width:4.8rem}
   a.home-card .home-sig{justify-self:end}
+  .home-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  .home-sum-k b,.home-sum-k .home-big,.home-sum-note .home-note b{font-size:18px}
+  .home-more{grid-template-columns:repeat(2,minmax(0,1fr))}
   a.home-card .home-meta{
     display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;
     grid-column:1/-1;min-width:0;
@@ -1595,6 +1635,9 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
 @media(max-width:600px){
   .home-hero{padding:12px 12px 10px}
   .home-bw{font-size:12px}
+  .home-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  .home-more{grid-template-columns:1fr 1fr;gap:6px}
+  a.home-more-card.card{padding:8px 9px}
 }
 
 
@@ -1895,8 +1938,8 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
   <div class="hh-top">
     <h1>
       <picture>
-        <source type="image/webp" srcset="apex-logo.webp?v=c4cb901-20261128-220007 1x, apex-logo@2x.webp?v=c4cb901-20261128-220007 2x">
-        <img class="brand" src="apex-logo.png?v=c4cb901-20261128-220007" srcset="apex-logo.png?v=c4cb901-20261128-220007 1x, apex-logo@2x.png?v=c4cb901-20261128-220007 2x" width="233" height="256" alt="APEX">
+        <source type="image/webp" srcset="apex-logo.webp?v=ab25f67-20261129-102306 1x, apex-logo@2x.webp?v=ab25f67-20261129-102306 2x">
+        <img class="brand" src="apex-logo.png?v=ab25f67-20261129-102306" srcset="apex-logo.png?v=ab25f67-20261129-102306 1x, apex-logo@2x.png?v=ab25f67-20261129-102306 2x" width="233" height="256" alt="APEX">
       </picture>
       <span class="brand-sub">Indicator<br>Investment</span>
     </h1>
@@ -6334,7 +6377,7 @@ a.home-card:focus-visible{outline:2px solid #e6c27a;outline-offset:2px}
   }
 }
 </script>
-<script type="application/json" id="dataBuild">{"version":"c4cb901-20261128-220007"}</script>
+<script type="application/json" id="dataBuild">{"version":"ab25f67-20261129-102306"}</script>
 <script>
 /* Cache iOS / Pages : le bloc Meilleurs short est embarqué dans index.html.
    Meta no-cache seules ne suffisent pas ; on casse le cache avec ?v= et on recharge si la version distante a changé. */
@@ -6391,7 +6434,7 @@ if(navigator.serviceWorker){
 })();
 </script>
 
-<link rel="preload" href="config/regles.json?v=c4cb901-20261128-220007" as="fetch" crossorigin>
+<link rel="preload" href="config/regles.json?v=ab25f67-20261129-102306" as="fetch" crossorigin>
 
 <script type="application/json" id="dataMaj">{
   "at": "2026-11-27T16:32:44.057294+01:00",
@@ -24540,13 +24583,22 @@ function homeSectorStats(act,id){
   const incomeUsd=homeIncomeUsd(list);
   return {list,val,pnl,pnlPartial:!!(unkInvest&&invK>0),yield:yieldPct,incomeUsd,ageDays};
 }
+function homeBarHTML(id, norm){
+  const n=(norm!=null&&Number.isFinite(Number(norm)))?Number(norm):homeApexNorm(id);
+  if(n==null||!Number.isFinite(Number(n))) return `<div class="home-bar is-empty" title="Note APEX indisponible"></div>`;
+  const pct=Math.max(0,Math.min(100,Number(n)*100));
+  return `<div class="home-bar" title="Échelle APEX −50 à 250 (violet · rouge · orange · vert · cyan)"><i style="left:${pct.toFixed(1)}%"></i></div>`;
+}
 function homeCard({id,label,short,counts,stats}){
   const av=homeAvOf(id);
   const full=label||short;
   const held={};held[id]=stats&&stats.val;
   return `<a class="card home-card no-acc no-group" href="#${id}" title="${homeEsc('Ouvrir l’onglet '+full)}">
     <h2 title="${homeEsc(full)}">${homeEsc(label||short)}</h2>
+    <div class="home-note">
     ${homeSigHTML(av,id)}
+    ${homeBarHTML(id)}
+    </div>
     <div class="home-meta">
     ${homeHeldHTML(held,id)}
     ${homePnlHTML(stats)}
@@ -24583,6 +24635,196 @@ function homePctHTML(pct,star){
 function homeKv(label, amount, pctHtml, tip){
   return `<div class="home-kv"${tip?` title="${homeEsc(tip)}"`:''}><span class="l">${homeEsc(label)}</span><b>${amount}</b>${pctHtml?`<small>${pctHtml}</small>`:''}</div>`;
 }
+function homeIncomeSum(cards){
+  let sum=0, any=false, miss=false;
+  (cards||[]).forEach(c=>{
+    const v=c&&c.stats&&c.stats.incomeUsd;
+    if(v!=null&&Number.isFinite(Number(v))){sum+=Number(v); any=true;}
+    else if(c&&c.stats&&c.stats.val>0) miss=true;
+  });
+  return {sum,any,miss};
+}
+function homeIncomeAmt(cards){
+  const s=homeIncomeSum(cards);
+  if(!s.any) return '—';
+  return (typeof posAmt==='function')?posAmt(s.sum,'USD'):homeNum(s.sum,0)+'\u00a0$';
+}
+function homeIncomeTip(cards){
+  const s=homeIncomeSum(cards);
+  return homeFxTip()+' Revenu annuel estimé = somme des secteurs dont le Rdt est connu sur toutes les lignes (hors CFD). Les secteurs en « — » ne sont pas interpolés.'+(s.miss?' Certains secteurs n\'ont pas de Rdt complet.':'');
+}
+function homeGlobalNote(cards){
+  /* Moyenne simple des notes de secteurs déjà affichées. Ne recalcule pas les notes. */
+  const notes=[];
+  (cards||[]).forEach(c=>{
+    if(!c||!c.id) return;
+    const st=(typeof sectionApexAvg==='function')?sectionApexAvg(c.id):null;
+    const a=st&&(st.apexV2||st.apex10);
+    if(a&&a.total!=null&&Number.isFinite(Number(a.total))) notes.push(Number(a.total));
+  });
+  if(!notes.length) return null;
+  const total=Math.round(notes.reduce((a,b)=>a+b,0)/notes.length);
+  return {total,n:notes.length,total_min:-50,total_max:250,v2:true,scale:250};
+}
+function homeLatentOf(T){
+  const pct=(T&&T.perf_debut_pct!=null&&Number.isFinite(Number(T.perf_debut_pct)))?Number(T.perf_debut_pct):null;
+  const inv=(T&&T.investi_usd!=null&&Number.isFinite(Number(T.investi_usd)))?Number(T.investi_usd):null;
+  const amt=(pct!=null&&inv!=null)?inv*(pct/100):null;
+  return {pct,amt};
+}
+function homeMoreKvs(pairs){
+  return (pairs||[]).map(p=>`<div class="home-more-kv"><span class="l">${homeEsc(p.l)}</span><b>${p.v}</b></div>`).join('');
+}
+function homeMoreCard(href,title,pairs,tip){
+  return `<a class="card home-more-card no-acc no-group" href="${homeEsc(href)}" title="${homeEsc(tip||('Ouvrir '+title))}">
+    <h3>${homeEsc(title)}</h3>
+    <div class="home-more-kvs">${homeMoreKvs(pairs)}</div>
+    <span class="home-go" aria-hidden="true">→</span>
+  </a>`;
+}
+function homePlcDash(){
+  const L=(typeof PLC!=='undefined'&&Array.isArray(PLC.lignes))?PLC.lignes:[];
+  const by={};
+  L.forEach(l=>{
+    const c=l&&l.devise;
+    if(!c||l.solde==null||!Number.isFinite(Number(l.solde))) return;
+    by[c]=(by[c]||0)+Number(l.solde);
+  });
+  const fmt=(n,c)=>(typeof plcAmt==='function')?plcAmt(n,c):((c==='EUR'?homeNum(n,2)+'\u00a0€':c==='USD'?homeNum(n,2)+'\u00a0$':homeNum(n,2)+'\u00a0'+c));
+  const keys=['EUR','USD'].filter(c=>c in by).concat(Object.keys(by).filter(c=>c!=='EUR'&&c!=='USD').sort());
+  const shown=keys.filter(c=>Math.abs(by[c])>0.004);
+  const use=shown.length?shown:keys;
+  const tot=use.map(c=>fmt(by[c],c));
+  const nDet=L.filter(l=>Number(l.solde)>0).length;
+  const tip=[typeof PLC!=='undefined'&&PLC.releve_libelle?('Relevé '+PLC.releve_libelle):'',L.length?(L.length+' ligne'+(L.length>1?'s':''))+' enregistrée'+(L.length>1?'s':''):''].filter(Boolean).join(' · ');
+  return homeMoreCard('#placements','Placements',[
+    {l:'Total',v:tot.length?tot.join(' · '):'—'},
+    {l:'Détenus',v:L.length?String(nDet)+' / '+L.length:'—'}
+  ],tip||'Ouvrir l’onglet Placements');
+}
+function homePeaDash(){
+  const pea=(typeof POS!=='undefined'&&POS&&POS.pea_xtb)||{};
+  const P=(typeof PEA!=='undefined'&&PEA&&PEA.projection)||{};
+  const val=pea.valeur_eur;
+  const pnl=pea.pnl_eur;
+  let mens=null;
+  if(typeof peaMensuel==='function'){
+    const M=peaMensuel();
+    if(M&&M.monthly!=null&&Number.isFinite(Number(M.monthly))) mens=Number(M.monthly);
+  }else if(P.versement_mensuel_eur!=null&&Number.isFinite(Number(P.versement_mensuel_eur))) mens=Number(P.versement_mensuel_eur);
+  const fmtEur=(v,d)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof peaEur==='function') return peaEur(v,d);
+    return homeNum(v,d)+'\u00a0€';
+  };
+  const fmtSigne=(v,d)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof peaSigneEur==='function') return peaSigneEur(v,d);
+    const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+'\u00a0€';
+  };
+  const tip=[pea.note||'',P.regle||''].filter(Boolean).join(' · ')||'Ouvrir l’onglet PEA';
+  return homeMoreCard('#pea','PEA',[
+    {l:'Valeur',v:fmtEur(val,2)},
+    {l:'Latent',v:fmtSigne(pnl,2)},
+    {l:'Versement / mois',v:mens==null?'—':fmtEur(mens,0)}
+  ],tip);
+}
+function homeScnDash(){
+  const T=(typeof SCN!=='undefined'&&Array.isArray(SCN.themes))?SCN.themes:[];
+  const th=T.find(x=>x&&x.statut!=='bientôt')||null;
+  const score=th&&th.jauge&&th.jauge.score!=null&&Number.isFinite(Number(th.jauge.score))?Number(th.jauge.score):null;
+  const mx=th&&th.jauge&&th.jauge.max!=null&&Number.isFinite(Number(th.jauge.max))?Number(th.jauge.max):null;
+  const resume=(th&&(th.jauge&&th.jauge.resume||th.verdict))||'';
+  const tip=[th&&th.titre,resume,th&&th.donnees_au?('Données au '+th.donnees_au):''].filter(Boolean).join(' · ')||'Ouvrir l’onglet Scénarios';
+  return homeMoreCard('#scenarios','Scénarios',[
+    {l:'Thème',v:th&&th.titre?th.titre:'—'},
+    {l:'Avancement',v:(score!=null&&mx!=null)?(score+' / '+mx):'—'}
+  ],tip);
+}
+function homeMpDash(){
+  const F=(typeof MP!=='undefined'&&Array.isArray(MP.fonds))?MP.fonds:[];
+  const notes=F.map(f=>f&&f.apex10&&f.apex10.total).filter(n=>n!=null&&Number.isFinite(Number(n))).map(Number);
+  const lo=notes.length?Math.min.apply(null,notes):null;
+  const hi=notes.length?Math.max.apply(null,notes):null;
+  const tip=(typeof MP!=='undefined'&&MP.titre?MP.titre+' · ':'')+(F.length?F.length+' fonds ELTIF. Notes déjà calculées, non recalculées.':'')||'Ouvrir l’onglet Marché privé';
+  return homeMoreCard('#marche-prive','Marché privé',[
+    {l:'Fonds',v:F.length?String(F.length):'—'},
+    {l:'Notes',v:(lo!=null&&hi!=null)?(lo===hi?String(lo)+' / 250':String(lo)+' – '+String(hi)+' / 250'):'—'}
+  ],tip);
+}
+function homeBdgDash(){
+  const B=(typeof POS!=='undefined'&&POS&&POS.budget)||{};
+  const bm=B.budget_mensuel||{};
+  const cap=bm.capacite_actuelle||{};
+  const rev=bm.revenus||{};
+  const dep=bm.depenses_recurrentes||{};
+  const fmt=(v)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof bdgAmtEuroSigned==='function') return bdgAmtEuroSigned(v);
+    const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})+'\u00a0€';
+  };
+  const fmtAbs=(v)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof bdgAmtEuro==='function') return bdgAmtEuro(v);
+    return Number(v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})+'\u00a0€';
+  };
+  const capV=cap.eur;
+  const defic=!!(cap.deficitaire||bm.deficitaire);
+  const mois=bm.mois_reference_libelle||bm.titre||'';
+  const tip=[defic?'Déficitaire sur la base prudente.':'',bm.note_haut||'',cap.formule||cap.note||'',mois?('Référence '+mois):''].filter(Boolean).join(' · ')||'Ouvrir le Budget';
+  return homeMoreCard('#budget','Budget',[
+    {l:'Capacité / mois',v:capV==null?'—':fmt(capV)},
+    {l:'Revenus',v:fmtAbs(rev.total_moyenne_eur)},
+    {l:'Dépenses',v:fmtAbs(dep.moyenne_eur)}
+  ],tip);
+}
+function homeHeroHTML(P,cards){
+  const T=(P&&P.totaux)||{};
+  const totU=T.total_usd!=null&&Number.isFinite(Number(T.total_usd))?Number(T.total_usd):null;
+  const totE=T.total_eur!=null&&Number.isFinite(Number(T.total_eur))?Number(T.total_eur):null;
+  const totTxt=totU!=null?((typeof posAmt==='function')?posAmt(totU,'USD'):homeNum(totU,0)+'\u00a0$'):'—';
+  const totEur=totE!=null?((typeof posAmt==='function')?posAmt(totE,'EUR'):homeNum(totE,0)+'\u00a0€'):'';
+  const lat=homeLatentOf(T);
+  const latPct=lat.pct==null?'—':`<span class="${lat.pct>=0?'up':'down'}">${(typeof posPct==='function')?posPct(lat.pct):homePct1(lat.pct)}</span>`;
+  const latAmt=lat.amt==null?'':((lat.amt<0?'−':lat.amt>0?'+':'')+((typeof posAmt==='function')?posAmt(Math.abs(lat.amt),'USD'):homeNum(Math.abs(lat.amt),0)+'\u00a0$'));
+  const inc=homeIncomeAmt(cards);
+  const g=homeGlobalNote(cards);
+  let noteHtml='<b>—</b><small>/ 250</small>';
+  let bar='';
+  let noteCol='';
+  if(g&&g.total!=null){
+    const meta={v2:true,scale:250,total_min:-50,total_max:250,total:g.total};
+    const col=(typeof pilotHex==='function')?pilotHex(meta):((typeof pilotBand==='function'&&pilotBand(g.total,meta)||{}).hex)||'#e6c27a';
+    noteCol=` style="color:${col}"`;
+    noteHtml=`<b style="color:${col}">${g.total}</b><small>/ 250</small>`;
+    const span=g.total_max-g.total_min;
+    const norm=span>0?(g.total-g.total_min)/span:null;
+    bar=homeBarHTML(null,norm);
+  }else{
+    bar=homeBarHTML(null,null);
+  }
+  const totTip=(T.entete_detail||'Total en dollars de toutes les positions, CFD en exposition et Tesla RSU compris, sans double compte.')+' '+homeFxTip();
+  const latTip='Gain ou perte latent des positions avec prix de revient connu (Tesla non liquide exclu, P/L non calculé). Montant = investi × variation, d’après le % déjà affiché dans Mes positions. '+homeFxTip();
+  const noteTip=g?('Moyenne simple des notes APEX déjà affichées sur les secteurs ('+g.n+' note'+(g.n>1?'s':'')+', échelle −50 à 250). Aucune note n’est recalculée.'):'Aucune note de secteur disponible.';
+  return `<div class="card home-hero no-acc no-group" id="homeHero">
+    <div class="home-sum">
+      <div class="home-sum-k" title="${homeEsc(totTip)}"><span class="l">Patrimoine</span><b class="home-big">${totTxt}</b>${totEur?`<small>${totEur}</small>`:''}</div>
+      <div class="home-sum-k" title="${homeEsc(latTip)}"><span class="l">Latent</span><b>${latPct}</b>${latAmt?`<small>${latAmt}</small>`:''}</div>
+      <div class="home-sum-k" title="${homeEsc(homeIncomeTip(cards))}"><span class="l">Revenu / an</span><b>${inc}</b></div>
+      <div class="home-sum-k home-sum-note" title="${homeEsc(noteTip)}"><span class="l">Note APEX</span><div class="home-note"${noteCol}>${noteHtml}${bar}</div></div>
+    </div>
+  </div>`;
+}
+function homeMoreHTML(){
+  return `<div class="home-more">
+    ${homePlcDash()}
+    ${homePeaDash()}
+    ${homeScnDash()}
+    ${homeMpDash()}
+    ${homeBdgDash()}
+  </div>`;
+}
+
 function renderAccueil(el){
   const P=(typeof POS!=='undefined'&&POS)?POS:{positions:[],totaux:{},courtiers:{}};
   const T=P.totaux||{};
@@ -24614,6 +24856,7 @@ function renderAccueil(el){
   });
 
   el.innerHTML=`
+    ${homeHeroHTML(P,cards)}
     <div class="home-table-scroll">
       <div class="home-table">
         <div class="home-table-h" aria-hidden="true">
@@ -24622,7 +24865,7 @@ function renderAccueil(el){
         ${cards.map(homeCard).join('')}
       </div>
     </div>
-    ${homeIncomeFoot(cards)}`;
+    ${homeMoreHTML()}`;
 }
 function homeIncomeFoot(cards){
   let sum=0, any=false, miss=false;
