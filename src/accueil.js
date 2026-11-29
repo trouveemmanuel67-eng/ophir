@@ -440,13 +440,22 @@ function homeSectorStats(act,id){
   const incomeUsd=homeIncomeUsd(list);
   return {list,val,pnl,pnlPartial:!!(unkInvest&&invK>0),yield:yieldPct,incomeUsd,ageDays};
 }
+function homeBarHTML(id, norm){
+  const n=(norm!=null&&Number.isFinite(Number(norm)))?Number(norm):homeApexNorm(id);
+  if(n==null||!Number.isFinite(Number(n))) return `<div class="home-bar is-empty" title="Note APEX indisponible"></div>`;
+  const pct=Math.max(0,Math.min(100,Number(n)*100));
+  return `<div class="home-bar" title="Échelle APEX −50 à 250 (violet · rouge · orange · vert · cyan)"><i style="left:${pct.toFixed(1)}%"></i></div>`;
+}
 function homeCard({id,label,short,counts,stats}){
   const av=homeAvOf(id);
   const full=label||short;
   const held={};held[id]=stats&&stats.val;
   return `<a class="card home-card no-acc no-group" href="#${id}" title="${homeEsc('Ouvrir l’onglet '+full)}">
     <h2 title="${homeEsc(full)}">${homeEsc(label||short)}</h2>
+    <div class="home-note">
     ${homeSigHTML(av,id)}
+    ${homeBarHTML(id)}
+    </div>
     <div class="home-meta">
     ${homeHeldHTML(held,id)}
     ${homePnlHTML(stats)}
@@ -483,6 +492,196 @@ function homePctHTML(pct,star){
 function homeKv(label, amount, pctHtml, tip){
   return `<div class="home-kv"${tip?` title="${homeEsc(tip)}"`:''}><span class="l">${homeEsc(label)}</span><b>${amount}</b>${pctHtml?`<small>${pctHtml}</small>`:''}</div>`;
 }
+function homeIncomeSum(cards){
+  let sum=0, any=false, miss=false;
+  (cards||[]).forEach(c=>{
+    const v=c&&c.stats&&c.stats.incomeUsd;
+    if(v!=null&&Number.isFinite(Number(v))){sum+=Number(v); any=true;}
+    else if(c&&c.stats&&c.stats.val>0) miss=true;
+  });
+  return {sum,any,miss};
+}
+function homeIncomeAmt(cards){
+  const s=homeIncomeSum(cards);
+  if(!s.any) return '—';
+  return (typeof posAmt==='function')?posAmt(s.sum,'USD'):homeNum(s.sum,0)+'\u00a0$';
+}
+function homeIncomeTip(cards){
+  const s=homeIncomeSum(cards);
+  return homeFxTip()+' Revenu annuel estimé = somme des secteurs dont le Rdt est connu sur toutes les lignes (hors CFD). Les secteurs en « — » ne sont pas interpolés.'+(s.miss?' Certains secteurs n\'ont pas de Rdt complet.':'');
+}
+function homeGlobalNote(cards){
+  /* Moyenne simple des notes de secteurs déjà affichées. Ne recalcule pas les notes. */
+  const notes=[];
+  (cards||[]).forEach(c=>{
+    if(!c||!c.id) return;
+    const st=(typeof sectionApexAvg==='function')?sectionApexAvg(c.id):null;
+    const a=st&&(st.apexV2||st.apex10);
+    if(a&&a.total!=null&&Number.isFinite(Number(a.total))) notes.push(Number(a.total));
+  });
+  if(!notes.length) return null;
+  const total=Math.round(notes.reduce((a,b)=>a+b,0)/notes.length);
+  return {total,n:notes.length,total_min:-50,total_max:250,v2:true,scale:250};
+}
+function homeLatentOf(T){
+  const pct=(T&&T.perf_debut_pct!=null&&Number.isFinite(Number(T.perf_debut_pct)))?Number(T.perf_debut_pct):null;
+  const inv=(T&&T.investi_usd!=null&&Number.isFinite(Number(T.investi_usd)))?Number(T.investi_usd):null;
+  const amt=(pct!=null&&inv!=null)?inv*(pct/100):null;
+  return {pct,amt};
+}
+function homeMoreKvs(pairs){
+  return (pairs||[]).map(p=>`<div class="home-more-kv"><span class="l">${homeEsc(p.l)}</span><b>${p.v}</b></div>`).join('');
+}
+function homeMoreCard(href,title,pairs,tip){
+  return `<a class="card home-more-card no-acc no-group" href="${homeEsc(href)}" title="${homeEsc(tip||('Ouvrir '+title))}">
+    <h3>${homeEsc(title)}</h3>
+    <div class="home-more-kvs">${homeMoreKvs(pairs)}</div>
+    <span class="home-go" aria-hidden="true">→</span>
+  </a>`;
+}
+function homePlcDash(){
+  const L=(typeof PLC!=='undefined'&&Array.isArray(PLC.lignes))?PLC.lignes:[];
+  const by={};
+  L.forEach(l=>{
+    const c=l&&l.devise;
+    if(!c||l.solde==null||!Number.isFinite(Number(l.solde))) return;
+    by[c]=(by[c]||0)+Number(l.solde);
+  });
+  const fmt=(n,c)=>(typeof plcAmt==='function')?plcAmt(n,c):((c==='EUR'?homeNum(n,2)+'\u00a0€':c==='USD'?homeNum(n,2)+'\u00a0$':homeNum(n,2)+'\u00a0'+c));
+  const keys=['EUR','USD'].filter(c=>c in by).concat(Object.keys(by).filter(c=>c!=='EUR'&&c!=='USD').sort());
+  const shown=keys.filter(c=>Math.abs(by[c])>0.004);
+  const use=shown.length?shown:keys;
+  const tot=use.map(c=>fmt(by[c],c));
+  const nDet=L.filter(l=>Number(l.solde)>0).length;
+  const tip=[typeof PLC!=='undefined'&&PLC.releve_libelle?('Relevé '+PLC.releve_libelle):'',L.length?(L.length+' ligne'+(L.length>1?'s':''))+' enregistrée'+(L.length>1?'s':''):''].filter(Boolean).join(' · ');
+  return homeMoreCard('#placements','Placements',[
+    {l:'Total',v:tot.length?tot.join(' · '):'—'},
+    {l:'Détenus',v:L.length?String(nDet)+' / '+L.length:'—'}
+  ],tip||'Ouvrir l’onglet Placements');
+}
+function homePeaDash(){
+  const pea=(typeof POS!=='undefined'&&POS&&POS.pea_xtb)||{};
+  const P=(typeof PEA!=='undefined'&&PEA&&PEA.projection)||{};
+  const val=pea.valeur_eur;
+  const pnl=pea.pnl_eur;
+  let mens=null;
+  if(typeof peaMensuel==='function'){
+    const M=peaMensuel();
+    if(M&&M.monthly!=null&&Number.isFinite(Number(M.monthly))) mens=Number(M.monthly);
+  }else if(P.versement_mensuel_eur!=null&&Number.isFinite(Number(P.versement_mensuel_eur))) mens=Number(P.versement_mensuel_eur);
+  const fmtEur=(v,d)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof peaEur==='function') return peaEur(v,d);
+    return homeNum(v,d)+'\u00a0€';
+  };
+  const fmtSigne=(v,d)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof peaSigneEur==='function') return peaSigneEur(v,d);
+    const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+'\u00a0€';
+  };
+  const tip=[pea.note||'',P.regle||''].filter(Boolean).join(' · ')||'Ouvrir l’onglet PEA';
+  return homeMoreCard('#pea','PEA',[
+    {l:'Valeur',v:fmtEur(val,2)},
+    {l:'Latent',v:fmtSigne(pnl,2)},
+    {l:'Versement / mois',v:mens==null?'—':fmtEur(mens,0)}
+  ],tip);
+}
+function homeScnDash(){
+  const T=(typeof SCN!=='undefined'&&Array.isArray(SCN.themes))?SCN.themes:[];
+  const th=T.find(x=>x&&x.statut!=='bientôt')||null;
+  const score=th&&th.jauge&&th.jauge.score!=null&&Number.isFinite(Number(th.jauge.score))?Number(th.jauge.score):null;
+  const mx=th&&th.jauge&&th.jauge.max!=null&&Number.isFinite(Number(th.jauge.max))?Number(th.jauge.max):null;
+  const resume=(th&&(th.jauge&&th.jauge.resume||th.verdict))||'';
+  const tip=[th&&th.titre,resume,th&&th.donnees_au?('Données au '+th.donnees_au):''].filter(Boolean).join(' · ')||'Ouvrir l’onglet Scénarios';
+  return homeMoreCard('#scenarios','Scénarios',[
+    {l:'Thème',v:th&&th.titre?th.titre:'—'},
+    {l:'Avancement',v:(score!=null&&mx!=null)?(score+' / '+mx):'—'}
+  ],tip);
+}
+function homeMpDash(){
+  const F=(typeof MP!=='undefined'&&Array.isArray(MP.fonds))?MP.fonds:[];
+  const notes=F.map(f=>f&&f.apex10&&f.apex10.total).filter(n=>n!=null&&Number.isFinite(Number(n))).map(Number);
+  const lo=notes.length?Math.min.apply(null,notes):null;
+  const hi=notes.length?Math.max.apply(null,notes):null;
+  const tip=(typeof MP!=='undefined'&&MP.titre?MP.titre+' · ':'')+(F.length?F.length+' fonds ELTIF. Notes déjà calculées, non recalculées.':'')||'Ouvrir l’onglet Marché privé';
+  return homeMoreCard('#marche-prive','Marché privé',[
+    {l:'Fonds',v:F.length?String(F.length):'—'},
+    {l:'Notes',v:(lo!=null&&hi!=null)?(lo===hi?String(lo)+' / 250':String(lo)+' – '+String(hi)+' / 250'):'—'}
+  ],tip);
+}
+function homeBdgDash(){
+  const B=(typeof POS!=='undefined'&&POS&&POS.budget)||{};
+  const bm=B.budget_mensuel||{};
+  const cap=bm.capacite_actuelle||{};
+  const rev=bm.revenus||{};
+  const dep=bm.depenses_recurrentes||{};
+  const fmt=(v)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof bdgAmtEuroSigned==='function') return bdgAmtEuroSigned(v);
+    const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})+'\u00a0€';
+  };
+  const fmtAbs=(v)=>{
+    if(v==null||!Number.isFinite(Number(v))) return '—';
+    if(typeof bdgAmtEuro==='function') return bdgAmtEuro(v);
+    return Number(v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})+'\u00a0€';
+  };
+  const capV=cap.eur;
+  const defic=!!(cap.deficitaire||bm.deficitaire);
+  const mois=bm.mois_reference_libelle||bm.titre||'';
+  const tip=[defic?'Déficitaire sur la base prudente.':'',bm.note_haut||'',cap.formule||cap.note||'',mois?('Référence '+mois):''].filter(Boolean).join(' · ')||'Ouvrir le Budget';
+  return homeMoreCard('#budget','Budget',[
+    {l:'Capacité / mois',v:capV==null?'—':fmt(capV)},
+    {l:'Revenus',v:fmtAbs(rev.total_moyenne_eur)},
+    {l:'Dépenses',v:fmtAbs(dep.moyenne_eur)}
+  ],tip);
+}
+function homeHeroHTML(P,cards){
+  const T=(P&&P.totaux)||{};
+  const totU=T.total_usd!=null&&Number.isFinite(Number(T.total_usd))?Number(T.total_usd):null;
+  const totE=T.total_eur!=null&&Number.isFinite(Number(T.total_eur))?Number(T.total_eur):null;
+  const totTxt=totU!=null?((typeof posAmt==='function')?posAmt(totU,'USD'):homeNum(totU,0)+'\u00a0$'):'—';
+  const totEur=totE!=null?((typeof posAmt==='function')?posAmt(totE,'EUR'):homeNum(totE,0)+'\u00a0€'):'';
+  const lat=homeLatentOf(T);
+  const latPct=lat.pct==null?'—':`<span class="${lat.pct>=0?'up':'down'}">${(typeof posPct==='function')?posPct(lat.pct):homePct1(lat.pct)}</span>`;
+  const latAmt=lat.amt==null?'':((lat.amt<0?'−':lat.amt>0?'+':'')+((typeof posAmt==='function')?posAmt(Math.abs(lat.amt),'USD'):homeNum(Math.abs(lat.amt),0)+'\u00a0$'));
+  const inc=homeIncomeAmt(cards);
+  const g=homeGlobalNote(cards);
+  let noteHtml='<b>—</b><small>/ 250</small>';
+  let bar='';
+  let noteCol='';
+  if(g&&g.total!=null){
+    const meta={v2:true,scale:250,total_min:-50,total_max:250,total:g.total};
+    const col=(typeof pilotHex==='function')?pilotHex(meta):((typeof pilotBand==='function'&&pilotBand(g.total,meta)||{}).hex)||'#e6c27a';
+    noteCol=` style="color:${col}"`;
+    noteHtml=`<b style="color:${col}">${g.total}</b><small>/ 250</small>`;
+    const span=g.total_max-g.total_min;
+    const norm=span>0?(g.total-g.total_min)/span:null;
+    bar=homeBarHTML(null,norm);
+  }else{
+    bar=homeBarHTML(null,null);
+  }
+  const totTip=(T.entete_detail||'Total en dollars de toutes les positions, CFD en exposition et Tesla RSU compris, sans double compte.')+' '+homeFxTip();
+  const latTip='Gain ou perte latent des positions avec prix de revient connu (Tesla non liquide exclu, P/L non calculé). Montant = investi × variation, d’après le % déjà affiché dans Mes positions. '+homeFxTip();
+  const noteTip=g?('Moyenne simple des notes APEX déjà affichées sur les secteurs ('+g.n+' note'+(g.n>1?'s':'')+', échelle −50 à 250). Aucune note n’est recalculée.'):'Aucune note de secteur disponible.';
+  return `<div class="card home-hero no-acc no-group" id="homeHero">
+    <div class="home-sum">
+      <div class="home-sum-k" title="${homeEsc(totTip)}"><span class="l">Patrimoine</span><b class="home-big">${totTxt}</b>${totEur?`<small>${totEur}</small>`:''}</div>
+      <div class="home-sum-k" title="${homeEsc(latTip)}"><span class="l">Latent</span><b>${latPct}</b>${latAmt?`<small>${latAmt}</small>`:''}</div>
+      <div class="home-sum-k" title="${homeEsc(homeIncomeTip(cards))}"><span class="l">Revenu / an</span><b>${inc}</b></div>
+      <div class="home-sum-k home-sum-note" title="${homeEsc(noteTip)}"><span class="l">Note APEX</span><div class="home-note"${noteCol}>${noteHtml}${bar}</div></div>
+    </div>
+  </div>`;
+}
+function homeMoreHTML(){
+  return `<div class="home-more">
+    ${homePlcDash()}
+    ${homePeaDash()}
+    ${homeScnDash()}
+    ${homeMpDash()}
+    ${homeBdgDash()}
+  </div>`;
+}
+
 function renderAccueil(el){
   const P=(typeof POS!=='undefined'&&POS)?POS:{positions:[],totaux:{},courtiers:{}};
   const T=P.totaux||{};
@@ -514,6 +713,7 @@ function renderAccueil(el){
   });
 
   el.innerHTML=`
+    ${homeHeroHTML(P,cards)}
     <div class="home-table-scroll">
       <div class="home-table">
         <div class="home-table-h" aria-hidden="true">
@@ -522,7 +722,7 @@ function renderAccueil(el){
         ${cards.map(homeCard).join('')}
       </div>
     </div>
-    ${homeIncomeFoot(cards)}`;
+    ${homeMoreHTML()}`;
 }
 function homeIncomeFoot(cards){
   let sum=0, any=false, miss=false;
