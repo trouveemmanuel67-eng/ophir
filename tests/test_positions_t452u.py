@@ -50,8 +50,11 @@ def test_lignes_du_releve_et_ordres():
     assert {p["ticker"] for p in RX["positions"]} == {"BTC", "ETH"}
     eth=next(p for p in RX["positions"] if p["ticker"]=="ETH")
     btc=next(p for p in RX["positions"] if p["ticker"]=="BTC")
-    assert eth["quantite"] == 0.28
-    assert eth["valeur"] == 468.35
+    assert eth["quantite"] == 0.5911166
+    assert eth["valeur"] == 959.73
+    assert eth["prix_moyen"] == 1702.02
+    assert eth["investi"] == 1006.09
+    assert eth.get("date_renfort") == "2026-11-29T12:22:00+01:00"
     assert btc["valeur"] == 1086.14
     assert btc["quantite"] == 0.018
     assert "09 h 50" in RX["releve_libelle"]
