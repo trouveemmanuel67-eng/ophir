@@ -130,7 +130,7 @@ META = {
     "ETH": {"nom": "Ether", "type": "crypto", "tab": "crypto",
             "tv_note": "ETH", "fiche_tv": "ETH", "fiche_nom": "Ether",
             "fiche_proxy": False, "note_tv_ok": True,
-            "fiche_note": "Prix de revient FIFO d'après l'historique revx trade private ETH-USD (aucun trade ETH-EUR). Coût moyen 1 809,07 $ / ETH conservé (quantité inchangée, 0,28)."},
+            "fiche_note": "Renfort du 29/11/2026 à 12 h 22 (Europe/Paris), d'après la fiche Ether Revolut : 0,5911166 ETH, cours 1 623,59 $, cours d'achat moyen 1 702,02 $, valeur 959,73 $, latent −46,36 $ (−4,61 %). Dernier achat au marché : 0,30 ETH à 1 624,89 $ (500 $). Date du premier lot non posée (historique incomplet). La source des 500 $ (liquidités déjà comptées ou apport) n'apparaît pas sur la capture : les lignes de cash n'ont pas été ajustées."},
     "MAU": {"nom": "Etablissements Maurel et Prom", "type": "equity", "tab": "energie",
             "tv_note": "EURONEXT:MAU", "fiche_tv": "EURONEXT:MAU",
             "fiche_nom": "Etablissements Maurel & Prom S.A.",
@@ -594,7 +594,7 @@ def from_cash(usd, fx):
     return out
 
 
-def from_eth(p, fx, old_investi=506.54):
+def from_eth(p, fx, old_investi=1006.09):
     out = rec_base("ETH", "revolutx")
     out["id"] = "RX-ETH"
     out["source"] = "Revolut X"
@@ -602,7 +602,7 @@ def from_eth(p, fx, old_investi=506.54):
     cours = float(p["prix_usd"])
     val = float(p["valeur_usd"])
     pl = float(p["pl_usd"])
-    # coût de revient conservé (même quantité 0,28) ; contrôle : val - pl ≈ 506.54
+    # coût de revient : val - pl (fiche Revolut 29/11/2026 : 1 006,09 $ pour 0,5911166 ETH)
     investi = r2(val - pl)
     out["quantite"] = qty
     out["prix_moyen"] = r2(investi / qty, 2) if qty else cours

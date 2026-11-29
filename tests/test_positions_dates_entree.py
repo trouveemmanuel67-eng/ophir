@@ -64,6 +64,9 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     for i in ("RX-BTC", "RX-ETH"):
         assert not rx[i].get("date_entree")
         assert not rx[i].get("date_achat")
+    # Renfort Ether du 29/11/2026 : date de dernier achat, pas une date d'entrée inventée.
+    assert rx["RX-ETH"].get("date_renfort") == "2026-11-29T12:22:00+01:00"
+    assert not rx["RX-BTC"].get("date_renfort")
 
 
 def test_dates_connues_coherentes():
