@@ -539,6 +539,41 @@ function homeMoreCard(href,title,pairs,tip){
     <span class="home-go" aria-hidden="true">→</span>
   </a>`;
 }
+function homeMorePctW(v){
+  if(v==null||!Number.isFinite(Number(v))) return '—';
+  return Number(v).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+'\u00a0%';
+}
+function homeMoreUsd(v){
+  if(v==null||!Number.isFinite(Number(v))||!(Number(v)>0)) return '—';
+  return (typeof posAmt==='function')?posAmt(v,'USD'):homeNum(v,0)+'\u00a0$';
+}
+function homeMorePnlTxt(stats){
+  const pct=stats&&stats.pnl;
+  if(pct==null||!Number.isFinite(Number(pct))) return '—';
+  const n=Number(pct);
+  const txt=(typeof posPct==='function')?posPct(n):homePct1(n);
+  return `<span class="${n>=0?'up':'down'}">${txt}</span>`;
+}
+function homeMoreWeight(valUsd){
+  const T=(typeof POS!=='undefined'&&POS&&POS.totaux)||{};
+  const tot=T.total_usd!=null&&Number.isFinite(Number(T.total_usd))?Number(T.total_usd):null;
+  if(valUsd==null||!Number.isFinite(Number(valUsd))||!(Number(valUsd)>0)||!tot||!(tot>0)) return '—';
+  return homeMorePctW(100*Number(valUsd)/tot);
+}
+function homeMoreWeightTip(){
+  return 'Poids = détenu du bloc / patrimoine total affiché en haut (même total que Mes positions). '+homeFxTip();
+}
+function homeSectorDash(card){
+  const id=card&&card.id, label=card&&(card.label||card.short)||'';
+  const stats=card&&card.stats||{};
+  const val=stats.val;
+  const tip=['Ouvrir l’onglet '+label, homeMoreWeightTip()].join(' · ');
+  return homeMoreCard('#'+id,label,[
+    {l:'Détenu',v:homeMoreUsd(val)},
+    {l:'Poids',v:homeMoreWeight(val)},
+    {l:'Latent',v:homeMorePnlTxt(stats)}
+  ],tip);
+}
 function homePlcDash(){
   const L=(typeof PLC!=='undefined'&&Array.isArray(PLC.lignes))?PLC.lignes:[];
   const by={};
@@ -552,12 +587,51 @@ function homePlcDash(){
   const shown=keys.filter(c=>Math.abs(by[c])>0.004);
   const use=shown.length?shown:keys;
   const tot=use.map(c=>fmt(by[c],c));
-  const nDet=L.filter(l=>Number(l.solde)>0).length;
-  const tip=[typeof PLC!=='undefined'&&PLC.releve_libelle?('Relevé '+PLC.releve_libelle):'',L.length?(L.length+' ligne'+(L.length>1?'s':''))+' enregistrée'+(L.length>1?'s':''):''].filter(Boolean).join(' · ');
+  let usd=0, any=false;
+  use.forEach(c=>{
+    const n=Number(by[c]);
+    if(!Number.isFinite(n)) return;
+    if(c==='USD'){usd+=n;any=true;}
+    else if(c==='EUR'){usd+=n*homeFx();any=true;}
+    else any=true;
+  });
+  const heldTxt=tot.length?tot.join(' · '):'—';
+  const poids=any?homeMoreWeight(usd):'—';
+  const tip=[typeof PLC!=='undefined'&&PLC.releve_libelle?('Relevé '+PLC.releve_libelle):'',homeMoreWeightTip(),'Latent non calculé sur les livrets (pas de prix de revient), non inventé.'].filter(Boolean).join(' · ');
   return homeMoreCard('#placements','Placements',[
-    {l:'Total',v:tot.length?tot.join(' · '):'—'},
-    {l:'Détenus',v:L.length?String(nDet)+' / '+L.length:'—'}
+    {l:'Détenu',v:heldTxt},
+    {l:'Poids',v:poids},
+    {l:'Latent',v:'—'}
   ],tip||'Ouvrir l’onglet Placements');
+}
+function homeImmoDash(card){
+  const stats=card&&card.stats||{};
+  const val=stats.val;
+  const biens=(typeof IMMO!=='undefined'&&IMMO&&IMMO.biens)?IMMO.biens:{};
+  const list=Object.keys(biens).map(k=>biens[k]).filter(Boolean);
+  let best=null;
+  list.forEach(b=>{
+    const p=b.meilleure_proba_pct;
+    if(p==null||!Number.isFinite(Number(p))) return;
+    if(!best||Number(p)>Number(best.meilleure_proba_pct)) best=b;
+  });
+  const fen=best&&best.meilleure_label?best.meilleure_label:(best&&best.meilleure_periode?best.meilleure_periode:null);
+  const proba=best&&best.meilleure_proba_pct!=null&&Number.isFinite(Number(best.meilleure_proba_pct))?Number(best.meilleure_proba_pct):null;
+  const note=best&&best.meilleure_note!=null&&Number.isFinite(Number(best.meilleure_note))?Number(best.meilleure_note):null;
+  const fenShown=fen?(fen+(proba!=null?(' · '+homeMorePctW(proba)):'')):'—';
+  const bits=list.map(b=>{
+    const n=b.meilleure_note!=null?('note '+b.meilleure_note+'/250'):'';
+    const p=b.meilleure_proba_pct!=null?homeMorePctW(b.meilleure_proba_pct):'';
+    return [b.titre||b.id, b.meilleure_label, p, n].filter(Boolean).join(' ');
+  });
+  const tip=['Ouvrir l’onglet Immobilier', bits.join(' · '), (typeof IMMO!=='undefined'&&IMMO&&IMMO.avertissement)||'', homeMoreWeightTip()].filter(Boolean).join(' · ');
+  const kvs=[
+    {l:'Détenu',v:homeMoreUsd(val)},
+    {l:'Poids',v:homeMoreWeight(val)},
+    {l:'Latent',v:homeMorePnlTxt(stats)}
+  ];
+  if(fenShown&&fenShown!=='—') kvs.push({l:'Fenêtre',v:fenShown});
+  return homeMoreCard('#immobilier','Immobilier',kvs,tip);
 }
 function homePeaDash(){
   const pea=(typeof POS!=='undefined'&&POS&&POS.pea_xtb)||{};
@@ -635,6 +709,26 @@ function homeBdgDash(){
     {l:'Dépenses',v:fmtAbs(dep.moyenne_eur)}
   ],tip);
 }
+function homeMoreHTML(cards){
+  const by={};
+  (cards||[]).forEach(c=>{if(c&&c.id) by[c.id]=c;});
+  const sector=(id)=>homeSectorDash(by[id]||{id:id,label:id,stats:{}});
+  return `<div class="home-more">
+    ${sector('actions')}
+    ${sector('obligations')}
+    ${sector('metaux')}
+    ${sector('energie')}
+    ${sector('crypto')}
+    ${sector('liquidites')}
+    ${homePlcDash()}
+    ${homeImmoDash(by.immobilier)}
+    ${homePeaDash()}
+    ${homeScnDash()}
+    ${homeMpDash()}
+    ${homeBdgDash()}
+  </div>`;
+}
+
 function homeHeroHTML(P,cards){
   const T=(P&&P.totaux)||{};
   const totU=T.total_usd!=null&&Number.isFinite(Number(T.total_usd))?Number(T.total_usd):null;
@@ -672,16 +766,6 @@ function homeHeroHTML(P,cards){
     </div>
   </div>`;
 }
-function homeMoreHTML(){
-  return `<div class="home-more">
-    ${homePlcDash()}
-    ${homePeaDash()}
-    ${homeScnDash()}
-    ${homeMpDash()}
-    ${homeBdgDash()}
-  </div>`;
-}
-
 function renderAccueil(el){
   const P=(typeof POS!=='undefined'&&POS)?POS:{positions:[],totaux:{},courtiers:{}};
   const T=P.totaux||{};
@@ -722,7 +806,7 @@ function renderAccueil(el){
         ${cards.map(homeCard).join('')}
       </div>
     </div>
-    ${homeMoreHTML()}`;
+    ${homeMoreHTML(cards)}`;
 }
 function homeIncomeFoot(cards){
   let sum=0, any=false, miss=false;
