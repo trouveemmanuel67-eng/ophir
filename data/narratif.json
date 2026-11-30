@@ -1,11 +1,11 @@
 {
   "titre": "Narratif",
-  "maj": "2026-11-27T12:45:00+01:00",
-  "maj_label": "27/11/2026 à 12 h 45 (heure de Paris)",
+  "maj": "2026-11-30T21:02:00+01:00",
+  "maj_label": "30/11/2026 à 21 h 02 (heure de Paris)",
   "horizon": "2 à 6 semaines",
   "avertissement": "Lectures à contre-courant, pas des conseils ni des ordres. Aucun rendement n’est promis. Un récit peut se réaliser, s’essouffler ou arriver plus tard.",
   "methode": [
-    "Veille du 27 novembre 2026 : signal Iran (rationnement électrique sous pression US) recoupé avec AFP et The Washington Post ; notes de banques et d’analystes, calendrier (OPEC+ le 29/11, Fed les 8-9/12), articles datés de la presse financière, et exemples passés d’acteurs avec intérêt déclaré (lettres d’investisseurs, rapports short, 13F, passages TV). Google Trends n’a pas été interrogeable de façon fiable au moment de cette mise à jour.",
+    "Veille du 30 novembre 2026 : issue de l’OPEC+ (29/11), incidents à Ormuz (CNBC), S&P et Insee sur la France (27/11), cotes Fed du 9/12 (Kalshi, Polymarket, CME), bilan IA de novembre (Reuters) et agenda des auditions de Jensen Huang (Sénat, 3/12). Google Trends indisponible (erreur 429) ; Reuters et Les Échos RSS inaccessibles depuis la veille automatique, consultés par recherche web.",
     "Le stade (naissant / en montée / déjà grand public) est une appréciation éditoriale selon le type de source, pas une mesure d’audience. La date d’arrivée dans les médias traditionnels est une estimation liée à un catalyseur connu, pas une prédiction.",
     "Un acteur n’est relié à un récit en cours que si une source le documente. En l’absence de position déclarée récente, c’est indiqué « non trouvé ». Aucun chiffre n’est inventé.",
     "Rafraîchissement prévu chaque semaine : relancer `python3 src/build_narratif.py --veille` pour collecter les titres récents, puis mettre à jour `data/narratif.json` à la main (jugement éditorial), valider avec `python3 src/build_narratif.py`, et reconstruire le site.",
@@ -16,8 +16,8 @@
       "id": "pression-usa-iran",
       "titre": "Pression maximale USA–Iran",
       "type": "Peur",
-      "stade": "en montée",
-      "arrivee_estimee": "déjà là côté Iran ; relance possible si le récit d’escalade (Ormuz) passe dans les médias financiers",
+      "stade": "déjà grand public",
+      "arrivee_estimee": "déjà là (mines à Ormuz relayées par CNBC le 30/11)",
       "arrivee_debut": "2026-11-22",
       "secteurs": [
         "Énergie",
@@ -30,12 +30,28 @@
         "argent (XAG)",
         "URNU"
       ],
-      "lecture": "Le rationnement électrique iranien est confirmé. S’il se transforme en récit d’escalade (Ormuz), pétrole, or, argent et URNU seraient les premiers concernés. Ce n’est pas un conseil.",
-      "risque": "Les coupures elles-mêmes ne coupent pas les exportations de pétrole iranien. Une tension sur Ormuz n’est pas un fait observé. Un récit trop tôt, ou au contraire un choc réel sous-estimé, sont les deux biais. Aucun ordre n’est passé.",
+      "lecture": "Ormuz fait la une mais le Brent a perdu environ 20 % en novembre : risque = vrai blocage des flux.",
+      "risque": "Si les exportations du Golfe (environ 15 Mb/j) sont touchées, pétrole et refuges peuvent bondir vite. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-11-30",
+          "texte": "CNBC : selon les Gardiens de la révolution, un troisième pétrolier a heurté une mine près de l’île de Ghanam ; le CENTCOM dit avoir frappé un drone de surface iranien qui posait des mines et assure que les routes principales restent dégagées. 109 passages en 72 h contre environ 138 par jour en 2025 (JMIC).",
+          "source": {
+            "nom": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html"
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "texte": "CNBC/Reuters : Brent à 94,94 $ et WTI à 82,96 $, environ −20 % sur novembre ; exportations du Golfe autour de 15 Mb/j (Kpler). CBA (Vivek Dhar) : difficile de tenir le Brent au-dessus de 100 $ tant que les flux ne sont pas touchés.",
+          "source": {
+            "nom": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/30/oil-middle-east-exports-wti-brent-hormuz.html"
+          }
+        },
         {
           "date": "2026-11-27",
           "texte": "Polymarket sur X (01 h 13, heure de Paris, environ 178 k vues) : l’Iran commence à rationner l’électricité, crise économique aggravée sous pression américaine. Relais d’un fait déjà annoncé par Tavanir le 21/11, avec coupures depuis le 22/11.",
@@ -161,14 +177,15 @@
             "raison": "Valeur de croissance, souvent vendue en premier en risque off."
           }
         ]
-      }
+      },
+      "contrarien": "Récit déjà grand public, mais le pétrole baisse : le marché parie sur la poursuite des exportations, pas sur l’escalade."
     },
     {
       "id": "opec-surplus-2027",
       "titre": "Surplus pétrole en 2027",
       "type": "Peur",
-      "stade": "en montée",
-      "arrivee_estimee": "29/11/2026 (réunion OPEC+)",
+      "stade": "déjà grand public",
+      "arrivee_estimee": "déjà là ; décision 2027 repoussée au 6/6/2027 (ou avant)",
       "arrivee_debut": "2026-11-29",
       "secteurs": [
         "Énergie",
@@ -179,12 +196,20 @@
         "WTI",
         "ETC pétrole"
       ],
-      "lecture": "Si la peur d’un surplus 2027 monte après la réunion OPEC+, le pétrole et les ETC liés pourraient devenir intéressants à surveiller, uniquement si le marché a déjà beaucoup intégré ce récit.",
-      "risque": "Le conflit au Moyen-Orient peut à tout moment resserrer l’offre et faire remonter les prix ; MUFG lie son scénario à l’absence d’aggravation géopolitique.",
+      "lecture": "Le surplus 2027 est déjà repris partout et le pétrole a chuté : risque = choc d’offre à Ormuz.",
+      "risque": "L’OPEC+ n’a fixé aucun quota 2027 ; un incident sur les flux du Golfe peut inverser le récit en quelques jours. Ce n’est pas un conseil.",
       "acteurs": [
         "banques-recherche"
       ],
       "signaux": [
+        {
+          "date": "2026-11-29",
+          "texte": "OPEC+ (communiqué du 29/11) : pas de nouveaux quotas, consultations poursuivies ; décision sur les niveaux de production au plus tard le 6 juin 2027. Reuters : objectifs actuels maintenus au 1er trimestre 2027, l’Irak bloque l’audit des capacités ; « la crainte d’un surplus pèse sur les prix ».",
+          "source": {
+            "nom": "OPEC (communiqué)",
+            "url": "https://www.opec.org/pr-detail/628-29-november-2026.html"
+          }
+        },
         {
           "date": "2026-11-26",
           "texte": "MUFG : réunion ministérielle OPEC+ le 29 novembre pour les cibles 2027 ; surplus 2027 « grandissant dans le consensus », avec une baisse attendue de l’appel à l’OPEC selon les dernières estimations de l’AIE. Objectif MUFG : Brent en moyenne 88,75 $ en 2027 contre 93 $ en 2026, sous réserve de stabilité géopolitique. Production des membres dépendant d’Ormuz encore inférieure de 1,8 million de barils/jour à leurs cibles en octobre. Environ 3,6 millions de barils/jour de capacité pourraient revenir si les bases actuelles sont conservées, surtout côté Arabie saoudite.",
@@ -283,7 +308,8 @@
             "raison": "ETC de la watchlist qui suit le WTI."
           }
         ]
-      }
+      },
+      "contrarien": "Récit déjà grand public (Reuters, CNBC) après environ −20 % en novembre : la peur du surplus est peut-être déjà dans les prix."
     },
     {
       "id": "fed-recession-decembre",
@@ -310,6 +336,14 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-11-30",
+          "texte": "Cotes du 9/12 : hausse de 25 pb à 94 % sur Kalshi et 96 % sur Polymarket (9 h 05 heure de New York). Pour janvier, la probabilité CME d’une nouvelle hausse recule à 58,4 % contre 70,4 % une semaine plus tôt (FXStreet) : une minorité commence à parier sur une pause liée à la Bourse ou à la récession.",
+          "source": {
+            "nom": "Tape and Odds (Kalshi, Polymarket)",
+            "url": "https://www.tapeandodds.com/fed-rate-cut-odds/"
+          }
+        },
         {
           "date": "2026-11-26",
           "texte": "CME FedWatch : probabilité 99,4 % d’une hausse en décembre, vers la fourchette 4 %-4,25 %. PCE d’octobre à 3,8 % sur un an, PCE cœur à 3,3 %. PIB du T3 révisé à 4,3 % en rythme annualisé. Le Nasdaq 100 est brièvement entré en marché baissier le 25 novembre (environ −20 % sous le pic d’octobre) avant de se reprendre.",
@@ -431,9 +465,9 @@
       "id": "achat-repli-ia",
       "titre": "Achat du repli sur l’IA",
       "type": "Bulle-euphorie",
-      "stade": "naissant",
-      "arrivee_estimee": "à partir du 9/12 et jusqu’en janvier",
-      "arrivee_debut": "2026-12-09",
+      "stade": "en montée",
+      "arrivee_estimee": "dès cette semaine (auditions Huang 1er-3/12), puis FOMC du 9/12",
+      "arrivee_debut": "2026-12-01",
       "secteurs": [
         "Tech",
         "semi-conducteurs",
@@ -444,7 +478,7 @@
         "Nasdaq",
         "NVDA"
       ],
-      "lecture": "Si les grands médias transforment la note Goldman (« trois signes de plancher ») en appel à racheter la baisse, la prudence s’impose : un récit d’euphorie naissant après une grosse chute peut revenir trop tôt.",
+      "lecture": "« Nasdaq le moins cher depuis 2020 » monte chez Reuters : risque = rebond trop tôt avant Huang et la Fed.",
       "risque": "Goldman elle-même juge les perspectives d’IA « très incertaines » à partir de 2028 ; le rebond n’est pas acquis. Ce n’est pas un conseil de vendre ou d’acheter.",
       "acteurs": [
         "banques-recherche",
@@ -452,6 +486,22 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-11-30",
+          "texte": "Reuters : pire mois de novembre du Nasdaq depuis 2008, NVDA −27 % sur le mois mais meilleure semaine depuis plus de trois ans vendredi ; PER prévisionnel du Nasdaq à 19,55 (LSEG), le plus bas depuis mars 2020. Note HSBC citée : de bonnes surprises devraient « remettre les fondamentaux au premier plan ».",
+          "source": {
+            "nom": "Reuters (via Investing.com)",
+            "url": "https://www.investing.com/news/economy-news/ai-trades-wild-november-ride-batters-nasdaq-5056490"
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "texte": "Venu Krishna (Barclays, stratégie actions US) sur CNBC : « nous pensons que c’est de la panique en ce moment » ; selon lui le marché anticipe un choc macro.",
+          "source": {
+            "nom": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/25/nvidia-ai-stock-tech-selloff.html"
+          }
+        },
         {
           "date": "2026-11-21",
           "texte": "Note Goldman Sachs (stratégiste Snider), reprise par Fortune : le repli est passé d’un « AI unwind » à une révision plus large de la croissance. Panier IA de Goldman : −32 % depuis le 6 octobre. Trois conditions pour un plancher (une seule suffirait selon la banque) : une meilleure visibilité sur les résultats d’IA, un signal dovish de la Fed, ou un net allègement des positions. Les économistes de Goldman attendent des hausses en décembre et en mars, vers un pic de 4,25 %-4,50 %.",
@@ -553,6 +603,120 @@
       }
     },
     {
+      "id": "huang-congres-ia",
+      "titre": "Nvidia devant le Congrès (Chine, data centers)",
+      "type": "Peur",
+      "stade": "en montée",
+      "arrivee_estimee": "1er-3/12/2026 (audition au Sénat le 3/12)",
+      "arrivee_debut": "2026-12-01",
+      "secteurs": [
+        "Tech",
+        "semi-conducteurs",
+        "IA"
+      ],
+      "actifs": [
+        "NVDA",
+        "panier IA",
+        "Nasdaq"
+      ],
+      "lecture": "Les auditions peuvent relancer la peur Chine/régulation sur l’IA : risque = audition sans surprise et rebond.",
+      "risque": "Si l’audition se passe bien, la peur retombe vite (NVDA a déjà fortement rebondi). Ce n’est pas un conseil.",
+      "acteurs": [
+        "medias-amplificateurs"
+      ],
+      "signaux": [
+        {
+          "date": "2026-12-03",
+          "texte": "Commission bancaire du Sénat : audition publique de Jensen Huang le jeudi 3 décembre à 10 h (heure de Washington), sur le contrôle des exportations d’IA.",
+          "source": {
+            "nom": "U.S. Senate Banking Committee",
+            "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+          }
+        },
+        {
+          "date": "2026-11-30",
+          "texte": "Reuters : la volatilité devrait durer jusqu’à la fin des auditions et la publication des transcriptions (Peter Andersen, Andersen Capital Management) ; Congrès démocrate depuis le 3/11, craintes de contrôles plus stricts et de freins locaux aux data centers.",
+          "source": {
+            "nom": "Reuters (via Investing.com)",
+            "url": "https://www.investing.com/news/economy-news/ai-trades-wild-november-ride-batters-nasdaq-5056490"
+          }
+        }
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "IA",
+          "semi-conducteurs"
+        ],
+        "en_face": "Hypothèse, pas un fait : les déjà shorts sur l’IA profitent d’un regain de peur ; en face, des acheteurs du repli récupèrent des titres."
+      },
+      "manipulation": {
+        "qui": "Les médias qui feront des auditions un feuilleton et les déjà positionnés à la baisse sur l’IA.",
+        "inverse": "Si l’audition est sans surprise, NVDA, AVGO, LRCX et MU peuvent reprendre ; un short IA (AMD) alors souffre."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Refuge si la tech recule de nouveau."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "NVDA",
+            "nom": "NVIDIA Corporation",
+            "tv": "NASDAQ:NVDA",
+            "note": 180,
+            "en_position": false,
+            "sens": null,
+            "raison": "Directement visé par les auditions."
+          },
+          {
+            "ticker": "AVGO",
+            "nom": "Broadcom Inc.",
+            "tv": "NASDAQ:AVGO",
+            "note": 165,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Même panier semi-conducteurs IA."
+          },
+          {
+            "ticker": "LRCX",
+            "nom": "Lam Research Corporation",
+            "tv": "NASDAQ:LRCX",
+            "note": 208,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Équipement de puces, sensible aux règles d’export vers la Chine."
+          },
+          {
+            "ticker": "MU",
+            "nom": "Micron Technology, Inc.",
+            "tv": "NASDAQ:MU",
+            "note": 158,
+            "en_position": true,
+            "sens": "long",
+            "raison": "Mémoire pour l’IA, suit le panier."
+          },
+          {
+            "ticker": "AMD",
+            "nom": "Advanced Micro Devices, Inc.",
+            "tv": "NASDAQ:AMD",
+            "note": 110,
+            "en_position": true,
+            "sens": "short",
+            "raison": "Short en position : une baisse lui profiterait."
+          }
+        ]
+      }
+    },
+    {
       "id": "credit-prive-banques",
       "titre": "Peur sur le crédit privé",
       "type": "Peur",
@@ -577,6 +741,14 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-11-19",
+          "texte": "BCE (priorités de supervision 2027-29) : nouvelle campagne d’inspections sur le financement de fonds, le crédit privé et le private equity ; expositions directes jugées « relativement faibles » (Claudia Buch).",
+          "source": {
+            "nom": "Fixed Income News Australia",
+            "url": "https://www.fixedincomenews.com.au/ecb-targets-banks-private-credit-and-fund-financing-links-in-new-inspection-drive/"
+          }
+        },
         {
           "date": "2026-11-19",
           "texte": "Houlihan Lokey, rapport du 19 novembre repris par PitchBook : taux de défaut des prêts de crédit privé à 1,5 % au T3, contre 0,8 % au T2, surtout chez les emprunteurs de moins de 100 M$ d’EBITDA. Santé : 7,1 % en nombre de dossiers, 4,6 % pondéré par la taille. Timothy Kang (Houlihan) : la récente hausse de la Fed et d’éventuelles hausses suivantes peuvent peser sur la couverture des intérêts.",
@@ -1056,8 +1228,8 @@
       "titre": "Crise de la dette française",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là en France ; relance possible si les taux US montent encore en décembre",
-      "arrivee_debut": "2026-12-09",
+      "arrivee_estimee": "déjà là ; relancé par S&P (perspective négative) et la récession technique (27/11)",
+      "arrivee_debut": "2026-11-27",
       "secteurs": [
         "Obligations souveraines",
         "France",
@@ -1075,6 +1247,22 @@
         "banques-recherche"
       ],
       "signaux": [
+        {
+          "date": "2026-11-27",
+          "texte": "S&P maintient la France à A+ mais passe la perspective à négative (déficits plus élevés, polarisation politique après 2027). Reuters : l’OAT 10 ans a dépassé 5,14 % en octobre, plus haut depuis 2002.",
+          "source": {
+            "nom": "Reuters",
+            "url": "https://www.reuters.com/5f374b32b07b/markets/currencies/sp-revises-france-outlook-negative-mounting-budget-pressures-weak-growth-2026-11-27/"
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "texte": "Insee : PIB −0,2 % au 3e trimestre après une révision du 2e trimestre ; franceinfo et France 24 titrent sur l’entrée en récession technique.",
+          "source": {
+            "nom": "Insee",
+            "url": "https://www.insee.fr/fr/statistiques/9165918"
+          }
+        },
         {
           "date": "2026-10-03",
           "texte": "BFM Business consacre un explainer à la « crise » de la dette française, alors que le taux à 10 ans est évoqué autour de 5 % et le spread avec l’Allemagne autour de 1,58 point (exemple BFM : Allemagne 3,42 %, France 5 %). Dette à 119 % du PIB, 3 595,5 Md€ fin T2 2026. BFM rappelle que le taux moyen du stock n’est pas 5 % (2,2 % cette année selon Rexecode, cité par BFM) et que la France continue d’emprunter.",
@@ -1104,7 +1292,7 @@
         "qui": "Les relais grand public d’une « crise de la dette » (déjà sur BFM) et ceux qui se positionnent sur un écartement du spread OAT–Bund.",
         "inverse": "Si le récit est gonflé alors que les enchères restent demandées, OAT, banques françaises et XHYG peuvent se reprendre ; le Bund rend une partie de sa prime de refuge."
       },
-      "contrarien": "Récit déjà grand public en France. Les enchères ont encore trouvé preneur : le mouvement est peut-être déjà dans les prix des OAT. Ce n’est pas un conseil d’acheter de la dette longue.",
+      "contrarien": "Récit déjà grand public (S&P, Insee, BFM). Le mouvement est peut-être déjà dans les prix des OAT. Ce n’est pas un conseil d’acheter de la dette longue.",
       "si_le_recit_prend": {
         "avertissement": "Si le récit prend. Estimation, pas un conseil.",
         "monter": [
