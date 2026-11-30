@@ -83,6 +83,9 @@ process.stdout.write(JSON.stringify(out));
         "WAT-CFD": "NYSE:WAT",
         "ED-CFD": "NYSE:ED",
         "DLTR-CFD": "NASDAQ:DLTR",
+        "LH-CFD": "NYSE:LH",
+        "CAH-CFD": "NYSE:CAH",
+        "KR-CFD": "NYSE:KR",
         "TGT-CFD": "NYSE:TGT",
         "FUC": "XETR:FUC",  # note TV sur Francfort, pas TSE:6954
         "VACD": "EURONEXT:VK",
