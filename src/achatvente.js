@@ -273,6 +273,40 @@ function mm40Of(rec){
   if(points==null&&!b) return null;
   return {points,max:b&&typeof b==='object'?_numOrNull(b.max):null,ecart_pct:b&&typeof b==='object'?b.ecart_pct:null};
 }
+function tauxOf(rec){
+  if(!rec) return null;
+  const dec=rec.decomp||{};
+  const b=rec.taux||dec.taux;
+  const pts=rec.points||dec.points||{};
+  if(b&&typeof b==='object'){
+    const points=_numOrNull(b.points);
+    const max=_numOrNull(b.max);
+    if(points==null&&!b.etat) return null;
+    return {points,max:max!=null?max:75,etat:b.etat,valeur:b.valeur,nom:b.nom,
+      min_10y:b.min_10y,max_10y:b.max_10y,min_date:b.min_date,max_date:b.max_date,
+      date:b.date,source:b.source,adaptation:b.adaptation,raison:b.raison,url:b.url};
+  }
+  const p=_numOrNull(pts.Taux!=null?pts.Taux:pts.taux);
+  if(p==null) return null;
+  return {points:p,max:75};
+}
+function tauxTip(t){
+  if(!t) return '';
+  const pts=t.points==null?'–':String(t.points);
+  const mx=t.max!=null?t.max:75;
+  const bits=['Taux '+pts+'/'+mx];
+  if(t.etat==='neutre') bits.push('neutre'+(t.raison?(' : '+t.raison):''));
+  else if(t.nom||t.valeur!=null){
+    const v=t.valeur!=null?(String(t.valeur).replace('.',',')+' %'):'';
+    bits.push((t.nom||'taux')+(v?(' '+v):'')+(t.date?(' au '+t.date):''));
+    if(t.min_10y!=null&&t.max_10y!=null){
+      bits.push('min 10 ans '+String(t.min_10y).replace('.',',')+' %'+(t.min_date?(' ('+t.min_date+')'):'')+' · max '+String(t.max_10y).replace('.',',')+' %'+(t.max_date?(' ('+t.max_date+')'):''));
+    }
+  }
+  if(t.adaptation) bits.push(t.adaptation);
+  if(t.source) bits.push(t.source);
+  return bits.join(' · ');
+}
 function avgFond(recs){
   const xs=(recs||[]).map(fondOf).filter(f=>f&&f.points!=null&&f.max!=null);
   if(!xs.length) return null;
@@ -681,11 +715,15 @@ function dualBarPilot(rec, compact){
   const mmTxt=mm?(mm.points==null?'–':((mm.points>0?'+':'')+String(mm.points))):'';
   const mmTip=mm?('MM40 hebdo '+(mm.points==null?'donnée absente':(mmTxt+(mm.ecart_pct!=null?(' · écart '+((mm.ecart_pct>0?'+': '')+fmt(mm.ecart_pct,1)+' %')):'')))):'';
   const mmPart=mm?`<span class="pilot-mm" title="${mmTip}">MM40 hebdo <b class="sc-t">${mmTxt}</b></span>`:'';
+  const tx=(typeof tauxOf==='function')?tauxOf(rec):((rec&&rec.decomp&&rec.decomp.taux)||null);
+  const tTxt=tx?(tx.points==null?'–':(String(tx.points)+'/'+(tx.max!=null?tx.max:75)+(tx.etat==='neutre'?' neutre':''))):'';
+  const tTip=tx?((typeof tauxTip==='function'?tauxTip(tx):('Taux '+tTxt))):'';
+  const tPart=tx?`<span class="pilot-tx" title="${String(tTip).replace(/"/g,'&quot;')}"><i class="db-dot db-t">T</i>Taux <b class="sc-t">${tTxt}</b></span>`:'';
   const avPart=`<span class="pilot-av"><i class="db-dot db-a" style="color:${hex}">AV</i>Total <b class="sc-t" style="color:${hex}">${totTxt}/${mx}</b></span>`;
   const sPart=rs?`<span class="pilot-s"><i class="db-dot db-s" style="color:${scol}">S</i>${sNom} <b class="sc-t" style="color:${scol}">${fgTxt} ${sl}${sPtsTxt}</b></span>`:`<span class="pilot-s"><i class="db-dot db-s" style="color:#888">S</i>Sentiment <b class="sc-t" style="color:#888">–</b></span>`;
   const hPart=`<span class="pilot-h" title="${hTip}"><i class="db-dot db-h" style="color:${hcol}">H</i>Hype <b class="sc-t" style="color:${hcol}">${hTxt}${hAtt?` <small>(${hAtt})</small>`:''}</b></span>`;
   const brkPart=(rec&&rec.ligne)?`<span class="pilot-brk">${rec.ligne}</span>`:'';
-  const legParts=[avPart,fPart,sPart,hPart,mmPart,brkPart];
+  const legParts=[avPart,tPart,fPart,sPart,hPart,mmPart,brkPart];
   const bar=`<div class="db db-pilot ${compact?'db-sm':''}" role="img" aria-label="Score APEX ${totTxt} sur ${mn} à ${mx} ; ${rs?('Sentiment '+(rs.nom||'')):'Sentiment'} ${fgTxt} (${sl})${sPtsTxt} sur 0 à 100 ; H hype ${hTxt}${fd?' ; F fondamental '+fTxt:''}${mm?' ; MM40 hebdo '+mmTxt:''}">
    <div class="db-tk db-tk1">${tickHTML}</div>
    <div class="db-g"><div class="ind-bar"></div>${bandTicks}

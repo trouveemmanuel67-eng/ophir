@@ -931,6 +931,7 @@ function rgCibleTechRules(cfg){
 function rgCiblePts(cfg){
   const p=(cfg&&cfg.points)||{};
   return {
+    taux:p.taux!=null?Number(p.taux):0,
     rsi:p.rsi!=null?Number(p.rsi):30,
     macd:p.macd!=null?Number(p.macd):30,
     fibonacci:p.fibonacci!=null?Number(p.fibonacci):30,
@@ -960,6 +961,13 @@ function rgCible250Board(cfg, opts){
   const fondCards=fondList.map(el=>rgCard(el.id||'', el.label||el.id||'', rgEsc(el.regle||'Non calculé.'), el.statut==='non_calcule'?'n.c.':(el.points!=null?rgNum(el.points):'n.c.'))).join('');
   const sentCards=rgCard('fear_greed',cfg.sentiment_label||'Sentiment maison (secteur / classe)',rgEsc(cfg.sentiment_regle||rules.fear_greed||''),'±'+rgNum(pts.fg));
   const noTech=opts.sansTechnique||cfg.sans_technique||'';
+  const tauxBlock=pts.taux?`<section class="rg-block" data-group="taux">
+      <header class="rg-block-h">
+        <div class="rg-block-title">Niveau des taux <span class="rg-group-note">30 % · à contre-courant</span></div>
+        <span class="rg-block-pts">0 à ${rgNum(pts.taux)}</span>
+      </header>
+      <div class="rg-cards rg-cards-span">${rgCard('taux','Niveau des taux',rgEsc(((cfg.regles_courtes)||{}).taux||''),'0 à '+rgNum(pts.taux))}</div>
+    </section>`:'';
   const techBlock=hasTech
     ? `<section class="rg-block" data-group="technique">
       <header class="rg-block-h">
@@ -970,6 +978,7 @@ function rgCible250Board(cfg, opts){
     </section>`
     : (noTech?`<p class="rg-p rg-app">${rgEsc(noTech)}</p>`:'');
   return `<div class="rg-board" id="${rgEsc(boardId)}">
+    ${tauxBlock}
     ${techBlock}
     <section class="rg-block" data-group="fondamental">
       <header class="rg-block-h">
@@ -1005,8 +1014,9 @@ function rgCibleFoot(cfg, opts){
   const scale=rgFmtScaleBound(lo)+' à '+rgFmtScaleBound(hi);
   if(cfg.calcul_aligne){
     const ctx=hasTech?tech:'Contexte 110 + ';
+    const taux=pts.taux?('Niveau des taux 0 à '+rgNum(pts.taux)+' + '):'';
     const mm40=pts.mm40?(' + MM40 hebdo 0 à +'+rgNum(pts.mm40)):'';
-    return `<p class="rg-p rg-app">${ctx}Fondamental ${rgNum(pts.fond)} + sentiment ±${rgNum(pts.fg)}${mm40} = −50 à 250, points entiers, sans Elliott. Calcul aligné (APE-25, 24/11/2026)${actuel?(' : '+rgEsc(actuel)):''}. Un critère sans donnée est « n.c. » = 0 point, sans invention ni redistribution ; source et date de chaque valeur dans la fiche de l’actif. Meilleures entrées dès 130 (500 $, +100 $ tous les 24 points, 1 000 $ max) ; Meilleurs short : note SHORT dédiée ≥ 70 (voir le volet SHORT).</p>`;
+    return `<p class="rg-p rg-app">${taux}${ctx}Fondamental ${rgNum(pts.fond)} + sentiment ±${rgNum(pts.fg)}${mm40} = −50 à 250, points entiers, sans Elliott. Calcul aligné (APE-25, 24/11/2026${pts.taux?', critère taux t744u':''})${actuel?(' : '+rgEsc(actuel)):''}. Un critère sans donnée est « n.c. » = 0 point, sans invention ni redistribution${pts.taux?' (niveau des taux : neutre 38/75 si la série manque, signalé)':''} ; source et date de chaque valeur dans la fiche de l’actif. Meilleures entrées dès 130 (500 $, +100 $ tous les 24 points, 1 000 $ max) ; Meilleurs short : note SHORT dédiée ≥ 70 (voir le volet SHORT).</p>`;
   }
   return `<p class="rg-p rg-app">${tech}Fondamental ${rgNum(pts.fond)} + F&amp;G ±${rgNum(pts.fg)} = ${scale}, points entiers, sans Elliott. Calcul non encore aligné${actuel?(' : notes publiées — '+rgEsc(actuel)):''}. Un critère sans donnée ou sans palier est « non calculé », sans invention ni redistribution.</p>`;
 }
