@@ -113,10 +113,14 @@ def test_notes_apex_grille_et_couleurs():
         assert pts["Fibo"] == 0
         assert pts["CCI"] == 0
         assert (pts.get("mm40") or pts.get("MM40 hebdo")) == 0
+        assert "Taux" in pts
+        assert 0 <= pts["Taux"] <= 75
+        tx = a["decomp"].get("taux") or a.get("taux")
+        assert tx and tx.get("nom") == "OAT 10 ans"
         tech = a["decomp"]["technique"]
         assert tech["etat"] == "n.c."
         fond = a["decomp"]["fondamental"]
-        assert fond["max"] == 90
+        assert fond["max"] == 63
         assert fond["points"] is not None
         # Sentiment maison souverains euro, à contre-courant.
         sent = a.get("sentiment") or {}
@@ -125,18 +129,18 @@ def test_notes_apex_grille_et_couleurs():
         lo, hi, hx = bands[a["band"]]
         assert lo <= n < hi
         assert a["hex"] == hx
-        # 2056 trop récente : pas les 10 points d'ancienneté.
+        # 2056 trop récente : pas les 7 points d'ancienneté.
         ids = {e["id"]: e for e in fond["elements"]}
         if x["isin"] == "FR001400XJJ3":
             assert ids["age5"]["ok"] is False
             assert ids["age5"]["points"] == 0
         else:
             assert ids["age5"]["ok"] is True
-            assert ids["age5"]["points"] == 10
-        assert ids["change"]["points"] == 10
-        assert ids["ter15"]["points"] == 10
-        assert ids["enc500"]["points"] == 10
-        assert ids["notation"]["points"] == 10
+            assert ids["age5"]["points"] == 7
+        assert ids["change"]["points"] == 7
+        assert ids["ter15"]["points"] == 7
+        assert ids["enc500"]["points"] == 7
+        assert ids["notation"]["points"] == 7
 
 
 def test_affichage_js_et_css():

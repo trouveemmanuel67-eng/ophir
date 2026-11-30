@@ -19,6 +19,8 @@ if str(ROOT) not in sys.path:
 
 from apex.long250 import (  # noqa: E402
     ago, assemble, bloc, crit, fred_src, house, last, sent_pack, yoy,
+    oblig_taux, scale_oblig_fond, scale_sent_oblig, scale_oblig_int,
+    OBLIG_FOND_MAX,
 )
 
 SETTLE = date(2026, 11, 26)
@@ -264,12 +266,21 @@ def fond_oat(oat: dict, infl: float, d_inf: str, r10: float, d10: str,
 
 def note_oat(oat: dict, infl, d_inf, r10, d10, r10_6, d10_6, dfr, d_dfr, g, fgp, flab, fmeta):
     fpts, fnc, fel = fond_oat(oat, infl, d_inf, r10, d10, r10_6, d10_6, dfr, d_dfr)
+    fel = scale_oblig_fond(fel)
+    fpts, fnc = bloc(fel)
+    resid = (oat['maturite'] - SETTLE).days / 365.25
+    tpts, tdet = oblig_taux('france', oat['nom'], resid_ans=resid, tv=oat.get('isin'))
+    fgp, flab, fmeta = scale_sent_oblig(fgp, flab, fmeta)
+    sent_pl = dict(g['payload']) if g and g.get('payload') else None
+    if sent_pl and sent_pl.get('points') is not None:
+        sent_pl['points'] = scale_oblig_int(sent_pl['points'])
     # Technique et MM40 : pas de série hebdomadaire fiable (Yahoo 404 sur les ISIN).
     blocks = [
         ('RSI', 0),
         ('MACD', 0),
         ('Fibo', 0),
         ('CCI', 0),
+        ('Taux', tpts),
         ('Fond. obligataire', fpts),
     ]
     mm40 = (0, {
@@ -279,7 +290,8 @@ def note_oat(oat: dict, infl, d_inf, r10, d10, r10_6, d10_6, dfr, d_dfr, g, fgp,
     rec = assemble(
         blocks, fgp, flab or 'Sentiment',
         {
-            'fondamental': {'points': fpts, 'max': 90, 'elements': fel, 'nc': fnc},
+            'fondamental': {'points': fpts, 'max': OBLIG_FOND_MAX, 'elements': fel, 'nc': fnc},
+            'taux': tdet,
             'technique': {
                 'etat': 'n.c.',
                 'points': {'rsi': 0, 'macd': 0, 'fibonacci': 0, 'cci': 0},
@@ -290,12 +302,13 @@ def note_oat(oat: dict, infl, d_inf, r10, d10, r10_6, d10_6, dfr, d_dfr, g, fgp,
                 ),
             },
             'fear_greed': fmeta,
-            'sentiment': (g or {}).get('payload'),
+            'sentiment': sent_pl or ((g or {}).get('payload')),
         },
         mm40=mm40,
     )
-    if g and g.get('payload'):
-        rec['sentiment'] = g['payload']
+    if sent_pl:
+        rec['sentiment'] = sent_pl
+    rec['taux'] = tdet
     return rec, fpts, fel
 
 

@@ -182,16 +182,24 @@ function obRenderFrance(el){
   return true;
 }
 const eurAmt=(v,c)=>(v>=1e6?fmt(v/1e6,1)+' M':v>=1e3?fmt(v/1e3,0)+' k':fmt(v,0))+' '+(c==='EUR'?'€':c||'');
-/* t506u : l'ancien score de sélection /100 est remplacé par les points du fondamental obligataire de la note APEX (sur 90). */
+/* t506u : l'ancien score de sélection /100 est remplacé par les points du fondamental obligataire de la note APEX (sur 63 depuis t744u). */
+function obTauxTag(r){
+  const t=(typeof tauxOf==='function')?tauxOf((r&&r.apex10)||r):(((r&&r.apex10&&r.apex10.decomp)||{}).taux);
+  if(!t) return '';
+  const pts=t.points==null?'–':String(t.points);
+  const mx=t.max!=null?t.max:75;
+  const tip=(typeof tauxTip==='function')?tauxTip(t):('Taux '+pts+'/'+mx);
+  return `<span class="fl-sc" title="${obEsc(tip)}"><i>Taux</i>${pts}<small> / ${mx}</small></span>`;
+}
 function obFondTag(r){
   const f=((r&&r.apex10&&r.apex10.decomp)||{}).fondamental;
   const pts=f&&f.points!=null?Number(f.points):null;
   if(pts==null) return '<span class="fl-sc" style="color:#888;font-size:12px">fondamental n.c.</span>';
-  const mx=f.max!=null?f.max:90;
+  const mx=f.max!=null?f.max:63;
   return `<span class="fl-sc" title="Fondamental obligataire de la note APEX (−50 à 250)"><i>Fond. oblig.</i>${pts}<small> / ${mx} pts</small></span>`;
 }
 function obList(s){
-  const rows=apexSortByNote(s.list).map((r,k)=>`<li${r.tv?` data-pos-tv="${r.tv}"`:''}><div class="fl-h"><b>${k+1}. ${r.name}</b>${obFondTag(r)}</div>
+  const rows=apexSortByNote(s.list).map((r,k)=>`<li${r.tv?` data-pos-tv="${r.tv}"`:''}><div class="fl-h"><b>${k+1}. ${r.name}</b>${obTauxTag(r)}${obFondTag(r)}</div>
     ${tvTag(r.tv)}${typeof dispoBadge==='function'?dispoBadge(r.tv):''}${listApexBar(r)}<div class="fl-m"><span><i>Frais</i> ${r.ter==null?'n.d.':fmt(r.ter,2)+' %'}</span><span><i>Liquidité</i> ${r.liq==null?'n.d.':eurAmt(r.liq,r.ccy)+'/j'}</span><span><i>Cotation Yahoo depuis</i> ${r.years==null?'n.d.':(r.years<1?'moins d’1 an':fmt(r.years,0)+' ans')}</span>
     <span><i>Rdt distribué 12 m</i> ${r.yield==null?'n.d. (capitalisant ?)':fmt(r.yield,2)+' %'}</span>${r.rating_a!=null?`<span><i>Noté ≥ A</i> ${r.rating_a} %</span>`:''}</div>
     <div class="fl-t">${r.fx==='couvert'?'<b class="fl-ok">change couvert</b>':r.fx==='USD'?'<b class="fl-warn">exposé au dollar</b>':r.fx==='local'?'<b class="fl-warn">devises émergentes</b>':r.fx==='EUR'?'<b class="fl-ok">en euro</b>':''}<span>${r.isin?'ISIN '+r.isin+' · ':''}cotation en ${r.ccy}</span></div>${r.note_revolut?`<div class="fl-sub">${r.note_revolut}</div>`:''}</li>`).join('');
@@ -344,7 +352,7 @@ function renderSegments(el){
      <details class="ind-meth"><summary>Méthode et pondérations</summary>
       <p><b>Sentiment Peur / Euphorie (0-100).</b> ${OB.method_seg_sent}</p><p><b>Achat / Vente (−100 à +100).</b> ${OB.method_seg_av}${g!=='us'&&g!=='eu'?' Pour les pays, la valorisation est le niveau du taux 10 ans national classé depuis 2001. Les figures chartistes (tête-épaules, triangles, biseaux, etc.) sont lues sur le cours de l’ETF, relation inverse cours / rendement, confirmation à la clôture hebdomadaire (dossier figures_chartistes_obligations_weekly.txt).':''}</p>
       <p><b>Listes ETF UCITS.</b> ${OB.method_list}</p>
-      <p>ETF de référence (signaux) : ${S.map(s=>s.nom+' = '+s.sym).join(' · ')}. ${g==='us'?'Depuis le 17/11/2026, les ETF américains (non vendus aux particuliers en Europe) sont remplacés comme référence par leur équivalent UCITS coté sur Xetra et disponible chez Revolut ; historique plus court et cotation en euros (exposition au dollar non couverte).':''}${g==='jp'||g==='au'?' L\'ETF de référence est coté en euros sur Xetra sans couverture : sa performance combine les taux locaux et le change.':''} Calcul reproductible avec <code>src/build_obligations.py</code>${P?' et <code>src/build_obpays.py</code>':''}.</p></details>
+      <p>ETF de référence (signaux) : ${S.map(s=>s.nom+' = '+s.sym).join(' · ')}. ${g==='us'?'Depuis le 17/11/2026, les ETF américains (non vendus aux particuliers en Europe) sont remplacés comme référence par leur équivalent UCITS coté sur Xetra et disponible chez Revolut ; historique plus court et cotation en euros (exposition au dollar non couverte).':''}${g==='jp'||g==='au'?' L\'ETF de référence est coté en euros sur Xetra sans couverture : sa performance combine les taux locaux et le change.':''} Note APEX : niveau des taux 75 pts (0 au plus bas sur 10 ans, 75 au plus haut, linéaire, à contre-courant) ; détail au survol de « Taux ». Calcul reproductible avec <code>src/build_obligations.py</code>, <code>apex/long250.py</code>${P?' et <code>src/build_obpays.py</code>':''}.</p></details>
      <div class="src">Sources : ${lnk('https://finance.yahoo.com/','Yahoo Finance')} (clôtures hebdomadaires, fiches ETF), ${lnk('https://www.tradingview.com/','TradingView')} (symboles). Récupéré le ${S[0].retrieved.replace(' ',' à ')} (heure de Paris).</div>`;
     el.appendChild(c);srWire(c);if(P)obRatesCharts(g);
     c.querySelectorAll('.ob-det').forEach(dt=>dt.addEventListener('toggle',()=>{if(dt.open)obCharts(dt);}));

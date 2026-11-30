@@ -92,34 +92,35 @@
             "convention": "ACT/ACT ICMA, coupons annuels, nominal 100"
           },
           "apex10": {
-            "note": 60,
-            "display": "60",
-            "hex": "#ff2d2d",
-            "flag": "red",
-            "band": "rouge",
-            "pos": 60,
+            "note": 117,
+            "display": "117",
+            "hex": "#ff8c1a",
+            "flag": "orange",
+            "band": "orange",
+            "pos": 117,
             "scale": 250,
             "total_max": 250,
             "total_min": -50,
-            "total": 60,
+            "total": 117,
             "v2": true,
             "cap": "",
             "decomp": {
-              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
               "points": {
                 "RSI": 0,
                 "MACD": 0,
                 "Fibo": 0,
                 "CCI": 0,
-                "Fond. obligataire": 70,
+                "Taux": 75,
+                "Fond. obligataire": 49,
                 "MM40 hebdo": 0,
-                "Sentiment Souverains € (EUNH)": -10,
+                "Sentiment Souverains € (EUNH)": -7,
                 "mm40": 0
               },
               "echelle": 250,
               "fondamental": {
-                "points": 70,
-                "max": 90,
+                "points": 49,
+                "max": 63,
                 "elements": [
                   {
                     "id": "reel_pos",
@@ -128,7 +129,7 @@
                     "valeur": -0.69,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (3.06 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -140,7 +141,7 @@
                     "valeur": -0.69,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (3.06 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -151,8 +152,8 @@
                     "seuil": "> 0,5 pt",
                     "valeur": 2.39,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01, ECBDFR au 2026-11-24",
                     "date": "2026-10-01"
@@ -163,8 +164,8 @@
                     "seuil": "OAT 10 ans 3.73 % il y a 6 mois (2026-04-01)",
                     "valeur": 4.89,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01 ; duration courte (échéance résiduelle 0.9 ans au 2026-11-26)",
                     "date": "2026-10-01"
@@ -175,8 +176,8 @@
                     "seuil": "≥ A",
                     "valeur": "S&P A+ / Fitch A+ / Moody’s Aa3",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, calendrier des notations, consulté le 26/11/2026 (https://www.aft.gouv.fr/fr/calendrier-notations-france) : S&P A+ (perspective stable, prochaine décision 27/11/2026), Fitch A+ (négative, 30/10/2026), Moody’s Aa3 (négative, 23/10/2026). Toutes les notes des agences majeures sont ≥ A.",
                     "date": null
@@ -187,8 +188,8 @@
                     "seuil": "≤ 0,15 %",
                     "valeur": 0.0,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Obligation en direct (pas de frais courants de fonds)",
                     "date": null
@@ -199,8 +200,8 @@
                     "seuil": "≥ 500 M€",
                     "valeur": 56295,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, encours de la fiche https://www.aft.gouv.fr/fr/titre/fr0011317783, consulté le 26/11/2026",
                     "date": null
@@ -211,8 +212,8 @@
                     "seuil": "≥ 5 ans",
                     "valeur": 14.2,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Première émission 2012-09-06 (fiche AFT https://www.aft.gouv.fr/fr/titre/fr0011317783)",
                     "date": null
@@ -223,14 +224,36 @@
                     "seuil": "EUR",
                     "valeur": "EUR",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "OAT libellée en euro, émetteur Agence France Trésor",
                     "date": null
                   }
                 ],
                 "nc": []
+              },
+              "taux": {
+                "points": 75,
+                "max": 75,
+                "etat": "ok",
+                "raison": null,
+                "valeur": 4.89,
+                "date": "2026-10-01",
+                "min_10y": -0.34,
+                "max_10y": 4.89,
+                "min_date": "2019-08-01",
+                "max_date": "2026-10-01",
+                "nom": "OAT 10 ans",
+                "maturite": "10 ans",
+                "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+                "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+                "sid": "IRLTLT01FRM156N",
+                "adaptation": "ETF ou obligation de duration courte : l’OAT 2 ans n’est pas disponible en source publique automatique ; le critère utilise l’OAT 10 ans",
+                "n_10y": 121,
+                "fenetre_debut": "2016-10-01",
+                "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+                "tv": "FR0011317783"
               },
               "technique": {
                 "etat": "n.c.",
@@ -243,18 +266,20 @@
                 "detail": "Cours hebdomadaires des OAT individuelles introuvables sur Yahoo Finance (requête 404 le 26/11/2026 pour les 6 ISIN, suffixes .PA / .DE et ISIN nu). Critère manquant = 0 point."
               },
               "fear_greed": {
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "source": "sentiment maison Souverains € (EUNH)",
-                "points": -10
+                "points": -7,
+                "max": 35,
+                "bareme": "tranches de 10, puis ×0,70 (plafond ±35)"
               },
               "sentiment": {
                 "cle": "oblig:eurgov",
                 "nom": "Souverains € (EUNH)",
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "zone": "Avidité",
-                "points": -10,
+                "points": -7,
                 "inverse": false,
-                "date": "2026-11-24",
+                "date": "2026-11-27",
                 "repli_cnn": false
               },
               "mm40": {
@@ -266,16 +291,38 @@
               },
               "points_mm40": 0
             },
-            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
             "sentiment": {
               "cle": "oblig:eurgov",
               "nom": "Souverains € (EUNH)",
-              "valeur": 61.1,
+              "valeur": 63.5,
               "zone": "Avidité",
-              "points": -10,
+              "points": -7,
               "inverse": false,
-              "date": "2026-11-24",
+              "date": "2026-11-27",
               "repli_cnn": false
+            },
+            "taux": {
+              "points": 75,
+              "max": 75,
+              "etat": "ok",
+              "raison": null,
+              "valeur": 4.89,
+              "date": "2026-10-01",
+              "min_10y": -0.34,
+              "max_10y": 4.89,
+              "min_date": "2019-08-01",
+              "max_date": "2026-10-01",
+              "nom": "OAT 10 ans",
+              "maturite": "10 ans",
+              "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+              "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+              "sid": "IRLTLT01FRM156N",
+              "adaptation": "ETF ou obligation de duration courte : l’OAT 2 ans n’est pas disponible en source publique automatique ; le critère utilise l’OAT 10 ans",
+              "n_10y": 121,
+              "fenetre_debut": "2016-10-01",
+              "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+              "tv": "FR0011317783"
             }
           }
         },
@@ -308,34 +355,35 @@
             "convention": "ACT/ACT ICMA, coupons annuels, nominal 100"
           },
           "apex10": {
-            "note": 70,
-            "display": "70",
+            "note": 124,
+            "display": "124",
             "hex": "#ff8c1a",
             "flag": "orange",
             "band": "orange",
-            "pos": 70,
+            "pos": 124,
             "scale": 250,
             "total_max": 250,
             "total_min": -50,
-            "total": 70,
+            "total": 124,
             "v2": true,
             "cap": "",
             "decomp": {
-              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 80 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  70 / 250",
+              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 56 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  124 / 250",
               "points": {
                 "RSI": 0,
                 "MACD": 0,
                 "Fibo": 0,
                 "CCI": 0,
-                "Fond. obligataire": 80,
+                "Taux": 75,
+                "Fond. obligataire": 56,
                 "MM40 hebdo": 0,
-                "Sentiment Souverains € (EUNH)": -10,
+                "Sentiment Souverains € (EUNH)": -7,
                 "mm40": 0
               },
               "echelle": 250,
               "fondamental": {
-                "points": 80,
-                "max": 90,
+                "points": 56,
+                "max": 63,
                 "elements": [
                   {
                     "id": "reel_pos",
@@ -343,8 +391,8 @@
                     "seuil": "> 0 %",
                     "valeur": 0.02,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (3.77 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -356,7 +404,7 @@
                     "valeur": 0.02,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (3.77 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -367,8 +415,8 @@
                     "seuil": "> 0,5 pt",
                     "valeur": 2.39,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01, ECBDFR au 2026-11-24",
                     "date": "2026-10-01"
@@ -379,8 +427,8 @@
                     "seuil": "OAT 10 ans 3.73 % il y a 6 mois (2026-04-01)",
                     "valeur": 4.89,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01 ; duration courte (échéance résiduelle 3.5 ans au 2026-11-26)",
                     "date": "2026-10-01"
@@ -391,8 +439,8 @@
                     "seuil": "≥ A",
                     "valeur": "S&P A+ / Fitch A+ / Moody’s Aa3",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, calendrier des notations, consulté le 26/11/2026 (https://www.aft.gouv.fr/fr/calendrier-notations-france) : S&P A+ (perspective stable, prochaine décision 27/11/2026), Fitch A+ (négative, 30/10/2026), Moody’s Aa3 (négative, 23/10/2026). Toutes les notes des agences majeures sont ≥ A.",
                     "date": null
@@ -403,8 +451,8 @@
                     "seuil": "≤ 0,15 %",
                     "valeur": 0.0,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Obligation en direct (pas de frais courants de fonds)",
                     "date": null
@@ -415,8 +463,8 @@
                     "seuil": "≥ 500 M€",
                     "valeur": 73381,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, encours de la fiche https://www.aft.gouv.fr/fr/titre/fr0011883966, consulté le 26/11/2026",
                     "date": null
@@ -427,8 +475,8 @@
                     "seuil": "≥ 5 ans",
                     "valeur": 12.6,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Première émission 2014-04-30 (fiche AFT https://www.aft.gouv.fr/fr/titre/fr0011883966)",
                     "date": null
@@ -439,14 +487,36 @@
                     "seuil": "EUR",
                     "valeur": "EUR",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "OAT libellée en euro, émetteur Agence France Trésor",
                     "date": null
                   }
                 ],
                 "nc": []
+              },
+              "taux": {
+                "points": 75,
+                "max": 75,
+                "etat": "ok",
+                "raison": null,
+                "valeur": 4.89,
+                "date": "2026-10-01",
+                "min_10y": -0.34,
+                "max_10y": 4.89,
+                "min_date": "2019-08-01",
+                "max_date": "2026-10-01",
+                "nom": "OAT 10 ans",
+                "maturite": "10 ans",
+                "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+                "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+                "sid": "IRLTLT01FRM156N",
+                "adaptation": "ETF ou obligation de duration courte : l’OAT 2 ans n’est pas disponible en source publique automatique ; le critère utilise l’OAT 10 ans",
+                "n_10y": 121,
+                "fenetre_debut": "2016-10-01",
+                "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+                "tv": "FR0011883966"
               },
               "technique": {
                 "etat": "n.c.",
@@ -459,18 +529,20 @@
                 "detail": "Cours hebdomadaires des OAT individuelles introuvables sur Yahoo Finance (requête 404 le 26/11/2026 pour les 6 ISIN, suffixes .PA / .DE et ISIN nu). Critère manquant = 0 point."
               },
               "fear_greed": {
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "source": "sentiment maison Souverains € (EUNH)",
-                "points": -10
+                "points": -7,
+                "max": 35,
+                "bareme": "tranches de 10, puis ×0,70 (plafond ±35)"
               },
               "sentiment": {
                 "cle": "oblig:eurgov",
                 "nom": "Souverains € (EUNH)",
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "zone": "Avidité",
-                "points": -10,
+                "points": -7,
                 "inverse": false,
-                "date": "2026-11-24",
+                "date": "2026-11-27",
                 "repli_cnn": false
               },
               "mm40": {
@@ -482,16 +554,38 @@
               },
               "points_mm40": 0
             },
-            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 80 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  70 / 250",
+            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 56 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  124 / 250",
             "sentiment": {
               "cle": "oblig:eurgov",
               "nom": "Souverains € (EUNH)",
-              "valeur": 61.1,
+              "valeur": 63.5,
               "zone": "Avidité",
-              "points": -10,
+              "points": -7,
               "inverse": false,
-              "date": "2026-11-24",
+              "date": "2026-11-27",
               "repli_cnn": false
+            },
+            "taux": {
+              "points": 75,
+              "max": 75,
+              "etat": "ok",
+              "raison": null,
+              "valeur": 4.89,
+              "date": "2026-10-01",
+              "min_10y": -0.34,
+              "max_10y": 4.89,
+              "min_date": "2019-08-01",
+              "max_date": "2026-10-01",
+              "nom": "OAT 10 ans",
+              "maturite": "10 ans",
+              "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+              "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+              "sid": "IRLTLT01FRM156N",
+              "adaptation": "ETF ou obligation de duration courte : l’OAT 2 ans n’est pas disponible en source publique automatique ; le critère utilise l’OAT 10 ans",
+              "n_10y": 121,
+              "fenetre_debut": "2016-10-01",
+              "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+              "tv": "FR0011883966"
             }
           }
         },
@@ -524,34 +618,35 @@
             "convention": "ACT/ACT ICMA, coupons annuels, nominal 100"
           },
           "apex10": {
-            "note": 60,
-            "display": "60",
-            "hex": "#ff2d2d",
-            "flag": "red",
-            "band": "rouge",
-            "pos": 60,
+            "note": 117,
+            "display": "117",
+            "hex": "#ff8c1a",
+            "flag": "orange",
+            "band": "orange",
+            "pos": 117,
             "scale": 250,
             "total_max": 250,
             "total_min": -50,
-            "total": 60,
+            "total": 117,
             "v2": true,
             "cap": "",
             "decomp": {
-              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
               "points": {
                 "RSI": 0,
                 "MACD": 0,
                 "Fibo": 0,
                 "CCI": 0,
-                "Fond. obligataire": 70,
+                "Taux": 75,
+                "Fond. obligataire": 49,
                 "MM40 hebdo": 0,
-                "Sentiment Souverains € (EUNH)": -10,
+                "Sentiment Souverains € (EUNH)": -7,
                 "mm40": 0
               },
               "echelle": 250,
               "fondamental": {
-                "points": 70,
-                "max": 90,
+                "points": 49,
+                "max": 63,
                 "elements": [
                   {
                     "id": "reel_pos",
@@ -559,8 +654,8 @@
                     "seuil": "> 0 %",
                     "valeur": 1.11,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (4.86 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -572,7 +667,7 @@
                     "valeur": 1.11,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (4.86 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -583,8 +678,8 @@
                     "seuil": "> 0,5 pt",
                     "valeur": 2.39,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01, ECBDFR au 2026-11-24",
                     "date": "2026-10-01"
@@ -596,7 +691,7 @@
                     "valeur": 4.89,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01 ; duration longue (échéance résiduelle 12.6 ans au 2026-11-26)",
                     "date": "2026-10-01"
@@ -607,8 +702,8 @@
                     "seuil": "≥ A",
                     "valeur": "S&P A+ / Fitch A+ / Moody’s Aa3",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, calendrier des notations, consulté le 26/11/2026 (https://www.aft.gouv.fr/fr/calendrier-notations-france) : S&P A+ (perspective stable, prochaine décision 27/11/2026), Fitch A+ (négative, 30/10/2026), Moody’s Aa3 (négative, 23/10/2026). Toutes les notes des agences majeures sont ≥ A.",
                     "date": null
@@ -619,8 +714,8 @@
                     "seuil": "≤ 0,15 %",
                     "valeur": 0.0,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Obligation en direct (pas de frais courants de fonds)",
                     "date": null
@@ -631,8 +726,8 @@
                     "seuil": "≥ 500 M€",
                     "valeur": 36304,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, encours de la fiche https://www.aft.gouv.fr/en/titre/fr0013234333, consulté le 26/11/2026",
                     "date": null
@@ -643,8 +738,8 @@
                     "seuil": "≥ 5 ans",
                     "valeur": 9.8,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Première émission 2017-01-31 (fiche AFT https://www.aft.gouv.fr/en/titre/fr0013234333)",
                     "date": null
@@ -655,14 +750,36 @@
                     "seuil": "EUR",
                     "valeur": "EUR",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "OAT libellée en euro, émetteur Agence France Trésor",
                     "date": null
                   }
                 ],
                 "nc": []
+              },
+              "taux": {
+                "points": 75,
+                "max": 75,
+                "etat": "ok",
+                "raison": null,
+                "valeur": 4.89,
+                "date": "2026-10-01",
+                "min_10y": -0.34,
+                "max_10y": 4.89,
+                "min_date": "2019-08-01",
+                "max_date": "2026-10-01",
+                "nom": "OAT 10 ans",
+                "maturite": "10 ans",
+                "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+                "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+                "sid": "IRLTLT01FRM156N",
+                "adaptation": null,
+                "n_10y": 121,
+                "fenetre_debut": "2016-10-01",
+                "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+                "tv": "FR0013234333"
               },
               "technique": {
                 "etat": "n.c.",
@@ -675,18 +792,20 @@
                 "detail": "Cours hebdomadaires des OAT individuelles introuvables sur Yahoo Finance (requête 404 le 26/11/2026 pour les 6 ISIN, suffixes .PA / .DE et ISIN nu). Critère manquant = 0 point."
               },
               "fear_greed": {
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "source": "sentiment maison Souverains € (EUNH)",
-                "points": -10
+                "points": -7,
+                "max": 35,
+                "bareme": "tranches de 10, puis ×0,70 (plafond ±35)"
               },
               "sentiment": {
                 "cle": "oblig:eurgov",
                 "nom": "Souverains € (EUNH)",
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "zone": "Avidité",
-                "points": -10,
+                "points": -7,
                 "inverse": false,
-                "date": "2026-11-24",
+                "date": "2026-11-27",
                 "repli_cnn": false
               },
               "mm40": {
@@ -698,16 +817,38 @@
               },
               "points_mm40": 0
             },
-            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
             "sentiment": {
               "cle": "oblig:eurgov",
               "nom": "Souverains € (EUNH)",
-              "valeur": 61.1,
+              "valeur": 63.5,
               "zone": "Avidité",
-              "points": -10,
+              "points": -7,
               "inverse": false,
-              "date": "2026-11-24",
+              "date": "2026-11-27",
               "repli_cnn": false
+            },
+            "taux": {
+              "points": 75,
+              "max": 75,
+              "etat": "ok",
+              "raison": null,
+              "valeur": 4.89,
+              "date": "2026-10-01",
+              "min_10y": -0.34,
+              "max_10y": 4.89,
+              "min_date": "2019-08-01",
+              "max_date": "2026-10-01",
+              "nom": "OAT 10 ans",
+              "maturite": "10 ans",
+              "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+              "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+              "sid": "IRLTLT01FRM156N",
+              "adaptation": null,
+              "n_10y": 121,
+              "fenetre_debut": "2016-10-01",
+              "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+              "tv": "FR0013234333"
             }
           }
         },
@@ -740,34 +881,35 @@
             "convention": "ACT/ACT ICMA, coupons annuels, nominal 100"
           },
           "apex10": {
-            "note": 60,
-            "display": "60",
-            "hex": "#ff2d2d",
-            "flag": "red",
-            "band": "rouge",
-            "pos": 60,
+            "note": 117,
+            "display": "117",
+            "hex": "#ff8c1a",
+            "flag": "orange",
+            "band": "orange",
+            "pos": 117,
             "scale": 250,
             "total_max": 250,
             "total_min": -50,
-            "total": 60,
+            "total": 117,
             "v2": true,
             "cap": "",
             "decomp": {
-              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
               "points": {
                 "RSI": 0,
                 "MACD": 0,
                 "Fibo": 0,
                 "CCI": 0,
-                "Fond. obligataire": 70,
+                "Taux": 75,
+                "Fond. obligataire": 49,
                 "MM40 hebdo": 0,
-                "Sentiment Souverains € (EUNH)": -10,
+                "Sentiment Souverains € (EUNH)": -7,
                 "mm40": 0
               },
               "echelle": 250,
               "fondamental": {
-                "points": 70,
-                "max": 90,
+                "points": 49,
+                "max": 63,
                 "elements": [
                   {
                     "id": "reel_pos",
@@ -775,8 +917,8 @@
                     "seuil": "> 0 %",
                     "valeur": 1.41,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (5.16 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -788,7 +930,7 @@
                     "valeur": 1.41,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (5.16 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -799,8 +941,8 @@
                     "seuil": "> 0,5 pt",
                     "valeur": 2.39,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01, ECBDFR au 2026-11-24",
                     "date": "2026-10-01"
@@ -812,7 +954,7 @@
                     "valeur": 4.89,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01 ; duration longue (échéance résiduelle 18.5 ans au 2026-11-26)",
                     "date": "2026-10-01"
@@ -823,8 +965,8 @@
                     "seuil": "≥ A",
                     "valeur": "S&P A+ / Fitch A+ / Moody’s Aa3",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, calendrier des notations, consulté le 26/11/2026 (https://www.aft.gouv.fr/fr/calendrier-notations-france) : S&P A+ (perspective stable, prochaine décision 27/11/2026), Fitch A+ (négative, 30/10/2026), Moody’s Aa3 (négative, 23/10/2026). Toutes les notes des agences majeures sont ≥ A.",
                     "date": null
@@ -835,8 +977,8 @@
                     "seuil": "≤ 0,15 %",
                     "valeur": 0.0,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Obligation en direct (pas de frais courants de fonds)",
                     "date": null
@@ -847,8 +989,8 @@
                     "seuil": "≥ 500 M€",
                     "valeur": 31657,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, encours de la fiche https://www.aft.gouv.fr/en/titre/fr0011461037, consulté le 26/11/2026",
                     "date": null
@@ -859,8 +1001,8 @@
                     "seuil": "≥ 5 ans",
                     "valeur": 13.7,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Première émission 2013-03-26 (fiche AFT https://www.aft.gouv.fr/en/titre/fr0011461037)",
                     "date": null
@@ -871,14 +1013,36 @@
                     "seuil": "EUR",
                     "valeur": "EUR",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "OAT libellée en euro, émetteur Agence France Trésor",
                     "date": null
                   }
                 ],
                 "nc": []
+              },
+              "taux": {
+                "points": 75,
+                "max": 75,
+                "etat": "ok",
+                "raison": null,
+                "valeur": 4.89,
+                "date": "2026-10-01",
+                "min_10y": -0.34,
+                "max_10y": 4.89,
+                "min_date": "2019-08-01",
+                "max_date": "2026-10-01",
+                "nom": "OAT 10 ans",
+                "maturite": "10 ans",
+                "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+                "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+                "sid": "IRLTLT01FRM156N",
+                "adaptation": null,
+                "n_10y": 121,
+                "fenetre_debut": "2016-10-01",
+                "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+                "tv": "FR0011461037"
               },
               "technique": {
                 "etat": "n.c.",
@@ -891,18 +1055,20 @@
                 "detail": "Cours hebdomadaires des OAT individuelles introuvables sur Yahoo Finance (requête 404 le 26/11/2026 pour les 6 ISIN, suffixes .PA / .DE et ISIN nu). Critère manquant = 0 point."
               },
               "fear_greed": {
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "source": "sentiment maison Souverains € (EUNH)",
-                "points": -10
+                "points": -7,
+                "max": 35,
+                "bareme": "tranches de 10, puis ×0,70 (plafond ±35)"
               },
               "sentiment": {
                 "cle": "oblig:eurgov",
                 "nom": "Souverains € (EUNH)",
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "zone": "Avidité",
-                "points": -10,
+                "points": -7,
                 "inverse": false,
-                "date": "2026-11-24",
+                "date": "2026-11-27",
                 "repli_cnn": false
               },
               "mm40": {
@@ -914,16 +1080,38 @@
               },
               "points_mm40": 0
             },
-            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
             "sentiment": {
               "cle": "oblig:eurgov",
               "nom": "Souverains € (EUNH)",
-              "valeur": 61.1,
+              "valeur": 63.5,
               "zone": "Avidité",
-              "points": -10,
+              "points": -7,
               "inverse": false,
-              "date": "2026-11-24",
+              "date": "2026-11-27",
               "repli_cnn": false
+            },
+            "taux": {
+              "points": 75,
+              "max": 75,
+              "etat": "ok",
+              "raison": null,
+              "valeur": 4.89,
+              "date": "2026-10-01",
+              "min_10y": -0.34,
+              "max_10y": 4.89,
+              "min_date": "2019-08-01",
+              "max_date": "2026-10-01",
+              "nom": "OAT 10 ans",
+              "maturite": "10 ans",
+              "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+              "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+              "sid": "IRLTLT01FRM156N",
+              "adaptation": null,
+              "n_10y": 121,
+              "fenetre_debut": "2016-10-01",
+              "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+              "tv": "FR0011461037"
             }
           }
         },
@@ -956,34 +1144,35 @@
             "convention": "ACT/ACT ICMA, coupons annuels, nominal 100"
           },
           "apex10": {
-            "note": 60,
-            "display": "60",
-            "hex": "#ff2d2d",
-            "flag": "red",
-            "band": "rouge",
-            "pos": 60,
+            "note": 117,
+            "display": "117",
+            "hex": "#ff8c1a",
+            "flag": "orange",
+            "band": "orange",
+            "pos": 117,
             "scale": 250,
             "total_max": 250,
             "total_min": -50,
-            "total": 60,
+            "total": 117,
             "v2": true,
             "cap": "",
             "decomp": {
-              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
               "points": {
                 "RSI": 0,
                 "MACD": 0,
                 "Fibo": 0,
                 "CCI": 0,
-                "Fond. obligataire": 70,
+                "Taux": 75,
+                "Fond. obligataire": 49,
                 "MM40 hebdo": 0,
-                "Sentiment Souverains € (EUNH)": -10,
+                "Sentiment Souverains € (EUNH)": -7,
                 "mm40": 0
               },
               "echelle": 250,
               "fondamental": {
-                "points": 70,
-                "max": 90,
+                "points": 49,
+                "max": 63,
                 "elements": [
                   {
                     "id": "reel_pos",
@@ -991,8 +1180,8 @@
                     "seuil": "> 0 %",
                     "valeur": 1.55,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (5.30 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -1003,8 +1192,8 @@
                     "seuil": "> 1,5 %",
                     "valeur": 1.55,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (5.30 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -1015,8 +1204,8 @@
                     "seuil": "> 0,5 pt",
                     "valeur": 2.39,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01, ECBDFR au 2026-11-24",
                     "date": "2026-10-01"
@@ -1028,7 +1217,7 @@
                     "valeur": 4.89,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01 ; duration longue (échéance résiduelle 29.5 ans au 2026-11-26)",
                     "date": "2026-10-01"
@@ -1039,8 +1228,8 @@
                     "seuil": "≥ A",
                     "valeur": "S&P A+ / Fitch A+ / Moody’s Aa3",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, calendrier des notations, consulté le 26/11/2026 (https://www.aft.gouv.fr/fr/calendrier-notations-france) : S&P A+ (perspective stable, prochaine décision 27/11/2026), Fitch A+ (négative, 30/10/2026), Moody’s Aa3 (négative, 23/10/2026). Toutes les notes des agences majeures sont ≥ A.",
                     "date": null
@@ -1051,8 +1240,8 @@
                     "seuil": "≤ 0,15 %",
                     "valeur": 0.0,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Obligation en direct (pas de frais courants de fonds)",
                     "date": null
@@ -1063,8 +1252,8 @@
                     "seuil": "≥ 500 M€",
                     "valeur": 20676,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, encours de la fiche https://www.aft.gouv.fr/en/titre/fr001400xjj3, consulté le 26/11/2026",
                     "date": null
@@ -1076,7 +1265,7 @@
                     "valeur": 1.8,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "Première émission 2025-02-12 (fiche AFT https://www.aft.gouv.fr/en/titre/fr001400xjj3)",
                     "date": null
@@ -1087,14 +1276,36 @@
                     "seuil": "EUR",
                     "valeur": "EUR",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "OAT libellée en euro, émetteur Agence France Trésor",
                     "date": null
                   }
                 ],
                 "nc": []
+              },
+              "taux": {
+                "points": 75,
+                "max": 75,
+                "etat": "ok",
+                "raison": null,
+                "valeur": 4.89,
+                "date": "2026-10-01",
+                "min_10y": -0.34,
+                "max_10y": 4.89,
+                "min_date": "2019-08-01",
+                "max_date": "2026-10-01",
+                "nom": "OAT 10 ans",
+                "maturite": "10 ans",
+                "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+                "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+                "sid": "IRLTLT01FRM156N",
+                "adaptation": null,
+                "n_10y": 121,
+                "fenetre_debut": "2016-10-01",
+                "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+                "tv": "FR001400XJJ3"
               },
               "technique": {
                 "etat": "n.c.",
@@ -1107,18 +1318,20 @@
                 "detail": "Cours hebdomadaires des OAT individuelles introuvables sur Yahoo Finance (requête 404 le 26/11/2026 pour les 6 ISIN, suffixes .PA / .DE et ISIN nu). Critère manquant = 0 point."
               },
               "fear_greed": {
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "source": "sentiment maison Souverains € (EUNH)",
-                "points": -10
+                "points": -7,
+                "max": 35,
+                "bareme": "tranches de 10, puis ×0,70 (plafond ±35)"
               },
               "sentiment": {
                 "cle": "oblig:eurgov",
                 "nom": "Souverains € (EUNH)",
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "zone": "Avidité",
-                "points": -10,
+                "points": -7,
                 "inverse": false,
-                "date": "2026-11-24",
+                "date": "2026-11-27",
                 "repli_cnn": false
               },
               "mm40": {
@@ -1130,16 +1343,38 @@
               },
               "points_mm40": 0
             },
-            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 70 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  60 / 250",
+            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 49 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  117 / 250",
             "sentiment": {
               "cle": "oblig:eurgov",
               "nom": "Souverains € (EUNH)",
-              "valeur": 61.1,
+              "valeur": 63.5,
               "zone": "Avidité",
-              "points": -10,
+              "points": -7,
               "inverse": false,
-              "date": "2026-11-24",
+              "date": "2026-11-27",
               "repli_cnn": false
+            },
+            "taux": {
+              "points": 75,
+              "max": 75,
+              "etat": "ok",
+              "raison": null,
+              "valeur": 4.89,
+              "date": "2026-10-01",
+              "min_10y": -0.34,
+              "max_10y": 4.89,
+              "min_date": "2019-08-01",
+              "max_date": "2026-10-01",
+              "nom": "OAT 10 ans",
+              "maturite": "10 ans",
+              "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+              "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+              "sid": "IRLTLT01FRM156N",
+              "adaptation": null,
+              "n_10y": 121,
+              "fenetre_debut": "2016-10-01",
+              "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+              "tv": "FR001400XJJ3"
             }
           }
         },
@@ -1172,34 +1407,35 @@
             "convention": "ACT/ACT ICMA, coupons annuels, nominal 100"
           },
           "apex10": {
-            "note": 70,
-            "display": "70",
+            "note": 124,
+            "display": "124",
             "hex": "#ff8c1a",
             "flag": "orange",
             "band": "orange",
-            "pos": 70,
+            "pos": 124,
             "scale": 250,
             "total_max": 250,
             "total_min": -50,
-            "total": 70,
+            "total": 124,
             "v2": true,
             "cap": "",
             "decomp": {
-              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 80 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  70 / 250",
+              "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 56 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  124 / 250",
               "points": {
                 "RSI": 0,
                 "MACD": 0,
                 "Fibo": 0,
                 "CCI": 0,
-                "Fond. obligataire": 80,
+                "Taux": 75,
+                "Fond. obligataire": 56,
                 "MM40 hebdo": 0,
-                "Sentiment Souverains € (EUNH)": -10,
+                "Sentiment Souverains € (EUNH)": -7,
                 "mm40": 0
               },
               "echelle": 250,
               "fondamental": {
-                "points": 80,
-                "max": 90,
+                "points": 56,
+                "max": 63,
                 "elements": [
                   {
                     "id": "reel_pos",
@@ -1207,8 +1443,8 @@
                     "seuil": "> 0 %",
                     "valeur": 1.55,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (5.30 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -1219,8 +1455,8 @@
                     "seuil": "> 1,5 %",
                     "valeur": 1.55,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Rendement Revolut de l'OAT (5.30 %) au 26/11/2026 à 16 h 42 − inflation France sur 1 an (FRED FRED (St. Louis Fed) : CP0000FRM086NEST au 2026-10-01, 2026-10-01)",
                     "date": "2026-10-01"
@@ -1231,8 +1467,8 @@
                     "seuil": "> 0,5 pt",
                     "valeur": 2.39,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01, ECBDFR au 2026-11-24",
                     "date": "2026-10-01"
@@ -1244,7 +1480,7 @@
                     "valeur": 4.89,
                     "ok": false,
                     "points": 0,
-                    "max": 10,
+                    "max": 7,
                     "nc": false,
                     "source": "FRED (St. Louis Fed) : IRLTLT01FRM156N au 2026-10-01 ; duration longue (échéance résiduelle 33.4 ans au 2026-11-26)",
                     "date": "2026-10-01"
@@ -1255,8 +1491,8 @@
                     "seuil": "≥ A",
                     "valeur": "S&P A+ / Fitch A+ / Moody’s Aa3",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, calendrier des notations, consulté le 26/11/2026 (https://www.aft.gouv.fr/fr/calendrier-notations-france) : S&P A+ (perspective stable, prochaine décision 27/11/2026), Fitch A+ (négative, 30/10/2026), Moody’s Aa3 (négative, 23/10/2026). Toutes les notes des agences majeures sont ≥ A.",
                     "date": null
@@ -1267,8 +1503,8 @@
                     "seuil": "≤ 0,15 %",
                     "valeur": 0.0,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Obligation en direct (pas de frais courants de fonds)",
                     "date": null
@@ -1279,8 +1515,8 @@
                     "seuil": "≥ 500 M€",
                     "valeur": 22843,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Agence France Trésor, encours de la fiche https://www.aft.gouv.fr/fr/titre/fr0010870956, consulté le 26/11/2026",
                     "date": null
@@ -1291,8 +1527,8 @@
                     "seuil": "≥ 5 ans",
                     "valeur": 16.7,
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "Première émission 2010-03-17 (fiche AFT https://www.aft.gouv.fr/fr/titre/fr0010870956)",
                     "date": null
@@ -1303,14 +1539,36 @@
                     "seuil": "EUR",
                     "valeur": "EUR",
                     "ok": true,
-                    "points": 10,
-                    "max": 10,
+                    "points": 7,
+                    "max": 7,
                     "nc": false,
                     "source": "OAT libellée en euro, émetteur Agence France Trésor",
                     "date": null
                   }
                 ],
                 "nc": []
+              },
+              "taux": {
+                "points": 75,
+                "max": 75,
+                "etat": "ok",
+                "raison": null,
+                "valeur": 4.89,
+                "date": "2026-10-01",
+                "min_10y": -0.34,
+                "max_10y": 4.89,
+                "min_date": "2019-08-01",
+                "max_date": "2026-10-01",
+                "nom": "OAT 10 ans",
+                "maturite": "10 ans",
+                "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+                "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+                "sid": "IRLTLT01FRM156N",
+                "adaptation": null,
+                "n_10y": 121,
+                "fenetre_debut": "2016-10-01",
+                "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+                "tv": "FR0010870956"
               },
               "technique": {
                 "etat": "n.c.",
@@ -1323,18 +1581,20 @@
                 "detail": "Cours hebdomadaires des OAT individuelles introuvables sur Yahoo Finance (requête 404 le 26/11/2026 pour les 6 ISIN, suffixes .PA / .DE et ISIN nu). Critère manquant = 0 point."
               },
               "fear_greed": {
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "source": "sentiment maison Souverains € (EUNH)",
-                "points": -10
+                "points": -7,
+                "max": 35,
+                "bareme": "tranches de 10, puis ×0,70 (plafond ±35)"
               },
               "sentiment": {
                 "cle": "oblig:eurgov",
                 "nom": "Souverains € (EUNH)",
-                "valeur": 61.1,
+                "valeur": 63.5,
                 "zone": "Avidité",
-                "points": -10,
+                "points": -7,
                 "inverse": false,
-                "date": "2026-11-24",
+                "date": "2026-11-27",
                 "repli_cnn": false
               },
               "mm40": {
@@ -1346,16 +1606,38 @@
               },
               "points_mm40": 0
             },
-            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Fond. obligataire 80 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −10  →  70 / 250",
+            "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Taux 75 · Fond. obligataire 56 · MM40 hebdo : n.c. (pas de cours hebdomadaires fiables), 0 pt · Sentiment Souverains € (EUNH) −7  →  124 / 250",
             "sentiment": {
               "cle": "oblig:eurgov",
               "nom": "Souverains € (EUNH)",
-              "valeur": 61.1,
+              "valeur": 63.5,
               "zone": "Avidité",
-              "points": -10,
+              "points": -7,
               "inverse": false,
-              "date": "2026-11-24",
+              "date": "2026-11-27",
               "repli_cnn": false
+            },
+            "taux": {
+              "points": 75,
+              "max": 75,
+              "etat": "ok",
+              "raison": null,
+              "valeur": 4.89,
+              "date": "2026-10-01",
+              "min_10y": -0.34,
+              "max_10y": 4.89,
+              "min_date": "2019-08-01",
+              "max_date": "2026-10-01",
+              "nom": "OAT 10 ans",
+              "maturite": "10 ans",
+              "source": "FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)",
+              "url": "https://fred.stlouisfed.org/series/IRLTLT01FRM156N",
+              "sid": "IRLTLT01FRM156N",
+              "adaptation": null,
+              "n_10y": 121,
+              "fenetre_debut": "2016-10-01",
+              "regle": "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+              "tv": "FR0010870956"
             }
           }
         }

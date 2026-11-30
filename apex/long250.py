@@ -787,7 +787,253 @@ def oblig_fond(seg_key, tv, isin, nom, rating_a=None, hedged=None, yahoo=None):
         ok = (dev == 'EUR') or (str(couv).lower().startswith('yes'))
     E.append(crit('change', 'Risque de change maîtrisé (fonds en EUR ou couvert)', 'EUR ou couvert', f'{dev or "?"} / couverture {couv or "?"}' if ok is not None else None,
                   ok, 10, f"justETF ({r['url']})" if r else 'obligations.json (champ couvert)'))
+    E = scale_oblig_fond(E)
     return bloc(E) + (E,)
+
+
+# ---------------------------------------------------------------- niveau des taux (t744u / APE-90)
+# 75 pts (30 % de 250) : 0 au plus bas sur 10 ans du taux de référence, 75 au plus haut, linéaire.
+# Les autres critères de la note Obligations sont ×0,70 (175 pts) pour que le total reste sur 250.
+# MM40 hebdo reste un ajout 0 à +30, total borné à 250.
+OBLIG_SCALE = 0.7
+OBLIG_TAUX_MAX = 75
+OBLIG_FOND_UNIT = 7
+OBLIG_FOND_MAX = 63
+OBLIG_FG_MAX = 35
+OBLIG_NEUTRE = 38  # milieu de 0–75, arrondi
+
+
+def scale_oblig_int(pts, scale=OBLIG_SCALE):
+    if pts is None:
+        return None
+    return int(round(float(pts) * scale))
+
+
+def scale_tech_oblig(t):
+    """Ramène RSI/MACD/Fibo/CCI de 30/30/30/20 vers 21/21/21/14, sans toucher les autres classes."""
+    if not t:
+        return t
+    t = dict(t)
+    for k in ('rsi', 'macd', 'fibonacci', 'cci'):
+        if t.get(k) is not None:
+            t[k] = scale_oblig_int(t[k])
+    return t
+
+
+def scale_sent_oblig(fgp, flab, fmeta):
+    """Plafond sentiment ±35 (×0,70), copie pour ne pas muter le payload partagé."""
+    fgp2 = 0 if fgp is None else scale_oblig_int(fgp)
+    meta = dict(fmeta or {})
+    if meta.get('points') is not None:
+        meta['points'] = scale_oblig_int(meta['points'])
+    meta['max'] = OBLIG_FG_MAX
+    meta['bareme'] = 'tranches de 10, puis ×0,70 (plafond ±35)'
+    return fgp2, flab, meta
+
+
+def scale_oblig_fond(elems):
+    """9 critères fondamentaux : 10 → 7 pts, total 63. n.c. et échec restent à 0."""
+    out = []
+    for e in elems or []:
+        e = dict(e)
+        old_max = int(e.get('max') or 10)
+        new_max = scale_oblig_int(old_max)
+        e['max'] = new_max
+        if e.get('nc') or not e.get('ok'):
+            e['points'] = 0
+        else:
+            e['points'] = new_max
+        out.append(e)
+    return out
+
+
+def _bbk(code):
+    """Courbe Svensson Bundesbank, quotidienne [(date, valeur)]."""
+    p = ROOT / 'data' / 'obpays' / f'bbk_{code}.csv'
+    out = []
+    if not p.exists():
+        return out
+    import csv as _csv
+    for r in _csv.reader(p.open(encoding='utf-8-sig')):
+        if len(r) >= 2 and len(r[0]) == 10 and r[0][4] == '-' and r[1] not in ('.', ''):
+            try:
+                out.append((r[0], float(r[1])))
+            except ValueError:
+                pass
+    return out
+
+
+def _win_10y(series):
+    """Dernière valeur et min/max sur 10 ans calendaires avant cette observation.
+    Retourne None si la série est insuffisante (< 20 points dans la fenêtre)."""
+    if not series:
+        return None
+    last_d, last_v = series[-1]
+    try:
+        d1 = dt.date.fromisoformat(last_d[:10])
+    except ValueError:
+        return None
+    try:
+        start = d1.replace(year=d1.year - 10)
+    except ValueError:
+        start = d1.replace(month=2, day=28, year=d1.year - 10)
+    start_s = start.isoformat()
+    w = [(d, v) for d, v in series if d[:10] >= start_s]
+    if len(w) < 20:
+        return None
+    vmin = min(v for _d, v in w)
+    vmax = max(v for _d, v in w)
+    dmin = min(d for d, v in w if v == vmin)
+    dmax = min(d for d, v in w if v == vmax)
+    return {
+        'date': last_d[:10], 'valeur': last_v, 'min_10y': vmin, 'max_10y': vmax,
+        'min_date': dmin[:10], 'max_date': dmax[:10], 'n': len(w), 'debut': start_s,
+    }
+
+
+def taux_niveau_points(valeur, vmin, vmax, max_pts=OBLIG_TAUX_MAX):
+    """0 au plus bas 10 ans, max_pts au plus haut, linéaire, borné, points entiers."""
+    if valeur is None or vmin is None or vmax is None:
+        return None
+    if vmax <= vmin:
+        return None
+    x = (float(valeur) - float(vmin)) / (float(vmax) - float(vmin))
+    x = max(0.0, min(1.0, x))
+    return int(round(max_pts * x))
+
+
+# sid : identifiant FRED, ou 'BBK:R02XX' pour le Bund 2 ans Bundesbank
+REF_TAUX = {
+    'US10': {'sid': 'DGS10', 'nom': 'Treasury 10 ans US', 'maturite': '10 ans',
+             'source': 'FRED DGS10 (Treasury 10 ans, quotidien)',
+             'url': 'https://fred.stlouisfed.org/series/DGS10'},
+    'US2': {'sid': 'DGS2', 'nom': 'Treasury 2 ans US', 'maturite': '2 ans',
+            'source': 'FRED DGS2 (Treasury 2 ans, quotidien)',
+            'url': 'https://fred.stlouisfed.org/series/DGS2'},
+    'DE10': {'sid': 'IRLTLT01DEM156N', 'nom': 'Bund 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01DEM156N (OCDE/BCE, taux long de convergence allemand, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01DEM156N'},
+    'DE2': {'sid': 'BBK:R02XX', 'nom': 'Bund 2 ans', 'maturite': '2 ans',
+            'source': 'Bundesbank BBSIS (courbe Svensson, échéance résiduelle 2 ans, quotidien)',
+            'url': 'https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/term-structure-of-interest-rates-on-listed-federal-securities'},
+    'FR10': {'sid': 'IRLTLT01FRM156N', 'nom': 'OAT 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01FRM156N (OCDE/BCE, taux long de convergence français, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01FRM156N'},
+    'GB10': {'sid': 'IRLTLT01GBM156N', 'nom': 'Gilt 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01GBM156N (OCDE, gilt 10 ans, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01GBM156N'},
+    'CH10': {'sid': 'IRLTLT01CHM156N', 'nom': 'Confédération 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01CHM156N (OCDE, Confédération 10 ans, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01CHM156N'},
+    'CA10': {'sid': 'IRLTLT01CAM156N', 'nom': 'Canada 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01CAM156N (OCDE, obligation fédérale 10 ans, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01CAM156N'},
+    'JP10': {'sid': 'IRLTLT01JPM156N', 'nom': 'JGB 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01JPM156N (OCDE, JGB 10 ans, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01JPM156N'},
+    'AU10': {'sid': 'IRLTLT01AUM156N', 'nom': 'ACGB 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01AUM156N (OCDE, ACGB 10 ans, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01AUM156N'},
+    'KR10': {'sid': 'IRLTLT01KRM156N', 'nom': 'KTB 10 ans', 'maturite': '10 ans',
+             'source': 'FRED IRLTLT01KRM156N (OCDE, KTB 10 ans, mensuel)',
+             'url': 'https://fred.stlouisfed.org/series/IRLTLT01KRM156N'},
+}
+
+
+def _series_ref(sid):
+    if not sid:
+        return []
+    if sid.startswith('BBK:'):
+        return _bbk(sid.split(':', 1)[1])
+    return fred(sid)
+
+
+def _est_local_em(nom):
+    n = _nom_bas(nom)
+    return ' local ' in n or ' locaux ' in n or ' locale ' in n
+
+
+def ref_taux_key(seg_key, nom, resid_ans=None):
+    """Choisit le taux de référence. Court terme : 2 ans si la série existe, sinon 10 ans documenté.
+    Retourne (clé REF_TAUX | None, adaptation:str | None, raison_neutre:str | None)."""
+    court = (resid_ans is not None and resid_ans <= 5) or (resid_ans is None and court_ou_long(nom) == 'courte')
+    euro = est_euro(nom)
+    sk = seg_key or ''
+    if sk == 'em':
+        # EMBI / EM USD, y compris parts EUR hedged : le sous-jacent reste en dollar.
+        if _est_local_em(nom):
+            return None, None, "dette émergente en devises locales : pas de taux souverain unique, critère neutre"
+        if court:
+            return 'US2', "ETF court terme : Treasury 2 ans (FRED DGS2) au lieu du Treasury 10 ans", None
+        return 'US10', None, None
+    if sk == 'france' or (nom and 'oat' in (nom or '').lower() and 'euro government' not in (nom or '').lower()):
+        if court:
+            # OAT 2 ans non récupérée (voir build_obpays) : on garde l'OAT 10 ans, seule série publique dispo.
+            return 'FR10', "ETF ou obligation de duration courte : l’OAT 2 ans n’est pas disponible en source publique automatique ; le critère utilise l’OAT 10 ans", None
+        return 'FR10', None, None
+    us_segs = {'tcourt', 'tlong', 'usig'}
+    if sk in us_segs or (sk in {'hy', 'infl'} and not euro):
+        if court:
+            return 'US2', "ETF court terme : Treasury 2 ans (FRED DGS2) au lieu du Treasury 10 ans", None
+        return 'US10', None, None
+    if sk in {'eurgov', 'eurig', 'de'} or (sk in {'hy', 'infl'} and euro) or euro:
+        if court:
+            return 'DE2', "ETF court terme : Bund 2 ans (Bundesbank, courbe Svensson) au lieu du Bund 10 ans", None
+        return 'DE10', None, None
+    # repli par devise / nom si le segment n'est pas reconnu
+    n = _nom_bas(nom)
+    if ' gilt ' in n or ' sterling ' in n or ' gbp ' in n or ' uk ' in n or ' united kingdom ' in n:
+        return 'GB10', None, None
+    if ' confédération ' in n or ' confederation ' in n or ' swiss ' in n or ' suisse ' in n:
+        return 'CH10', None, None
+    if court and not euro:
+        return 'US2', "duration courte, taux 2 ans US (repli)", None
+    if not euro:
+        return 'US10', None, None
+    return 'DE10', None, None
+
+
+def _taux_neutre(raison, ref=None, adaptation=None):
+    det = {
+        'points': OBLIG_NEUTRE, 'max': OBLIG_TAUX_MAX, 'etat': 'neutre', 'raison': raison,
+        'valeur': None, 'date': None, 'min_10y': None, 'max_10y': None,
+        'min_date': None, 'max_date': None, 'nom': (ref or {}).get('nom'),
+        'maturite': (ref or {}).get('maturite'), 'source': (ref or {}).get('source'),
+        'url': (ref or {}).get('url'), 'adaptation': adaptation,
+        'regle': "0 au plus bas sur 10 ans, 75 au plus haut, linéaire ; donnée manquante = neutre (38/75)",
+    }
+    return OBLIG_NEUTRE, det
+
+
+def oblig_taux(seg_key, nom, resid_ans=None, tv=None):
+    """(points 0–75, détail). Neutre 38/75 si la série manque, avec signalement."""
+    key, adaptation, raison = ref_taux_key(seg_key, nom, resid_ans=resid_ans)
+    if raison:
+        return _taux_neutre(raison, adaptation=adaptation)
+    ref = REF_TAUX.get(key)
+    if not ref:
+        return _taux_neutre(f"taux de référence {key or 'n.d.'} non configuré")
+    series = _series_ref(ref['sid'])
+    if not series:
+        return _taux_neutre(f"série {ref['source']} absente des fichiers locaux", ref, adaptation)
+    win = _win_10y(series)
+    if not win:
+        return _taux_neutre(f"historique 10 ans insuffisant pour {ref['nom']} ({ref['source']})", ref, adaptation)
+    pts = taux_niveau_points(win['valeur'], win['min_10y'], win['max_10y'])
+    if pts is None:
+        return _taux_neutre(f"min et max 10 ans identiques pour {ref['nom']}", ref, adaptation)
+    det = {
+        'points': pts, 'max': OBLIG_TAUX_MAX, 'etat': 'ok', 'raison': None,
+        'valeur': round(win['valeur'], 3), 'date': win['date'],
+        'min_10y': round(win['min_10y'], 3), 'max_10y': round(win['max_10y'], 3),
+        'min_date': win['min_date'], 'max_date': win['max_date'],
+        'nom': ref['nom'], 'maturite': ref['maturite'], 'source': ref['source'],
+        'url': ref['url'], 'sid': ref['sid'], 'adaptation': adaptation,
+        'n_10y': win['n'], 'fenetre_debut': win['debut'],
+        'regle': "0 au plus bas sur 10 ans, 75 au plus haut, linéaire (taux élevés = plus de points)",
+        'tv': tv,
+    }
+    return pts, det
 
 
 # ---------------------------------------------------------------- devises
