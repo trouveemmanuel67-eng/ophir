@@ -17,7 +17,7 @@ DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
     "XPD", "XAU", "XPT", "XAG",
     "CFD-SPCX", "CFD-BDX", "CFD-EG", "CFD-ABBV",
-    "CFD-TGT", "CFD-MCK", "CFD-DLTR", "CFD-ED", "CFD-WAT",
+    "CFD-TGT", "CFD-MCK", "CFD-DLTR", "CFD-ED", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR",
 }
 UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",
@@ -80,6 +80,12 @@ def test_dates_connues_coherentes():
     assert rows["CFD-SPCX"]["date_renfort_2"] == "2026-11-25T20:36:00+01:00"
     assert rows["CFD-WAT"]["date_entree"] == "2026-11-27"
     assert rows["CFD-WAT"]["date_execution"] == "2026-11-27T17:05:00+01:00"
+    assert rows["CFD-LH"]["date_entree"] == "2026-11-30"
+    assert rows["CFD-LH"]["date_execution"] == "2026-11-30T23:55:00+01:00"
+    assert rows["CFD-CAH"]["date_entree"] == "2026-11-30"
+    assert rows["CFD-CAH"]["date_execution"] == "2026-11-30T23:58:00+01:00"
+    assert rows["CFD-KR"]["date_entree"] == "2026-12-01"
+    assert rows["CFD-KR"]["date_execution"] == "2026-12-01T00:01:00+01:00"
     assert rows["CFD-ED"]["date_execution"] == "2026-11-27T15:31:00+01:00"
     assert rows["CFD-DLTR"]["date_execution"] == "2026-11-27T07:25:00+01:00"
     assert rows["CFD-MCK"]["date_execution"] == "2026-11-27T07:07:00+01:00"
@@ -87,6 +93,9 @@ def test_dates_connues_coherentes():
     rev = _by_id(REV)
     assert rev["URNU"]["date_entree"] == "2026-11-19"
     assert rev["CFD-WAT"]["date_entree"] == "2026-11-27"
+    assert rev["CFD-LH"]["date_entree"] == "2026-11-30"
+    assert rev["CFD-CAH"]["date_entree"] == "2026-11-30"
+    assert rev["CFD-KR"]["date_entree"] == "2026-12-01"
 
 
 def test_js_affiche_date_courte_et_trie():
