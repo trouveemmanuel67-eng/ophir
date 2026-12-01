@@ -69,6 +69,12 @@ META = {
              "fiche_nom": "Vallourec S.A. (EURONEXT:VK, même titre que VACD chez Revolut)",
              "fiche_proxy": True, "note_tv_ok": True,
              "fiche_note": "Position Revolut sous le ticker VACD ; fiche APEX : cotation Paris EURONEXT:VK."},
+    "ER7": {"nom": "Eramet S.A.", "type": "equity", "tab": "actions",
+            "tv_note": "EURONEXT:ERA", "fiche_tv": "EURONEXT:ERA",
+            "fiche_nom": "Eramet S.A. (EURONEXT:ERA, même titre que ER7 chez Revolut, ISIN FR0000131757)",
+            "fiche_proxy": True, "note_tv_ok": True,
+            "fiche_note": "Position Revolut sous le ticker ER7 ; fiche APEX : cotation Paris EURONEXT:ERA. Secteur France – Matériaux.",
+            "date_entree": "2026-12-01", "date_execution": "2026-12-01T18:46:00+01:00"},
     "XHYG": {"nom": "Xtrackers Euro High Yield Corporate Bond Dist ETF", "type": "etf", "tab": "obligations",
              "tv_note": "XETR:XHYG", "fiche_tv": "XETR:XHYG",
              "fiche_nom": "Xtrackers II EUR High Yield Corporate Bond UCITS ETF 1D",
@@ -469,7 +475,7 @@ def from_invest_line(p, fx):
     if p.get("nom") and ticker not in ("FUC", "PPX", "HMI", "URNU", "XUTL", "XHYG"):
         # garder les libellés APEX déjà soignés pour les titres déjà en base
         pass
-    if ticker in ("NFLX", "DASH", "RDDT", "VACD", "MC"):
+    if ticker in ("NFLX", "DASH", "RDDT", "VACD", "MC", "ER7"):
         out["nom"] = META[ticker]["nom"]
     qty = float(p["quantite"])
     cours = float(p["prix_actuel"])
