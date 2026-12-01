@@ -597,25 +597,55 @@ function posBlocHead(label, list, extra){
 function posVentesHTML(){
   const V=(POS&&POS.ventes_2026_11_25)||{};
   const ops=V.operations||[];
-  if(!ops.length) return '';
-  const tot=V.totaux||{};
-  const lines=ops.map(o=>{
-    const px=o.devise==='EUR'?posAmt(o.prix_achat,'EUR'):posAmt(o.prix_achat,'USD');
-    const cr=o.devise==='EUR'?posAmt(o.credit,'EUR'):posAmt(o.credit,'USD');
-    const pnl=o.pnl_usd!=null?`<span class="${Number(o.pnl)>=0?'up':'down'}">${posAmt(o.pnl_usd,'USD')} / ${posAmt(o.pnl_eur,'EUR')}</span>`:'—';
-    const when=(o.heure||'').replace(/^(\d{1,2}):(\d{2}).*/,'$1 h $2');
-    return `<li><span class="pos-vente-l">${(o.heure?when+' · ':'')+(o.ticker||'')+' · vente '+(o.quantite!=null?String(o.quantite).replace('.',','):'')+' @ '+(o.devise==='EUR'?posAmt(o.prix_vente,'EUR'):posAmt(o.prix_vente,'USD'))+' · achat '+px+' · crédit '+cr}</span><span class="pos-vente-m">${pnl}</span></li>`;
-  }).join('');
-  const tPnl=`<span class="${Number(tot.pnl_realise_usd)<0?'down':'up'}">${posAmt(tot.pnl_realise_usd,'USD')} / ${posAmt(tot.pnl_realise_eur,'EUR')}</span>`;
-  return `<div class="pos-bloc pos-bloc-ventes" id="pos-ventes">
+  let html='';
+  if(ops.length){
+    const tot=V.totaux||{};
+    const lines=ops.map(o=>{
+      const px=o.devise==='EUR'?posAmt(o.prix_achat,'EUR'):posAmt(o.prix_achat,'USD');
+      const cr=o.devise==='EUR'?posAmt(o.credit,'EUR'):posAmt(o.credit,'USD');
+      const pnl=o.pnl_usd!=null?`<span class="${Number(o.pnl)>=0?'up':'down'}">${posAmt(o.pnl_usd,'USD')} / ${posAmt(o.pnl_eur,'EUR')}</span>`:'—';
+      const when=(o.heure||'').replace(/^(\d{1,2}):(\d{2}).*/,'$1 h $2');
+      return `<li><span class="pos-vente-l">${(o.heure?when+' · ':'')+(o.ticker||'')+' · vente '+(o.quantite!=null?String(o.quantite).replace('.',','):'')+' @ '+(o.devise==='EUR'?posAmt(o.prix_vente,'EUR'):posAmt(o.prix_vente,'USD'))+' · achat '+px+' · crédit '+cr}</span><span class="pos-vente-m">${pnl}</span></li>`;
+    }).join('');
+    const tPnl=`<span class="${Number(tot.pnl_realise_usd)<0?'down':'up'}">${posAmt(tot.pnl_realise_usd,'USD')} / ${posAmt(tot.pnl_realise_eur,'EUR')}</span>`;
+    html+=`<div class="pos-bloc pos-bloc-ventes" id="pos-ventes">
     <details class="pos-ventes">
       <summary>Ventes du 25/11, règlement le 27/11 · P&L réalisé ${tPnl}</summary>
       <ul class="pos-vente-list">${lines}</ul>
       <p class="note">P&L réalisé = crédit net (après frais) − prix de revient du livre. ${tot.note_lvmh||''} ${tot.note_bkng||''}</p>
     </details>
   </div>`;
+  }
+  return html+posVentesCryptoHTML();
 }
-
+function posVentesCryptoHTML(){
+  const C=(POS&&POS.clotures_crypto_2026_12_01)||{};
+  const lignes=C.lignes||[];
+  if(!lignes.length&&C.pnl_realise_usd==null) return '';
+  const lines=lignes.map(o=>{
+    const dev=o.devise==='EUR'?'EUR':'USD';
+    const q=o.quantite!=null?String(o.quantite).replace('.',','):'';
+    const px=o.prix!=null?posAmt(o.prix,dev):'';
+    const net=o.net!=null?posAmt(o.net,dev):'';
+    const pnlUsd=o.pnl_usd, pnlEur=o.pnl_eur;
+    const pnl=(pnlUsd!=null||pnlEur!=null)?`<span class="${Number(o.pnl)>=0?'up':'down'}">${pnlUsd!=null?posAmt(pnlUsd,'USD'):'—'}${pnlEur!=null?' / '+posAmt(pnlEur,'EUR'):''}</span>`:'—';
+    return `<li><span class="pos-vente-l">${(o.paire||o.ticker||'')+' · vente '+q+(px?' @ '+px:'')+' · net '+net}</span><span class="pos-vente-m">${pnl}</span></li>`;
+  }).join('');
+  const tPnl=`<span class="${Number(C.pnl_realise_usd)<0?'down':'up'}">${posAmt(C.pnl_realise_usd,'USD')} / ${posAmt(C.pnl_realise_eur,'EUR')}</span>`;
+  const locate=C.produit_btc_a_localiser?' 1 014 € de vente BTC à localiser (produit net 1 014,49 € non ajouté au patrimoine, Revolut X EUR = 0).':'';
+  return `<div class="pos-bloc pos-bloc-ventes" id="pos-ventes-crypto">
+    <details class="pos-ventes">
+      <summary>Ventes crypto du 01/12 · P&L réalisé ${tPnl}</summary>
+      <ul class="pos-vente-list">${lines}</ul>
+      <p class="note">${C.source||'API Revolut X.'} P&L = net après frais − coût de la part vendue.${locate}</p>
+    </details>
+  </div>`;
+}
+function posBtcLocateHTML(){
+  const C=(POS&&POS.clotures_crypto_2026_12_01)||{};
+  if(!C.produit_btc_a_localiser) return '';
+  return '<div class="pos-locate">1 014 € de vente BTC à localiser</div>';
+}
 
 function posParseDate(s){
   if(!s) return null;
@@ -784,6 +814,7 @@ function renderMesPositions(){
       <div class="pos-total">
         <div class="pos-total-v" title="${((T.entete_detail||((POS.totaux&&POS.totaux.officiels&&POS.totaux.officiels.entete_detail)||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.'))+' '+headTip).replace(/"/g,'&quot;')}">${posAmt(T.total_usd||0,'USD')} <small>${totDeb}</small></div>
         ${posCfdAlertHTML()}
+        ${posBtcLocateHTML()}
       </div>
       ${(()=>{
         const long=act.filter(p=>posBlocOf(p)==='long');

@@ -79,7 +79,6 @@ process.stdout.write(JSON.stringify(out));
     expected = {
         "XAU": "TVC:GOLD",
         "WAT-CFD": "NYSE:WAT",
-        "DLTR-CFD": "NASDAQ:DLTR",
         "LH-CFD": "NYSE:LH",
         "CAH-CFD": "NYSE:CAH",
         "KR-CFD": "NYSE:KR",
@@ -103,7 +102,7 @@ process.stdout.write(JSON.stringify(out));
         assert x["url"] == ""
 
     linked = [x for x in out if x["symbol"]]
-    assert len(linked) >= 36
+    assert len(linked) >= 35
     for x in linked:
         assert x["url"].startswith(LAYOUT)
         assert "%3A" in x["url"]
