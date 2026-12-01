@@ -85,6 +85,13 @@ process.stdout.write(JSON.stringify(out));
         "KO-CFD": "NYSE:KO",
         "BKNG-CFD": "NASDAQ:BKNG",
         "MTD-CFD": "NYSE:MTD",
+        "WMT-CFD": "NASDAQ:WMT",
+        "CRL-CFD": "NYSE:CRL",
+        "VLTO-CFD": "NYSE:VLTO",
+        "BBY-CFD": "NYSE:BBY",
+        "RVTY-CFD": "NYSE:RVTY",
+        "DGX-CFD": "NYSE:DGX",
+        "GEHC-CFD": "NASDAQ:GEHC",
         "FUC": "XETR:FUC",  # note TV sur Francfort, pas TSE:6954
         "VACD": "EURONEXT:VK",
         "TSLA-RSU": "NASDAQ:TSLA",
@@ -101,7 +108,7 @@ process.stdout.write(JSON.stringify(out));
         assert x["url"] == ""
 
     linked = [x for x in out if x["symbol"]]
-    assert len(linked) >= 34
+    assert len(linked) >= 40
     for x in linked:
         assert x["url"].startswith(LAYOUT)
         assert "%3A" in x["url"]
