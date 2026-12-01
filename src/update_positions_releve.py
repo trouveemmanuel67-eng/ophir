@@ -217,7 +217,8 @@ META = {
                 "fiche_nom": "Waters Corporation",
                 "fiche_proxy": False, "note_tv_ok": True,
                 "date_achat": "2026-11-27",
-                "date_execution": "2026-11-27T17:05:00+01:00"},
+                "date_execution": "2026-11-27T17:05:00+01:00",
+                "date_renfort": "2026-12-01T16:22:00+01:00"},
     "CFD-LH": {"nom": "Labcorp Holdings CFD", "type": "cfd", "tab": "actions",
                "tv_note": "NYSE:LH", "fiche_tv": "NYSE:LH",
                "fiche_nom": "Labcorp Holdings Inc.",
@@ -242,6 +243,12 @@ META = {
                "fiche_proxy": False, "note_tv_ok": True,
                "date_achat": "2026-12-01",
                "date_execution": "2026-12-01T13:39:00+01:00"},
+    "CFD-BKNG": {"nom": "Booking Holdings CFD", "type": "cfd", "tab": "actions",
+                 "tv_note": "NASDAQ:BKNG", "fiche_tv": "NASDAQ:BKNG",
+                 "fiche_nom": "Booking Holdings Inc.",
+                 "fiche_proxy": False, "note_tv_ok": True,
+                 "date_achat": "2026-12-01",
+                 "date_execution": "2026-12-01T16:16:00+01:00"},
 }
 
 
@@ -772,6 +779,10 @@ def from_cfd(p, fx):
         fee = (META.get(key) or {}).get("frais_ouverture_usd")
     if fee not in (None, ""):
         out["frais_ouverture_usd"] = r2(fee)
+    if p.get("ovn_usd_jour") not in (None, ""):
+        out["ovn_usd_jour"] = r2(p["ovn_usd_jour"])
+    if p.get("ovn_sens"):
+        out["ovn_sens"] = p["ovn_sens"]
     if p.get("prix_estime"):
         out["prix_estime"] = True
     return out
@@ -896,8 +907,23 @@ def build_frais_cfd(fx):
     obj_eur = raw.get("objectif_eur_mois") if raw.get("objectif_eur_mois") is not None else 20
     last = jours[-1] if jours else None
     last_usd = abs(float(last["montant_usd"])) if last and last.get("montant_usd") is not None else None
+    ajouts = list(raw.get("ajouts_journaliers") or [])
+    ajout_net = 0.0
+    has_ajout = False
+    for a in ajouts:
+        if a.get("montant_usd_jour") not in (None, ""):
+            # Signe : positif = coût (augmente la projection), négatif = crédit.
+            ajout_net += float(a["montant_usd_jour"])
+            has_ajout = True
+    ajout_net = r2(ajout_net) if has_ajout else 0.0
     jours_n = int((raw.get("projection") or {}).get("jours_calendaires") or 30)
-    proj_usd = r2(last_usd * jours_n) if last_usd is not None else None
+    if last_usd is not None:
+        base_usd = r2(last_usd + (ajout_net if has_ajout else 0))
+    elif has_ajout:
+        base_usd = r2(ajout_net)
+    else:
+        base_usd = None
+    proj_usd = r2(base_usd * jours_n) if base_usd is not None else None
     proj_eur = r2(proj_usd / fx) if proj_usd is not None else None
     last_eur = r2(last_usd / fx) if last_usd is not None else None
     out = dict(raw)
@@ -905,6 +931,9 @@ def build_frais_cfd(fx):
         "dernier": last,
         "dernier_usd": last_usd,
         "dernier_eur": last_eur,
+        "ajouts_journaliers_usd": r2(ajout_net) if has_ajout else 0,
+        "projection_jour_usd": base_usd,
+        "projection_jour_eur": r2(base_usd / fx) if (base_usd is not None and fx) else None,
         "projection_jours": jours_n,
         "projection_usd": proj_usd,
         "projection_eur": proj_eur,

@@ -309,7 +309,7 @@ function bdgOctCatRow(c, opts){
 function bdgCourtHtml(b){
   const o=bdgOvnOf(b);
   const t=(b&&b.trading)||{};
-  const jour=o.dernier_usd!=null?Number(o.dernier_usd):(o.jours&&o.jours.length&&o.jours[o.jours.length-1].montant_usd!=null?Math.abs(Number(o.jours[o.jours.length-1].montant_usd)):null);
+  const jour=o.projection_jour_usd!=null?Number(o.projection_jour_usd):(o.dernier_usd!=null?Number(o.dernier_usd):(o.jours&&o.jours.length&&o.jours[o.jours.length-1].montant_usd!=null?Math.abs(Number(o.jours[o.jours.length-1].montant_usd)):null));
   const obj=o.objectif_eur_mois!=null?o.objectif_eur_mois:20;
   const over=bdgOvnOver(o);
   const detail=(jour==null||!Number.isFinite(Number(jour)))?'—':(bdgAmt(jour,'USD')+'/j');

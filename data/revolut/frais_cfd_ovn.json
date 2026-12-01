@@ -10,7 +10,7 @@
   },
   "projection": {
     "jours_calendaires": 30,
-    "hypothese": "Le 2,34 $ relevé le mardi 24/11/2026 à 23 h 45 (Europe/Paris) est traité comme une nuit simple. Projection = dernier OVN observé × 30 jours calendaires. Si un triple s'applique le vendredi pour couvrir samedi et dimanche (sans facturation séparée le week-end), cela fait aussi 7 nuits par semaine, donc le même ordre de grandeur. Une seule observation : la projection sera affinée quand d'autres jours seront ajoutés. Objectif : rester sous 20 € par mois."
+    "hypothese": "Le 2,34 $ relevé le mardi 24/11/2026 à 23 h 45 (Europe/Paris) est traité comme une nuit simple, pour le portefeuille alors ouvert. S'y ajoutent les overnight relus sur les tickets depuis : BKNG long 0,17 $/j (coût, 01/12 à 16 h 16) et WAT short +0,01 $/j (crédit, 01/12 à 16 h 22). Base journalière retenue = 2,34 + 0,17 − 0,01 = 2,50 $. Projection = 2,50 × 30 jours calendaires = 75,00 $. Si un triple s'applique le vendredi pour couvrir samedi et dimanche (sans facturation séparée le week-end), cela fait aussi 7 nuits par semaine, donc le même ordre de grandeur. Ces tickets ne remplacent pas une observation de nuit facturée. Objectif : rester sous 20 € par mois."
   },
   "jours": [
     {
@@ -20,6 +20,31 @@
       "montant_usd": -2.34,
       "libelle": "Frais overnight CFD",
       "source": "Capture Revolut (transactions) du 25/11/2026 vers 10 h 11–10 h 14 (Europe/Paris)."
+    }
+  ],
+  "ajouts_journaliers": [
+    {
+      "ticker": "BKNG",
+      "sens": "long",
+      "nature": "cout",
+      "montant_usd_jour": 0.17,
+      "date": "2026-12-01",
+      "heure": "16:16",
+      "zone": "Europe/Paris",
+      "source": "Capture Revolut du 01/12/2026 à 16 h 16 (Europe/Paris), ticket d'ordre BKNG:CFD : frais de financement overnight 0,17 $ par nuit.",
+      "note": "Montant relu sur le ticket d'ouverture, pas une nuit déjà facturée. Coût : augmente la base journalière."
+    },
+    {
+      "ticker": "WAT",
+      "sens": "short",
+      "nature": "credit",
+      "montant_usd_jour": -0.01,
+      "montant_ticket_usd": 0.01,
+      "date": "2026-12-01",
+      "heure": "16:22",
+      "zone": "Europe/Paris",
+      "source": "Capture Revolut du 01/12/2026 à 16 h 22 (Europe/Paris), ticket d'ordre WAT:CFD : financement overnight +0,01 $ (crédit, typique d'un short).",
+      "note": "Crédit relu sur le ticket du renfort, pas une nuit déjà facturée. Diminue la base journalière."
     }
   ]
 }
