@@ -222,6 +222,32 @@ function giPush(out, rec){
   }
   giEnrich(prev, rec);
 }
+function giFondaPts(rec){
+  if(!rec||typeof rec!=='object') return {pts:null, max:81};
+  const f=rec.fond||(rec.detail&&rec.detail.fondamental)||null;
+  if(f&&typeof f==='object'&&f.points!=null) return {pts:Number(f.points), max:f.max!=null?Number(f.max):81};
+  const pts=rec.points&&rec.points.fondamental;
+  if(pts!=null) return {pts:Number(pts), max:(f&&f.max!=null)?Number(f.max):81};
+  const ligne=String((rec.ligne||(rec.apex10&&rec.apex10.ligne)||(rec.decomp&&rec.decomp.texte))||'');
+  const m=ligne.match(/Fond(?:amental|\.)?\s*\+?(-?\d+)/i);
+  if(m) return {pts:Number(m[1]), max:81};
+  return {pts:null, max:81};
+}
+function giFondaActionOk(rec, tab, kind, opts){
+  /* Garde-fou Meilleures entrées : une action sans bonne fonda est exclue.
+     Pas de flag unique « fonda bonne » dans la note : on exige un sous-score
+     fonda ≥ la moitié de son maximum (81/2 = 40,5 pour les actions). 
+     Donnée manquante = pas bonne. ETF, obligations, métaux, cryptos : non filtrés. */
+  if(kind==='etf'||kind==='panier') return true;
+  const t=String(tab||'');
+  if(t==='metaux'||t==='crypto'||t==='obligations'||t==='liquidites') return true;
+  const isAction=kind==='action'||t==='actions'||t==='autres';
+  if(!isAction) return true;
+  const {pts,max}=giFondaPts(rec);
+  if(pts==null||!Number.isFinite(pts)) return !!(opts&&opts.keepIfUnknown);
+  const mx=(Number.isFinite(max)&&max>0)?max:81;
+  return pts>=(mx/2);
+}
 function giPrecomputed(){
   try{
     const el=document.getElementById('dataGi');
@@ -231,6 +257,10 @@ function giPrecomputed(){
     const held=giHeldSet();
     return j.liste
       .filter(it=>it&&it.tv&&it.note!=null&&Number(it.note)>=giSeuilOf(it)&&!giIsHeld(it,held)&&!giEstActionHorsUnivers(it))
+      .filter(it=>{
+        const rec=(typeof PILOT!=='undefined'&&PILOT&&PILOT.by_tv)?PILOT.by_tv[it.tv]:null;
+        return giFondaActionOk(rec||it, it.tab, rec&&rec.kind, {keepIfUnknown:true});
+      })
       .map(it=>Object.assign({},it,{montant:it.montant!=null?it.montant:giMontant(it.note,it.scale,it.tab)}))
       .sort((a,b)=> (b.note-a.note) || ((b.av||0)-(a.av||0)) || String(a.tv).localeCompare(String(b.tv)));
   }catch(e){ return null; }
@@ -245,6 +275,7 @@ function giStockRecs(){
     if(!r||r.total==null||r.ok===false) return;
     if(r.kind&&r.kind!=='action'&&r.kind!=='etf'&&r.kind!=='panier') return;
     if(r.total<GI_SEUIL_V2) return;
+    if(!giFondaActionOk(r, r.kind==='action'?'actions':(r.kind==='etf'?'etf':'panier'), r.kind)) return;
     const sc=(typeof PILOT!=='undefined'&&PILOT&&PILOT.scale&&PILOT.scale.max!=null)?Number(PILOT.scale.max):250;
     const it={tv, nom:r.nom||tv, section:r.kind==='panier'?'Panier APEX':(r.kind==='etf'?'ETF sectoriel':'Action'),
       note:r.total, display:String(r.total), hex:r.hex, flag:r.band, scale:sc, tab:'actions',
@@ -268,6 +299,7 @@ function giCollect(){
   const bars=(typeof APEX_BARS!=='undefined'&&APEX_BARS&&APEX_BARS.bars)?APEX_BARS.bars:{};
   const take=(tv, nom, section, rec, av, tab, yahoo, ticker)=>{
     if(!tv||!rec||rec.note==null) return;
+    if(!giFondaActionOk(rec, tab, null)) return;
     const score=(av&&typeof av==='object')?av.score:av;
     giPush(out,{
       tv, nom:nom||tv, section:section||'', note:Number(rec.note),

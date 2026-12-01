@@ -1,4 +1,4 @@
-"""Spot PAAS exécuté et ordre EH1Y en attente (01/12/2026), patrimoine officiel inchangé."""
+"""Spot PAAS exécuté et EH1Y passé en position spot (01/12/2026), patrimoine officiel inchangé."""
 from __future__ import annotations
 
 import json
@@ -56,10 +56,10 @@ def test_paas_pru_hors_frais_et_classement_miniere():
     assert r["tab"] == "metaux"
 
 
-def test_eh1y_ordre_en_attente_pas_position():
+def test_eh1y_position_spot_active_pru_hors_frais():
     p = _by_id(POS)["EH1Y"]
     r = _by_id(REV)["EH1Y"]
-    assert p["statut"] == "en_attente"
+    assert p["statut"] == "active"
     assert p["courtier"] == "revolut"
     assert p["fiche_tv"] == "XETR:EH1Y"
     assert p["tab"] == "obligations"
@@ -79,15 +79,19 @@ def test_eh1y_ordre_en_attente_pas_position():
     assert p["debit_eur"] == 500.0
     assert p["pru_convention"] == "hors_frais"
     assert p["date_ordre"] == "2026-12-01T20:29:00+01:00"
-    assert p.get("date_execution") in (None, "")
-    assert not p.get("date_entree")
+    assert p["date_execution"] == "2026-12-01"  # heure exacte non relue, non inventée
+    assert p["date_entree"] == "2026-12-01"
+    assert p["date_achat"] == "2026-12-01"
+    assert "T" not in str(p["date_execution"])
     assert "expiration" not in p or p.get("expiration") in (None, "")
-    assert r["statut"] == "en_attente"
+    assert r["statut"] == "active"
     assert r["date_ordre"] == p["date_ordre"]
-    assert POS["n_en_attente"] == 1
-    assert REV["n_en_attente"] == 1
-    assert POS["n_actives"] == 46
-    assert REV["n_actives"] == 42
+    assert r["date_execution"] == "2026-12-01"
+    assert r["date_entree"] == "2026-12-01"
+    assert POS["n_en_attente"] == 0
+    assert REV["n_en_attente"] == 0
+    assert POS["n_actives"] == 47
+    assert REV["n_actives"] == 43
 
 
 def test_patrimoine_officiel_inchange():
@@ -108,7 +112,7 @@ def test_eh1y_et_paas_sortis_des_meilleures_entrees():
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NYSE:PAAS" not in tvs
     assert "XETR:EH1Y" not in tvs
-    assert GI["n"] == 62
+    assert GI["n"] == 59
     assert GI["n"] == len(GI["liste"])
     start = HTML.find('id="dataGi">') + len('id="dataGi">')
     end = HTML.find("</script>", start)
@@ -116,7 +120,7 @@ def test_eh1y_et_paas_sortis_des_meilleures_entrees():
     embed_tv = {x["tv"] for x in embed["liste"]}
     assert "NYSE:PAAS" not in embed_tv
     assert "XETR:EH1Y" not in embed_tv
-    assert embed["n"] == 62
+    assert embed["n"] == 59
 
 
 def test_symbole_tv_paas():

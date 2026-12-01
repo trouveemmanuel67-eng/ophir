@@ -73,11 +73,100 @@ def _is_held(tv, yahoo, held):
     return False
 
 
+
+def _fonda_lookup():
+    """Sous-scores fonda déjà publiés (notes non recalculées)."""
+    data = paths.data_dir()
+    out = {}
+    for fn in ('apex_achat_v2_scores_full.json', 'apex_achat_v2_site.json', 'apex_achat_v2_pilot.json'):
+        fp = data / fn
+        if not fp.exists():
+            continue
+        doc = json.loads(fp.read_text(encoding='utf-8'))
+        for tv, rec in (doc.get('by_tv') or {}).items():
+            if tv and tv not in out and isinstance(rec, dict):
+                out[tv] = rec
+    return out
+
+
+def _fonda_pts(rec):
+    if not rec or not isinstance(rec, dict):
+        return None, 81
+    f = rec.get('fond') or ((rec.get('detail') or {}).get('fondamental') if isinstance(rec.get('detail'), dict) else None)
+    if isinstance(f, dict) and f.get('points') is not None:
+        mx = f.get('max') if f.get('max') is not None else 81
+        return float(f['points']), float(mx)
+    pts = (rec.get('points') or {}).get('fondamental') if isinstance(rec.get('points'), dict) else None
+    if pts is not None:
+        mx = f.get('max') if isinstance(f, dict) and f.get('max') is not None else 81
+        return float(pts), float(mx)
+    ligne = str(rec.get('ligne') or rec.get('texte') or ((rec.get('decomp') or {}).get('texte') if isinstance(rec.get('decomp'), dict) else '') or '')
+    import re
+    m = re.search(r'Fond(?:amental|\.)?\s*\+?(-?\d+)', ligne, re.I)
+    if m:
+        return float(m.group(1)), 81
+    a = rec.get('apex10') if isinstance(rec.get('apex10'), dict) else rec
+    ligne = str((a or {}).get('ligne') or '')
+    m = re.search(r'Fond(?:amental|\.)?\s*\+?(-?\d+)', ligne, re.I)
+    if m:
+        return float(m.group(1)), 81
+    return None, 81
+
+
+def _fonda_action_ok(tv, note_rec, classe, section, meta, by_tv):
+    """Garde-fou Meilleures entrées : une action sans bonne fonda est exclue.
+
+    Pas de flag unique « fonda bonne » dans la note publiée : on exige
+    sous-score ≥ la moitié du maximum (81/2 = 40,5 pour les actions).
+    Donnée manquante = pas bonne. ETF, obligations, métaux, cryptos : non filtrés.
+    """
+    sec = str(section or (meta or {}).get('section') or '')
+    typ = str((meta or {}).get('type') or '')
+    cla = str((meta or {}).get('classe') or '')
+    rec = (by_tv or {}).get(tv) or {}
+    kind = rec.get('kind')
+    if kind in ('etf', 'panier'):
+        return True
+    if classe in ('metaux', 'crypto', 'obligations', 'etf_devise', 'energie') and kind != 'action':
+        # l'énergie peut mélanger actions et ETF : une action reste filtrée via kind
+        if classe != 'energie':
+            return True
+    if classe in ('metaux', 'crypto', 'obligations', 'etf_devise'):
+        return True
+    if typ in ('etf', 'etc') or cla == 'obligation' or sec.startswith('Obligations') or sec.startswith('Métaux') or sec.startswith('Crypto') or sec.startswith('Liquidités'):
+        return True
+    is_action = kind == 'action' or typ in ('action', 'equity') or (
+        kind is None and typ not in ('etf', 'etc') and classe not in ('metaux', 'crypto', 'obligations', 'etf_devise')
+        and not sec.startswith('Obligations')
+    )
+    # Pour les titres sans kind, on ne filtre que s'il y a un sous-score fonda
+    # ou que le titre est typé action/equity. Si aucun sous-score n'est trouvé
+    # pour une action, la donnée manquante compte comme pas bonne.
+    if kind == 'action' or typ in ('action', 'equity'):
+        pts, mx = _fonda_pts(rec)
+        if pts is None:
+            pts, mx = _fonda_pts(note_rec)
+        if pts is None:
+            return False
+        mx = mx if mx else 81
+        return pts >= (mx / 2)
+    if is_action and rec:
+        pts, mx = _fonda_pts(rec)
+        if pts is None:
+            pts, mx = _fonda_pts(note_rec)
+        if pts is None:
+            return False
+        mx = mx if mx else 81
+        return pts >= (mx / 2)
+    return True
+
+
 def build() -> dict:
     data = paths.data_dir()
     seuil = float(regles()['good_invest']['seuil'])
     bars = json.loads((data / 'apex_bars.json').read_text(encoding='utf-8')).get('bars') or {}
     held = _held()
+    fonda_by_tv = _fonda_lookup()
     rows = []
     seen = set()
     mx_cfg = metaux_cfg()
@@ -137,6 +226,8 @@ def build() -> dict:
         if meta.get('univers') in ('hors', 'positions_seulement') or meta.get('visible') is False or meta.get('visible')=='positions':
             return
         if _is_held(tv, yahoo or meta.get('yahoo'), held):
+            return
+        if not _fonda_action_ok(tv, note_rec, classe, sec, meta, fonda_by_tv):
             return
         if tv in seen:
             return
