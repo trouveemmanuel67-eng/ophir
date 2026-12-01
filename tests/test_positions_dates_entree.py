@@ -17,7 +17,7 @@ DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
     "XPD", "XAU", "XPT", "XAG",
     "CFD-SPCX", "CFD-BDX", "CFD-EG",
-    "CFD-TGT", "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
+    "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-BKNG", "CFD-MTD",
 }
 UNDATED = {

@@ -455,24 +455,6 @@
             "frais_ouverture_usd": 0.48
           },
           {
-            "ticker": "TGT",
-            "sens": "Sell",
-            "levier": 5,
-            "quantite": 2.9,
-            "prix_ouverture": 172.0,
-            "marge_usd": 99.76,
-            "devise": "USD",
-            "a_confirmer": false,
-            "note": "Capture du 27/11/2026 à 07 h 22 (Europe/Paris) : « Vendre TGT:CFD », statut Exécuté, 2,9 unités à 172 $, levier ×5, exposition 498,80 $, marge 99,76 $, frais 1,25 $. Exposition retenue = quantité × cours = 2,9 × 172 = 498,80 $. Coût d'entrée 498,80 $ ; P&L latent à l'ouverture 0,00 $ (0,00 %). Les totaux du compte CFD (valeur 2 614,02 $, marge de maintenance 98 %, seuil 1 336,40 $) restent ceux de 10 h 14 : pas de nouveau total de compte à 07 h 22.",
-            "prix_actuel": 172.0,
-            "valeur_affichee_usd": null,
-            "exposition_capturee_usd": 498.8,
-            "pl_usd": 0.0,
-            "date_achat": "2026-11-27",
-            "date_execution": "2026-11-27T07:22:00+01:00",
-            "frais_ouverture_usd": 1.25
-          },
-          {
             "ticker": "MCK",
             "sens": "Sell",
             "levier": 5,
@@ -772,9 +754,33 @@
             "montant_usd": null,
             "source": "Capture Revolut 01/12/2026 à 18 h 06 (Europe/Paris) : « Acheter DLTR:CFD », Exécuté, 3,27 u @ 145,3 $, levier ×5, exposition 475,14 $, frais 1,19 $, marge 95,03 $.",
             "pnl_note": "Estimation : (PRU 151,58 − 145,3) × 3,27 − frais connus (clôture 1,19 $) = 20,5356 − 1,19 = 19,35 $ (contre-valeur 17,68 € au taux Yahoo 1,094571). Frais d'ouverture jamais communiqués, non inventés. Pas de ligne overnight DLTR dans la base (ni dans les ajouts journaliers) : projection inchangée. Solde du compte CFD conservé à 4 996,26 $ (dernier relu le 01/12 à 17 h 47) : pas de nouveau solde à 18 h 06, non inventé."
+          },
+          {
+            "date": "2026-12-01",
+            "heure": "18:18",
+            "zone": "Europe/Paris",
+            "libelle": "Achat au marché de 2,9 TGT:CFD (clôture complète du short)",
+            "ticker": "TGT",
+            "sens": "cloture_short",
+            "quantite": 2.9,
+            "prix": 170.63,
+            "frais_usd": 1.24,
+            "frais_ouverture_usd": 1.25,
+            "marge_liberee_usd": 98.92,
+            "ecart_usd": 0.08,
+            "ecart_deduit_du_pnl": false,
+            "levier": 5,
+            "pru": 172.0,
+            "pnl_affiche_usd": 0,
+            "pnl_affiche_fiable": false,
+            "pnl_realise_estime_usd": 1.48,
+            "pnl_realise_estime_eur": 1.35,
+            "montant_usd": null,
+            "source": "Capture Revolut 01/12/2026 à 18 h 18 (Europe/Paris) : « Achat au marché de 2,9 TGT:CFD », « Votre position a été fermée », 2,9 u @ 170,63 $, frais 1,24 $, marge libérée 98,92 $, écart à la clôture 0,08 $, P&L affiché 0 $ (non fiable).",
+            "pnl_note": "Estimation : (PRU 172 − 170,63) × 2,9 − frais connus (ouverture 1,25 $ + clôture 1,24 $) = 3,973 − 2,49 = 1,48 $ (contre-valeur 1,35 € au taux Yahoo 1,094571). Le P&L affiché 0 $ n'est pas fiable. Écart à la clôture 0,08 $ relevé et enregistré, non déduit du P&L (même traitement que l'écart 0,14 $ d'ABBV : pas établi que c'est un coût). Si cet écart était un coût, le P&L serait 1,40 $ / 1,28 €. Pas de ligne overnight TGT dans la base (ni dans les ajouts journaliers) : projection inchangée. Solde du compte CFD conservé à 4 996,26 $ (dernier relu le 01/12 à 17 h 47) : pas de nouveau solde à 18 h 18, non inventé."
           }
         ],
-        "exposition_usd": 22414.76,
+        "exposition_usd": 21915.54,
         "pl_lignes_usd": -4235.46
       },
       "matieres_premieres": {
@@ -918,5 +924,6 @@
   "heure_bkng": "16:16",
   "heure_wat_renfort": "16:22",
   "heure_mtd": "17:01",
-  "heure_dltr_cloture": "18:06"
+  "heure_dltr_cloture": "18:06",
+  "heure_tgt_cloture": "18:18"
 }
