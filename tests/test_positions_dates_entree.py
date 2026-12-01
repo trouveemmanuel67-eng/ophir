@@ -16,7 +16,7 @@ RX = json.loads((ROOT / "data" / "positions_revolutx.json").read_text(encoding="
 DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
     "XPD", "XAU", "XPT", "XAG",
-    "CFD-SPCX", "CFD-BDX", "CFD-EG", "CFD-ABBV",
+    "CFD-SPCX", "CFD-BDX", "CFD-EG",
     "CFD-TGT", "CFD-MCK", "CFD-DLTR", "CFD-ED", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-BKNG", "CFD-MTD",
 }
