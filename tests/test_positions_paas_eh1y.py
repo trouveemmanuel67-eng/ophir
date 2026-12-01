@@ -1,0 +1,125 @@
+"""Spot PAAS exécuté et ordre EH1Y en attente (01/12/2026), patrimoine officiel inchangé."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+POS = json.loads((ROOT / "data" / "positions.json").read_text(encoding="utf-8"))
+REV = json.loads((ROOT / "data" / "positions_revolut.json").read_text(encoding="utf-8"))
+GI = json.loads((ROOT / "data" / "good_invest.json").read_text(encoding="utf-8"))
+HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+
+FX = 1.094571
+LAYOUT = "https://www.tradingview.com/chart/lGi0h59c/?symbol="
+
+
+def _by_id(book):
+    return {p["id"]: p for p in book["positions"]}
+
+
+def test_paas_pru_hors_frais_et_classement_miniere():
+    p = _by_id(POS)["PAAS"]
+    r = _by_id(REV)["PAAS"]
+    assert p["statut"] == "active"
+    assert p["courtier"] == "revolut"
+    assert p["ticker"] == "PAAS"
+    assert p["fiche_tv"] == "NYSE:PAAS"
+    assert p["fiche_proxy"] is False
+    assert p["tab"] == "metaux"
+    assert p["section"] == "Canada – Matériaux"
+    assert "argent" in (p.get("sous_section") or "").lower()
+    assert p["pays"] == "Canada"
+    assert p["quantite"] == 15.33578913
+    assert p["prix_moyen"] == 35.18
+    assert p["cours"] == 35.18
+    assert p["devise"] == "USD"
+    assert p["investi"] == 539.51
+    assert p["valeur"] == 539.51
+    assert p["investi_usd"] == 539.51
+    assert p["valeur_eur"] == 492.90
+    assert round(539.51 / FX, 2) == 492.90
+    assert p["pnl_valeur"] == 0.0
+    assert p["pnl_pct"] == 0.0
+    assert p["frais_achat_usd"] == 1.10
+    assert p["cout_total_eur"] == 500.0
+    assert p["pru_convention"] == "hors_frais"
+    assert "1,10" not in str(p["prix_moyen"])
+    assert p["date_execution"] == "2026-12-01T20:18:00+01:00"
+    assert p["date_entree"] == "2026-12-01"
+    assert p["apex_score"] == 229
+    assert p["apex_label"] == "cyan"
+    assert r["quantite"] == p["quantite"]
+    assert r["prix_moyen"] == p["prix_moyen"]
+    assert r["investi"] == p["investi"]
+    assert r["date_execution"] == p["date_execution"]
+    assert r["tab"] == "metaux"
+
+
+def test_eh1y_ordre_en_attente_pas_position():
+    p = _by_id(POS)["EH1Y"]
+    r = _by_id(REV)["EH1Y"]
+    assert p["statut"] == "en_attente"
+    assert p["courtier"] == "revolut"
+    assert p["fiche_tv"] == "XETR:EH1Y"
+    assert p["tab"] == "obligations"
+    assert p["quantite"] == 106.85224839
+    assert p["prix_moyen"] == 4.67
+    assert p["cours"] == 4.67
+    assert p["devise"] == "EUR"
+    assert p["investi"] == 499.00
+    assert p["valeur"] == 499.00
+    assert p["valeur_usd"] == 546.19
+    assert round(499.00 * FX, 2) == 546.19
+    assert p["pnl_valeur"] == 0.0
+    assert p["pnl_pct"] == 0.0
+    assert p["frais_achat_eur"] == 1.00
+    assert p["cout_total_eur"] == 500.0
+    assert p["debit_usd"] == 544.39
+    assert p["debit_eur"] == 500.0
+    assert p["pru_convention"] == "hors_frais"
+    assert p["date_ordre"] == "2026-12-01T20:29:00+01:00"
+    assert p.get("date_execution") in (None, "")
+    assert not p.get("date_entree")
+    assert "expiration" not in p or p.get("expiration") in (None, "")
+    assert r["statut"] == "en_attente"
+    assert r["date_ordre"] == p["date_ordre"]
+    assert POS["n_en_attente"] == 1
+    assert REV["n_en_attente"] == 1
+    assert POS["n_actives"] == 46
+    assert REV["n_actives"] == 42
+
+
+def test_patrimoine_officiel_inchange():
+    R = POS["totaux"]["courtiers"]["revolut"]
+    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert R["compte_courtage_usd"] == 10128.42
+    assert R["cfd_compte_usd"] == 4996.26
+    assert R["matieres_usd"] == 2175.19
+    cash = _by_id(POS)["CASH-REV"]
+    assert cash["valeur_usd"] == 484.32
+    assert "à relire" in POS["totaux"]["entete_detail"]
+    # Les débits 500 € / 544,39 $ ne sont pas déduits du reliquat de calage.
+    assert "n'est réduit ni de 500 € ni de 544,39 $" in POS["totaux"]["entete_detail"]
+
+
+def test_eh1y_et_paas_sortis_des_meilleures_entrees():
+    tvs = {x["tv"] for x in GI["liste"]}
+    assert "NYSE:PAAS" not in tvs
+    assert "XETR:EH1Y" not in tvs
+    assert GI["n"] == 62
+    assert GI["n"] == len(GI["liste"])
+    start = HTML.find('id="dataGi">') + len('id="dataGi">')
+    end = HTML.find("</script>", start)
+    embed = json.loads(HTML[start:end])
+    embed_tv = {x["tv"] for x in embed["liste"]}
+    assert "NYSE:PAAS" not in embed_tv
+    assert "XETR:EH1Y" not in embed_tv
+    assert embed["n"] == 62
+
+
+def test_symbole_tv_paas():
+    assert LAYOUT + "NYSE:PAAS" == "https://www.tradingview.com/chart/lGi0h59c/?symbol=NYSE:PAAS"
+    assert _by_id(POS)["PAAS"]["fiche_tv"] == "NYSE:PAAS"
+    assert _by_id(POS)["EH1Y"]["fiche_tv"] == "XETR:EH1Y"

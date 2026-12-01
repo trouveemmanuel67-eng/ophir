@@ -3,8 +3,8 @@
   "releve_libelle": "7 shorts CFD 01/12 (WMT CRL VLTO BBY RVTY DGX GEHC) · clôture long MSTR 01/12 18 h 30–18 h 31 · achat spot Eramet ER7 01/12 18 h 46 · clôture short TGT:CFD 01/12/2026 à 18 h 18 · clôture short DLTR:CFD 01/12/2026 à 18 h 06 · soldes officiels Revolut 01/12/2026 à 17 h 47–17 h 52 · clôture MPC et AMD CFD 01/12/2026 vers 17 h 32–17 h 35 · clôture ED CFD 01/12/2026 à 17 h 26 · clôture ABBV CFD 01/12/2026 vers 17 h 10 · MTD CFD 01/12/2026 à 17 h 01 · BKNG CFD 01/12/2026 à 16 h 16 · renfort WAT CFD 16 h 22 · KO CFD 01/12/2026 à 13 h 39 · KR CFD 01/12/2026 à 00 h 01 · CAH CFD 30/11/2026 à 23 h 58 · LH CFD 23 h 55 · DLTR CFD 27/11/2026 à 07 h 25 · WAT CFD vers 17 h 05 · SPCX CFD 25/11/2026 vers 20 h 04, renforts 20 h 08 et 20 h 36 · EG CFD 25/11 · BDX CFD 19 h 25 · COST CFD 11 h 01 · autres CFD 10 h 14 · ventes spot 15 h 49–16 h 07 et pointage URNU · autres comptes 09 h 50 (Europe/Paris)",
   "source": "Captures du 25/11/2026 : courtage, métaux, Revolut X, XTB et Tesla vers 09 h 50 ; CFD vers 10 h 11–10 h 14 (Europe/Paris). Revolut Invest, montant retenu 34 479,48 $ = courtage 13 226,17 $ + métaux 2 082,68 $ (−4,12 %) + exposition CFD 19 170,63 $. Attention : l'exposition CFD dépasse le capital du compte (2 614,02 $ ; exposition 19 170,63 $ (somme quantité × cours des 10 lignes relues, COST à 11 h 01, BDX à 19 h 25, EG le 25/11, ABBV à 19 h 41 et SPCX à 20 h 04 inclus), P&L lignes −4 235,46 $, valeur du compte 2 614,02 $ (affiché 2 644,26 $, −4 264,65 $, −61,56 %), marge de maintenance 98 % / seuil de fermeture 1 336,40 $). Les CFD sont des positions normales dans Mes positions, les totaux, le tableau sectoriel et le patrimoine (montant = exposition, pas la marge). Après-midi et soir 25/11/2026 : six ventes spot exécutées (PPX, BKNG, HMI, DASH, LVMH, XUTL), liquidités en règlement le 27/11 (2 569,08 € et 1 112,72 $), URNU relu à 92,34519963 parts, et ouverture du short BDX:CFD à 19 h 25 (3,5 @ 222,56 $, ×5, exposition 778,96 $, marge 155,79 $, frais 1,95 $). Ouverture des shorts EG:CFD (1,14 @ 434,27 $, ×5, exposition 495,07 $) et ABBV:CFD (2,5 @ 296,84 $, ×5, exposition retenue 742,10 $, frais 1,86 $ à 19 h 41). Ouverture du long SPCX:CFD vers 20 h 04 (4 @ 126,26 $, ×4, cours actuel 126,24 $, exposition retenue 504,96 $, P&L −0,08 $ ; frais d'ouverture non visibles, non inventés). Renfort SPCX:CFD à 20 h 08 (1,5 @ 126,97 $) inclus dans l'exposition 695,50 $. Renfort SPCX:CFD à 20 h 36 (3 @ 127,29 $) inclus dans l'exposition 1 076,95 $.",
   "compte": "Revolut Invest",
-  "n_actives": 41,
-  "n_en_attente": 0,
+  "n_actives": 42,
+  "n_en_attente": 1,
   "positions": [
     {
       "id": "NFLX",
@@ -46,7 +46,7 @@
       "rendement_type": "sans_dividende",
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 0,00 % et Forward Dividend & Yield -- (0,00 %), page https://finance.yahoo.com/quote/NFLX/",
       "rendement_date": "2026-11-25",
-      "poids_pct": 2.0
+      "poids_pct": 1.9
     },
     {
       "id": "RDDT",
@@ -88,7 +88,7 @@
       "rendement_type": "sans_dividende",
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 0,00 % et Forward Dividend & Yield -- (0,00 %), page https://finance.yahoo.com/quote/RDDT/",
       "rendement_date": "2026-11-25",
-      "poids_pct": 2.0,
+      "poids_pct": 1.9,
       "date_renfort": "2026-11-24T10:24:00+01:00"
     },
     {
@@ -134,7 +134,7 @@
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 1,15 % (forward 1,21 %, taux 6,52 $), page https://finance.yahoo.com/quote/CAT/",
       "rendement_date": "2026-11-25",
       "rendement_forward_pct": 1.21,
-      "poids_pct": 1.4,
+      "poids_pct": 1.3,
       "date_entree": "2026-11-24"
     },
     {
@@ -180,7 +180,7 @@
       "rendement_source": "Yahoo Finance (6954.T), trailingAnnualDividendYield 2,40 % (forward 128,30 JPY / 2,40 %), page https://finance.yahoo.com/quote/6954.T/",
       "rendement_date": "2026-11-25",
       "rendement_forward_pct": 2.4,
-      "poids_pct": 1.4,
+      "poids_pct": 1.3,
       "date_entree": "2026-11-19"
     },
     {
@@ -225,7 +225,7 @@
       "rendement_type": "etf_capitalisant",
       "rendement_source": "Global X (https://globalxetfs.eu/funds/urnu) et JustETF (https://www.justetf.com/en/etf-profile.html?isin=IE000NDWFGA5) : compartiment USD Accumulating, ISIN IE000NDWFGA5, politique de distribution accumulating (dividendes réinvestis, non versés).",
       "rendement_date": "2026-11-25",
-      "poids_pct": 2.8,
+      "poids_pct": 2.7,
       "date_entree": "2026-11-19"
     },
     {
@@ -316,7 +316,7 @@
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 0,08 % (forward 0,10 %, taux 0,60 $), page https://finance.yahoo.com/quote/MU/",
       "rendement_date": "2026-11-25",
       "rendement_forward_pct": 0.1,
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -581,7 +581,7 @@
       "rendement_type": "distribution_etf_trailing",
       "rendement_source": "JustETF, current dividend yield 5,39 %, dividendes des 12 derniers mois 0,82 €, ISIN LU1109942653, page https://www.justetf.com/en/etf-profile.html?isin=LU1109942653 (consultée le 25/11/2026).",
       "rendement_date": "2026-11-25",
-      "poids_pct": 0.9
+      "poids_pct": 0.8
     },
     {
       "id": "XPD",
@@ -624,7 +624,7 @@
       "rendement_type": "metal",
       "rendement_source": "Métal au comptant (palladium) : aucun dividende ni coupon.",
       "rendement_date": "2026-11-25",
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -668,7 +668,7 @@
       "rendement_type": "metal",
       "rendement_source": "Métal au comptant (or) : aucun dividende ni coupon.",
       "rendement_date": "2026-11-25",
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -712,7 +712,7 @@
       "rendement_type": "metal",
       "rendement_source": "Métal au comptant (platine) : aucun dividende ni coupon.",
       "rendement_date": "2026-11-25",
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -882,7 +882,7 @@
       "valeur_eur": 6169.18,
       "investi_eur": 7677.88,
       "pnl_relu": true,
-      "poids_pct": 12.0
+      "poids_pct": 11.6
     },
     {
       "id": "CFD-SMR",
@@ -928,7 +928,7 @@
       "valeur_eur": 1786.41,
       "investi_eur": 2784.64,
       "pnl_relu": true,
-      "poids_pct": 3.5
+      "poids_pct": 3.4
     },
     {
       "id": "CFD-SPCX",
@@ -977,7 +977,7 @@
       "pnl_relu": true,
       "date_achat": "2026-11-25",
       "date_execution": "2026-11-25T20:04:00+01:00",
-      "poids_pct": 2.0,
+      "poids_pct": 1.9,
       "frais_ouverture_usd": 0.48,
       "date_renfort": "2026-11-25T20:08:00+01:00",
       "date_renfort_2": "2026-11-25T20:36:00+01:00",
@@ -1028,7 +1028,7 @@
       "valeur_eur": 550.78,
       "investi_eur": 548.22,
       "pnl_relu": true,
-      "poids_pct": 1.1
+      "poids_pct": 1.0
     },
     {
       "id": "CFD-BDX",
@@ -1078,7 +1078,7 @@
       "date_achat": "2026-11-25",
       "date_execution": "2026-11-25T19:25:00+01:00",
       "frais_ouverture_usd": 1.95,
-      "poids_pct": 1.4,
+      "poids_pct": 1.3,
       "date_entree": "2026-11-25"
     },
     {
@@ -1386,7 +1386,7 @@
       "date_execution": "2026-12-01T00:01:00+01:00",
       "frais_ouverture_usd": 1.34,
       "date_entree": "2026-12-01",
-      "poids_pct": 1.0
+      "poids_pct": 0.9
     },
     {
       "id": "CFD-KO",
@@ -1939,6 +1939,103 @@
       "frais_achat_eur": 2.99,
       "cout_total_eur": 500.0,
       "pru_convention": "hors_frais"
+    },
+    {
+      "id": "PAAS",
+      "nom": "Pan American Silver Corp.",
+      "ticker": "PAAS",
+      "type": "equity",
+      "statut": "active",
+      "tv_note": "NYSE:PAAS",
+      "note_tv_ok": true,
+      "fiche_tv": "NYSE:PAAS",
+      "fiche_nom": "Pan American Silver Corp.",
+      "fiche_proxy": false,
+      "fiche_note": "Acheté le 01/12/2026 à 20 h 18 (Europe/Paris) sur le compte de courtage Revolut : Pan American Silver Corp. (PAAS, NYSE:PAAS), 15,33578913 actions à 35,18 $. Valeur négociée 539,51 $, frais 1,10 $, montant débité 500 €. Convention du site : PRU hors frais (prix_moyen = prix d'exécution 35,18 $, investi = quantité × prix = 539,51 $), comme les autres lignes spot. Les 1,10 $ de frais sont enregistrés à part, non inclus dans le PRU. P&L latent à l'ouverture 0,00 $ (aucun cours postérieur inventé). Classe APEX : minière d'argent, onglet Métaux, section Canada – Matériaux (panier argent, sentiment Argent SI). Note APEX déjà publiée sur l'onglet Métaux : 229 / 250 (bande cyan, metaux.json du 27/11/2026 à 16 h 23), non recalculée ici. Autres notes déjà publiées pour le même symbole, non retenues pour cette ligne : 219 / 250 (apex_bars et Meilleures entrées, 27/11 à 16 h 25) et 213 / 250 (pilote ca_mat). Le cash de courtage du site (484,32 $) est un reliquat de calage du sous-total officiel du 01/12 à 17 h 47, pas un livret suivi en direct : il n'est pas réduit de 500 €. Courtage officiel 10 128,42 $ et patrimoine 33 480,14 $ (17 h 47) à relire, non inventés.",
+      "tab": "metaux",
+      "apex_score": 229,
+      "apex_label": "cyan",
+      "drapeau": null,
+      "drapeau_code": null,
+      "courtier": "revolut",
+      "perf_1an_pct": null,
+      "perf_1an_libelle": "à venir",
+      "perf_1an_note": "Le relevé ne donne pas d'historique de la ligne ; le rendement 1 an n'est pas inventé.",
+      "quantite": 15.33578913,
+      "prix_moyen": 35.18,
+      "cours": 35.18,
+      "devise": "USD",
+      "valeur": 539.51,
+      "valeur_arrondie": 540,
+      "investi": 539.51,
+      "investi_arrondi": 540,
+      "pnl_valeur": 0.0,
+      "pnl_pct": 0.0,
+      "perf_debut_pct": 0.0,
+      "valeur_usd": 539.51,
+      "investi_usd": 539.51,
+      "valeur_eur": 492.9,
+      "investi_eur": 492.9,
+      "poids_pct": null,
+      "section": "Canada – Matériaux",
+      "sous_section": "Minière d'argent",
+      "pays": "Canada",
+      "isin": null,
+      "date_achat": "2026-12-01",
+      "date_entree": "2026-12-01",
+      "date_execution": "2026-12-01T20:18:00+01:00",
+      "frais_achat_usd": 1.1,
+      "cout_total_eur": 500.0,
+      "pru_convention": "hors_frais"
+    },
+    {
+      "id": "EH1Y",
+      "nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
+      "ticker": "EH1Y",
+      "type": "etf",
+      "statut": "en_attente",
+      "tv_note": "XETR:EH1Y",
+      "note_tv_ok": true,
+      "fiche_tv": "XETR:EH1Y",
+      "fiche_nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
+      "fiche_proxy": false,
+      "fiche_note": "Ordre en attente, créé le 01/12/2026 à 20 h 29 (Europe/Paris) alors que Xetra était fermé. Pas encore exécuté : affiché comme ordre en attente, pas comme position. iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist) (EH1Y, XETR:EH1Y, ISIN IE00BG0J4B71), 106,85224839 parts à environ 4,67 €, valeur 499 €, frais 1 €, coût total prévu 500 €. Payé depuis le solde USD du courtage (544,39 $ convertis en 500 €). Le taux implicite de cette conversion n'est pas repris comme nouveau taux du site (le taux Yahoo du livre reste 1,094571, 27/11 16 h 32). Convention : PRU hors frais si exécuté (prix_moyen = 4,67 €, investi = 499 €) ; les 1 € de frais sont enregistrés à part. P&L affiché +0,0 % jusqu’à l’exécution. Type d'ordre et expiration non relus, non inventés. Note APEX déjà publiée : 160 / 250 (bande verte, Obligations – High yield), non recalculée. Le cash de courtage du site (484,32 $) n'est pas réduit de 544,39 $. Courtage officiel 10 128,42 $ et patrimoine 33 480,14 $ (17 h 47) à relire, non inventés.",
+      "tab": "obligations",
+      "apex_score": 160,
+      "apex_label": "vert",
+      "drapeau": null,
+      "drapeau_code": null,
+      "courtier": "revolut",
+      "perf_1an_pct": null,
+      "perf_1an_libelle": "à venir",
+      "perf_1an_note": "Le relevé ne donne pas d'historique de la ligne ; le rendement 1 an n'est pas inventé.",
+      "quantite": 106.85224839,
+      "prix_moyen": 4.67,
+      "cours": 4.67,
+      "devise": "EUR",
+      "valeur": 499.0,
+      "valeur_arrondie": 499,
+      "investi": 499.0,
+      "investi_arrondi": 499,
+      "pnl_valeur": 0.0,
+      "pnl_pct": 0.0,
+      "perf_debut_pct": 0.0,
+      "valeur_eur": 499.0,
+      "investi_eur": 499.0,
+      "valeur_usd": 546.19,
+      "investi_usd": 546.19,
+      "poids_pct": null,
+      "section": "Obligations – High yield (haut rendement)",
+      "sous_section": "High yield (haut rendement)",
+      "isin": "IE00BG0J4B71",
+      "date_ordre": "2026-12-01T20:29:00+01:00",
+      "date_execution": null,
+      "sens": "buy",
+      "frais_achat_eur": 1.0,
+      "cout_total_eur": 500.0,
+      "debit_usd": 544.39,
+      "debit_eur": 500.0,
+      "pru_convention": "hors_frais"
     }
   ],
   "fx": {
@@ -1962,7 +2059,7 @@
     "investi_eur": 37698.01,
     "perf_debut_pct": -6.3,
     "statut": "ok",
-    "n": 36,
+    "n": 43,
     "compte_courtage_usd": 10128.42,
     "matieres_usd": 2175.19,
     "cfd_exposition_usd": 19919.44,
@@ -27022,7 +27119,7 @@
       "note_lvmh": "LVMH : P&L réalisé calculé sur les 1 000,00 € investis du livre, pas sur qty × 396,80 € (995,02 €)."
     }
   },
-  "positions_json_sha256": "a9a6c25bac8999a649a2a8aa2286c2e2ce9a19577a554e223ff46f0fac9cf61e",
+  "positions_json_sha256": "e1e512fbf3cf7af973bf874e57b55a390f0c06e8aa0e5d1fad13ca66ca59a6a1",
   "clotures_cfd_mstr_2026_12_01": {
     "date": "2026-12-01",
     "heure": "18:30-18:31",

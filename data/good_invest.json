@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 64,
+  "n": 62,
   "liste": [
     {
       "tv": "ETH",
@@ -17,25 +17,6 @@
       "brokers": {},
       "scale": 250,
       "tab": "crypto"
-    },
-    {
-      "tv": "NYSE:PAAS",
-      "yahoo": "PAAS",
-      "nom": "Pan American Silver Corp.",
-      "note": 219.0,
-      "display": "219",
-      "hex": "#00e5ff",
-      "flag": "cyan",
-      "bande": "cyan",
-      "av": 3.0,
-      "section": "Canada – Matériaux",
-      "montant": 800,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux"
     },
     {
       "tv": "NASDAQ:KLAC",
@@ -387,25 +368,6 @@
       "bande": "vert",
       "av": null,
       "section": "Obligations – Obligations indexées sur l'inflation",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "obligations"
-    },
-    {
-      "tv": "XETR:EH1Y",
-      "yahoo": "EH1Y.DE",
-      "nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
-      "note": 160.0,
-      "display": "160",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": null,
-      "section": "Obligations – High yield (haut rendement)",
       "montant": 600,
       "brokers": {
         "revolut": true,
