@@ -6,18 +6,18 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="ophir-build" content="325fa96-20261201-061000">
+<meta name="ophir-build" content="fa01498-20261201-090737">
 <title>APEX INDICATOR INVESTMENT</title>
 <meta name="description" content="APEX Indicator Investment — notes et indicateurs de marché.">
 <meta name="theme-color" content="#0a1128">
 <meta name="apple-mobile-web-app-title" content="APEX">
 <meta name="application-name" content="APEX">
-<link rel="icon" href="favicon.ico?v=325fa96-20261201-061000" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=325fa96-20261201-061000">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=325fa96-20261201-061000">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=325fa96-20261201-061000">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=325fa96-20261201-061000">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=325fa96-20261201-061000">
+<link rel="icon" href="favicon.ico?v=fa01498-20261201-090737" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=fa01498-20261201-090737">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=fa01498-20261201-090737">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=fa01498-20261201-090737">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=fa01498-20261201-090737">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=fa01498-20261201-090737">
 <meta property="og:type" content="website">
 <meta property="og:title" content="APEX INDICATOR INVESTMENT">
 <meta property="og:description" content="APEX Indicator Investment — notes et indicateurs de marché.">
@@ -48,9 +48,9 @@ body{color:var(--txt);font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-
 *::-webkit-scrollbar-thumb:active{background-color:var(--scroll-thumb-active)}
 *::-webkit-scrollbar-button,*::-webkit-scrollbar-button:single-button,*::-webkit-scrollbar-button:start:decrement,*::-webkit-scrollbar-button:end:increment,*::-webkit-scrollbar-button:vertical:start:increment,*::-webkit-scrollbar-button:vertical:end:decrement{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
-#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=325fa96-20261201-061000");background-image:image-set(url("assets/bg/accueil.webp?v=325fa96-20261201-061000") type("image/webp"),url("assets/bg/accueil.jpg?v=325fa96-20261201-061000") type("image/jpeg"))}
-body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=325fa96-20261201-061000");background-image:image-set(url("assets/bg/analyse.webp?v=325fa96-20261201-061000") type("image/webp"),url("assets/bg/analyse.jpg?v=325fa96-20261201-061000") type("image/jpeg"))}
-body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=325fa96-20261201-061000");background-image:image-set(url("assets/bg/outils.webp?v=325fa96-20261201-061000") type("image/webp"),url("assets/bg/outils.jpg?v=325fa96-20261201-061000") type("image/jpeg"))}
+#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=fa01498-20261201-090737");background-image:image-set(url("assets/bg/accueil.webp?v=fa01498-20261201-090737") type("image/webp"),url("assets/bg/accueil.jpg?v=fa01498-20261201-090737") type("image/jpeg"))}
+body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=fa01498-20261201-090737");background-image:image-set(url("assets/bg/analyse.webp?v=fa01498-20261201-090737") type("image/webp"),url("assets/bg/analyse.jpg?v=fa01498-20261201-090737") type("image/jpeg"))}
+body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=fa01498-20261201-090737");background-image:image-set(url("assets/bg/outils.webp?v=fa01498-20261201-090737") type("image/webp"),url("assets/bg/outils.jpg?v=fa01498-20261201-090737") type("image/jpeg"))}
 #hbg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #hh{text-align:left;padding:8px 12px 4px;position:relative}
 #hh .hh-top{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;position:relative}
@@ -801,6 +801,12 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .al-dots{display:flex;align-items:center;gap:7px;color:#d8d0c2;font-size:12.5px}
 .al-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .al-dots .g{background:#7fd1a8}.al-dots .o{background:#ff9a1f}.al-dots .r{background:#e88f8f}
+.al-ndots{display:flex;align-items:center;gap:6px;color:#d8d0c2;font-size:12.5px;min-width:0}
+.al-ndots i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.al-ndots .c{background:#00e5ff}.al-ndots .g{background:#22c55e}.al-ndots .y{background:#ff8c1a}.al-ndots .r{background:#ff2d2d}.al-ndots .vi{background:#9d54ff}
+.al-ndots .al-tk{color:#fff;font-weight:700;margin-left:1px}
+.al-mid{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.al-anv{color:#b9b3a8;font-size:11px;letter-spacing:.02em;white-space:nowrap}
 .al-warn{color:#ffb347;font-weight:650}
 .al-keys{font-size:11.5px}
 .acc-group>.acc-head:has(.acc-line) h2,.acc-group>.acc-head:has(.acc-line) .acc-tt{font-size:12px;letter-spacing:.06em}
@@ -1036,7 +1042,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rg-btn:hover,body.rg-on .rg-btn{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .rg-btn:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:2px}
 
-#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=325fa96-20261201-061000");background-image:image-set(url("assets/bg/outils.webp?v=325fa96-20261201-061000") type("image/webp"),url("assets/bg/outils.jpg?v=325fa96-20261201-061000") type("image/jpeg"))}
+#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=fa01498-20261201-090737");background-image:image-set(url("assets/bg/outils.webp?v=fa01498-20261201-090737") type("image/webp"),url("assets/bg/outils.jpg?v=fa01498-20261201-090737") type("image/jpeg"))}
 #bdg-page:before,#rg-page:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #bdg-page>*,#rg-page>*{position:relative;z-index:1}
 body.bdg-on{overflow:hidden}
@@ -1245,7 +1251,7 @@ body.bdg-on .rg-btn[aria-expanded="true"],#bdgBtn.rg-btn[aria-expanded="true"],b
   .bdg-moy-th span:nth-child(3),.bdg-moy-row > :nth-child(3){display:none}
 }
 
-#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=325fa96-20261201-061000");background-image:image-set(url("assets/bg/outils.webp?v=325fa96-20261201-061000") type("image/webp"),url("assets/bg/outils.jpg?v=325fa96-20261201-061000") type("image/jpeg"))}
+#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=fa01498-20261201-090737");background-image:image-set(url("assets/bg/outils.webp?v=fa01498-20261201-090737") type("image/webp"),url("assets/bg/outils.jpg?v=fa01498-20261201-090737") type("image/jpeg"))}
 body.rg-on{overflow:hidden}
 body.rg-on #rg-page{display:flex}
 body.rg-on #rg-page[hidden]{display:flex}
@@ -2127,6 +2133,9 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
     margin-left:auto;
   }
   .acc-head.acc-has-note .al-note b{font-size:1.55rem}
+  .acc-head:has(.acc-line) .al-mid{flex:1 1 100%;gap:6px}
+  .acc-head:has(.acc-line) .al-ndots{gap:5px;font-size:12px}
+  .acc-head:has(.acc-line) .al-anv{font-size:10.5px}
 
   a.home-card .home-meta{
     display:flex;
@@ -2186,8 +2195,8 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
   <div class="hh-top">
     <h1>
       <picture>
-        <source type="image/webp" srcset="apex-logo.webp?v=325fa96-20261201-061000 1x, apex-logo@2x.webp?v=325fa96-20261201-061000 2x">
-        <img class="brand" src="apex-logo.png?v=325fa96-20261201-061000" srcset="apex-logo.png?v=325fa96-20261201-061000 1x, apex-logo@2x.png?v=325fa96-20261201-061000 2x" width="233" height="256" alt="APEX">
+        <source type="image/webp" srcset="apex-logo.webp?v=fa01498-20261201-090737 1x, apex-logo@2x.webp?v=fa01498-20261201-090737 2x">
+        <img class="brand" src="apex-logo.png?v=fa01498-20261201-090737" srcset="apex-logo.png?v=fa01498-20261201-090737 1x, apex-logo@2x.png?v=fa01498-20261201-090737 2x" width="233" height="256" alt="APEX">
       </picture>
       <span class="brand-sub">Indicator<br>Investment</span>
     </h1>
@@ -6911,7 +6920,7 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
   }
 }
 </script>
-<script type="application/json" id="dataBuild">{"version":"325fa96-20261201-061000"}</script>
+<script type="application/json" id="dataBuild">{"version":"fa01498-20261201-090737"}</script>
 <script>
 /* Cache iOS / Pages : le bloc Meilleurs short est embarqué dans index.html.
    Meta no-cache seules ne suffisent pas ; on casse le cache avec ?v= et on recharge si la version distante a changé. */
@@ -6968,7 +6977,7 @@ if(navigator.serviceWorker){
 })();
 </script>
 
-<link rel="preload" href="config/regles.json?v=325fa96-20261201-061000" as="fetch" crossorigin>
+<link rel="preload" href="config/regles.json?v=fa01498-20261201-090737" as="fetch" crossorigin>
 
 <script type="application/json" id="dataMaj">{
   "at": "2026-11-27T16:32:44.057294+01:00",
@@ -23673,7 +23682,57 @@ function obCharts(det){
     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>dshort(ah[c[0].dataIndex][0])}}},scales:{x,y:{min:-100,max:100,ticks:{stepSize:100,font:{size:9}}}}}}));
 }
 const OBP=JSON.parse(document.getElementById('data9').textContent);
-const OB_GROUPS={us:['tcourt','tlong','usig','hy','infl'],eu:['eurgov','eurig','em'],fr:['france'],de:['de'],ch:['ch'],ca:['ca']};
+function obTickerOf(x){
+  const y=(x&&x.yahoo)||'';
+  if(y) return String(y).split('.')[0];
+  const tv=(x&&x.tv)||'';
+  if(tv) return String(tv).split(':').pop();
+  return '';
+}
+function obNoteBand(a){
+  if(!a||a.note==null||a.display==='–'||a.display==='-') return null;
+  if(a.band) return a.band==='jaune'?'orange':a.band;
+  const n=Number(a.note);
+  if(!Number.isFinite(n)) return null;
+  if(typeof pilotBand==='function') return (pilotBand(n,a)||{}).id||null;
+  if(n>=190) return 'cyan';
+  if(n>=130) return 'vert';
+  if(n>=70) return 'orange';
+  if(n>=10) return 'rouge';
+  return 'violet';
+}
+function obCollectNotes(S){
+  const etfs=[];
+  (S||[]).forEach(s=>{(s.list||[]).forEach(x=>{
+    const a=x&&x.apex10;
+    if(!a||a.note==null||a.display==='–'||a.display==='-') return;
+    const n=Number(a.note);
+    if(!Number.isFinite(n)) return;
+    etfs.push({ticker:obTickerOf(x),name:x.name||'',note:n,display:String(a.display),hex:a.hex||'',band:obNoteBand(a),scale:a.scale||250});
+  });});
+  etfs.sort((a,b)=>b.note-a.note||a.ticker.localeCompare(b.ticker));
+  return etfs;
+}
+function obNotesTag(S){
+  const etfs=obCollectNotes(S);
+  if(!etfs.length) return '';
+  const counts={cyan:0,vert:0,orange:0,rouge:0,violet:0};
+  etfs.forEach(e=>{if(e.band&&counts[e.band]!=null) counts[e.band]++;});
+  const best=etfs[0];
+  const greens=etfs.filter(e=>e.band==='vert'||e.band==='cyan');
+  const bestGreen=greens[0]||null;
+  const greenTip=greens.map(e=>e.ticker+' '+e.display).join(' · ');
+  const apexTag=`<span class="js-apex10" hidden data-display="${obEsc(best.display)}" data-hex="${obEsc(best.hex)}" data-note="${best.note}" data-scale="${best.scale||250}"></span>`;
+  return apexTag+`<span class="js-obnotes" hidden data-cyan="${counts.cyan}" data-vert="${counts.vert}" data-orange="${counts.orange}" data-rouge="${counts.rouge}" data-violet="${counts.violet}" data-best="${obEsc((bestGreen||best).ticker)}" data-greens="${obEsc(greenTip)}" data-n="${etfs.length}"></span>`;
+}
+function obGroups(){
+  const g={us:['tcourt','tlong','usig','hy','infl'],eu:['eurgov','eurig','em'],fr:['france'],de:['de'],ch:['ch'],ca:['ca']};
+  const used=new Set(Object.values(g).flat());
+  const extra=(OB.segments||[]).map(s=>s&&s.key).filter(k=>k&&!used.has(k));
+  if(extra.length) g.eu=g.eu.concat(extra); /* segment sans ligne → zone euro, aucun ETF vert invisible */
+  return g;
+}
+const OB_GROUPS=obGroups();
 const OB_FLAG={us:['flag-us.png','États-Unis'],fr:['flag-fr.png','France'],de:['flag-de.png','Allemagne'],it:['flag-it.png','Italie'],es:['flag-es.png','Espagne'],gb:['flag-gb.png','Royaume-Uni'],jp:['flag-jp.png','Japon'],ch:['flag-ch.png','Suisse'],nl:['flag-nl.png','Pays-Bas'],be:['flag-be.png','Belgique'],kr:['flag-kr.png','Corée du Sud'],au:['flag-au.png','Australie'],ca:['flag-ca.png','Canada']};
 const MAT_COL={'2':'#a9cdf5','10':'#e6c27a','30':'#e88f8f'};
 function obRates(cc){
@@ -23766,7 +23825,7 @@ function renderSegments(el){
     const titre=g==='us'?'Obligations USA':g==='eu'?'Obligations zone euro, crédit et émergents':'Obligations '+F[1];
     const one=S.length===1?S[0]:null;
     const sum=(P?`<i>10 ans</i> <b>${pt(P.last['10'][1])}</b> · `:'')+(P&&P.spread?`<i>écart / Bund</i> <b>${fmt(P.spread.last[1],2)} pt</b> · `:'')+(P&&P.slope&&P.slope.last&&P.slope.last[1]!=null?`<i>${P.slope.nom}</i> <b>${sign(P.slope.last[1],2)} pt</b> · `:'')
-      +(one?`<i>Achat / Vente</i> <b>${one.av.label} ${sign(one.av.score,0)}</b> · <i>Sentiment</i> <b>${one.sent.label} ${fmt(one.sent.value,0)}</b>`:`${S.length} segments · <i>Achat</i> <b>${cnt('Achat')}</b> · <i>Neutre</i> <b>${cnt('Neutre')}</b> · <i>Vente</i> <b>${cnt('Vente')}</b>`)+` · au ${dshort(S[0].date)}`;
+      +(one?`<i>Achat / Vente</i> <b>${one.av.label} ${sign(one.av.score,0)}</b> · <i>Sentiment</i> <b>${one.sent.label} ${fmt(one.sent.value,0)}</b>`:`${S.length} segments · <i>Achat</i> <b>${cnt('Achat')}</b> · <i>Neutre</i> <b>${cnt('Neutre')}</b> · <i>Vente</i> <b>${cnt('Vente')}</b>`)+` · au ${dshort(S[0].date)}`+obNotesTag(S);
     c.innerHTML=`<h2>${F?`<img class="flag-us" src="${F[0]}" width="28" height="15" alt="Drapeau : ${F[1]}">`:''}${titre} · ${P&&g!=='us'?'taux, ':''}sentiment et achat / vente</h2>
      <div class="desc acc-sum">${sum}</div>
      <div class="sec-grid">${srHead('Segment · ETF de référence')}${L.map(([s,i])=>segTile(s,i)).join('')}</div>
@@ -23828,7 +23887,9 @@ function accParseSum(el){
   const lead=accPlain(html.split(/<i>/i)[0]);
   const apexEl=el.querySelector&&el.querySelector('.js-apex10');
   const apex=apexEl&&apexEl.dataset.display?{display:apexEl.dataset.display,hex:apexEl.dataset.hex||'',note:apexEl.dataset.note,scale:apexEl.dataset.scale||''}:null;
-  const out={raw,date:'',count:'',mkt:'',achat:null,neutre:null,vente:null,smax:'',smin:'',warn:'',rate:'',spread:'',slope:'',av:'',sent:'',extra:[],sans:false,keys:[],apex};
+  const obEl=el.querySelector&&el.querySelector('.js-obnotes');
+  const obnotes=obEl?{cyan:+obEl.dataset.cyan||0,vert:+obEl.dataset.vert||0,orange:+obEl.dataset.orange||0,rouge:+obEl.dataset.rouge||0,violet:+obEl.dataset.violet||0,best:obEl.dataset.best||'',greens:obEl.dataset.greens||'',n:+obEl.dataset.n||0}:null;
+  const out={raw,date:'',count:'',mkt:'',achat:null,neutre:null,vente:null,smax:'',smin:'',warn:'',rate:'',spread:'',slope:'',av:'',sent:'',extra:[],sans:false,keys:[],apex,obnotes};
   const dateM=raw.match(/\bau\s+(\d{1,2}\s+\S+(?:\s+\d{4})?)/i)||raw.match(/clôtures? hebdomadaires au\s+([^·]+)/i);
   if(dateM) out.date=dateM[1].trim();
   let gics=lead.match(/(\d+)\s+secteurs\s+GICS/i);
@@ -23885,6 +23946,20 @@ function accDotsHTML(p){
   const tip=a+' achat · '+n+' neutre · '+r+' vente';
   return `<span class="al al-dots" title="${accEsc(tip)}"><span><i class="g"></i>${a}</span><span><i class="o"></i>${n}</span><span><i class="r"></i>${r}</span></span>`;
 }
+function accNoteDotsHTML(p){
+  const o=p&&p.obnotes;
+  if(!o||!o.n) return '';
+  const greens=o.greens?('Verts : '+o.greens):'Aucune obligation verte';
+  const tip=greens+' · notes −50 à 250 : <10 violet · 10–69 rouge · 70–129 orange · 130–189 vert · ≥190 cyan';
+  const best=o.best?`<b class="al-tk">${accEsc(o.best)}</b>`:'';
+  return `<span class="al al-ndots" title="${accEsc(tip)}"><span><i class="c"></i>${o.cyan}</span><span><i class="g"></i>${o.vert}</span><span><i class="y"></i>${o.orange}</span><span><i class="r"></i>${o.rouge}</span><span><i class="vi"></i>${o.violet}</span>${best}</span>`;
+}
+function accAnvHTML(p){
+  if(p.achat==null&&p.neutre==null&&p.vente==null)
+    return p.av?`<span class="al-anv" title="Signal Achat / Vente">${accEsc(p.av)}</span>`:'';
+  const a=p.achat||0,n=p.neutre||0,r=p.vente||0;
+  return `<span class="al-anv" title="${a} achat · ${n} neutre · ${r} vente">A/N/V ${a}/${n}/${r}</span>`;
+}
 function accCell(cls,text,title){
   const empty=!text;
   return `<span class="al ${cls}${empty?' is-empty':''}"${title?` title="${accEsc(title)}"`:''}>${empty?'—':text}</span>`;
@@ -23903,9 +23978,15 @@ function accLineHTML(p){
   let mkt=p.mkt?`Marché ${p.mkt}`:(p.rate?`10 ans ${p.rate}`:'');
   if(p.spread&&mkt) mkt+=' · '+p.spread;
   else if(p.spread&&!mkt) mkt='Bund '+p.spread;
-  let mid=accDotsHTML(p);
-  if(!mid&&p.av) mid=accCell('al-dots',p.av);
-  if(!mid) mid=accCell('al-dots','');
+  let mid=accNoteDotsHTML(p);
+  if(mid){
+    const anv=accAnvHTML(p);
+    mid=anv?`<span class="al al-mid">${mid}${anv}</span>`:mid;
+  }else{
+    mid=accDotsHTML(p);
+    if(!mid&&p.av) mid=accCell('al-dots',p.av);
+    if(!mid) mid=accCell('al-dots','');
+  }
   let mx='';
   if(p.smax){const parts=p.smax.split(/\s+/);const nom=parts.length>1?accShortNom(parts.slice(0,-1).join(' '))+' '+parts[parts.length-1]:p.smax;mx='S max '+nom;}
   else if(p.sent) mx='S '+p.sent;
@@ -23942,7 +24023,8 @@ function accCompactSum(head){
   const parsed=accParseSum(desc);
   const full=parsed.raw||desc.innerText.replace(/\s+/g,' ').trim();
   desc.className='desc acc-sum acc-line';
-  desc.setAttribute('title',full);
+  const tip=parsed.obnotes&&parsed.obnotes.greens? (full+(full?' · ':'')+'Verts : '+parsed.obnotes.greens):full;
+  desc.setAttribute('title',tip);
   desc.innerHTML=accLineHTML(parsed);
   if(parsed.apex&&parsed.apex.display) head.classList.add('acc-has-note');
   accShortenTitle(head, parsed);
@@ -31048,9 +31130,24 @@ function apexShowMaj(){
       var host=document.querySelector('#hh .hh-top')||document.getElementById('hh')||document.body;
       host.appendChild(n);
     }
-    n.textContent='Mise à jour : '+j.label;
-    n.setAttribute('title','Dernière mise à jour des notes APEX (heure de Paris)');
-    window.__APEX_MAJ_LABEL=j.label;
+    var notesIso='';
+    try{ if(typeof OB!=='undefined'&&OB&&OB.apex250&&OB.apex250.genere) notesIso=String(OB.apex250.genere).slice(0,10); }catch(e){}
+    var dataIso=(j.date||(j.at||'')).toString().slice(0,10);
+    function apexDayFr(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+    var time='';
+    var tm=String(j.label||'').match(/\b(\d{1,2}:\d{2})\b/);
+    if(tm) time=tm[1];
+    var label=j.label;
+    var title='Dernière mise à jour des notes APEX (heure de Paris)';
+    if(notesIso&&dataIso&&notesIso!==dataIso){
+      var notesFr=apexDayFr(notesIso);
+      var dataFr=apexDayFr(dataIso)+(time?(' '+time):'');
+      label='notes '+notesFr+' · données '+dataFr;
+      title='Notes APEX : '+notesFr+(notesIso>dataIso?' (plus récentes)':'')+' · Autres données : '+dataFr+' (heure de Paris)';
+    }
+    n.textContent='Mise à jour : '+label;
+    n.setAttribute('title',title);
+    window.__APEX_MAJ_LABEL=label;
     apexStampFiches(document);
   }catch(e){}
 }

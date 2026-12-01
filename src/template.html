@@ -801,6 +801,12 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .al-dots{display:flex;align-items:center;gap:7px;color:#d8d0c2;font-size:12.5px}
 .al-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .al-dots .g{background:#7fd1a8}.al-dots .o{background:#ff9a1f}.al-dots .r{background:#e88f8f}
+.al-ndots{display:flex;align-items:center;gap:6px;color:#d8d0c2;font-size:12.5px;min-width:0}
+.al-ndots i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.al-ndots .c{background:#00e5ff}.al-ndots .g{background:#22c55e}.al-ndots .y{background:#ff8c1a}.al-ndots .r{background:#ff2d2d}.al-ndots .vi{background:#9d54ff}
+.al-ndots .al-tk{color:#fff;font-weight:700;margin-left:1px}
+.al-mid{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.al-anv{color:#b9b3a8;font-size:11px;letter-spacing:.02em;white-space:nowrap}
 .al-warn{color:#ffb347;font-weight:650}
 .al-keys{font-size:11.5px}
 .acc-group>.acc-head:has(.acc-line) h2,.acc-group>.acc-head:has(.acc-line) .acc-tt{font-size:12px;letter-spacing:.06em}
@@ -2127,6 +2133,9 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
     margin-left:auto;
   }
   .acc-head.acc-has-note .al-note b{font-size:1.55rem}
+  .acc-head:has(.acc-line) .al-mid{flex:1 1 100%;gap:6px}
+  .acc-head:has(.acc-line) .al-ndots{gap:5px;font-size:12px}
+  .acc-head:has(.acc-line) .al-anv{font-size:10.5px}
 
   a.home-card .home-meta{
     display:flex;
@@ -2555,9 +2564,24 @@ function apexShowMaj(){
       var host=document.querySelector('#hh .hh-top')||document.getElementById('hh')||document.body;
       host.appendChild(n);
     }
-    n.textContent='Mise à jour : '+j.label;
-    n.setAttribute('title','Dernière mise à jour des notes APEX (heure de Paris)');
-    window.__APEX_MAJ_LABEL=j.label;
+    var notesIso='';
+    try{ if(typeof OB!=='undefined'&&OB&&OB.apex250&&OB.apex250.genere) notesIso=String(OB.apex250.genere).slice(0,10); }catch(e){}
+    var dataIso=(j.date||(j.at||'')).toString().slice(0,10);
+    function apexDayFr(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+    var time='';
+    var tm=String(j.label||'').match(/\b(\d{1,2}:\d{2})\b/);
+    if(tm) time=tm[1];
+    var label=j.label;
+    var title='Dernière mise à jour des notes APEX (heure de Paris)';
+    if(notesIso&&dataIso&&notesIso!==dataIso){
+      var notesFr=apexDayFr(notesIso);
+      var dataFr=apexDayFr(dataIso)+(time?(' '+time):'');
+      label='notes '+notesFr+' · données '+dataFr;
+      title='Notes APEX : '+notesFr+(notesIso>dataIso?' (plus récentes)':'')+' · Autres données : '+dataFr+' (heure de Paris)';
+    }
+    n.textContent='Mise à jour : '+label;
+    n.setAttribute('title',title);
+    window.__APEX_MAJ_LABEL=label;
     apexStampFiches(document);
   }catch(e){}
 }

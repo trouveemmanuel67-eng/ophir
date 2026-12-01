@@ -250,7 +250,57 @@ function obCharts(det){
     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>dshort(ah[c[0].dataIndex][0])}}},scales:{x,y:{min:-100,max:100,ticks:{stepSize:100,font:{size:9}}}}}}));
 }
 const OBP=JSON.parse(document.getElementById('data9').textContent);
-const OB_GROUPS={us:['tcourt','tlong','usig','hy','infl'],eu:['eurgov','eurig','em'],fr:['france'],de:['de'],ch:['ch'],ca:['ca']};
+function obTickerOf(x){
+  const y=(x&&x.yahoo)||'';
+  if(y) return String(y).split('.')[0];
+  const tv=(x&&x.tv)||'';
+  if(tv) return String(tv).split(':').pop();
+  return '';
+}
+function obNoteBand(a){
+  if(!a||a.note==null||a.display==='–'||a.display==='-') return null;
+  if(a.band) return a.band==='jaune'?'orange':a.band;
+  const n=Number(a.note);
+  if(!Number.isFinite(n)) return null;
+  if(typeof pilotBand==='function') return (pilotBand(n,a)||{}).id||null;
+  if(n>=190) return 'cyan';
+  if(n>=130) return 'vert';
+  if(n>=70) return 'orange';
+  if(n>=10) return 'rouge';
+  return 'violet';
+}
+function obCollectNotes(S){
+  const etfs=[];
+  (S||[]).forEach(s=>{(s.list||[]).forEach(x=>{
+    const a=x&&x.apex10;
+    if(!a||a.note==null||a.display==='–'||a.display==='-') return;
+    const n=Number(a.note);
+    if(!Number.isFinite(n)) return;
+    etfs.push({ticker:obTickerOf(x),name:x.name||'',note:n,display:String(a.display),hex:a.hex||'',band:obNoteBand(a),scale:a.scale||250});
+  });});
+  etfs.sort((a,b)=>b.note-a.note||a.ticker.localeCompare(b.ticker));
+  return etfs;
+}
+function obNotesTag(S){
+  const etfs=obCollectNotes(S);
+  if(!etfs.length) return '';
+  const counts={cyan:0,vert:0,orange:0,rouge:0,violet:0};
+  etfs.forEach(e=>{if(e.band&&counts[e.band]!=null) counts[e.band]++;});
+  const best=etfs[0];
+  const greens=etfs.filter(e=>e.band==='vert'||e.band==='cyan');
+  const bestGreen=greens[0]||null;
+  const greenTip=greens.map(e=>e.ticker+' '+e.display).join(' · ');
+  const apexTag=`<span class="js-apex10" hidden data-display="${obEsc(best.display)}" data-hex="${obEsc(best.hex)}" data-note="${best.note}" data-scale="${best.scale||250}"></span>`;
+  return apexTag+`<span class="js-obnotes" hidden data-cyan="${counts.cyan}" data-vert="${counts.vert}" data-orange="${counts.orange}" data-rouge="${counts.rouge}" data-violet="${counts.violet}" data-best="${obEsc((bestGreen||best).ticker)}" data-greens="${obEsc(greenTip)}" data-n="${etfs.length}"></span>`;
+}
+function obGroups(){
+  const g={us:['tcourt','tlong','usig','hy','infl'],eu:['eurgov','eurig','em'],fr:['france'],de:['de'],ch:['ch'],ca:['ca']};
+  const used=new Set(Object.values(g).flat());
+  const extra=(OB.segments||[]).map(s=>s&&s.key).filter(k=>k&&!used.has(k));
+  if(extra.length) g.eu=g.eu.concat(extra); /* segment sans ligne → zone euro, aucun ETF vert invisible */
+  return g;
+}
+const OB_GROUPS=obGroups();
 const OB_FLAG={us:['flag-us.png','États-Unis'],fr:['flag-fr.png','France'],de:['flag-de.png','Allemagne'],it:['flag-it.png','Italie'],es:['flag-es.png','Espagne'],gb:['flag-gb.png','Royaume-Uni'],jp:['flag-jp.png','Japon'],ch:['flag-ch.png','Suisse'],nl:['flag-nl.png','Pays-Bas'],be:['flag-be.png','Belgique'],kr:['flag-kr.png','Corée du Sud'],au:['flag-au.png','Australie'],ca:['flag-ca.png','Canada']};
 const MAT_COL={'2':'#a9cdf5','10':'#e6c27a','30':'#e88f8f'};
 function obRates(cc){
@@ -343,7 +393,7 @@ function renderSegments(el){
     const titre=g==='us'?'Obligations USA':g==='eu'?'Obligations zone euro, crédit et émergents':'Obligations '+F[1];
     const one=S.length===1?S[0]:null;
     const sum=(P?`<i>10 ans</i> <b>${pt(P.last['10'][1])}</b> · `:'')+(P&&P.spread?`<i>écart / Bund</i> <b>${fmt(P.spread.last[1],2)} pt</b> · `:'')+(P&&P.slope&&P.slope.last&&P.slope.last[1]!=null?`<i>${P.slope.nom}</i> <b>${sign(P.slope.last[1],2)} pt</b> · `:'')
-      +(one?`<i>Achat / Vente</i> <b>${one.av.label} ${sign(one.av.score,0)}</b> · <i>Sentiment</i> <b>${one.sent.label} ${fmt(one.sent.value,0)}</b>`:`${S.length} segments · <i>Achat</i> <b>${cnt('Achat')}</b> · <i>Neutre</i> <b>${cnt('Neutre')}</b> · <i>Vente</i> <b>${cnt('Vente')}</b>`)+` · au ${dshort(S[0].date)}`;
+      +(one?`<i>Achat / Vente</i> <b>${one.av.label} ${sign(one.av.score,0)}</b> · <i>Sentiment</i> <b>${one.sent.label} ${fmt(one.sent.value,0)}</b>`:`${S.length} segments · <i>Achat</i> <b>${cnt('Achat')}</b> · <i>Neutre</i> <b>${cnt('Neutre')}</b> · <i>Vente</i> <b>${cnt('Vente')}</b>`)+` · au ${dshort(S[0].date)}`+obNotesTag(S);
     c.innerHTML=`<h2>${F?`<img class="flag-us" src="${F[0]}" width="28" height="15" alt="Drapeau : ${F[1]}">`:''}${titre} · ${P&&g!=='us'?'taux, ':''}sentiment et achat / vente</h2>
      <div class="desc acc-sum">${sum}</div>
      <div class="sec-grid">${srHead('Segment · ETF de référence')}${L.map(([s,i])=>segTile(s,i)).join('')}</div>
