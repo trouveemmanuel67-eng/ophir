@@ -111,7 +111,7 @@ process.stdout.write(JSON.stringify(out));
         assert x["url"] == ""
 
     linked = [x for x in out if x["symbol"]]
-    assert len(linked) >= 43
+    assert len(linked) >= 42
     for x in linked:
         assert x["url"].startswith(LAYOUT)
         assert "%3A" in x["url"]

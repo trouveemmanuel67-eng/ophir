@@ -134,8 +134,8 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     rows = _rows()
     den = sum(r["w"] for r in rows)
     avg = sum(r["w"] * r["note"] for r in rows) / den
-    assert len(rows) == 43
-    assert round(avg) == 128
+    assert len(rows) == 42
+    assert round(avg) == 129
     by = {r["id"]: r for r in rows}
     assert by["PAAS"]["note"] == 229
     assert by["EH1Y"]["note"] == 160
@@ -143,10 +143,11 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     assert by["CFD-SMR"]["note"] == 100
     assert by["ER7"]["note"] == 100
     assert "MSTR" not in by and "CFD-MSTR" not in by
+    assert "CFD-SPCX" not in by
     for pid in ("CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC"):
         assert pid in by
     ids = {p["id"] for p in POS["positions"] if p.get("statut") == "active"}
-    assert POS["n_actives"] == 47
+    assert POS["n_actives"] == 46
     assert "CASH-REV" in ids and "CASH-REV" not in by
     impacts = []
     for r in rows:
@@ -155,7 +156,7 @@ def test_note_portefeuille_128_orange_etat_du_jour():
         impacts.append((wo - avg, r["id"], r["note"]))
     impacts.sort(reverse=True)
     top3 = [x[1] for x in impacts[:3]]
-    assert top3 == ["TSLA-RSU", "CFD-SPCX", "ENPH"]
+    assert top3 == ["TSLA-RSU", "ENPH", "ER7"]
     assert POS["totaux"]["patrimoine_usd"] == 33480.14
     assert POS["totaux"]["officiels"]["revolut"]["cfd_compte_usd"] == 4996.26
 

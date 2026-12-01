@@ -16,7 +16,7 @@ RX = json.loads((ROOT / "data" / "positions_revolutx.json").read_text(encoding="
 DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
     "XPD", "XAU", "XPT", "XAG",
-    "CFD-SPCX", "CFD-BDX", "CFD-EG",
+    "CFD-BDX", "CFD-EG",
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-BKNG", "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
@@ -75,9 +75,6 @@ def test_dates_connues_coherentes():
     assert rows["URNU"]["date_entree"] == "2026-11-19"  # premier lot, malgré le renfort
     assert rows["AVGO"]["date_entree"] == "2026-11-24"
     assert rows["XAU"]["date_entree"] == "2026-11-24"
-    assert rows["CFD-SPCX"]["date_entree"] == "2026-11-25"
-    assert rows["CFD-SPCX"]["date_execution"] == "2026-11-25T20:04:00+01:00"
-    assert rows["CFD-SPCX"]["date_renfort_2"] == "2026-11-25T20:36:00+01:00"
     assert rows["CFD-WAT"]["date_entree"] == "2026-11-27"
     assert rows["CFD-WAT"]["date_execution"] == "2026-11-27T17:05:00+01:00"
     assert rows["CFD-WAT"]["date_renfort"] == "2026-12-01T16:22:00+01:00"
