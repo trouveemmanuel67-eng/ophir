@@ -86,6 +86,7 @@ process.stdout.write(JSON.stringify(out));
         "LH-CFD": "NYSE:LH",
         "CAH-CFD": "NYSE:CAH",
         "KR-CFD": "NYSE:KR",
+        "KO-CFD": "NYSE:KO",
         "TGT-CFD": "NYSE:TGT",
         "FUC": "XETR:FUC",  # note TV sur Francfort, pas TSE:6954
         "VACD": "EURONEXT:VK",
