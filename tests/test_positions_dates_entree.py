@@ -20,6 +20,7 @@ DATED = {
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-BKNG", "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
+    "ER7",
 }
 UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",

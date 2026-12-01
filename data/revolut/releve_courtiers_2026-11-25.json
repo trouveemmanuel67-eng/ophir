@@ -342,6 +342,26 @@
             "pl_pct": 0.38,
             "type": "ETF",
             "valeur_eur": 227.58
+          },
+          {
+            "nom": "Eramet S.A.",
+            "ticker": "ER7",
+            "isin": "FR0000131757",
+            "quantite": 26.74973089,
+            "prix_moyen": 18.58,
+            "prix_actuel": 18.58,
+            "devise_prix": "EUR",
+            "valeur_eur": 497.01,
+            "valeur_usd": 544.01,
+            "pl_usd": 0.0,
+            "pl_eur": 0.0,
+            "pl_pct": 0.0,
+            "type": "Action",
+            "date_execution": "2026-12-01T18:46:00+01:00",
+            "frais_achat_eur": 2.99,
+            "valeur_negociee_eur": 497.01,
+            "cout_total_eur": 500.0,
+            "note": "Ajouté le 01/12/2026 à 18 h 46 (Europe/Paris). PRU hors frais 18,58 €, investi 497,01 €. Frais 2,99 € hors PRU. Cours = prix d'exécution, aucun mark postérieur inventé. Les totaux officiels du compte titres de ce fichier (25/11) et le courtage officiel du 01/12 à 17 h 47 ne sont pas réécrits : à relire."
           }
         ],
         "ordres": [],
@@ -1001,23 +1021,47 @@
           },
           {
             "date": "2026-12-01",
-            "heure": null,
+            "heure": "18:30-18:31",
+            "heure_debut": "18:30",
+            "heure_fin": "18:31",
             "zone": "Europe/Paris",
-            "libelle": "Clôture du long MSTR:CFD (67 u, levier ×6) — provisoire, capture à venir",
+            "libelle": "Clôture du long MSTR:CFD (67 u, levier ×6) le 01/12 entre 18 h 30 et 18 h 31",
             "ticker": "MSTR",
             "sens": "cloture_long",
             "quantite": 67.0,
             "pru": 83.7433,
-            "prix_sortie": 81.5999984741211,
-            "prix_sortie_libelle": "dernier cours inscrit au livre (81,60 $)",
-            "provisoire": true,
-            "pnl_realise_estime_usd": -143.6,
-            "pnl_realise_estime_eur": -131.19,
+            "prix_sortie": 86.0331,
+            "prix_sortie_libelle": "prix moyen pondéré des 5 exécutions (5 764,22 $ / 67 = 86,0331 $)",
+            "lots": [
+              {
+                "quantite": 34,
+                "prix": 86.1
+              },
+              {
+                "quantite": 4,
+                "prix": 86.04
+              },
+              {
+                "quantite": 10,
+                "prix": 85.98
+              },
+              {
+                "quantite": 18,
+                "prix": 85.94
+              },
+              {
+                "quantite": 1,
+                "prix": 85.94
+              }
+            ],
+            "produit_sortie_usd": 5764.22,
+            "pnl_realise_estime_usd": 153.42,
+            "pnl_realise_estime_eur": 140.16,
             "frais_usd": null,
             "investi_usd": 5610.8,
-            "valeur_estimee_usd": 5467.2,
-            "source": "Clôture indiquée par le titulaire le 01/12/2026 au soir (Europe/Paris). Prix de sortie non encore relu sur une capture.",
-            "pnl_note": "Estimation provisoire, capture à venir. Dernier cours inscrit au livre 81,60 $ (81,5999984741211), PRU 83,7433 $, quantité 67 u, levier ×6. P&L estimé = (81,5999984741211 − 83,7433) × 67 = −143,60 $ (contre-valeur -131,19 € au taux Yahoo 1,094571). Frais de clôture et overnight de sortie non relus, non inventés. Ce chiffre remplace le P&L latent du livre ; il sera recalculé dès la capture de sortie. Solde du compte CFD conservé à 4 996,26 $ (dernier relu le 01/12 à 17 h 47) : à relire, non inventé."
+            "formule": "5 764,22 − 67 × 83,7433 = +153,42 $",
+            "source": "Exécutions relues le 01/12/2026 entre 18 h 30 et 18 h 31 (Europe/Paris) : 34 u @ 86,10 $, 4 u @ 86,04 $, 10 u @ 85,98 $, 18 u @ 85,94 $ et 1 u @ 85,94 $.",
+            "pnl_note": "P&L réalisé estimé = 5 764,22 − 67 × 83,7433 = +153,42 $ (contre-valeur +140,16 € au taux Yahoo 1,094571). Frais de clôture non relus, non inventés : ce résultat est avant frais de sortie s'il y en a. Ce chiffre remplace l'estimation antérieure de −143,60 $ (dernier cours du livre 81,60 $), désormais caduque. Solde du compte CFD conservé à 4 996,26 $ (dernier relu le 01/12 à 17 h 47) : à relire, non inventé."
           }
         ],
         "exposition_usd": 19919.44,
