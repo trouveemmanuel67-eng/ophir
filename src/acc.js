@@ -44,7 +44,9 @@ function accParseSum(el){
   const lead=accPlain(html.split(/<i>/i)[0]);
   const apexEl=el.querySelector&&el.querySelector('.js-apex10');
   const apex=apexEl&&apexEl.dataset.display?{display:apexEl.dataset.display,hex:apexEl.dataset.hex||'',note:apexEl.dataset.note,scale:apexEl.dataset.scale||''}:null;
-  const out={raw,date:'',count:'',mkt:'',achat:null,neutre:null,vente:null,smax:'',smin:'',warn:'',rate:'',spread:'',slope:'',av:'',sent:'',extra:[],sans:false,keys:[],apex};
+  const obEl=el.querySelector&&el.querySelector('.js-obnotes');
+  const obnotes=obEl?{cyan:+obEl.dataset.cyan||0,vert:+obEl.dataset.vert||0,orange:+obEl.dataset.orange||0,rouge:+obEl.dataset.rouge||0,violet:+obEl.dataset.violet||0,best:obEl.dataset.best||'',greens:obEl.dataset.greens||'',n:+obEl.dataset.n||0}:null;
+  const out={raw,date:'',count:'',mkt:'',achat:null,neutre:null,vente:null,smax:'',smin:'',warn:'',rate:'',spread:'',slope:'',av:'',sent:'',extra:[],sans:false,keys:[],apex,obnotes};
   const dateM=raw.match(/\bau\s+(\d{1,2}\s+\S+(?:\s+\d{4})?)/i)||raw.match(/clôtures? hebdomadaires au\s+([^·]+)/i);
   if(dateM) out.date=dateM[1].trim();
   let gics=lead.match(/(\d+)\s+secteurs\s+GICS/i);
@@ -101,6 +103,20 @@ function accDotsHTML(p){
   const tip=a+' achat · '+n+' neutre · '+r+' vente';
   return `<span class="al al-dots" title="${accEsc(tip)}"><span><i class="g"></i>${a}</span><span><i class="o"></i>${n}</span><span><i class="r"></i>${r}</span></span>`;
 }
+function accNoteDotsHTML(p){
+  const o=p&&p.obnotes;
+  if(!o||!o.n) return '';
+  const greens=o.greens?('Verts : '+o.greens):'Aucune obligation verte';
+  const tip=greens+' · notes −50 à 250 : <10 violet · 10–69 rouge · 70–129 orange · 130–189 vert · ≥190 cyan';
+  const best=o.best?`<b class="al-tk">${accEsc(o.best)}</b>`:'';
+  return `<span class="al al-ndots" title="${accEsc(tip)}"><span><i class="c"></i>${o.cyan}</span><span><i class="g"></i>${o.vert}</span><span><i class="y"></i>${o.orange}</span><span><i class="r"></i>${o.rouge}</span><span><i class="vi"></i>${o.violet}</span>${best}</span>`;
+}
+function accAnvHTML(p){
+  if(p.achat==null&&p.neutre==null&&p.vente==null)
+    return p.av?`<span class="al-anv" title="Signal Achat / Vente">${accEsc(p.av)}</span>`:'';
+  const a=p.achat||0,n=p.neutre||0,r=p.vente||0;
+  return `<span class="al-anv" title="${a} achat · ${n} neutre · ${r} vente">A/N/V ${a}/${n}/${r}</span>`;
+}
 function accCell(cls,text,title){
   const empty=!text;
   return `<span class="al ${cls}${empty?' is-empty':''}"${title?` title="${accEsc(title)}"`:''}>${empty?'—':text}</span>`;
@@ -119,9 +135,15 @@ function accLineHTML(p){
   let mkt=p.mkt?`Marché ${p.mkt}`:(p.rate?`10 ans ${p.rate}`:'');
   if(p.spread&&mkt) mkt+=' · '+p.spread;
   else if(p.spread&&!mkt) mkt='Bund '+p.spread;
-  let mid=accDotsHTML(p);
-  if(!mid&&p.av) mid=accCell('al-dots',p.av);
-  if(!mid) mid=accCell('al-dots','');
+  let mid=accNoteDotsHTML(p);
+  if(mid){
+    const anv=accAnvHTML(p);
+    mid=anv?`<span class="al al-mid">${mid}${anv}</span>`:mid;
+  }else{
+    mid=accDotsHTML(p);
+    if(!mid&&p.av) mid=accCell('al-dots',p.av);
+    if(!mid) mid=accCell('al-dots','');
+  }
   let mx='';
   if(p.smax){const parts=p.smax.split(/\s+/);const nom=parts.length>1?accShortNom(parts.slice(0,-1).join(' '))+' '+parts[parts.length-1]:p.smax;mx='S max '+nom;}
   else if(p.sent) mx='S '+p.sent;
@@ -158,7 +180,8 @@ function accCompactSum(head){
   const parsed=accParseSum(desc);
   const full=parsed.raw||desc.innerText.replace(/\s+/g,' ').trim();
   desc.className='desc acc-sum acc-line';
-  desc.setAttribute('title',full);
+  const tip=parsed.obnotes&&parsed.obnotes.greens? (full+(full?' · ':'')+'Verts : '+parsed.obnotes.greens):full;
+  desc.setAttribute('title',tip);
   desc.innerHTML=accLineHTML(parsed);
   if(parsed.apex&&parsed.apex.display) head.classList.add('acc-has-note');
   accShortenTitle(head, parsed);
