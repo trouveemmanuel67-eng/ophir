@@ -50,8 +50,8 @@ function posRecompute(){
   T.investi_usd=Math.round((iu+1e-12)*100)/100;
   T.courtiers=C;
   T.perf_debut_pct=ik>0?Math.round(((vk/ik-1)*100)*10+1e-9)/10:null;
-  /* Totaux officiels des captures (09 h 50) : ils priment sur la somme des lignes
-     (lignes titres/métaux encore au pointage 08 h 15, CFD affichés pour leur marge). */
+  /* Totaux officiels des captures : ils priment sur la somme des lignes
+     (le patrimoine retient le solde du compte CFD, pas l'exposition notionnelle). */
   const off=T.officiels||POS.totaux&&POS.totaux.officiels;
   if(off){
     if(off.liquide_usd!=null) T.liquide_usd=off.liquide_usd;
@@ -65,7 +65,9 @@ function posRecompute(){
       C[k]=Object.assign({},C[k]||{},off[k]);
     });
     T.courtiers=C;
-    if(off.revolut&&off.revolutx&&off.xtb){
+    if(Object.prototype.hasOwnProperty.call(off,'perf_debut_pct')){
+      T.perf_debut_pct=(off.perf_debut_pct==null||off.perf_debut_pct==='')?null:Number(off.perf_debut_pct);
+    }else if(off.revolut&&off.revolutx&&off.xtb){
       const iu=(Number(off.revolut.investi_usd)||0)+(Number(off.revolutx.investi_usd)||0)+(Number(off.xtb.investi_usd)||0);
       const vu=(Number(off.revolut.valeur_usd)||0)+(Number(off.revolutx.valeur_usd)||0)+(Number(off.xtb.valeur_usd)||0);
       if(iu>0) T.perf_debut_pct=Math.round(((vu/iu-1)*100)*10+1e-9)/10;
@@ -548,8 +550,18 @@ function posMoneyUsdEur(usd,eur){
   return a+' / '+b;
 }
 function posCfdAlertHTML(){
-  /* Encadré rouge retiré (t672u). Les données restent dans POS.cfd_alerte. */
-  return '';
+  /* Encadré rouge retiré (t672u). Encart neutre : exposition à part, patrimoine = solde. */
+  const al=POS.cfd_alerte||{};
+  const rev=((POS.totaux||{}).courtiers||{}).revolut||{};
+  const expo=al.exposition_usd!=null?al.exposition_usd:rev.cfd_exposition_usd;
+  const solde=al.valeur_usd!=null?al.valeur_usd:rev.cfd_compte_usd;
+  if(expo==null&&solde==null) return '';
+  const pct=rev.cfd_compte_pct!=null?rev.cfd_compte_pct:rev.cfd_pct;
+  const bits=[];
+  if(expo!=null) bits.push('Exposition '+posAmt(expo,'USD'));
+  if(solde!=null) bits.push('solde du compte '+posAmt(solde,'USD')+(pct!=null?' ('+posPct(pct)+')':''));
+  const tip=(al.libelle||al.note||"Le patrimoine retient le solde du compte CFD, pas l'exposition.").replace(/"/g,'&quot;');
+  return '<div class="pos-cfd-expo" title="'+tip+'">'+bits.join(' · ')+'</div>';
 }
 function posFraisCfdHTML(){
   /* Encart détaillé retiré : le tableau des frais vit dans le panneau Budget. */
@@ -759,7 +771,7 @@ function renderMesPositions(){
       }
       bits.push(s+'.');
     }
-    bits.push("L'exposition CFD est incluse dans le total Revolut (pas la marge).");
+    bits.push("Le patrimoine retient le solde du compte CFD, pas l\'exposition.");
     return bits.join(' ');
   })();
   const html=`<div class="card no-group" id="mesPosCard">
@@ -770,9 +782,9 @@ function renderMesPositions(){
     </div>
     <div class="pos-body" id="posBody">
       <div class="pos-total">
-        <div class="pos-total-v" title="${((T.entete_detail||((POS.totaux&&POS.totaux.officiels&&POS.totaux.officiels.entete_detail)||'Total en dollars de toutes les positions, CFD en exposition et Tesla RSU compris, sans double compte.'))+' '+headTip).replace(/"/g,'&quot;')}">${posAmt(T.total_usd||0,'USD')} <small>${totDeb}</small></div>
+        <div class="pos-total-v" title="${((T.entete_detail||((POS.totaux&&POS.totaux.officiels&&POS.totaux.officiels.entete_detail)||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.'))+' '+headTip).replace(/"/g,'&quot;')}">${posAmt(T.total_usd||0,'USD')} <small>${totDeb}</small></div>
+        ${posCfdAlertHTML()}
       </div>
-      ${posCfdAlertHTML()}
       ${(()=>{
         const long=act.filter(p=>posBlocOf(p)==='long');
         const sh=act.filter(p=>posBlocOf(p)==='short');

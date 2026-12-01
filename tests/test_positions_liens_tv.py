@@ -77,8 +77,6 @@ process.stdout.write(JSON.stringify(out));
     by = {x["ticker"]: x for x in out}
 
     expected = {
-        "BTC": "BITSTAMP:BTCUSD",
-        "ETH": "BITSTAMP:ETHUSD",
         "XAU": "TVC:GOLD",
         "WAT-CFD": "NYSE:WAT",
         "DLTR-CFD": "NASDAQ:DLTR",

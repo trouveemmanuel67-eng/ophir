@@ -754,7 +754,7 @@ function homeHeroHTML(P,cards){
   }else{
     bar=homeBarHTML(null,null);
   }
-  const totTip=(T.entete_detail||'Total en dollars de toutes les positions, CFD en exposition et Tesla RSU compris, sans double compte.')+' '+homeFxTip();
+  const totTip=(T.entete_detail||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.')+' '+homeFxTip();
   const latTip='Gain ou perte latent des positions avec prix de revient connu (Tesla non liquide exclu, P/L non calculé). Montant = investi × variation, d’après le % déjà affiché dans Mes positions. '+homeFxTip();
   const noteTip=g?('Moyenne simple des notes APEX déjà affichées sur les secteurs ('+g.n+' note'+(g.n>1?'s':'')+', échelle −50 à 250). Aucune note n’est recalculée.'):'Aucune note de secteur disponible.';
   return `<div class="card home-hero no-acc no-group" id="homeHero">
