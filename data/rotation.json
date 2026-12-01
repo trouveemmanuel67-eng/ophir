@@ -1,19 +1,19 @@
 {
   "titre": "INDICE ROTATION",
   "cadre": "Charles Gave · ratio S&P 500 / WTI",
-  "updated": "2026-11-30 05:57",
+  "updated": "2026-12-01 06:04",
   "updated_tz": "Europe/Paris",
   "ma_mois": 84,
   "officiel": {
-    "month": "2026-10",
-    "spx": 7580.07,
-    "spx_date": "2026-10-30",
-    "wti": 102.07,
-    "wti_date": "2026-10-01",
-    "wti_src": "FRED WTISPLC (moyenne mensuelle)",
-    "ratio": 74.2634,
-    "ma84": 71.6471,
-    "ecart_pct": 3.65,
+    "month": "2026-11",
+    "spx": 7344.73,
+    "spx_date": "2026-11-30",
+    "wti": 90.43,
+    "wti_date": "2026-11-24",
+    "wti_src": "FRED DCOILWTICO (moyenne de 17 séances, WTISPLC non encore publié)",
+    "ratio": 81.2174,
+    "ma84": 71.9584,
+    "ecart_pct": 12.87,
     "above": true
   },
   "provisoire": {
@@ -21,8 +21,8 @@
     "spx": 7201.09,
     "wti": 82.24,
     "ratio": 87.5619,
-    "ma84": 71.6471,
-    "ecart_pct": 22.21,
+    "ma84": 71.9584,
+    "ecart_pct": 21.68,
     "above": true
   },
   "regime_officiel": {
@@ -4479,19 +4479,14 @@
       "m": "2026-10",
       "r": 74.2634,
       "ma": 71.6471
+    },
+    {
+      "m": "2026-11",
+      "r": 81.2174,
+      "ma": 71.9584
     }
   ],
   "recent": [
-    {
-      "month": "2026-03",
-      "spx": 6528.52,
-      "spx_date": "2026-03-31",
-      "wti": 91.38,
-      "wti_date": "2026-03-01",
-      "ratio": 71.4436,
-      "ma84": 69.1116,
-      "ecart_pct": 3.37
-    },
     {
       "month": "2026-04",
       "spx": 7209.01,
@@ -4561,16 +4556,26 @@
       "ratio": 74.2634,
       "ma84": 71.6471,
       "ecart_pct": 3.65
+    },
+    {
+      "month": "2026-11",
+      "spx": 7344.73,
+      "spx_date": "2026-11-30",
+      "wti": 90.43,
+      "wti_date": "2026-11-24",
+      "ratio": 81.2174,
+      "ma84": 71.9584,
+      "ecart_pct": 12.87
     }
   ],
   "historique": {
     "premier_ratio": "1946-01",
     "premier_ma": "1952-12",
-    "dernier_mois": "2026-10",
-    "n_mois": 970,
-    "n_ma": 887,
+    "dernier_mois": "2026-11",
+    "n_mois": 971,
+    "n_ma": 888,
     "spx_premier": "1927-12-30",
-    "spx_dernier": "2026-11-25",
+    "spx_dernier": "2026-11-30",
     "wti_daily_premier": "1986-01-02",
     "wti_daily_dernier": "2026-11-24",
     "wti_mensuel_premier": "1946-01-01",
