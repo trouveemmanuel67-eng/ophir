@@ -93,6 +93,8 @@ process.stdout.write(JSON.stringify(out));
         "DGX-CFD": "NYSE:DGX",
         "GEHC-CFD": "NASDAQ:GEHC",
         "ER7": "EURONEXT:ERA",
+        "PAAS": "NYSE:PAAS",
+        "EH1Y": "XETR:EH1Y",
         "FUC": "XETR:FUC",  # note TV sur Francfort, pas TSE:6954
         "VACD": "EURONEXT:VK",
         "TSLA-RSU": "NASDAQ:TSLA",
@@ -109,7 +111,7 @@ process.stdout.write(JSON.stringify(out));
         assert x["url"] == ""
 
     linked = [x for x in out if x["symbol"]]
-    assert len(linked) >= 41
+    assert len(linked) >= 43
     for x in linked:
         assert x["url"].startswith(LAYOUT)
         assert "%3A" in x["url"]

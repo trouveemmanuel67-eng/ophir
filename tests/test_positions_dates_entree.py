@@ -20,13 +20,13 @@ DATED = {
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-BKNG", "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
-    "ER7",
+    "ER7", "PAAS",
 }
 UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",
     "CASH-REV", "CASH-REV-PERS",
     "CFD-XPD", "CFD-SMR", "CFD-COST",
-    "XTB-MAU", "CASH-XTB", "PEA-XTB", "TSLA-RSU",
+    "XTB-MAU", "CASH-XTB", "PEA-XTB", "TSLA-RSU", "EH1Y",
 }
 CASH_IDS = {
     "CASH-REV", "CASH-REV-PERS", "CASH-XTB", "PEA-XTB",

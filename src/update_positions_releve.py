@@ -75,6 +75,17 @@ META = {
             "fiche_proxy": True, "note_tv_ok": True,
             "fiche_note": "Position Revolut sous le ticker ER7 ; fiche APEX : cotation Paris EURONEXT:ERA. Secteur France – Matériaux.",
             "date_entree": "2026-12-01", "date_execution": "2026-12-01T18:46:00+01:00"},
+    "PAAS": {"nom": "Pan American Silver Corp.", "type": "equity", "tab": "metaux",
+             "tv_note": "NYSE:PAAS", "fiche_tv": "NYSE:PAAS",
+             "fiche_nom": "Pan American Silver Corp.",
+             "fiche_proxy": False, "note_tv_ok": True,
+             "date_entree": "2026-12-01", "date_achat": "2026-12-01",
+             "date_execution": "2026-12-01T20:18:00+01:00"},
+    "EH1Y": {"nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)", "type": "etf", "tab": "obligations",
+             "tv_note": "XETR:EH1Y", "fiche_tv": "XETR:EH1Y",
+             "fiche_nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
+             "fiche_proxy": False, "note_tv_ok": True,
+             "date_ordre": "2026-12-01T20:29:00+01:00"},
     "XHYG": {"nom": "Xtrackers Euro High Yield Corporate Bond Dist ETF", "type": "etf", "tab": "obligations",
              "tv_note": "XETR:XHYG", "fiche_tv": "XETR:XHYG",
              "fiche_nom": "Xtrackers II EUR High Yield Corporate Bond UCITS ETF 1D",
@@ -475,7 +486,7 @@ def from_invest_line(p, fx):
     if p.get("nom") and ticker not in ("FUC", "PPX", "HMI", "URNU", "XUTL", "XHYG"):
         # garder les libellés APEX déjà soignés pour les titres déjà en base
         pass
-    if ticker in ("NFLX", "DASH", "RDDT", "VACD", "MC", "ER7"):
+    if ticker in ("NFLX", "DASH", "RDDT", "VACD", "MC", "ER7", "PAAS"):
         out["nom"] = META[ticker]["nom"]
     qty = float(p["quantite"])
     cours = float(p["prix_actuel"])
