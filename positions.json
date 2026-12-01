@@ -1,10 +1,10 @@
 {
   "releve": "2026-11-25T10:14:00+01:00",
-  "releve_libelle": "KO CFD 01/12/2026 à 13 h 39 · KR CFD 01/12/2026 à 00 h 01 · CAH CFD 30/11/2026 à 23 h 58 · LH CFD 23 h 55 · Ether Revolut X 29/11/2026 à 12 h 22 · DLTR CFD 27/11/2026 à 07 h 25 · ED CFD 15 h 31 · WAT CFD vers 17 h 05 · SPCX CFD 25/11/2026 vers 20 h 04, renforts 20 h 08 et 20 h 36 · ABBV CFD 19 h 41 · EG CFD 25/11 · BDX CFD 19 h 25 · COST CFD 11 h 01 · autres CFD 10 h 14 · ventes spot 15 h 49–16 h 07 et pointage URNU · autres comptes 09 h 50 (Europe/Paris)",
+  "releve_libelle": "BKNG CFD 01/12/2026 à 16 h 16 · renfort WAT CFD 16 h 22 · KO CFD 01/12/2026 à 13 h 39 · KR CFD 01/12/2026 à 00 h 01 · CAH CFD 30/11/2026 à 23 h 58 · LH CFD 23 h 55 · Ether Revolut X 29/11/2026 à 12 h 22 · DLTR CFD 27/11/2026 à 07 h 25 · ED CFD 15 h 31 · WAT CFD vers 17 h 05 · SPCX CFD 25/11/2026 vers 20 h 04, renforts 20 h 08 et 20 h 36 · ABBV CFD 19 h 41 · EG CFD 25/11 · BDX CFD 19 h 25 · COST CFD 11 h 01 · autres CFD 10 h 14 · ventes spot 15 h 49–16 h 07 et pointage URNU · autres comptes 09 h 50 (Europe/Paris)",
   "xtb_releve_libelle": "XTB 25/11/2026 à 09 h 50 (Europe/Paris)",
   "source": "Captures du 25/11/2026 : courtage, métaux, Revolut X, XTB et Tesla vers 09 h 50 ; CFD vers 10 h 11–10 h 14 (Europe/Paris). Revolut Invest, montant retenu 35 478,22 $ = courtage 13 226,17 $ + métaux 2 082,68 $ (−4,12 %) + exposition CFD 20 169,37 $. Attention : l'exposition CFD dépasse le capital du compte (2 614,02 $ ; exposition 20 169,37 $ (somme quantité × cours des 10 lignes relues, COST à 11 h 01, BDX à 19 h 25, EG le 25/11, ABBV à 19 h 41 et SPCX à 20 h 04 inclus), P&L lignes −4 235,46 $, valeur du compte 2 614,02 $ (affiché 2 644,26 $, −4 264,65 $, −61,56 %), marge de maintenance 98 % / seuil de fermeture 1 336,40 $). Les CFD sont des positions normales dans Mes positions, les totaux, le tableau sectoriel et le patrimoine (montant = exposition, pas la marge). Après-midi et soir 25/11/2026 : six ventes spot exécutées (PPX, BKNG, HMI, DASH, LVMH, XUTL), liquidités en règlement le 27/11 (2 569,08 € et 1 112,72 $), URNU relu à 92,34519963 parts, et ouverture du short BDX:CFD à 19 h 25 (3,5 @ 222,56 $, ×5, exposition 778,96 $, marge 155,79 $, frais 1,95 $). Ouverture des shorts EG:CFD (1,14 @ 434,27 $, ×5, exposition 495,07 $) et ABBV:CFD (2,5 @ 296,84 $, ×5, exposition retenue 742,10 $, frais 1,86 $ à 19 h 41). Ouverture du long SPCX:CFD vers 20 h 04 (4 @ 126,26 $, ×4, cours actuel 126,24 $, exposition retenue 504,96 $, P&L −0,08 $ ; frais d'ouverture non visibles, non inventés). Renfort SPCX:CFD à 20 h 08 (1,5 @ 126,97 $) inclus dans l'exposition 695,50 $. Renfort SPCX:CFD à 20 h 36 (3 @ 127,29 $) inclus dans l'exposition 1 076,95 $.",
   "compte": "Revolut Invest, Revolut X, XTB et plan Tesla (non liquide)",
-  "n_actives": 43,
+  "n_actives": 44,
   "n_en_attente": 0,
   "positions": [
     {
@@ -47,7 +47,7 @@
       "rendement_type": "sans_dividende",
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 0,00 % et Forward Dividend & Yield -- (0,00 %), page https://finance.yahoo.com/quote/NFLX/",
       "rendement_date": "2026-11-25",
-      "poids_pct": 2.0
+      "poids_pct": 1.9
     },
     {
       "id": "RDDT",
@@ -135,7 +135,7 @@
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 1,15 % (forward 1,21 %, taux 6,52 $), page https://finance.yahoo.com/quote/CAT/",
       "rendement_date": "2026-11-25",
       "rendement_forward_pct": 1.21,
-      "poids_pct": 1.4,
+      "poids_pct": 1.3,
       "date_entree": "2026-11-24"
     },
     {
@@ -181,7 +181,7 @@
       "rendement_source": "Yahoo Finance (6954.T), trailingAnnualDividendYield 2,40 % (forward 128,30 JPY / 2,40 %), page https://finance.yahoo.com/quote/6954.T/",
       "rendement_date": "2026-11-25",
       "rendement_forward_pct": 2.4,
-      "poids_pct": 1.4,
+      "poids_pct": 1.3,
       "date_entree": "2026-11-19"
     },
     {
@@ -226,7 +226,7 @@
       "rendement_type": "etf_capitalisant",
       "rendement_source": "Global X (https://globalxetfs.eu/funds/urnu) et JustETF (https://www.justetf.com/en/etf-profile.html?isin=IE000NDWFGA5) : compartiment USD Accumulating, ISIN IE000NDWFGA5, politique de distribution accumulating (dividendes réinvestis, non versés).",
       "rendement_date": "2026-11-25",
-      "poids_pct": 2.8,
+      "poids_pct": 2.7,
       "date_entree": "2026-11-19"
     },
     {
@@ -317,7 +317,7 @@
       "rendement_source": "Yahoo Finance, trailingAnnualDividendYield 0,08 % (forward 0,10 %, taux 0,60 $), page https://finance.yahoo.com/quote/MU/",
       "rendement_date": "2026-11-25",
       "rendement_forward_pct": 0.1,
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -625,7 +625,7 @@
       "rendement_type": "metal",
       "rendement_source": "Métal au comptant (palladium) : aucun dividende ni coupon.",
       "rendement_date": "2026-11-25",
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -669,7 +669,7 @@
       "rendement_type": "metal",
       "rendement_source": "Métal au comptant (or) : aucun dividende ni coupon.",
       "rendement_date": "2026-11-25",
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -713,7 +713,7 @@
       "rendement_type": "metal",
       "rendement_source": "Métal au comptant (platine) : aucun dividende ni coupon.",
       "rendement_date": "2026-11-25",
-      "poids_pct": 1.0,
+      "poids_pct": 0.9,
       "date_entree": "2026-11-24"
     },
     {
@@ -835,7 +835,7 @@
       "valeur_eur": 2569.08,
       "investi_eur": 2569.08,
       "reglement": "2026-11-27",
-      "poids_pct": 5.0
+      "poids_pct": 4.9
     },
     {
       "id": "CASH-REV-USD-REG",
@@ -874,7 +874,7 @@
       "valeur_eur": 1016.74,
       "investi_eur": 1016.74,
       "reglement": "2026-11-27",
-      "poids_pct": 2.0
+      "poids_pct": 1.9
     },
     {
       "id": "CFD-MSTR",
@@ -920,7 +920,7 @@
       "valeur_eur": 4994.83,
       "investi_eur": 5126.03,
       "pnl_relu": true,
-      "poids_pct": 9.7
+      "poids_pct": 9.5
     },
     {
       "id": "CFD-XPD",
@@ -966,7 +966,7 @@
       "valeur_eur": 6169.18,
       "investi_eur": 7677.88,
       "pnl_relu": true,
-      "poids_pct": 12.0
+      "poids_pct": 11.8
     },
     {
       "id": "CFD-SMR",
@@ -1012,7 +1012,7 @@
       "valeur_eur": 1786.41,
       "investi_eur": 2784.64,
       "pnl_relu": true,
-      "poids_pct": 3.5
+      "poids_pct": 3.4
     },
     {
       "id": "CFD-SPCX",
@@ -1061,7 +1061,7 @@
       "pnl_relu": true,
       "date_achat": "2026-11-25",
       "date_execution": "2026-11-25T20:04:00+01:00",
-      "poids_pct": 2.0,
+      "poids_pct": 1.9,
       "frais_ouverture_usd": 0.48,
       "date_renfort": "2026-11-25T20:08:00+01:00",
       "date_renfort_2": "2026-11-25T20:36:00+01:00",
@@ -1204,7 +1204,7 @@
       "valeur_eur": 550.78,
       "investi_eur": 548.22,
       "pnl_relu": true,
-      "poids_pct": 1.1
+      "poids_pct": 1.0
     },
     {
       "id": "CFD-BDX",
@@ -1254,7 +1254,7 @@
       "date_achat": "2026-11-25",
       "date_execution": "2026-11-25T19:25:00+01:00",
       "frais_ouverture_usd": 1.95,
-      "poids_pct": 1.4,
+      "poids_pct": 1.3,
       "date_entree": "2026-11-25"
     },
     {
@@ -1507,7 +1507,7 @@
       "pnl_relu": true,
       "date_achat": "2026-11-27",
       "date_execution": "2026-11-27T07:25:00+01:00",
-      "poids_pct": 0.9,
+      "poids_pct": 0.8,
       "date_entree": "2026-11-27"
     },
     {
@@ -1571,7 +1571,7 @@
       "fiche_tv": "NYSE:WAT",
       "fiche_nom": "Waters Corporation",
       "fiche_proxy": false,
-      "fiche_note": "Capture du 27/11/2026 vers 17 h 05 (Europe/Paris) : « Vendre WAT:CFD », 0,5 unité à 462,9 $, exposition 231,45 $. Levier retenu ×5 (comme les autres shorts Revolut récemment ouverts : TGT, MCK, COST, BDX, EG, ABBV). Exposition retenue = quantité × cours = 0,5 × 462,9 = 231,45 $. Marge implicite au levier ×5 : 231,45 / 5 = 46,29 $ (non relue sur le détail d'ordre). Frais d'ouverture non communiqués : non inventés. Cours Yahoo 462,94 $ au 27/11/2026 17:28 Europe/Paris. Les totaux du compte CFD (valeur 2 614,02 $, marge de maintenance 98 %, seuil 1 336,40 $) restent ceux de 10 h 14 : pas de nouveau total de compte à 17 h 05.",
+      "fiche_note": "Capture du 27/11/2026 vers 17 h 05 (Europe/Paris) : « Vendre WAT:CFD », 0,5 unité à 462,9 $, exposition 231,45 $. Levier retenu ×5 (comme les autres shorts Revolut récemment ouverts : TGT, MCK, COST, BDX, EG, ABBV). Exposition retenue = quantité × cours = 0,5 × 462,9 = 231,45 $. Marge implicite au levier ×5 : 231,45 / 5 = 46,29 $ (non relue sur le détail d'ordre). Frais d'ouverture non communiqués : non inventés. Cours Yahoo 462,94 $ au 27/11/2026 17:28 Europe/Paris. Les totaux du compte CFD (valeur 2 614,02 $, marge de maintenance 98 %, seuil 1 336,40 $) restent ceux de 10 h 14 : pas de nouveau total de compte à 17 h 05. Addendum 01/12/2026 à 16 h 22 (Europe/Paris) : renfort short, « Vente au marché de 1 WAT:CFD » exécutée, 1 unité à 470,95 $, levier ×5, exposition 470,95 $, marge 94,26 $, frais 1,18 $, écart 0,35 $, financement overnight +0,01 $ (crédit). Ligne consolidée : 1,5 unité. Prix moyen pondéré retenu = (0,5 × 462,9 + 1 × 470,95) / 1,5 = 702,40 / 1,5 = 468,2667 $. Marge cumulée 46,29 + 94,26 = 140,55 $. Exposition retenue = 0,5 × 462,94 (cours Yahoo du 27/11 à 17 h 28) + 1 × 470,95 (cours du ticket) = 702,42 $. Pas de nouveau cours unique relu pour l'ensemble. P&L latent de la ligne −0,02 $ (0,00 %), inchangé : le renfort est repris à l'ouverture. Seuls les frais d'ouverture du renfort (1,18 $) sont relus ; ceux de l'ouverture du 27/11 restent non communiqués, non inventés. Les totaux du compte CFD restent ceux de 10 h 14 : pas de nouveau total de compte à 16 h 22.",
       "tab": "actions",
       "apex_score": null,
       "apex_label": null,
@@ -1585,30 +1585,34 @@
       "sens": "short",
       "levier": 5,
       "cfd_badge": "CFD S x5",
-      "marge_usd": 46.29,
-      "prix_moyen": 462.9,
-      "cours": 462.94,
+      "marge_usd": 140.55,
+      "prix_moyen": 468.2667,
+      "cours": 468.28,
       "valeur_affichee_usd": null,
-      "quantite": 0.5,
+      "quantite": 1.5,
       "a_confirmer": false,
-      "exposition_usd": 231.47,
+      "exposition_usd": 702.42,
       "devise": "USD",
-      "valeur": 231.47,
-      "valeur_arrondie": 231,
-      "investi": 231.45,
-      "investi_arrondi": 231,
+      "valeur": 702.42,
+      "valeur_arrondie": 702,
+      "investi": 702.4,
+      "investi_arrondi": 702,
       "pnl_valeur": -0.02,
-      "pnl_pct": -0.01,
-      "perf_debut_pct": -0.01,
-      "valeur_usd": 231.47,
-      "investi_usd": 231.45,
-      "valeur_eur": 211.47,
-      "investi_eur": 211.45,
+      "pnl_pct": -0.0,
+      "perf_debut_pct": -0.0,
+      "valeur_usd": 702.42,
+      "investi_usd": 702.4,
+      "valeur_eur": 641.73,
+      "investi_eur": 641.71,
       "pnl_relu": true,
       "date_achat": "2026-11-27",
       "date_execution": "2026-11-27T17:05:00+01:00",
-      "poids_pct": 0.4,
-      "date_entree": "2026-11-27"
+      "date_renfort": "2026-12-01T16:22:00+01:00",
+      "frais_ouverture_usd": 1.18,
+      "ovn_usd_jour": -0.01,
+      "ovn_sens": "credit",
+      "date_entree": "2026-11-27",
+      "poids_pct": 1.2
     },
     {
       "id": "XTB-MAU",
@@ -1766,7 +1770,7 @@
       "investi_eur": null,
       "valeur_usd": 13465.9,
       "investi_usd": null,
-      "poids_pct": 24.0
+      "poids_pct": 23.4
     },
     {
       "id": "CFD-LH",
@@ -1918,7 +1922,7 @@
       "date_execution": "2026-12-01T00:01:00+01:00",
       "frais_ouverture_usd": 1.34,
       "date_entree": "2026-12-01",
-      "poids_pct": 1.0
+      "poids_pct": 0.9
     },
     {
       "id": "CFD-KO",
@@ -1969,6 +1973,59 @@
       "date_execution": "2026-12-01T13:39:00+01:00",
       "date_entree": "2026-12-01",
       "poids_pct": 0.9
+    },
+    {
+      "id": "CFD-BKNG",
+      "nom": "Booking Holdings CFD",
+      "ticker": "BKNG-CFD",
+      "type": "cfd",
+      "statut": "active",
+      "tv_note": "NASDAQ:BKNG",
+      "note_tv_ok": true,
+      "fiche_tv": "NASDAQ:BKNG",
+      "fiche_nom": "Booking Holdings Inc.",
+      "fiche_proxy": false,
+      "fiche_note": "Capture du 01/12/2026 à 16 h 16 (Europe/Paris) : « Acheter BKNG:CFD », statut Exécuté, 6 unités à 147,81 $, levier ×5, exposition 886,86 $, marge 177,29 $, frais 2,22 $, écart à l'ouverture 0,07 $, financement overnight 0,17 $ par nuit, coût total estimé 179,51 $. Exposition retenue = quantité × cours = 6 × 147,81 = 886,86 $. Coût d'entrée 886,86 $ ; P&L latent à l'ouverture 0,00 $ (0,00 %). Marge relue 177,29 $ (886,86 / 5 = 177,37 $, écart 0,08 $). Les totaux du compte CFD (valeur 2 614,02 $, marge de maintenance 98 %, seuil 1 336,40 $) restent ceux de 10 h 14 : pas de nouveau total de compte à 16 h 16.",
+      "tab": "actions",
+      "apex_score": null,
+      "apex_label": null,
+      "drapeau": null,
+      "drapeau_code": null,
+      "courtier": "revolut",
+      "perf_1an_pct": null,
+      "perf_1an_libelle": "à venir",
+      "perf_1an_note": "Le relevé ne donne pas d'historique de la ligne ; le rendement 1 an n'est pas inventé.",
+      "sous_jacent": "BKNG",
+      "sens": "long",
+      "levier": 5,
+      "cfd_badge": "CFD L x5",
+      "marge_usd": 177.29,
+      "prix_moyen": 147.81,
+      "cours": 147.81,
+      "valeur_affichee_usd": null,
+      "quantite": 6.0,
+      "a_confirmer": false,
+      "exposition_usd": 886.86,
+      "devise": "USD",
+      "valeur": 886.86,
+      "valeur_arrondie": 887,
+      "investi": 886.86,
+      "investi_arrondi": 887,
+      "pnl_valeur": 0.0,
+      "pnl_pct": 0.0,
+      "perf_debut_pct": 0.0,
+      "valeur_usd": 886.86,
+      "investi_usd": 886.86,
+      "valeur_eur": 810.24,
+      "investi_eur": 810.24,
+      "pnl_relu": true,
+      "date_achat": "2026-12-01",
+      "date_execution": "2026-12-01T16:16:00+01:00",
+      "frais_ouverture_usd": 2.22,
+      "ovn_usd_jour": 0.17,
+      "ovn_sens": "cout",
+      "date_entree": "2026-12-01",
+      "poids_pct": 1.5
     }
   ],
   "fx": {
@@ -1980,38 +2037,38 @@
     "zone": "Europe/Paris"
   },
   "totaux": {
-    "total_usd": 56106.42,
-    "total_eur": 51258.82,
-    "entete_detail": "Total 56 106,42 $ = courtage Revolut 13 573,92 $ + métaux 2 179,86 $ + exposition CFD 24 248,87 $ + Revolut X 2 036,83 $ + XTB 549,12 € (601,04 $) + Tesla RSU 12 302,45 € (13 465,90 $). Cours Yahoo au 27/11/2026 16:32 Europe/Paris pour les lignes déjà ouvertes ; WAT, ED et DLTR au 27/11/2026 17:28 Europe/Paris. Renfort Ether Revolut X le 29/11/2026 à 12 h 22 (Europe/Paris), d’après la fiche Revolut : 0,5911166 ETH, PRU 1 702,02 $, valeur 959,73 $. Shorts LH:CFD (30/11 à 23 h 55, 1,2 @ 366,2 $, ×5, cours 375,59 $, P&L −11,28 $), CAH:CFD (23 h 58, 1,76 @ 280,97 $, ×5, frais 1,24 $) KR:CFD (01/12/2026 à 00 h 01, 8 @ 67,08 $, ×5, frais 1,34 $) et KO:CFD (01/12/2026 à 13 h 39, 5,3 @ 94,76 $, ×5, cours 94,81 $, P&L −0,28 $). Sans double compte : le capital du compte CFD n'est pas ajouté en plus de l'exposition ; les liquidités (dont 2 569,08 € et 1 112,72 $ en règlement le 27/11) sont dans le courtage Revolut et le compte XTB. Le % porte sur les positions avec prix de revient connu (Tesla non liquide, P/L non calculé).",
-    "investi_usd": 44737.07,
-    "investi_eur": 40871.78,
-    "perf_debut_pct": -4.7,
+    "total_usd": 57464.23,
+    "total_eur": 52499.32,
+    "entete_detail": "Total 57 464,23 $ = courtage Revolut 13 573,92 $ + métaux 2 179,86 $ + exposition CFD 25 606,68 $ + Revolut X 2 036,83 $ + XTB 549,12 € (601,04 $) + Tesla RSU 12 302,45 € (13 465,90 $). Cours Yahoo au 27/11/2026 16:32 Europe/Paris pour les lignes déjà ouvertes ; WAT, ED et DLTR au 27/11/2026 17:28 Europe/Paris (WAT : 0,5 unité encore au cours Yahoo 462,94 $, le renfort de 1 unité au cours du ticket 470,95 $). Renfort Ether Revolut X le 29/11/2026 à 12 h 22 (Europe/Paris), d’après la fiche Revolut : 0,5911166 ETH, PRU 1 702,02 $, valeur 959,73 $. Shorts LH:CFD (30/11 à 23 h 55, 1,2 @ 366,2 $, ×5, cours 375,59 $, P&L −11,28 $), CAH:CFD (23 h 58, 1,76 @ 280,97 $, ×5, frais 1,24 $), KR:CFD (01/12/2026 à 00 h 01, 8 @ 67,08 $, ×5, frais 1,34 $) et KO:CFD (01/12/2026 à 13 h 39, 5,3 @ 94,76 $, ×5, cours 94,81 $, P&L −0,28 $). Long BKNG:CFD (01/12/2026 à 16 h 16, 6 @ 147,81 $, ×5, frais 2,22 $, overnight 0,17 $/j). Renfort short WAT:CFD (01/12/2026 à 16 h 22, +1 @ 470,95 $, ×5, frais 1,18 $, overnight +0,01 $ crédit ; ligne 1,5 u, PM 468,2667 $). Sans double compte : le capital du compte CFD n'est pas ajouté en plus de l'exposition ; les liquidités (dont 2 569,08 € et 1 112,72 $ en règlement le 27/11) sont dans le courtage Revolut et le compte XTB. Le % porte sur les positions avec prix de revient connu (Tesla non liquide, P/L non calculé).",
+    "investi_usd": 46094.88,
+    "investi_eur": 42112.28,
+    "perf_debut_pct": -4.5,
     "perf_1an_pct": null,
     "perf_1an_libelle": "à venir",
     "perf_1an_note": "Le rendement du portefeuille sur 1 an n'est pas calculable proprement : le relevé ne donne pas la date d'achat de chaque ligne, et il n'existe pas d'historique hebdomadaire de la valeur du portefeuille. Aucune donnée n'est inventée.",
     "courtiers": {
       "revolut": {
-        "valeur_eur": 36546.42,
-        "valeur_usd": 40002.65,
-        "investi_usd": 42033.26,
-        "investi_eur": 38401.58,
-        "perf_debut_pct": -4.8,
+        "valeur_eur": 37786.91,
+        "valeur_usd": 41360.46,
+        "investi_usd": 43391.07,
+        "investi_eur": 39642.08,
+        "perf_debut_pct": -4.7,
         "statut": "ok",
-        "n": 39,
+        "n": 40,
         "compte_courtage_usd": 13573.92,
         "compte_courtage_pct": 1.7,
         "matieres_usd": 2179.86,
         "matieres_pct": 0.4,
-        "cfd_exposition_usd": 24248.87,
-        "cfd_entree_usd": 26520.14,
+        "cfd_exposition_usd": 25606.68,
+        "cfd_entree_usd": 27877.95,
         "cfd_compte_usd": 2614.02,
         "cfd_compte_affiche_usd": 2644.26,
-        "cfd_usd": 24248.87,
-        "cfd_pct": -12.93,
+        "cfd_usd": 25606.68,
+        "cfd_pct": -12.3,
         "cfd_pl_usd": -3429.87,
         "cfd_pl_lignes_usd": -3429.87,
-        "somme_lignes_usd": 40002.65,
-        "note": "Cours Yahoo au 27/11/2026 16:32 Europe/Paris pour les lignes déjà ouvertes ; WAT, ED et DLTR au 27/11/2026 17:28 Europe/Paris ; LH, CAH, KR et KO d'après les captures Revolut du 30/11/2026 à 23 h 55 et 23 h 58 et du 01/12/2026 à 00 h 01 et 13 h 39 (Europe/Paris). Courtage 13 573,92 $ + métaux 2 179,86 $ + exposition CFD 24 248,87 $. Capital du compte CFD (dernier relevé 25/11 à 10 h 14) : 2 614,02 $ ; pas de nouveau total de compte aujourd'hui."
+        "somme_lignes_usd": 41360.46,
+        "note": "Cours Yahoo au 27/11/2026 16:32 Europe/Paris pour les lignes déjà ouvertes ; WAT, ED et DLTR au 27/11/2026 17:28 Europe/Paris (WAT : 0,5 unité encore au cours Yahoo 462,94 $, le renfort de 1 unité au cours du ticket 470,95 $). LH, CAH, KR et KO d'après les captures Revolut du 30/11/2026 à 23 h 55 et 23 h 58 et du 01/12/2026 à 00 h 01 et 13 h 39 (Europe/Paris) ; BKNG d'après la capture du 01/12/2026 à 16 h 16 ; renfort WAT d'après la capture du 01/12/2026 à 16 h 22. Courtage 13 573,92 $ + métaux 2 179,86 $ + exposition CFD 25 606,68 $. Capital du compte CFD (dernier relevé 25/11 à 10 h 14) : 2 614,02 $ ; pas de nouveau total de compte aujourd'hui."
       },
       "revolutx": {
         "valeur_eur": 1860.85,
@@ -2082,10 +2139,10 @@
         "devise_compte": "EUR",
         "fonds_disponibles_eur": 5.93
       },
-      "liquide_usd": 39447.39,
-      "liquide_eur": 36039.72,
-      "patrimoine_usd": 52913.29,
-      "patrimoine_eur": 48342.17,
+      "liquide_usd": 43998.33,
+      "liquide_eur": 40196.87,
+      "patrimoine_usd": 57464.23,
+      "patrimoine_eur": 52499.32,
       "tesla_plan": {
         "nom": "Plan d'actions Tesla",
         "avantage_potentiel_eur": 12302.45,
@@ -2101,8 +2158,8 @@
         "note_cours_maj": "Avantage potentiel inchangé (12 302,45 €, relevé 25/11). Conversion USD au taux Yahoo 1.094571 du 27/11/2026 16:32 Europe/Paris."
       },
       "note": "Marquage au marché Yahoo 27/11/2026 16:32 Europe/Paris pour les lignes déjà ouvertes, sauf Ether : capture Revolut du 29/11/2026 à 12 h 22 (quantité, PRU et cours de la fiche). Bitcoin et les autres quantités / prix moyens inchangés. Capital CFD et OVN : derniers relevés connus, non inventés. Les 500 $ du renfort Ether n'ont pas été retranchés des liquidités (source du cash non visible sur la capture).",
-      "entete_detail": "Total 51 082,47 $ = courtage Revolut 13 226,17 $ + métaux 2 082,68 $ + exposition CFD 20 169,37 $ + Revolut X 1 554,56 $ + XTB 535,35 € (585,89 $) + Tesla RSU 12 302,45 € (13 463,80 $). Sans double compte : le capital du compte CFD n'est pas ajouté en plus de l'exposition ; les liquidités (dont 2 569,08 € et 1 112,72 $ en règlement le 27/11) sont dans le courtage Revolut et le compte XTB. Le % porte sur les positions avec prix de revient connu (Tesla non liquide, P/L non calculé). Courtage ajusté le 25/11/2026 à 16 h 07 (Europe/Paris) après les ventes PPX, BKNG, HMI, DASH, LVMH, XUTL et le pointage URNU ; short BDX:CFD ajouté le 25/11/2026 à 19 h 25 (Europe/Paris) ; shorts EG:CFD et ABBV:CFD ajoutés le 25/11/2026 au soir (1,14 @ 434,27 $ et 2,5 @ 296,84 $) ; long SPCX:CFD ajouté le 25/11/2026 vers 20 h 04 (4 @ 126,26 $, ×4, cours 126,24 $) ; renfort SPCX:CFD le 25/11/2026 à 20 h 08 (ligne 5,5 u, PM 126,45 $, exposition 695,50 $) ; renfort SPCX:CFD le 25/11/2026 à 20 h 36 (ligne 8,5 u, PM 126,70 $, exposition 1 076,95 $). Shorts TGT:CFD (2,9 @ 172 $, ×5, exposition 498,80 $) et MCK:CFD (0,47 @ 1 063,7 $ estimé, ×5, exposition 499,94 $) ajoutés le 27/11/2026 (MCK vers 07 h 07, TGT à 07 h 22, Europe/Paris).",
-      "total_affiche_usd": 51082.47,
+      "entete_detail": "Total 57 464,23 $ = courtage Revolut 13 573,92 $ + métaux 2 179,86 $ + exposition CFD 25 606,68 $ + Revolut X 2 036,83 $ + XTB 549,12 € (601,04 $) + Tesla RSU 12 302,45 € (13 465,90 $). Cours Yahoo au 27/11/2026 16:32 Europe/Paris pour les lignes déjà ouvertes ; WAT, ED et DLTR au 27/11/2026 17:28 Europe/Paris (WAT : 0,5 unité encore au cours Yahoo 462,94 $, le renfort de 1 unité au cours du ticket 470,95 $). Renfort Ether Revolut X le 29/11/2026 à 12 h 22 (Europe/Paris), d’après la fiche Revolut : 0,5911166 ETH, PRU 1 702,02 $, valeur 959,73 $. Shorts LH:CFD (30/11 à 23 h 55, 1,2 @ 366,2 $, ×5, cours 375,59 $, P&L −11,28 $), CAH:CFD (23 h 58, 1,76 @ 280,97 $, ×5, frais 1,24 $), KR:CFD (01/12/2026 à 00 h 01, 8 @ 67,08 $, ×5, frais 1,34 $) et KO:CFD (01/12/2026 à 13 h 39, 5,3 @ 94,76 $, ×5, cours 94,81 $, P&L −0,28 $). Long BKNG:CFD (01/12/2026 à 16 h 16, 6 @ 147,81 $, ×5, frais 2,22 $, overnight 0,17 $/j). Renfort short WAT:CFD (01/12/2026 à 16 h 22, +1 @ 470,95 $, ×5, frais 1,18 $, overnight +0,01 $ crédit ; ligne 1,5 u, PM 468,2667 $). Sans double compte : le capital du compte CFD n'est pas ajouté en plus de l'exposition ; les liquidités (dont 2 569,08 € et 1 112,72 $ en règlement le 27/11) sont dans le courtage Revolut et le compte XTB. Le % porte sur les positions avec prix de revient connu (Tesla non liquide, P/L non calculé).",
+      "total_affiche_usd": 57464.23,
       "cours_maj": {
         "at": "2026-11-27T16:32:40+01:00",
         "source": "Yahoo Finance",
@@ -2123,10 +2180,10 @@
       "note": "Avantage potentiel 12 302,45 €, valeur actuelle du compte 0 €, cours TSLA 384,68 $, EURUSD 1,0944. Non liquide : inclus dans le patrimoine total, exclu du tableau sectoriel et des totaux liquides.",
       "note_cours_maj": "Avantage potentiel inchangé (12 302,45 €, relevé 25/11). Conversion USD au taux Yahoo 1.094571 du 27/11/2026 16:32 Europe/Paris."
     },
-    "patrimoine_usd": 56106.42,
-    "patrimoine_eur": 51258.82,
-    "liquide_usd": 42640.52,
-    "liquide_eur": 38956.38
+    "patrimoine_usd": 57464.23,
+    "patrimoine_eur": 52499.32,
+    "liquide_usd": 43998.33,
+    "liquide_eur": 40196.87
   },
   "desc": "Captures du 25/11/2026 : courtage, métaux, Revolut X, XTB et Tesla vers 09 h 50 ; CFD vers 10 h 11–10 h 14 (Europe/Paris). Revolut Invest, montant retenu 35 478,22 $ = courtage 13 226,17 $ + métaux 2 082,68 $ (−4,12 %) + exposition CFD 20 169,37 $. Attention : l'exposition CFD dépasse le capital du compte (2 614,02 $ ; exposition 20 169,37 $ (somme quantité × cours des 10 lignes relues, COST à 11 h 01, BDX à 19 h 25, EG le 25/11, ABBV à 19 h 41 et SPCX à 20 h 04 inclus), P&L lignes −4 235,46 $, valeur du compte 2 614,02 $ (affiché 2 644,26 $, −4 264,65 $, −61,56 %), marge de maintenance 98 % / seuil de fermeture 1 336,40 $). Les CFD sont des positions normales dans Mes positions, les totaux, le tableau sectoriel et le patrimoine (montant = exposition, pas la marge). Après-midi et soir 25/11/2026 : six ventes spot exécutées (PPX, BKNG, HMI, DASH, LVMH, XUTL), liquidités en règlement le 27/11 (2 569,08 € et 1 112,72 $), URNU relu à 92,34519963 parts, et ouverture du short BDX:CFD à 19 h 25 (3,5 @ 222,56 $, ×5, exposition 778,96 $, marge 155,79 $, frais 1,95 $). Ouverture des shorts EG:CFD (1,14 @ 434,27 $, ×5, exposition 495,07 $) et ABBV:CFD (2,5 @ 296,84 $, ×5, exposition retenue 742,10 $, frais 1,86 $ à 19 h 41). Ouverture du long SPCX:CFD vers 20 h 04 (4 @ 126,26 $, ×4, cours actuel 126,24 $, exposition retenue 504,96 $, P&L −0,08 $ ; frais d'ouverture non visibles, non inventés). Renfort SPCX:CFD à 20 h 08 (1,5 @ 126,97 $, ×4, frais 0,48 $) : ligne 5,5 u, PM 126,45 $, exposition 695,50 $, marge 173,88 $. Renfort SPCX:CFD à 20 h 36 (3 @ 127,29 $, ×4, exposition capture 381,45 $, marge 95,37 $, frais non visibles non inventés) : ligne 8,5 u, PM 126,70 $, exposition 1 076,95 $, marge 269,25 $. Shorts TGT:CFD (2,9 @ 172 $, ×5, exposition 498,80 $) et MCK:CFD (0,47 @ 1 063,7 $ estimé, ×5, exposition 499,94 $) ajoutés le 27/11/2026 (MCK vers 07 h 07, TGT à 07 h 22, Europe/Paris). Shorts DLTR:CFD (3,27 @ 151,58 $, ×5, exposition retenue 495,67 $, capture 495,69 $) à 07 h 25, ED:CFD (4,15 @ 119,67 $, ×5, exposition retenue 496,63 $, capture 496,67 $) à 15 h 31, et WAT:CFD (0,5 @ 462,9 $, ×5, exposition 231,45 $) vers 17 h 05, ajoutés le 27/11/2026 (Europe/Paris). Marge implicite au levier ×5 (non relue sur le détail d'ordre). Frais d'ouverture non communiqués : non inventés. Exposition CFD retenue (quantité × cours Yahoo) : 22 264,52 $ sur 15 lignes (16:32 pour les 12 déjà ouvertes, 17:28 pour DLTR, ED et WAT). P&L lignes -3 418,31 $. Renfort Ether Revolut X le 29/11/2026 à 12 h 22 (Europe/Paris), d'après la fiche Revolut : 0,5911166 ETH à 1 623,59 $, PRU 1 702,02 $, valeur 959,73 $, latent −46,36 $ (−4,61 %). Bitcoin Revolut X non relu.",
   "pea_xtb": {
@@ -2191,15 +2248,15 @@
     "valeur_usd": 2614.02,
     "valeur_affichee_usd": 2644.26,
     "pnl_usd": -3429.87,
-    "pnl_pct": -12.93,
-    "exposition_usd": 24248.87,
+    "pnl_pct": -12.3,
+    "exposition_usd": 25606.68,
     "pl_lignes_usd": -3429.87,
     "marge_reservee_usd": 2672.8,
     "solde_pret_a_investir_usd": 0,
     "liquidites_usd": 0,
     "marge_maintenance_pct": 98,
     "seuil_fermeture_usd": 1336.4,
-    "n": 19,
+    "n": 20,
     "tickers": [
       "MSTR",
       "XPD",
@@ -2219,11 +2276,12 @@
       "LH",
       "CAH",
       "KR",
-      "KO"
+      "KO",
+      "BKNG"
     ],
     "a_confirmer": [],
-    "libelle": "Alerte CFD : l'exposition 24 248,87 $ dépasse le capital du compte (2 614,02 $, affiché 2 644,26 $, P&L −4 264,65 $, −61,56 %, dernier relevé 25/11 à 10 h 14). Marge de maintenance 98 % — fermeture forcée si la valeur passe sous 1 336,40 $. Marge réservée 2 672,80 $, solde prêt à investir 0 $, cash USD 0 $. Somme des P&L des lignes : −3 429,87 $ (cours Yahoo 27/11 16:32 pour les 12 lignes déjà ouvertes, 17:28 pour DLTR, ED et WAT ; LH, CAH, KR et KO d'après les captures du 30/11 à 23 h 55 et 23 h 58 et du 01/12 à 00 h 01 et 13 h 39). Pas de nouveau total de compte aujourd'hui.",
-    "note": "Compte CFD relevé le 25/11/2026 vers 10 h 11–10 h 14 (Europe/Paris) : valeur 2 614 02 $ (affiché 2 644 26 $  −61 56 %)  P&L −4 264 65 $  marge réservée 2 672 80 $  solde prêt à investir 0 $  cash USD 0 $  marge de maintenance 98 % (fermeture forcée si valeur < 1 336 40 $). Cinq lignes lues (MSTR ×5  XPD ×5  SMR ×7  MPC ×2  AMD ×3). Exposition retenue (quantité × cours) 15 473.92 $. Somme des P&L lignes −4 231,88 $ contre P&L du compte −4 264,65 $ (écart 32,77 $ non ventilé : peut inclure COST non relu, d'autres lignes sous « Afficher plus », ou des frais). Addendum 25/11 vers 11 h 01 : short COST confirmé (0,55 @ 1 097,51 $, levier ×5, marge 120,62 $, P&L −3,58 $). Exposition COST retenue 603,63 $ (quantité × cours) ; la capture affiche 603,09 $ (écart 0,54 $). Somme des expositions des 6 lignes 16 077,55 $. P&L lignes −4 235,46 $ contre P&L du compte à 10 h 14 (−4 264,65 $), écart 29,19 $ non ventilé. Totaux du compte CFD non relus à 11 h 01. Addendum 25/11 à 19 h 25 : nouveau short BDX:CFD exécuté (3,5 @ 222,56 $, levier ×5, exposition 778,96 $, marge 155,79 $, frais 1,95 $). Somme des expositions des 7 lignes 16 856,51 $. Totaux du compte CFD non relus à 19 h 25. Addendum 25/11 soir : shorts EG:CFD (1,14 @ 434,27 $, ×5, exposition 495,07 $, marge implicite 99,01 $, frais d'ouverture non communiqués) et ABBV:CFD (2,5 @ 296,84 $, ×5, exposition retenue 742,10 $, capture 742,12 $, marge 148,42 $, frais 1,86 $ à 19 h 41). Somme des expositions des 9 lignes 18 093,68 $. Totaux du compte CFD non relus le soir. Addendum levier MSTR : badge et levier alignés sur la capture Revolut CFD L ×6 (précédemment lu ×5 à 10 h 14). Addendum 25/11 vers 20 h 04 : long SPCX:CFD ouvert (4 @ 126,26 $, ×4, exposition à l'ouverture 505,04 $, marge 126,26 $). Frais d'ouverture de cette première exécution non visibles, non inventés. Addendum 25/11 à 20 h 08 : renfort long SPCX:CFD (1,5 @ 126,97 $, ×4, exposition 190,46 $, marge 47,62 $, frais 0,48 $). Ligne consolidée 5,5 u, PM 126,45 $, exposition 695,50 $, marge 173,88 $. Somme des expositions des 10 lignes 18 789,18 $. Totaux du compte CFD non relus à 20 h 08. Addendum 25/11 à 20 h 36 : renfort long SPCX:CFD (3 @ 127,29 $, ×4, exposition capture 381,45 $, marge 95,37 $, P&L latent de l'exécution −0,51 $ à 127,12 $ ; frais non visibles, non inventés). Ligne consolidée 8,5 u, PM 126,70 $ (1 076,95 / 8,5), exposition 1 076,95 $, marge 269,25 $. Somme des expositions des 10 lignes 19 170,63 $. Totaux du compte CFD non relus à 20 h 36. Addendum 27/11 à 07 h 22 : nouveau short TGT:CFD exécuté (2,9 @ 172 $, ×5, exposition 498,80 $, marge 99,76 $, frais 1,25 $). Addendum 27/11 vers 07 h 07 : nouveau short MCK:CFD envoyé et confirmé (0,47 @ 1 063,7 $ estimé, cours affiché avant envoi, prix d'exécution réel non connu, ×5, exposition 499,94 $, marge 100,39 $, frais 1,25 $, OVN affiché +0,01 $). Somme des expositions des 12 lignes 20 169,37 $. Totaux du compte CFD non relus le 27/11. Addendum 27/11 à 07 h 25 : nouveau short DLTR:CFD exécuté (3,27 @ 151,58 $, ×5, exposition retenue 495,67 $, capture 495,69 $, écart 0,02 $, marge implicite 99,13 $). Frais d'ouverture non communiqués : non inventés. Addendum 27/11 à 15 h 31 : nouveau short ED:CFD exécuté (4,15 @ 119,67 $, ×5, exposition retenue 496,63 $, capture 496,67 $, écart 0,04 $, marge implicite 99,33 $). Frais d'ouverture non communiqués : non inventés. Addendum 27/11 vers 17 h 05 : nouveau short WAT:CFD exécuté (0,5 @ 462,9 $, ×5, exposition 231,45 $, marge implicite 46,29 $). Frais d'ouverture non communiqués : non inventés. Somme des coûts d'entrée des 15 lignes 24 547,32 $. Exposition Yahoo (12 lignes au 16:32, DLTR/ED/WAT au 17:28) 22 264,52 $, P&L lignes -3 418,31 $. Totaux du compte CFD non relus le 27/11. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 30/11 à 23 h 55 : nouveau short LH:CFD exécuté (1,2 @ 366,2 $, ×5, deux lignes 0,7 et 0,5 au même prix, consolidées). Exposition retenue 450,71 $ (capture 445,08 $, écart 5,63 $), marge relue 89,02 $, P&L latent −11,28 $ (−2,57 %). Frais d'ouverture non communiqués : non inventés. Addendum 30/11 à 23 h 58 : nouveau short CAH:CFD exécuté (1,76 @ 280,97 $, ×5, exposition retenue 494,51 $, capture 494,52 $, écart 0,01 $, marge 98,90 $, frais 1,24 $). P&L latent à l'ouverture 0,00 $ (0,00 %). Somme des coûts d'entrée des 17 lignes 25 481,27 $. Exposition 23 209,74 $, P&L lignes -3 429,59 $. Totaux du compte CFD non relus le 30/11. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 01/12 à 00 h 01 : nouveau short KR:CFD exécuté (8 @ 67,08 $, ×5, exposition retenue 536,64 $, capture 536,64 $, marge 107,33 $, frais 1,34 $). P&L latent à l'ouverture 0,00 $ (0,00 %). Somme des coûts d'entrée des 18 lignes 26 017,91 $. Exposition 23 746,38 $, P&L lignes -3 429,59 $. Totaux du compte CFD non relus le 01/12. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 01/12 à 13 h 39 : nouveau short KO:CFD exécuté (5,3 @ 94,76 $, ×5, cours 94,81 $, exposition retenue 502,49 $, capture 502,39 $, écart 0,10 $, marge 100,48 $, P&L latent −0,28 $ (−0,06 %)). Frais d'ouverture non communiqués : non inventés. Somme des coûts d'entrée des 19 lignes 26 520,14 $. Exposition 24 248,87 $, P&L lignes -3 429,87 $. Totaux du compte CFD non relus le 01/12. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé."
+    "libelle": "Alerte CFD : l'exposition 25 606,68 $ dépasse le capital du compte (2 614,02 $, affiché 2 644,26 $, P&L −4 264,65 $, −61,56 %, dernier relevé 25/11 à 10 h 14). Marge de maintenance 98 % — fermeture forcée si la valeur passe sous 1 336,40 $. Marge réservée 2 672,80 $, solde prêt à investir 0 $, cash USD 0 $. Somme des P&L des lignes : −3 429,87 $ (cours Yahoo 27/11 16:32 pour les 12 lignes déjà ouvertes, 17:28 pour DLTR, ED et la première demi-unité WAT ; LH, CAH, KR et KO d'après les captures du 30/11 à 23 h 55 et 23 h 58 et du 01/12 à 00 h 01 et 13 h 39 ; BKNG d'après la capture du 01/12 à 16 h 16 ; renfort WAT d'après la capture du 01/12 à 16 h 22). Pas de nouveau total de compte aujourd'hui.",
+    "note": "Compte CFD relevé le 25/11/2026 vers 10 h 11–10 h 14 (Europe/Paris) : valeur 2 614 02 $ (affiché 2 644 26 $  −61 56 %)  P&L −4 264 65 $  marge réservée 2 672 80 $  solde prêt à investir 0 $  cash USD 0 $  marge de maintenance 98 % (fermeture forcée si valeur < 1 336 40 $). Cinq lignes lues (MSTR ×5  XPD ×5  SMR ×7  MPC ×2  AMD ×3). Exposition retenue (quantité × cours) 15 473.92 $. Somme des P&L lignes −4 231,88 $ contre P&L du compte −4 264,65 $ (écart 32,77 $ non ventilé : peut inclure COST non relu, d'autres lignes sous « Afficher plus », ou des frais). Addendum 25/11 vers 11 h 01 : short COST confirmé (0,55 @ 1 097,51 $, levier ×5, marge 120,62 $, P&L −3,58 $). Exposition COST retenue 603,63 $ (quantité × cours) ; la capture affiche 603,09 $ (écart 0,54 $). Somme des expositions des 6 lignes 16 077,55 $. P&L lignes −4 235,46 $ contre P&L du compte à 10 h 14 (−4 264,65 $), écart 29,19 $ non ventilé. Totaux du compte CFD non relus à 11 h 01. Addendum 25/11 à 19 h 25 : nouveau short BDX:CFD exécuté (3,5 @ 222,56 $, levier ×5, exposition 778,96 $, marge 155,79 $, frais 1,95 $). Somme des expositions des 7 lignes 16 856,51 $. Totaux du compte CFD non relus à 19 h 25. Addendum 25/11 soir : shorts EG:CFD (1,14 @ 434,27 $, ×5, exposition 495,07 $, marge implicite 99,01 $, frais d'ouverture non communiqués) et ABBV:CFD (2,5 @ 296,84 $, ×5, exposition retenue 742,10 $, capture 742,12 $, marge 148,42 $, frais 1,86 $ à 19 h 41). Somme des expositions des 9 lignes 18 093,68 $. Totaux du compte CFD non relus le soir. Addendum levier MSTR : badge et levier alignés sur la capture Revolut CFD L ×6 (précédemment lu ×5 à 10 h 14). Addendum 25/11 vers 20 h 04 : long SPCX:CFD ouvert (4 @ 126,26 $, ×4, exposition à l'ouverture 505,04 $, marge 126,26 $). Frais d'ouverture de cette première exécution non visibles, non inventés. Addendum 25/11 à 20 h 08 : renfort long SPCX:CFD (1,5 @ 126,97 $, ×4, exposition 190,46 $, marge 47,62 $, frais 0,48 $). Ligne consolidée 5,5 u, PM 126,45 $, exposition 695,50 $, marge 173,88 $. Somme des expositions des 10 lignes 18 789,18 $. Totaux du compte CFD non relus à 20 h 08. Addendum 25/11 à 20 h 36 : renfort long SPCX:CFD (3 @ 127,29 $, ×4, exposition capture 381,45 $, marge 95,37 $, P&L latent de l'exécution −0,51 $ à 127,12 $ ; frais non visibles, non inventés). Ligne consolidée 8,5 u, PM 126,70 $ (1 076,95 / 8,5), exposition 1 076,95 $, marge 269,25 $. Somme des expositions des 10 lignes 19 170,63 $. Totaux du compte CFD non relus à 20 h 36. Addendum 27/11 à 07 h 22 : nouveau short TGT:CFD exécuté (2,9 @ 172 $, ×5, exposition 498,80 $, marge 99,76 $, frais 1,25 $). Addendum 27/11 vers 07 h 07 : nouveau short MCK:CFD envoyé et confirmé (0,47 @ 1 063,7 $ estimé, cours affiché avant envoi, prix d'exécution réel non connu, ×5, exposition 499,94 $, marge 100,39 $, frais 1,25 $, OVN affiché +0,01 $). Somme des expositions des 12 lignes 20 169,37 $. Totaux du compte CFD non relus le 27/11. Addendum 27/11 à 07 h 25 : nouveau short DLTR:CFD exécuté (3,27 @ 151,58 $, ×5, exposition retenue 495,67 $, capture 495,69 $, écart 0,02 $, marge implicite 99,13 $). Frais d'ouverture non communiqués : non inventés. Addendum 27/11 à 15 h 31 : nouveau short ED:CFD exécuté (4,15 @ 119,67 $, ×5, exposition retenue 496,63 $, capture 496,67 $, écart 0,04 $, marge implicite 99,33 $). Frais d'ouverture non communiqués : non inventés. Addendum 27/11 vers 17 h 05 : nouveau short WAT:CFD exécuté (0,5 @ 462,9 $, ×5, exposition 231,45 $, marge implicite 46,29 $). Frais d'ouverture non communiqués : non inventés. Somme des coûts d'entrée des 15 lignes 24 547,32 $. Exposition Yahoo (12 lignes au 16:32, DLTR/ED/WAT au 17:28) 22 264,52 $, P&L lignes -3 418,31 $. Totaux du compte CFD non relus le 27/11. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 30/11 à 23 h 55 : nouveau short LH:CFD exécuté (1,2 @ 366,2 $, ×5, deux lignes 0,7 et 0,5 au même prix, consolidées). Exposition retenue 450,71 $ (capture 445,08 $, écart 5,63 $), marge relue 89,02 $, P&L latent −11,28 $ (−2,57 %). Frais d'ouverture non communiqués : non inventés. Addendum 30/11 à 23 h 58 : nouveau short CAH:CFD exécuté (1,76 @ 280,97 $, ×5, exposition retenue 494,51 $, capture 494,52 $, écart 0,01 $, marge 98,90 $, frais 1,24 $). P&L latent à l'ouverture 0,00 $ (0,00 %). Somme des coûts d'entrée des 17 lignes 25 481,27 $. Exposition 23 209,74 $, P&L lignes -3 429,59 $. Totaux du compte CFD non relus le 30/11. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 01/12 à 00 h 01 : nouveau short KR:CFD exécuté (8 @ 67,08 $, ×5, exposition retenue 536,64 $, capture 536,64 $, marge 107,33 $, frais 1,34 $). P&L latent à l'ouverture 0,00 $ (0,00 %). Somme des coûts d'entrée des 18 lignes 26 017,91 $. Exposition 23 746,38 $, P&L lignes -3 429,59 $. Totaux du compte CFD non relus le 01/12. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 01/12 à 13 h 39 : nouveau short KO:CFD exécuté (5,3 @ 94,76 $, ×5, cours 94,81 $, exposition retenue 502,49 $, capture 502,39 $, écart 0,10 $, marge 100,48 $, P&L latent −0,28 $ (−0,06 %)). Frais d'ouverture non communiqués : non inventés. Somme des coûts d'entrée des 19 lignes 26 520,14 $. Exposition 24 248,87 $, P&L lignes -3 429,87 $. Totaux du compte CFD non relus le 01/12. La projection des frais overnight reste basée sur le seul OVN observé (2,34 $ le 24/11 à 23 h 45) : aucun nouveau frais overnight n'a été relu, donc aucun montant n'est inventé. Addendum 01/12 à 16 h 16 : nouveau long BKNG:CFD exécuté (6 @ 147,81 $, ×5, exposition 886,86 $, marge 177,29 $, frais 2,22 $, overnight 0,17 $/j). P&L latent à l'ouverture 0,00 $ (0,00 %). Addendum 01/12 à 16 h 22 : renfort short WAT:CFD (+1 @ 470,95 $, ×5, exposition 470,95 $, marge 94,26 $, frais 1,18 $, overnight +0,01 $ crédit). WAT consolidé 1,5 u, PM 468,2667 $, entrée 702,40 $, exposition 702,42 $, marge 140,55 $, P&L −0,02 $ (0,00 %). Somme des coûts d'entrée des 20 lignes 27 877,95 $. Exposition 25 606,68 $, P&L lignes −3 429,87 $. Totaux du compte CFD non relus le 01/12. La projection des frais overnight part du seul OVN observé (2,34 $ le 24/11 à 23 h 45), plus les overnight de tickets : BKNG 0,17 $/j (coût) et WAT +0,01 $/j (crédit), soit une base de 2,50 $/j et 75,00 $ (68,52 €) sur 30 jours."
   },
   "frais_cfd": {
     "objectif_eur_mois": 20,
@@ -2237,7 +2295,7 @@
     },
     "projection": {
       "jours_calendaires": 30,
-      "hypothese": "Le 2,34 $ relevé le mardi 24/11/2026 à 23 h 45 (Europe/Paris) est traité comme une nuit simple. Projection = dernier OVN observé × 30 jours calendaires. Si un triple s'applique le vendredi pour couvrir samedi et dimanche (sans facturation séparée le week-end), cela fait aussi 7 nuits par semaine, donc le même ordre de grandeur. Une seule observation : la projection sera affinée quand d'autres jours seront ajoutés. Objectif : rester sous 20 € par mois."
+      "hypothese": "Le 2,34 $ relevé le mardi 24/11/2026 à 23 h 45 (Europe/Paris) est traité comme une nuit simple, pour le portefeuille alors ouvert. S'y ajoutent les overnight relus sur les tickets depuis : BKNG long 0,17 $/j (coût, 01/12 à 16 h 16) et WAT short +0,01 $/j (crédit, 01/12 à 16 h 22). Base journalière retenue = 2,34 + 0,17 − 0,01 = 2,50 $. Projection = 2,50 × 30 jours calendaires = 75,00 $. Si un triple s'applique le vendredi pour couvrir samedi et dimanche (sans facturation séparée le week-end), cela fait aussi 7 nuits par semaine, donc le même ordre de grandeur. Ces tickets ne remplacent pas une observation de nuit facturée. Objectif : rester sous 20 € par mois."
     },
     "jours": [
       {
@@ -2247,6 +2305,31 @@
         "montant_usd": -2.34,
         "libelle": "Frais overnight CFD",
         "source": "Capture Revolut (transactions) du 25/11/2026 vers 10 h 11–10 h 14 (Europe/Paris)."
+      }
+    ],
+    "ajouts_journaliers": [
+      {
+        "ticker": "BKNG",
+        "sens": "long",
+        "nature": "cout",
+        "montant_usd_jour": 0.17,
+        "date": "2026-12-01",
+        "heure": "16:16",
+        "zone": "Europe/Paris",
+        "source": "Capture Revolut du 01/12/2026 à 16 h 16 (Europe/Paris), ticket d'ordre BKNG:CFD : frais de financement overnight 0,17 $ par nuit.",
+        "note": "Montant relu sur le ticket d'ouverture, pas une nuit déjà facturée. Coût : augmente la base journalière."
+      },
+      {
+        "ticker": "WAT",
+        "sens": "short",
+        "nature": "credit",
+        "montant_usd_jour": -0.01,
+        "montant_ticket_usd": 0.01,
+        "date": "2026-12-01",
+        "heure": "16:22",
+        "zone": "Europe/Paris",
+        "source": "Capture Revolut du 01/12/2026 à 16 h 22 (Europe/Paris), ticket d'ordre WAT:CFD : financement overnight +0,01 $ (crédit, typique d'un short).",
+        "note": "Crédit relu sur le ticket du renfort, pas une nuit déjà facturée. Diminue la base journalière."
       }
     ],
     "dernier": {
@@ -2259,10 +2342,13 @@
     },
     "dernier_usd": 2.34,
     "dernier_eur": 2.14,
+    "ajouts_journaliers_usd": 0.16,
+    "projection_jour_usd": 2.5,
+    "projection_jour_eur": 2.28,
     "projection_jours": 30,
-    "projection_usd": 70.2,
-    "projection_eur": 64.14,
-    "ratio_objectif": 3.21,
+    "projection_usd": 75.0,
+    "projection_eur": 68.52,
+    "ratio_objectif": 3.43,
     "depasse_objectif": true
   },
   "budget": {
@@ -2281,7 +2367,7 @@
       },
       "projection": {
         "jours_calendaires": 30,
-        "hypothese": "Le 2,34 $ relevé le mardi 24/11/2026 à 23 h 45 (Europe/Paris) est traité comme une nuit simple. Projection = dernier OVN observé × 30 jours calendaires. Si un triple s'applique le vendredi pour couvrir samedi et dimanche (sans facturation séparée le week-end), cela fait aussi 7 nuits par semaine, donc le même ordre de grandeur. Une seule observation : la projection sera affinée quand d'autres jours seront ajoutés. Objectif : rester sous 20 € par mois."
+        "hypothese": "Le 2,34 $ relevé le mardi 24/11/2026 à 23 h 45 (Europe/Paris) est traité comme une nuit simple, pour le portefeuille alors ouvert. S'y ajoutent les overnight relus sur les tickets depuis : BKNG long 0,17 $/j (coût, 01/12 à 16 h 16) et WAT short +0,01 $/j (crédit, 01/12 à 16 h 22). Base journalière retenue = 2,34 + 0,17 − 0,01 = 2,50 $. Projection = 2,50 × 30 jours calendaires = 75,00 $. Si un triple s'applique le vendredi pour couvrir samedi et dimanche (sans facturation séparée le week-end), cela fait aussi 7 nuits par semaine, donc le même ordre de grandeur. Ces tickets ne remplacent pas une observation de nuit facturée. Objectif : rester sous 20 € par mois."
       },
       "jours": [
         {
@@ -2291,6 +2377,31 @@
           "montant_usd": -2.34,
           "libelle": "Frais overnight CFD",
           "source": "Capture Revolut (transactions) du 25/11/2026 vers 10 h 11–10 h 14 (Europe/Paris)."
+        }
+      ],
+      "ajouts_journaliers": [
+        {
+          "ticker": "BKNG",
+          "sens": "long",
+          "nature": "cout",
+          "montant_usd_jour": 0.17,
+          "date": "2026-12-01",
+          "heure": "16:16",
+          "zone": "Europe/Paris",
+          "source": "Capture Revolut du 01/12/2026 à 16 h 16 (Europe/Paris), ticket d'ordre BKNG:CFD : frais de financement overnight 0,17 $ par nuit.",
+          "note": "Montant relu sur le ticket d'ouverture, pas une nuit déjà facturée. Coût : augmente la base journalière."
+        },
+        {
+          "ticker": "WAT",
+          "sens": "short",
+          "nature": "credit",
+          "montant_usd_jour": -0.01,
+          "montant_ticket_usd": 0.01,
+          "date": "2026-12-01",
+          "heure": "16:22",
+          "zone": "Europe/Paris",
+          "source": "Capture Revolut du 01/12/2026 à 16 h 22 (Europe/Paris), ticket d'ordre WAT:CFD : financement overnight +0,01 $ (crédit, typique d'un short).",
+          "note": "Crédit relu sur le ticket du renfort, pas une nuit déjà facturée. Diminue la base journalière."
         }
       ],
       "dernier": {
@@ -2303,10 +2414,13 @@
       },
       "dernier_usd": 2.34,
       "dernier_eur": 2.14,
+      "ajouts_journaliers_usd": 0.16,
+      "projection_jour_usd": 2.5,
+      "projection_jour_eur": 2.28,
       "projection_jours": 30,
-      "projection_usd": 70.2,
-      "projection_eur": 64.14,
-      "ratio_objectif": 3.21,
+      "projection_usd": 75.0,
+      "projection_eur": 68.52,
+      "ratio_objectif": 3.43,
       "depasse_objectif": true,
       "lignes_mois": [
         {
@@ -26944,8 +27058,8 @@
     },
     "total_observe_usd": 15.69,
     "total_observe_eur": 14.34,
-    "projection_usd": 100.56,
-    "projection_eur": 91.88,
+    "projection_usd": 105.36,
+    "projection_eur": 96.26,
     "projection_note": "Projection mensuelle = OVN projeté (dernier jour relu × ~30 jours), abonnement TradingView (Essential annuel / 12) et frais d'ordres déjà sourcés en novembre. Les transactions sans commission sont épuisées jusqu'au 7 décembre 2026."
   },
   "ventes_2026_11_25": {
