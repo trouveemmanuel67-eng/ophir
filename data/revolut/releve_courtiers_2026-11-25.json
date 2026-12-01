@@ -492,24 +492,6 @@
             "frais_ouverture_usd": 1.25
           },
           {
-            "ticker": "DLTR",
-            "sens": "Sell",
-            "levier": 5,
-            "quantite": 3.27,
-            "prix_ouverture": 151.58,
-            "marge_usd": 99.13,
-            "devise": "USD",
-            "a_confirmer": false,
-            "note": "Capture du 27/11/2026 à 07 h 25 (Europe/Paris) : « Vendre DLTR:CFD », 3,27 unités à 151,58 $, exposition indiquée 495,69 $. Levier retenu ×5 (comme les autres shorts Revolut récemment ouverts : TGT, MCK, COST, BDX, EG, ABBV). Exposition retenue = quantité × cours = 3,27 × 151,58 = 495,67 $ (écart 0,02 $ avec la capture). Marge implicite au levier ×5 : 495,67 / 5 = 99,13 $ (non relue sur le détail d'ordre). Frais d'ouverture non communiqués : non inventés. Cours Yahoo 146,945 $ au 27/11/2026 17:28 Europe/Paris. Les totaux du compte CFD (valeur 2 614,02 $, marge de maintenance 98 %, seuil 1 336,40 $) restent ceux de 10 h 14 : pas de nouveau total de compte à 07 h 25.",
-            "prix_actuel": 146.945,
-            "valeur_affichee_usd": null,
-            "exposition_capturee_usd": 495.69,
-            "pl_usd": 15.16,
-            "date_achat": "2026-11-27",
-            "date_execution": "2026-11-27T07:25:00+01:00",
-            "marge_implicite": true
-          },
-          {
             "ticker": "WAT",
             "sens": "Sell",
             "levier": 5,
@@ -770,9 +752,29 @@
             "pnl_note": "Estimation : (PRU 283,1547 − PM 460,1223) × 2,65 − frais connus (clôture 3,05 $). PM = (0,99×459,96 + 0,92×460,17 + 0,74×460,28) / 2,65. Frais d'ouverture jamais communiqués, non inventés. Heure dans la fenêtre 17 h 32–17 h 35, pas une heure exacte par ticket.",
             "montant_usd": null,
             "source": "Historique Revolut (Invest > Activité > CFDs), 01/12/2026 vers 17 h 32–17 h 35 (Europe/Paris)."
+          },
+          {
+            "date": "2026-12-01",
+            "heure": "18:06",
+            "zone": "Europe/Paris",
+            "libelle": "Acheter DLTR:CFD (clôture complète du short, 3,27 unités)",
+            "ticker": "DLTR",
+            "sens": "cloture_short",
+            "quantite": 3.27,
+            "prix": 145.3,
+            "frais_usd": 1.19,
+            "exposition_capturee_usd": 475.14,
+            "marge_capturee_usd": 95.03,
+            "levier": 5,
+            "pru": 151.58,
+            "pnl_realise_estime_usd": 19.35,
+            "pnl_realise_estime_eur": 17.68,
+            "montant_usd": null,
+            "source": "Capture Revolut 01/12/2026 à 18 h 06 (Europe/Paris) : « Acheter DLTR:CFD », Exécuté, 3,27 u @ 145,3 $, levier ×5, exposition 475,14 $, frais 1,19 $, marge 95,03 $.",
+            "pnl_note": "Estimation : (PRU 151,58 − 145,3) × 3,27 − frais connus (clôture 1,19 $) = 20,5356 − 1,19 = 19,35 $ (contre-valeur 17,68 € au taux Yahoo 1,094571). Frais d'ouverture jamais communiqués, non inventés. Pas de ligne overnight DLTR dans la base (ni dans les ajouts journaliers) : projection inchangée. Solde du compte CFD conservé à 4 996,26 $ (dernier relu le 01/12 à 17 h 47) : pas de nouveau solde à 18 h 06, non inventé."
           }
         ],
-        "exposition_usd": 22895.27,
+        "exposition_usd": 22414.76,
         "pl_lignes_usd": -4235.46
       },
       "matieres_premieres": {
@@ -915,5 +917,6 @@
   "heure_ko": "13:39",
   "heure_bkng": "16:16",
   "heure_wat_renfort": "16:22",
-  "heure_mtd": "17:01"
+  "heure_mtd": "17:01",
+  "heure_dltr_cloture": "18:06"
 }
