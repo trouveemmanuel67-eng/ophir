@@ -510,18 +510,71 @@ function homeIncomeTip(cards){
   const s=homeIncomeSum(cards);
   return homeFxTip()+' Revenu annuel estimé = somme des secteurs dont le Rdt est connu sur toutes les lignes (hors CFD). Les secteurs en « — » ne sont pas interpolés.'+(s.miss?' Certains secteurs n\'ont pas de Rdt complet.':'');
 }
-function homeGlobalNote(cards){
-  /* Moyenne simple des notes de secteurs déjà affichées. Ne recalcule pas les notes. */
-  const notes=[];
-  (cards||[]).forEach(c=>{
-    if(!c||!c.id) return;
-    const st=(typeof sectionApexAvg==='function')?sectionApexAvg(c.id):null;
-    const a=st&&(st.apexV2||st.apex10);
-    if(a&&a.total!=null&&Number.isFinite(Number(a.total))) notes.push(Number(a.total));
+function homeCfdCompteUsd(){
+  const T=(typeof POS!=='undefined'&&POS&&POS.totaux)||{};
+  const off=(T.officiels&&T.officiels.revolut)||(T.courtiers&&T.courtiers.revolut)||{};
+  const v=off.cfd_compte_usd!=null?off.cfd_compte_usd:off.cfd_usd;
+  return (v!=null&&Number.isFinite(Number(v)))?Number(v):null;
+}
+function homeCfdExpoSum(list){
+  let s=0,any=false;
+  (list||[]).forEach(p=>{
+    if(!p||p.type!=='cfd') return;
+    const v=p.exposition_usd!=null&&p.exposition_usd!==''?Number(p.exposition_usd):homeValUsd(p);
+    if(v!=null&&Number.isFinite(v)&&v>0){s+=v;any=true;}
   });
-  if(!notes.length) return null;
-  const total=Math.round(notes.reduce((a,b)=>a+b,0)/notes.length);
-  return {total,n:notes.length,total_min:-50,total_max:250,v2:true,scale:250};
+  return any?s:null;
+}
+function homePosWeight(p,cfdAcct,cfdExpoSum){
+  if(!p) return null;
+  if(p.type==='cash'||p.tab==='liquidites') return null;
+  const v=homeValUsd(p);
+  if(v==null||!Number.isFinite(v)||!(v>0)) return null;
+  if(p.type==='cfd'){
+    if(cfdAcct!=null&&cfdExpoSum&&cfdExpoSum>0) return v/cfdExpoSum*cfdAcct;
+    return null;
+  }
+  return v;
+}
+function homePosPublishedRec(p){
+  /* Notes déjà publiées, sans recalcul : SHORT pour les shorts, sinon note d'achat / onglet. */
+  if(!p) return null;
+  if(typeof posBlocOf==='function'&&posBlocOf(p)==='short'){
+    if(typeof posShortRec==='function'){
+      const s=posShortRec(p);
+      if(s&&s.note!=null) return {total:Number(s.note),total_max:250,scale:250,kind:'short',ligne:s.ligne||''};
+    }
+    return null;
+  }
+  if(typeof posApexRec==='function'){
+    const rec=posApexRec(p);
+    if(rec&&rec.total!=null&&Number.isFinite(Number(rec.total))) return rec;
+  }
+  if(p.apex_score!=null&&Number.isFinite(Number(p.apex_score))){
+    return {total:Number(p.apex_score),total_max:250,scale:250,kind:'achat'};
+  }
+  return null;
+}
+function homeGlobalNote(cards){
+  /* Moyenne pondérée des notes APEX déjà publiées des positions détenues (actives, y compris vente en attente).
+     Poids = valeur USD ; pour les CFD, prorata du solde officiel du compte CFD (pas l'exposition).
+     Cash sans note exclu. Les notes des titres ne sont pas recalculées. */
+  const P=(typeof POS!=='undefined'&&POS)?POS:{positions:[]};
+  const held=(P.positions||[]).filter(p=>p&&(p.statut==='active'||p.statut==='en_attente'));
+  const cfdAcct=homeCfdCompteUsd();
+  const cfdExpoSum=homeCfdExpoSum(held);
+  let num=0,den=0,n=0;
+  held.forEach(p=>{
+    const rec=homePosPublishedRec(p);
+    const w=homePosWeight(p,cfdAcct,cfdExpoSum);
+    if(!rec||rec.total==null||!Number.isFinite(Number(rec.total))||w==null) return;
+    num+=Number(rec.total)*w;
+    den+=w;
+    n++;
+  });
+  if(!den||!n) return null;
+  const total=Math.round(num/den);
+  return {total,n,poids:den,total_min:-50,total_max:250,v2:true,scale:250};
 }
 function homeLatentOf(T){
   const pct=(T&&T.perf_debut_pct!=null&&Number.isFinite(Number(T.perf_debut_pct)))?Number(T.perf_debut_pct):null;
@@ -756,7 +809,7 @@ function homeHeroHTML(P,cards){
   }
   const totTip=(T.entete_detail||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.')+' '+homeFxTip();
   const latTip='Gain ou perte latent des positions avec prix de revient connu (Tesla non liquide exclu, P/L non calculé). Montant = investi × variation, d’après le % déjà affiché dans Mes positions. '+homeFxTip();
-  const noteTip=g?('Moyenne simple des notes APEX déjà affichées sur les secteurs ('+g.n+' note'+(g.n>1?'s':'')+', échelle −50 à 250). Aucune note n’est recalculée.'):'Aucune note de secteur disponible.';
+  const noteTip=g?('Moyenne pondérée des notes APEX déjà publiées des positions détenues ('+g.n+' ligne'+(g.n>1?'s':'')+' notée'+(g.n>1?'s':'')+', échelle −50 à 250). Poids = valeur en dollars ; CFD au prorata du solde officiel du compte, pas de l’exposition. Cash sans note exclu. Vente en attente encore détenue, incluse. Aucune note de titre n’est recalculée.'):'Aucune note de position disponible.';
   return `<div class="card home-hero no-acc no-group" id="homeHero">
     <div class="home-sum">
       <div class="home-sum-k" title="${homeEsc(totTip)}"><span class="l">Patrimoine</span><b class="home-big">${totTxt}</b>${totEur?`<small>${totEur}</small>`:''}</div>

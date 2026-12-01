@@ -2572,20 +2572,55 @@ function apexShowMaj(){
       var host=document.querySelector('#hh .hh-top')||document.getElementById('hh')||document.body;
       host.appendChild(n);
     }
-    var notesIso='';
-    try{ if(typeof OB!=='undefined'&&OB&&OB.apex250&&OB.apex250.genere) notesIso=String(OB.apex250.genere).slice(0,10); }catch(e){}
-    var dataIso=(j.date||(j.at||'')).toString().slice(0,10);
     function apexDayFr(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+    function apexParseGen(s){
+      var str=String(s||'');
+      var d=str.match(/(\d{4}-\d{2}-\d{2})/);
+      var t=str.match(/\b(\d{1,2}:\d{2})\b/);
+      return d?{iso:d[1],time:t?t[1]:''}:null;
+    }
+    var noteBits=[];
+    function addNote(src, tag){
+      var g=apexParseGen(src);
+      if(g) noteBits.push({iso:g.iso,time:g.time,tag:tag||''});
+    }
+    try{ if(typeof PILOT!=='undefined'&&PILOT&&PILOT.generated) addNote(PILOT.generated,'actions'); }catch(e){}
+    try{ if(typeof MT!=='undefined'&&MT&&MT.generated) addNote(MT.generated,'métaux'); }catch(e){}
+    try{
+      var cf=(typeof T2!=='undefined'&&T2&&T2.crypto&&T2.crypto.fiches)||null;
+      if(cf&&cf.generated) addNote(cf.generated,'crypto');
+    }catch(e){}
+    try{ if(typeof APEX_BARS!=='undefined'&&APEX_BARS&&APEX_BARS.generated) addNote(APEX_BARS.generated,'barres'); }catch(e){}
+    try{ if(typeof OB!=='undefined'&&OB&&OB.apex250&&OB.apex250.genere) addNote(OB.apex250.genere,'obligations'); }catch(e){}
+    try{ if(typeof OB!=='undefined'&&OB&&OB.generated) addNote(OB.generated,'obligations'); }catch(e){}
+    var dataIso=(j.date||(j.at||'')).toString().slice(0,10);
     var time='';
     var tm=String(j.label||'').match(/\b(\d{1,2}:\d{2})\b/);
     if(tm) time=tm[1];
     var label=j.label;
     var title='Dernière mise à jour des notes APEX (heure de Paris)';
-    if(notesIso&&dataIso&&notesIso!==dataIso){
-      var notesFr=apexDayFr(notesIso);
-      var dataFr=apexDayFr(dataIso)+(time?(' '+time):'');
-      label='notes '+notesFr+' · données '+dataFr;
-      title='Notes APEX : '+notesFr+(notesIso>dataIso?' (plus récentes)':'')+' · Autres données : '+dataFr+' (heure de Paris)';
+    if(noteBits.length){
+      noteBits.sort(function(a,b){return a.iso===b.iso?(a.time<b.time?-1:a.time>b.time?1:0):(a.iso<b.iso?-1:1);});
+      var main=noteBits[noteBits.length-1];
+      /* Si les obligations sont seules à une date plus tardive, garder la date principale des autres notes + mention obligations. */
+      var nonOb=noteBits.filter(function(b){return b.tag!=='obligations';});
+      var obBits=noteBits.filter(function(b){return b.tag==='obligations';});
+      if(nonOb.length){
+        nonOb.sort(function(a,b){return a.iso===b.iso?(a.time<b.time?-1:a.time>b.time?1:0):(a.iso<b.iso?-1:1);});
+        main=nonOb[nonOb.length-1];
+      }
+      var notesFr=apexDayFr(main.iso)+(main.time?(' '+main.time):'');
+      var dataFr=dataIso?apexDayFr(dataIso)+(time?(' '+time):''):'';
+      var parts=['notes '+notesFr];
+      if(obBits.length&&obBits[obBits.length-1].iso!==main.iso){
+        var ob=obBits[obBits.length-1];
+        parts.push('obligations '+apexDayFr(ob.iso)+(ob.time?(' '+ob.time):''));
+      }
+      if(dataFr) parts.push('données '+dataFr);
+      label=parts.join(' · ');
+      title='Notes APEX (heure de Paris) : '+label;
+    }else if(dataIso){
+      /* conserve l’ancien libellé si aucune date de note n’est lisible */
     }
     n.textContent='Mise à jour : '+label;
     n.setAttribute('title',title);

@@ -236,13 +236,12 @@ function apex10FromKnown(tv){
   const MET_ALIAS={XAU:'OANDA:XAUUSD',XAG:'OANDA:XAGUSD',XPT:'OANDA:XPTUSD',XPD:'OANDA:XPDUSD'};
   if(MET_ALIAS[String(tv).toUpperCase()]) tv=MET_ALIAS[String(tv).toUpperCase()];
   const ok=a=>a&&a.note!=null&&a.display!=='–'?a:null;
-  const bars=(typeof APEX_BARS!=='undefined'&&APEX_BARS.bars)?APEX_BARS.bars:{};
-  if(ok((bars[tv]||{}).apex10)) return bars[tv].apex10;
   const scan=(arr,getTv,getA)=>{
     if(!arr) return null;
     for(const x of arr){ if(getTv(x)===tv){ const r=ok(getA(x)); if(r) return r; } }
     return null;
   };
+  /* Onglets d'abord (notes publiées Obligations / Métaux / etc.), puis barres génériques. */
   if(typeof T2!=='undefined'){
     let r=scan((T2.energie&&T2.energie.assets)||[],a=>a.tv||a.sym,a=>a.apex10); if(r) return r;
     const F=T2.crypto&&T2.crypto.fiches;
@@ -262,6 +261,8 @@ function apex10FromKnown(tv){
       if(r) return r;
     }
   }
+  const bars=(typeof APEX_BARS!=='undefined'&&APEX_BARS.bars)?APEX_BARS.bars:{};
+  if(ok((bars[tv]||{}).apex10)) return bars[tv].apex10;
   return null;
 }
 function posIsEquity(p){
