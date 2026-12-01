@@ -81,7 +81,6 @@ process.stdout.write(JSON.stringify(out));
         "ETH": "BITSTAMP:ETHUSD",
         "XAU": "TVC:GOLD",
         "WAT-CFD": "NYSE:WAT",
-        "ED-CFD": "NYSE:ED",
         "DLTR-CFD": "NASDAQ:DLTR",
         "LH-CFD": "NYSE:LH",
         "CAH-CFD": "NYSE:CAH",
