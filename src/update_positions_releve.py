@@ -249,6 +249,12 @@ META = {
                  "fiche_proxy": False, "note_tv_ok": True,
                  "date_achat": "2026-12-01",
                  "date_execution": "2026-12-01T16:16:00+01:00"},
+    "CFD-MTD": {"nom": "Mettler-Toledo CFD", "type": "cfd", "tab": "actions",
+                "tv_note": "NYSE:MTD", "fiche_tv": "NYSE:MTD",
+                "fiche_nom": "Mettler-Toledo International Inc.",
+                "fiche_proxy": False, "note_tv_ok": True,
+                "date_achat": "2026-12-01",
+                "date_execution": "2026-12-01T17:01:00+01:00"},
 }
 
 

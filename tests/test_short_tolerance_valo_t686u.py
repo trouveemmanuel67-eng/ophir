@@ -45,5 +45,10 @@ def test_donnees_valo():
 
 
 def test_liste_verte_pas_toute():
+    """La liste admet l'orange (≥ 70) : elle n'est pas réservée au vert. MTD (137),
+    seul vert de l'ancienne liste, est un short détenu et n'y figure plus."""
     notes = [SHORT["by_tv"][tv]["note"] for tv in SHORT["liste"]]
-    assert notes and max(notes) >= 130
+    assert notes and min(notes) >= 70
+    assert any(n < 130 for n in notes)  # pas toute verte
+    assert SHORT["by_tv"]["NYSE:MTD"].get("held_position") is True
+    assert "NYSE:MTD" not in SHORT["liste"]

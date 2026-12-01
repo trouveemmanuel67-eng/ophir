@@ -60,7 +60,7 @@ def test_lignes_du_releve_et_ordres():
     assert "09 h 50" in RX["releve_libelle"]
     # CFD : montant = exposition (quantité × cours), levier lu par ligne
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
-    assert set(cfds) == {"XPD-CFD", "COST-CFD", "MSTR-CFD", "SMR-CFD", "MPC-CFD", "AMD-CFD", "BDX-CFD", "EG-CFD", "ABBV-CFD", "SPCX-CFD", "TGT-CFD", "MCK-CFD", "DLTR-CFD", "ED-CFD", "WAT-CFD", "LH-CFD", "CAH-CFD", "KR-CFD", "KO-CFD", "BKNG-CFD"}
+    assert set(cfds) == {"XPD-CFD", "COST-CFD", "MSTR-CFD", "SMR-CFD", "MPC-CFD", "AMD-CFD", "BDX-CFD", "EG-CFD", "ABBV-CFD", "SPCX-CFD", "TGT-CFD", "MCK-CFD", "DLTR-CFD", "ED-CFD", "WAT-CFD", "LH-CFD", "CAH-CFD", "KR-CFD", "KO-CFD", "BKNG-CFD", "MTD-CFD"}
     assert cfds["MSTR-CFD"]["cfd_badge"] == "CFD L x6"
     assert cfds["MSTR-CFD"]["levier"] == 6
     assert cfds["XPD-CFD"]["cfd_badge"] == "CFD L x5"
@@ -421,9 +421,9 @@ def test_shorts_dltr_ed_wat_27_11():
     """Nouveaux shorts du 27/11 (capture transactions) : DLTR, ED, WAT. TGT déjà présent, non doublé."""
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert "TGT-CFD" in cfds and sum(1 for p in POS["positions"] if p["ticker"] == "TGT-CFD") == 1
-    assert POS["n_actives"] == 44
-    assert POS["cfd_alerte"]["n"] == 20
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 25606.68
+    assert POS["n_actives"] == 45
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 26286.42
     # DLTR
     d = cfds["DLTR-CFD"]
     assert d["cfd_badge"] == "CFD S x5"
@@ -467,9 +467,9 @@ def test_shorts_lh_cah_30_11():
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "LH-CFD") == 1
     assert sum(1 for p in POS["positions"] if p["ticker"] == "CAH-CFD") == 1
-    assert POS["n_actives"] == 44
-    assert POS["cfd_alerte"]["n"] == 20
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 25606.68
+    assert POS["n_actives"] == 45
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 26286.42
     # LH
     lh = cfds["LH-CFD"]
     assert lh["cfd_badge"] == "CFD S x5"
@@ -514,9 +514,9 @@ def test_short_kr_01_12():
     """Nouveau short du 01/12 (capture Revolut) : KR. Pas de doublon."""
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "KR-CFD") == 1
-    assert POS["n_actives"] == 44
-    assert POS["cfd_alerte"]["n"] == 20
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 25606.68
+    assert POS["n_actives"] == 45
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 26286.42
     k = cfds["KR-CFD"]
     assert k["cfd_badge"] == "CFD S x5"
     assert k["sens"] == "short" and k["levier"] == 5 and k["tab"] == "actions"
@@ -542,9 +542,9 @@ def test_short_ko_01_12():
     """Nouveau short du 01/12 (capture Revolut 13 h 39) : KO. Pas de doublon."""
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "KO-CFD") == 1
-    assert POS["n_actives"] == 44
-    assert POS["cfd_alerte"]["n"] == 20
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 25606.68
+    assert POS["n_actives"] == 45
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 26286.42
     k = cfds["KO-CFD"]
     assert k["cfd_badge"] == "CFD S x5"
     assert k["sens"] == "short" and k["levier"] == 5 and k["tab"] == "actions"
@@ -572,9 +572,9 @@ def test_long_bkng_01_12():
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "BKNG-CFD") == 1
     assert sum(1 for p in POS["positions"] if p["ticker"] == "BKNG") == 0
-    assert POS["n_actives"] == 44
-    assert POS["cfd_alerte"]["n"] == 20
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 25606.68
+    assert POS["n_actives"] == 45
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 26286.42
     k = cfds["BKNG-CFD"]
     assert k["cfd_badge"] == "CFD L x5"
     assert k["sens"] == "long" and k["levier"] == 5 and k["tab"] == "actions"
@@ -613,4 +613,37 @@ def test_renfort_short_wat_01_12():
     short = json.loads((ROOT / "data" / "apex_short.json").read_text(encoding="utf-8"))
     assert short["by_tv"]["NYSE:WAT"].get("held_position") is True
     assert "NYSE:WAT" not in short["liste"]
+
+
+def test_short_mtd_01_12():
+    """Nouveau short du 01/12 (capture Revolut 17 h 01) : MTD (Mettler-Toledo). Pas de doublon, pas de confusion avec MDT."""
+    cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
+    assert sum(1 for p in POS["positions"] if p["ticker"] == "MTD-CFD") == 1
+    assert sum(1 for p in POS["positions"] if p["ticker"] == "MDT-CFD") == 0
+    assert POS["n_actives"] == 45
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 26286.42
+    k = cfds["MTD-CFD"]
+    assert k["cfd_badge"] == "CFD S x5"
+    assert k["sens"] == "short" and k["levier"] == 5 and k["tab"] == "actions"
+    assert k["quantite"] == 0.4 and k["prix_moyen"] == 1699.35
+    assert k["cours"] == 1699.35
+    assert k["investi"] == 679.74 and k["valeur"] == 679.74
+    assert k["pnl_valeur"] == 0.0 and k["pnl_pct"] == 0.0
+    assert k["marge_usd"] == 135.95
+    assert k["frais_ouverture_usd"] == 1.7
+    assert k.get("ovn_usd_jour") in (None, "")  # non indiqué, non inventé
+    assert k["date_execution"] == "2026-12-01T17:01:00+01:00"
+    assert k["date_entree"] == "2026-12-01"
+    assert k["fiche_tv"] == "NYSE:MTD"
+    assert k["nom"] == "Mettler-Toledo CFD"
+    short = json.loads((ROOT / "data" / "apex_short.json").read_text(encoding="utf-8"))
+    assert short["by_tv"]["NYSE:MTD"].get("held_position") is True
+    assert short["by_tv"]["NYSE:MTD"].get("liste") is False
+    assert "NYSE:MTD" not in short["liste"]
+    assert "NYSE:MDT" in short["liste"]  # Medtronic reste
+    assert "NASDAQ:GEHC" in short["liste"]  # remplace MTD
+    assert short["n_liste"] == 10
+    assert POS["frais_cfd"]["projection_eur"] == 68.52
+    assert POS["frais_cfd"]["projection_usd"] == 75.0
 
