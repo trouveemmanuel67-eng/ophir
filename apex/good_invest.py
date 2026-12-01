@@ -177,6 +177,10 @@ def build() -> dict:
 
     # barres individuelles + enrichissement via config
     for tv, b in bars.items():
+        # t506u : une ancienne note retirée (hors univers actions USA/France) ne doit
+        # ni entrer dans la liste ni bloquer la note officielle du module (obligations, etc.).
+        if (b or {}).get('apex10_retire'):
+            continue
         a = (b or {}).get('apex10') or {}
         av = (b.get('av') or {}).get('score')
         consider(tv, a, av, ell=(b or {}).get('elliott'))
