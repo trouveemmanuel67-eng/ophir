@@ -3,8 +3,8 @@
   "releve_libelle": "7 shorts CFD 01/12 (WMT CRL VLTO BBY RVTY DGX GEHC) · clôture long MSTR 01/12 18 h 30–18 h 31 · achat spot Eramet ER7 01/12 18 h 46 · clôture short TGT:CFD 01/12/2026 à 18 h 18 · clôture short DLTR:CFD 01/12/2026 à 18 h 06 · soldes officiels Revolut 01/12/2026 à 17 h 47–17 h 52 · clôture MPC et AMD CFD 01/12/2026 vers 17 h 32–17 h 35 · clôture ED CFD 01/12/2026 à 17 h 26 · clôture ABBV CFD 01/12/2026 vers 17 h 10 · MTD CFD 01/12/2026 à 17 h 01 · BKNG CFD 01/12/2026 à 16 h 16 · renfort WAT CFD 16 h 22 · KO CFD 01/12/2026 à 13 h 39 · KR CFD 01/12/2026 à 00 h 01 · CAH CFD 30/11/2026 à 23 h 58 · LH CFD 23 h 55 · DLTR CFD 27/11/2026 à 07 h 25 · WAT CFD vers 17 h 05 · SPCX CFD 25/11/2026 vers 20 h 04, renforts 20 h 08 et 20 h 36 · EG CFD 25/11 · BDX CFD 19 h 25 · COST CFD 11 h 01 · autres CFD 10 h 14 · ventes spot 15 h 49–16 h 07 et pointage URNU · autres comptes 09 h 50 (Europe/Paris)",
   "source": "Captures du 25/11/2026 : courtage, métaux, Revolut X, XTB et Tesla vers 09 h 50 ; CFD vers 10 h 11–10 h 14 (Europe/Paris). Revolut Invest, montant retenu 34 479,48 $ = courtage 13 226,17 $ + métaux 2 082,68 $ (−4,12 %) + exposition CFD 19 170,63 $. Attention : l'exposition CFD dépasse le capital du compte (2 614,02 $ ; exposition 19 170,63 $ (somme quantité × cours des 10 lignes relues, COST à 11 h 01, BDX à 19 h 25, EG le 25/11, ABBV à 19 h 41 et SPCX à 20 h 04 inclus), P&L lignes −4 235,46 $, valeur du compte 2 614,02 $ (affiché 2 644,26 $, −4 264,65 $, −61,56 %), marge de maintenance 98 % / seuil de fermeture 1 336,40 $). Les CFD sont des positions normales dans Mes positions, les totaux, le tableau sectoriel et le patrimoine (montant = exposition, pas la marge). Après-midi et soir 25/11/2026 : six ventes spot exécutées (PPX, BKNG, HMI, DASH, LVMH, XUTL), liquidités en règlement le 27/11 (2 569,08 € et 1 112,72 $), URNU relu à 92,34519963 parts, et ouverture du short BDX:CFD à 19 h 25 (3,5 @ 222,56 $, ×5, exposition 778,96 $, marge 155,79 $, frais 1,95 $). Ouverture des shorts EG:CFD (1,14 @ 434,27 $, ×5, exposition 495,07 $) et ABBV:CFD (2,5 @ 296,84 $, ×5, exposition retenue 742,10 $, frais 1,86 $ à 19 h 41). Ouverture du long SPCX:CFD vers 20 h 04 (4 @ 126,26 $, ×4, cours actuel 126,24 $, exposition retenue 504,96 $, P&L −0,08 $ ; frais d'ouverture non visibles, non inventés). Renfort SPCX:CFD à 20 h 08 (1,5 @ 126,97 $) inclus dans l'exposition 695,50 $. Renfort SPCX:CFD à 20 h 36 (3 @ 127,29 $) inclus dans l'exposition 1 076,95 $.",
   "compte": "Revolut Invest",
-  "n_actives": 42,
-  "n_en_attente": 1,
+  "n_actives": 43,
+  "n_en_attente": 0,
   "positions": [
     {
       "id": "NFLX",
@@ -1993,13 +1993,13 @@
       "nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
       "ticker": "EH1Y",
       "type": "etf",
-      "statut": "en_attente",
+      "statut": "active",
       "tv_note": "XETR:EH1Y",
       "note_tv_ok": true,
       "fiche_tv": "XETR:EH1Y",
       "fiche_nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
       "fiche_proxy": false,
-      "fiche_note": "Ordre en attente, créé le 01/12/2026 à 20 h 29 (Europe/Paris) alors que Xetra était fermé. Pas encore exécuté : affiché comme ordre en attente, pas comme position. iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist) (EH1Y, XETR:EH1Y, ISIN IE00BG0J4B71), 106,85224839 parts à environ 4,67 €, valeur 499 €, frais 1 €, coût total prévu 500 €. Payé depuis le solde USD du courtage (544,39 $ convertis en 500 €). Le taux implicite de cette conversion n'est pas repris comme nouveau taux du site (le taux Yahoo du livre reste 1,094571, 27/11 16 h 32). Convention : PRU hors frais si exécuté (prix_moyen = 4,67 €, investi = 499 €) ; les 1 € de frais sont enregistrés à part. P&L affiché +0,0 % jusqu’à l’exécution. Type d'ordre et expiration non relus, non inventés. Note APEX déjà publiée : 160 / 250 (bande verte, Obligations – High yield), non recalculée. Le cash de courtage du site (484,32 $) n'est pas réduit de 544,39 $. Courtage officiel 10 128,42 $ et patrimoine 33 480,14 $ (17 h 47) à relire, non inventés.",
+      "fiche_note": "Exécuté le 01/12/2026 sur le compte de courtage Revolut, au prix prévu (heure d'exécution exacte non relue, non inventée ; ordre créé le 01/12/2026 à 20 h 29, Europe/Paris, alors que Xetra était fermé). iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist) (EH1Y, XETR:EH1Y, ISIN IE00BG0J4B71), 106,85224839 parts à 4,67 €. Valeur négociée 499 €, frais 1 €, coût total 500 €. Convention du site : PRU hors frais (prix_moyen = prix d'exécution 4,67 €, investi = quantité × prix = 499 €). Les 1 € de frais sont enregistrés à part, non inclus dans le PRU. Payé depuis le solde USD du courtage (544,39 $ convertis en 500 €). Le taux implicite de cette conversion n'est pas repris comme nouveau taux du site (le taux Yahoo du livre reste 1,094571, 27/11 16 h 32). P&L latent à l'ouverture 0,00 € (aucun cours postérieur inventé). Note APEX déjà publiée : 160 / 250 (bande verte, Obligations – High yield), non recalculée. Le cash de courtage du site (484,32 $) n'est pas réduit de 544,39 $. Courtage officiel 10 128,42 $ et patrimoine 33 480,14 $ (17 h 47) à relire, non inventés.",
       "tab": "obligations",
       "apex_score": 160,
       "apex_label": "vert",
@@ -2029,13 +2029,15 @@
       "sous_section": "High yield (haut rendement)",
       "isin": "IE00BG0J4B71",
       "date_ordre": "2026-12-01T20:29:00+01:00",
-      "date_execution": null,
+      "date_execution": "2026-12-01",
       "sens": "buy",
       "frais_achat_eur": 1.0,
       "cout_total_eur": 500.0,
       "debit_usd": 544.39,
       "debit_eur": 500.0,
-      "pru_convention": "hors_frais"
+      "pru_convention": "hors_frais",
+      "date_entree": "2026-12-01",
+      "date_achat": "2026-12-01"
     }
   ],
   "fx": {
@@ -27119,7 +27121,7 @@
       "note_lvmh": "LVMH : P&L réalisé calculé sur les 1 000,00 € investis du livre, pas sur qty × 396,80 € (995,02 €)."
     }
   },
-  "positions_json_sha256": "e1e512fbf3cf7af973bf874e57b55a390f0c06e8aa0e5d1fad13ca66ca59a6a1",
+  "positions_json_sha256": "fca46251b10152e1065c8d4b63c0916e72752c0f6b857de0a221149f0853041b",
   "clotures_cfd_mstr_2026_12_01": {
     "date": "2026-12-01",
     "heure": "18:30-18:31",
