@@ -22,6 +22,7 @@ from apex.score import (  # noqa: E402
     mm40_hebdo_points, mm40_hebdo_texte, MM40_HEBDO_MAX_AUTRES, metaux_band, fmt10, round_half,
 )
 from apex.weekly_closes import weekly_closes  # noqa: E402
+from apply_attention import apply_plafond_fonda
 
 D = ROOT / 'data'
 MIN, MAX = -50, 250
@@ -258,6 +259,10 @@ def patch_rec(rec, ctx):
             'ecart_pct': (det or {}).get('ecart_pct'),
         })
     STATS['notes'] += 1
+    before_cap = rec.get('total', new_total)
+    apply_plafond_fonda(rec)
+    if rec.get('total') != before_cap:
+        changed = True
     return changed
 
 

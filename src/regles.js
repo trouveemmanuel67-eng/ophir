@@ -556,6 +556,14 @@ function rgActionsGrid(v, opts){
       ${mm.precision?`<p class="rg-p">${rgEsc(mm.precision)}</p>`:''}
       <div class="rg-cards rg-cards-span">${mmCards}</div>
     </section>`:'';
+    const pf=v.plafond_fonda||null;
+    const pfBlock=pf?`<section class="rg-block" data-group="plafond-fonda">
+      <header class="rg-block-h">
+        <div class="rg-block-title">${rgEsc(pf.label||'Plafond fonda')}</div>
+        <span class="rg-block-pts">${rgEsc(String(pf.max_affiche||pf.max||'100 / 250'))}</span>
+      </header>
+      <p class="rg-p">${rgEsc(pf.regle||pf.regle_courte||'')}</p>
+    </section>`:'';
   const ce=(opts.sansCouleursEntrees)?null:(v.couleurs_echelle||null);
   const ceBlock=ce?`<section class="rg-block" data-group="couleurs-250">
       <header class="rg-block-h">
@@ -587,6 +595,7 @@ function rgActionsGrid(v, opts){
     ${sentBlock}
     ${hyBlock}
     ${mmBlock}
+    ${pfBlock}
     ${ceBlock}
   </div>`;
 }

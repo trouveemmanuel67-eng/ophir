@@ -518,6 +518,19 @@ function posShortName(p){
   n=n.replace(/\s+(Corporation|International|Group AG|Holding SE)$/i,'');
   return n;
 }
+function posVenteFold(p){
+  if(!p||!p.vente_en_attente) return '';
+  const tit=String(p.vente_en_attente_libelle||p.vente_en_attente_note||'Vente en attente').replace(/</g,'');
+  const dev=p.devise||'EUR';
+  const bits=[];
+  if(p.vente_credit_estime!=null) bits.push('Crédit estimé '+(typeof posAmt==='function'?posAmt(p.vente_credit_estime,dev):p.vente_credit_estime+' €'));
+  if(p.vente_valeur_estimee!=null) bits.push('valeur négociée estimée '+(typeof posAmt==='function'?posAmt(p.vente_valeur_estimee,dev):p.vente_valeur_estimee+' €'));
+  if(p.vente_frais_eur!=null) bits.push('frais '+(typeof posAmt==='function'?posAmt(p.vente_frais_eur,'EUR'):p.vente_frais_eur+' €'));
+  if(p.vente_prix_estime!=null) bits.push('prix estimé '+(typeof posAmt==='function'?posAmt(p.vente_prix_estime,dev):p.vente_prix_estime+' €'));
+  const extra=p.vente_en_attente_detail||'Pas encore exécuté.';
+  const body=(bits.join(' · ')+(bits.length?'. ':'')+extra).replace(/</g,'');
+  return `<details class="pos-fold"><summary>${tit.replace(/"/g,'&quot;')}</summary><p>${body}</p></details>`;
+}
 function posApexChip(p){
   const rec=posApexRec(p);
   if(rec&&rec.total!=null){
@@ -774,6 +787,7 @@ function renderMesPositions(){
       <span class="pos-p">${poids}</span>
       <span class="pos-d">${posLinePerf(p,'debut')}</span>
       ${posApexChip(p)||'<span class="pos-chip is-empty"></span>'}
+      ${posVenteFold(p)}
     </article>`;
   };
   const totDeb=T.perf_debut_pct==null?'—':`<span class="${T.perf_debut_pct>=0?'up':'down'}">${posPct(T.perf_debut_pct)}</span>`;

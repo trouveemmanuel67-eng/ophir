@@ -2,6 +2,7 @@
 """Applique l'apport H (attention / hype, à contre-courant) aux notes APEX actions.
 
 Note APEX actions (APE-25) = RSI 27 + MACD 27 + Fibo 27 + CCI 18 (99) + Fondamental 81 + F&G (±50) + H (±27), total borné −50..250
+Si le sous-score fonda est < 40,5 / 81 (donnée manquante = pas bonne), la note totale est plafonnée à 100 / 250 (actions seulement ; ETF, obligations, métaux, cryptos exclus).
 => échelle −50 à 250.  H = round((50 − attention) × 0,54) : 0 → +27, 50 → 0, 100 → −27 ; attention absente => « – ».
 Actions USA et France uniquement. ETF / panier de section = moyenne arrondie des H disponibles
 des actions affichées (même logique que le fondamental). Hors USA / France : H « – ».
@@ -37,6 +38,133 @@ KEEP_PAYS = ('USA', 'France')
 COMP = ('rsi', 'macd', 'fibonacci', 'cci', 'fondamental')
 
 
+
+FONDA_MAX_ACTIONS = 81
+FONDA_SEUIL = FONDA_MAX_ACTIONS / 2  # 40,5
+PLAFOND_FONDA = 100
+MENTION_PLAFOND_FONDA = "plafonnée fonda"
+
+
+def fonda_pts_of(rec):
+    """Sous-score fonda déjà publié (points, max). None si donnée manquante."""
+    if not rec or not isinstance(rec, dict):
+        return None, FONDA_MAX_ACTIONS
+    f = rec.get("fond")
+    if not isinstance(f, dict):
+        det = rec.get("detail") if isinstance(rec.get("detail"), dict) else {}
+        f = det.get("fondamental") if isinstance(det.get("fondamental"), dict) else None
+    if isinstance(f, dict) and f.get("points") is not None:
+        mx = f.get("max") if f.get("max") is not None else FONDA_MAX_ACTIONS
+        return float(f["points"]), float(mx)
+    pts = (rec.get("points") or {}).get("fondamental") if isinstance(rec.get("points"), dict) else None
+    if pts is not None:
+        mx = FONDA_MAX_ACTIONS
+        if isinstance(f, dict) and f.get("max") is not None:
+            mx = float(f["max"])
+        return float(pts), float(mx)
+    import re
+    ligne = str(rec.get("ligne") or "")
+    if isinstance(rec.get("decomp"), dict):
+        ligne = ligne or str(rec["decomp"].get("texte") or "")
+    m = re.search(r"Fond(?:amental|\.)?\s*\+?(-?\d+)", ligne, re.I)
+    if m:
+        return float(m.group(1)), float(FONDA_MAX_ACTIONS)
+    return None, FONDA_MAX_ACTIONS
+
+
+def fonda_faible(rec):
+    """True si la fonda n'est pas bonne : < 40,5 / 81, ou donnée manquante."""
+    pts, mx = fonda_pts_of(rec)
+    if pts is None:
+        return True
+    mx = mx if mx else FONDA_MAX_ACTIONS
+    return pts < (mx / 2)
+
+
+def _est_action_pour_plafond(rec):
+    if not rec or not isinstance(rec, dict):
+        return False
+    kind = rec.get("kind")
+    if kind in ("etf", "panier", "min", "etc", "spot", "crypto", "obligation"):
+        return False
+    if kind == "action":
+        return True
+    if rec.get("cap") == "moyenne":
+        return False
+    pts, mx = fonda_pts_of(rec)
+    if pts is None:
+        return False
+    return mx in (81, 81.0)
+
+
+def _texte_plafond(t, total):
+    import re
+    if not isinstance(t, str) or not t:
+        return t
+    t = re.sub(
+        r"→\s*\d+\s*/\s*250(?:\s*·\s*plafonnée fonda)?",
+        f"→  {total} / 250 · {MENTION_PLAFOND_FONDA}",
+        t,
+    )
+    if MENTION_PLAFOND_FONDA not in t:
+        t = t.rstrip() + f" · {MENTION_PLAFOND_FONDA}"
+    return t
+
+
+def apply_plafond_fonda(rec, raw_total=None):
+    """Plafond permanent de la note actions.
+
+    Si le sous-score fonda est inférieur à 40,5 / 81 (donnée manquante = pas bonne),
+    la note totale est plafonnée à 100 / 250. Les composantes ne sont pas recalculées.
+    ETF, paniers, obligations, métaux et cryptos : non concernés.
+    """
+    if not rec or not isinstance(rec, dict):
+        return rec
+    if rec.get("ok") is False:
+        return rec
+    if not _est_action_pour_plafond(rec):
+        return rec
+    if not fonda_faible(rec):
+        return rec
+    raw = raw_total
+    if raw is None:
+        if rec.get("plafon_fonda") and rec.get("total_avant_plafond") is not None:
+            raw = rec["total_avant_plafond"]
+        else:
+            raw = rec.get("total", rec.get("note"))
+    if raw is None:
+        return rec
+    raw_f = float(raw)
+    if raw_f <= PLAFOND_FONDA:
+        return rec
+    total = PLAFOND_FONDA
+    rec["total_avant_plafond"] = int(raw_f) if raw_f == int(raw_f) else raw_f
+    rec["plafon_fonda"] = True
+    rec["total"] = total
+    for fld in ("note", "pos"):
+        if isinstance(rec.get(fld), (int, float)) and not isinstance(rec.get(fld), bool):
+            rec[fld] = total
+    p = rec.get("points")
+    if isinstance(p, dict) and "total" in p:
+        p["total"] = total
+    b = band_of(total)
+    rec["band"] = b
+    rec["hex"] = HEX[b]
+    if "flag" in rec:
+        rec["flag"] = b
+    rec["av_label"] = LABEL[b]
+    mx = rec.get("total_max") or SCALE_MAX
+    rec["display"] = f"{total} / {mx}"
+    if rec.get("ligne"):
+        rec["ligne"] = _texte_plafond(rec["ligne"], total)
+    dec = rec.get("decomp")
+    if isinstance(dec, dict):
+        if dec.get("texte"):
+            dec["texte"] = _texte_plafond(dec["texte"], total)
+        if isinstance(dec.get("points"), dict) and "total" in dec["points"]:
+            dec["points"]["total"] = total
+    return rec
+
 def band_of(t):
     t = float(t)
     if t >= 190: return 'cyan'
@@ -65,6 +193,9 @@ def scale_obj(old=None):
               'hype_min': -HYPE_ABS,
               'composantes': {'rsi': 27, 'macd': 27, 'fibonacci': 27, 'cci': 18, 'fondamental': 81, 'hype': 27, 'fear_greed': 50},
               'seuil_meilleures_entrees': SEUIL_MEILLEURES,
+              'plafond_fonda': PLAFOND_FONDA,
+              'plafond_fonda_seuil': FONDA_SEUIL,
+              'plafond_fonda_regle': 'Si le sous-score fonda est < 40,5 / 81 (donnée manquante = pas bonne), la note totale est plafonnée à 100 / 250. Actions seulement.',
               'regle_bandes': 'Échelle unique −50 à 250 : violet < 10, rouge 10–69, orange 70–129, vert 130–189, cyan ≥ 190',
               'bandes': [{'id': n, 'de': lo, 'a': (hi if hi < 251 else 250), 'hex': hx} for n, lo, hi, hx in BANDS],
               'drapeaux_5': [
@@ -167,6 +298,7 @@ def apply_rec(rec, h, att=None, fond_override=None):
                 'display': f'{total} / {SCALE_MAX}', 'band': b, 'hex': HEX[b], 'av_label': LABEL[b],
                 'ligne': ' · '.join(_fmt(k, v) for k, v in parts) + f'  →  {total} / {SCALE_MAX}'})
     rec['attention'] = att if att is not None else {'valeur': None, 'H': None}
+    apply_plafond_fonda(rec)
     return rec
 
 

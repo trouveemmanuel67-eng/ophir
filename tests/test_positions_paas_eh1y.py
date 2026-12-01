@@ -127,3 +127,35 @@ def test_symbole_tv_paas():
     assert LAYOUT + "NYSE:PAAS" == "https://www.tradingview.com/chart/lGi0h59c/?symbol=NYSE:PAAS"
     assert _by_id(POS)["PAAS"]["fiche_tv"] == "NYSE:PAAS"
     assert _by_id(POS)["EH1Y"]["fiche_tv"] == "XETR:EH1Y"
+
+def test_eramet_vente_en_attente_ouverture_02_12():
+    p = _by_id(POS)["ER7"]
+    r = _by_id(REV)["ER7"]
+    assert p["statut"] == "active"
+    assert r["statut"] == "active"
+    assert p.get("vente_en_attente") is True
+    assert r.get("vente_en_attente") is True
+    mark = p.get("vente_en_attente_libelle") or ""
+    note = p.get("vente_en_attente_note") or ""
+    assert "vente en attente (ouverture 02/12)" in mark.lower() or "vente en attente (ouverture 02/12)" in note.lower()
+    assert p["vente_credit_estime"] == 494.41
+    assert p["vente_valeur_estimee"] == 495.41
+    assert p["vente_frais_eur"] == 1.00
+    assert p["vente_prix_estime"] == 18.52
+    assert p["vente_date_ouverture"] == "2026-12-02"
+    assert p["vente_reglement"] == "2026-12-04"
+    assert p["quantite"] == 26.74973089
+    assert p["cours"] == 18.58
+    assert p["prix_moyen"] == 18.58
+    assert p["investi"] == 497.01
+    assert "date_vente" not in p or not p.get("date_vente")
+    assert p.get("prix_execution_vente") is None
+    assert POS["n_actives"] == 47
+    assert POS["n_en_attente"] == 0
+    tvs = {x["tv"] for x in GI["liste"]}
+    assert "EURONEXT:ERA" not in tvs
+    js = (ROOT / "src" / "positions.js").read_text(encoding="utf-8")
+    assert "function posVenteFold" in js
+    assert "pos-fold" in js
+    assert "function posVenteFold" in HTML
+    assert "Crédit estimé" in (p.get("vente_en_attente_note") or "") or p["vente_credit_estime"] == 494.41
