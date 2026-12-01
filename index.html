@@ -24943,7 +24943,9 @@ function posVenteFold(p){
   const bits=[];
   if(p.vente_credit_estime!=null) bits.push('Crédit estimé '+(typeof posAmt==='function'?posAmt(p.vente_credit_estime,dev):p.vente_credit_estime+' €'));
   if(p.vente_valeur_estimee!=null) bits.push('valeur négociée estimée '+(typeof posAmt==='function'?posAmt(p.vente_valeur_estimee,dev):p.vente_valeur_estimee+' €'));
-  if(p.vente_frais_eur!=null) bits.push('frais '+(typeof posAmt==='function'?posAmt(p.vente_frais_eur,'EUR'):p.vente_frais_eur+' €'));
+  const frais=p.vente_frais_estime!=null?p.vente_frais_estime:(p.vente_frais_usd!=null?p.vente_frais_usd:p.vente_frais_eur);
+  const fraisDev=p.vente_frais_usd!=null||(p.vente_frais_estime!=null&&(p.devise||'')==='USD')?'USD':(p.vente_frais_eur!=null?'EUR':(p.devise||'EUR'));
+  if(frais!=null) bits.push('frais '+(typeof posAmt==='function'?posAmt(frais,fraisDev):frais+' '+fraisDev));
   if(p.vente_prix_estime!=null) bits.push('prix estimé '+(typeof posAmt==='function'?posAmt(p.vente_prix_estime,dev):p.vente_prix_estime+' €'));
   const extra=p.vente_en_attente_detail||'Pas encore exécuté.';
   const body=(bits.join(' · ')+(bits.length?'. ':'')+extra).replace(/</g,'');

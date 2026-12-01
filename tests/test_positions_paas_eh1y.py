@@ -90,8 +90,8 @@ def test_eh1y_position_spot_active_pru_hors_frais():
     assert r["date_entree"] == "2026-12-01"
     assert POS["n_en_attente"] == 0
     assert REV["n_en_attente"] == 0
-    assert POS["n_actives"] == 47
-    assert REV["n_actives"] == 43
+    assert POS["n_actives"] == 46
+    assert REV["n_actives"] == 42
 
 
 def test_patrimoine_officiel_inchange():
@@ -150,7 +150,7 @@ def test_eramet_vente_en_attente_ouverture_02_12():
     assert p["investi"] == 497.01
     assert "date_vente" not in p or not p.get("date_vente")
     assert p.get("prix_execution_vente") is None
-    assert POS["n_actives"] == 47
+    assert POS["n_actives"] == 46
     assert POS["n_en_attente"] == 0
     tvs = {x["tv"] for x in GI["liste"]}
     assert "EURONEXT:ERA" not in tvs
@@ -159,3 +159,43 @@ def test_eramet_vente_en_attente_ouverture_02_12():
     assert "pos-fold" in js
     assert "function posVenteFold" in HTML
     assert "Crédit estimé" in (p.get("vente_en_attente_note") or "") or p["vente_credit_estime"] == 494.41
+
+def test_enph_vente_en_attente_01_12():
+    p = _by_id(POS)["ENPH"]
+    r = _by_id(REV)["ENPH"]
+    assert p["statut"] == "active"
+    assert r["statut"] == "active"
+    assert p.get("vente_en_attente") is True
+    assert r.get("vente_en_attente") is True
+    mark = (p.get("vente_en_attente_libelle") or "").lower()
+    note = (p.get("vente_en_attente_note") or "").lower()
+    assert "vente en attente" in mark or "vente en attente" in note
+    assert p["vente_credit_estime"] == 589.33
+    assert p["vente_valeur_estimee"] == 590.43
+    assert p["vente_frais_usd"] == 1.10
+    assert p["vente_prix_estime"] == 22.51
+    assert p["vente_quantite"] == 26.22965816
+    assert p["vente_date_ordre"] == "2026-12-01"
+    assert p["vente_reglement"] == "2026-12-03"
+    assert p["cours"] == 21.700000762939453  # prix d'exécution non inventé
+    assert p["prix_moyen"] == 20.77
+    assert p["investi"] == 544.78
+    assert p["valeur_usd"] == 569.18
+    assert p.get("prix_execution_vente") is None
+    assert POS["n_actives"] == 46
+    assert POS["n_en_attente"] == 0
+    tvs = {x["tv"] for x in GI["liste"]}
+    assert "NASDAQ:ENPH" not in tvs
+    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["courtiers"]["revolut"]["compte_courtage_usd"] == 10128.42
+    cash = _by_id(POS)["CASH-REV"]
+    assert cash["valeur_usd"] == 484.32
+
+def test_spcx_clos_et_enph_toujours_en_attente():
+    assert sum(1 for p in POS["positions"] if p["id"] == "CFD-SPCX") == 0
+    assert POS["clotures_cfd_spcx_2026_12_01"]["pnl_realise_estime_usd"] == 82.08
+    assert POS["n_actives"] == 46
+    assert _by_id(POS)["ENPH"].get("vente_en_attente") is True
+    tvs = {x["tv"] for x in GI["liste"]}
+    assert "NASDAQ:ENPH" not in tvs
+    assert "NASDAQ:SPCX" not in tvs
