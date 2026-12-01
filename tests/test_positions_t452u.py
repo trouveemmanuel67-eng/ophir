@@ -422,9 +422,9 @@ def test_shorts_dltr_ed_wat_27_11():
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     # TGT : short ouvert le 27/11, clôturé le 01/12 à 18 h 18 (voir test_cloture_tgt_01_12)
     assert "TGT-CFD" not in cfds
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
     # DLTR : short ouvert le 27/11, clôturé le 01/12 à 18 h 06 (voir test_cloture_dltr_01_12)
     assert "DLTR-CFD" not in cfds
     # ED : short ouvert le 27/11, clôturé le 01/12 à 17 h 26 (voir test_cloture_ed_01_12)
@@ -456,9 +456,9 @@ def test_shorts_lh_cah_30_11():
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "LH-CFD") == 1
     assert sum(1 for p in POS["positions"] if p["ticker"] == "CAH-CFD") == 1
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
     # LH
     lh = cfds["LH-CFD"]
     assert lh["cfd_badge"] == "CFD S x5"
@@ -503,9 +503,9 @@ def test_short_kr_01_12():
     """Nouveau short du 01/12 (capture Revolut) : KR. Pas de doublon."""
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "KR-CFD") == 1
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
     k = cfds["KR-CFD"]
     assert k["cfd_badge"] == "CFD S x5"
     assert k["sens"] == "short" and k["levier"] == 5 and k["tab"] == "actions"
@@ -531,9 +531,9 @@ def test_short_ko_01_12():
     """Nouveau short du 01/12 (capture Revolut 13 h 39) : KO. Pas de doublon."""
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "KO-CFD") == 1
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
     k = cfds["KO-CFD"]
     assert k["cfd_badge"] == "CFD S x5"
     assert k["sens"] == "short" and k["levier"] == 5 and k["tab"] == "actions"
@@ -561,9 +561,9 @@ def test_long_bkng_01_12():
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "BKNG-CFD") == 1
     assert sum(1 for p in POS["positions"] if p["ticker"] == "BKNG") == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
     k = cfds["BKNG-CFD"]
     assert k["cfd_badge"] == "CFD L x5"
     assert k["sens"] == "long" and k["levier"] == 5 and k["tab"] == "actions"
@@ -609,9 +609,9 @@ def test_short_mtd_01_12():
     cfds = {p["ticker"]: p for p in POS["positions"] if p.get("type") == "cfd"}
     assert sum(1 for p in POS["positions"] if p["ticker"] == "MTD-CFD") == 1
     assert sum(1 for p in POS["positions"] if p["ticker"] == "MDT-CFD") == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
     k = cfds["MTD-CFD"]
     assert k["cfd_badge"] == "CFD S x5"
     assert k["sens"] == "short" and k["levier"] == 5 and k["tab"] == "actions"
@@ -631,7 +631,7 @@ def test_short_mtd_01_12():
     assert short["by_tv"]["NYSE:MTD"].get("liste") is False
     assert "NYSE:MTD" not in short["liste"]
     assert "NYSE:MDT" in short["liste"]  # Medtronic reste
-    assert "NASDAQ:GEHC" in short["liste"]  # remplace MTD
+    assert "NASDAQ:GEHC" not in short["liste"]  # remplace MTD
     assert short["n_liste"] == 10
     assert POS["frais_cfd"]["projection_eur"] == 68.52
     assert POS["frais_cfd"]["projection_usd"] == 75.0
@@ -640,12 +640,12 @@ def test_cloture_abbv_01_12():
     """Clôture complète du short ABBV:CFD le 01/12 vers 17 h 10 : plus en positions actives."""
     assert sum(1 for p in POS["positions"] if p["ticker"] == "ABBV-CFD") == 0
     assert sum(1 for p in RV["positions"] if p["ticker"] == "ABBV-CFD") == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
     assert "ABBV" not in POS["cfd_alerte"]["tickers"]
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 24755.56
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2861.12
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22615.86
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2717.52
     assert POS["totaux"]["patrimoine_usd"] == 33480.14
     assert POS["totaux"]["patrimoine_eur"] == 30587.45
     # Overnight ABBV n'était pas dans la base : projection inchangée
@@ -659,9 +659,9 @@ def test_cloture_abbv_01_12():
     assert rec.get("liste") is False  # note 91, sous le seuil de la 10e ligne
     assert rec["note"] == 91
     assert "NYSE:ABBV" not in short["liste"]
-    assert "NASDAQ:GEHC" in short["liste"]
+    assert "NASDAQ:GEHC" not in short["liste"]
     assert short["n_liste"] == 10
-    assert short["n"] == 76
+    assert short["n"] == 69
     # MTD / WAT restent détenus, MDT (Medtronic) reste dans la liste
     assert short["by_tv"]["NYSE:MTD"].get("held_position") is True
     assert short["by_tv"]["NYSE:WAT"].get("held_position") is True
@@ -671,12 +671,12 @@ def test_cloture_ed_01_12():
     """Clôture complète du short ED:CFD le 01/12 à 17 h 26 : plus en positions actives."""
     assert sum(1 for p in POS["positions"] if p["ticker"] == "ED-CFD") == 0
     assert sum(1 for p in RV["positions"] if p["ticker"] == "ED-CFD") == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
     assert "ED" not in POS["cfd_alerte"]["tickers"]
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 24755.56
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2861.12
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22615.86
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2717.52
     assert POS["totaux"]["patrimoine_usd"] == 33480.14
     assert POS["totaux"]["patrimoine_eur"] == 30587.45
     # Overnight ED n'était pas dans la base : projection inchangée
@@ -690,9 +690,9 @@ def test_cloture_ed_01_12():
     assert rec.get("liste") is False  # note 99, sous le seuil de la 10e ligne
     assert rec["note"] == 99
     assert "NYSE:ED" not in short["liste"]
-    assert "NASDAQ:GEHC" in short["liste"]
+    assert "NASDAQ:GEHC" not in short["liste"]
     assert short["n_liste"] == 10
-    assert short["n"] == 76
+    assert short["n"] == 69
     # ABBV reste éligible mais hors liste ; WAT / MTD toujours détenus
     assert short["by_tv"]["NYSE:ABBV"].get("held_position") is not True
     assert "NYSE:ABBV" not in short["liste"]
@@ -704,13 +704,13 @@ def test_cloture_mpc_amd_01_12():
     for tk in ("MPC-CFD", "AMD-CFD"):
         assert sum(1 for p in POS["positions"] if p["ticker"] == tk) == 0
         assert sum(1 for p in RV["positions"] if p["ticker"] == tk) == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
     assert "MPC" not in POS["cfd_alerte"]["tickers"]
     assert "AMD" not in POS["cfd_alerte"]["tickers"]
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 24755.56
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2861.12
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22615.86
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2717.52
     assert POS["totaux"]["patrimoine_usd"] == 33480.14
     assert POS["totaux"]["patrimoine_eur"] == 30587.45
     # Overnight MPC/AMD compris dans le 2,34 $ du 24/11, pas de ligne unitaire : projection inchangée
@@ -728,9 +728,9 @@ def test_cloture_mpc_amd_01_12():
     assert mpc["note"] == 70 and amd["note"] == 42
     assert "NYSE:MPC" not in short["liste"]
     assert "NASDAQ:AMD" not in short["liste"]
-    assert "NASDAQ:GEHC" in short["liste"]
+    assert "NASDAQ:GEHC" not in short["liste"]
     assert short["n_liste"] == 10
-    assert short["n"] == 76
+    assert short["n"] == 69
     assert short["by_tv"]["NYSE:WAT"].get("held_position") is True
     assert short["by_tv"]["NYSE:MTD"].get("held_position") is True
     assert short["by_tv"]["NYSE:ABBV"].get("held_position") is not True
@@ -741,7 +741,7 @@ def test_patrimoine_valeur_nette_01_12():
     """Soldes officiels 01/12 17 h 47–17 h 52 : patrimoine au solde CFD, pas à l'exposition."""
     T = POS["totaux"]
     R = T["courtiers"]["revolut"]
-    assert POS["n_actives"] == 38
+    assert POS["n_actives"] == 44
     assert T["patrimoine_usd"] == 33480.14
     assert T["patrimoine_eur"] == 30587.45
     assert T["liquide_usd"] == 18659.39
@@ -754,9 +754,9 @@ def test_patrimoine_valeur_nette_01_12():
     assert R["matieres_usd"] == 2175.19
     assert R["cfd_compte_usd"] == 4996.26
     assert R["cfd_usd"] == 4996.26
-    assert R["cfd_exposition_usd"] == 21915.54
-    assert R["cfd_entree_usd"] == 24755.56
-    assert R["cfd_pl_usd"] == -2861.12
+    assert R["cfd_exposition_usd"] == 19919.44
+    assert R["cfd_entree_usd"] == 22615.86
+    assert R["cfd_pl_usd"] == -2717.52
     assert R["cfd_compte_pct"] == -29.98
     assert R["valeur_usd"] == 18052.91  # courtage + métaux + solde CFD + Personnel
     ids = {p["id"] for p in POS["positions"]}
@@ -809,19 +809,19 @@ def test_patrimoine_valeur_nette_01_12():
     assert "CASH-REV-PERS" in rids and "CASH-REV" in rids
     assert "CASH-REV-EUR-REG" not in rids and "CASH-REV-USD-REG" not in rids
     assert POS["cfd_alerte"]["valeur_usd"] == 4996.26
-    assert POS["cfd_alerte"]["exposition_usd"] == 21915.54
+    assert POS["cfd_alerte"]["exposition_usd"] == 19919.44
 
 
 def test_cloture_dltr_01_12():
     """Clôture complète du short DLTR:CFD le 01/12 à 18 h 06 : 3,27 u @ 145,3 $."""
     assert sum(1 for p in POS["positions"] if p["ticker"] == "DLTR-CFD") == 0
     assert sum(1 for p in RV["positions"] if p["ticker"] == "DLTR-CFD") == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
     assert "DLTR" not in POS["cfd_alerte"]["tickers"]
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 24755.56
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2861.12
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22615.86
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2717.52
     # Solde de compte non inventé
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
     assert POS["totaux"]["patrimoine_usd"] == 33480.14
@@ -844,9 +844,9 @@ def test_cloture_dltr_01_12():
     assert rec.get("liste") is False  # note 95, sous la 10e ligne (GEHC 115)
     assert rec["note"] == 95
     assert "NASDAQ:DLTR" not in short["liste"]
-    assert "NASDAQ:GEHC" in short["liste"]
+    assert "NASDAQ:GEHC" not in short["liste"]
     assert short["n_liste"] == 10
-    assert short["n"] == 76
+    assert short["n"] == 69
     assert short["by_tv"]["NYSE:WAT"].get("held_position") is True
     assert short["by_tv"]["NYSE:MTD"].get("held_position") is True
 
@@ -855,12 +855,12 @@ def test_cloture_tgt_01_12():
     """Clôture complète du short TGT:CFD le 01/12 à 18 h 18 : 2,9 u @ 170,63 $."""
     assert sum(1 for p in POS["positions"] if p["ticker"] == "TGT-CFD") == 0
     assert sum(1 for p in RV["positions"] if p["ticker"] == "TGT-CFD") == 0
-    assert POS["n_actives"] == 38
-    assert POS["cfd_alerte"]["n"] == 15
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
     assert "TGT" not in POS["cfd_alerte"]["tickers"]
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 21915.54
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 24755.56
-    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2861.12
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22615.86
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2717.52
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
     assert POS["totaux"]["patrimoine_usd"] == 33480.14
     assert POS["totaux"]["patrimoine_eur"] == 30587.45
@@ -882,8 +882,85 @@ def test_cloture_tgt_01_12():
     assert rec.get("liste") is False  # note 103, sous la 10e ligne (GEHC 115)
     assert rec["note"] == 103
     assert "NYSE:TGT" not in short["liste"]
-    assert "NASDAQ:GEHC" in short["liste"]
+    assert "NASDAQ:GEHC" not in short["liste"]
     assert short["n_liste"] == 10
-    assert short["n"] == 76
+    assert short["n"] == 69
     assert short["by_tv"]["NYSE:WAT"].get("held_position") is True
     assert short["by_tv"]["NYSE:MTD"].get("held_position") is True
+
+
+def test_shorts_01_12_lot():
+    """Sept nouveaux shorts CFD Revolut ouverts le 01/12/2026, levier ×5, frais 1,24 $."""
+    specs = {
+        "WMT": (3.9, 127.15, 495.89, 99.18, "NASDAQ:WMT"),
+        "CRL": (1.41, 351.98, 496.29, 99.26, "NYSE:CRL"),
+        "VLTO": (4.2, 118.07, 495.89, 99.18, "NYSE:VLTO"),
+        "BBY": (4.8, 103.36, 496.13, 99.23, "NYSE:BBY"),
+        "RVTY": (3.2, 154.75, 495.20, 99.04, "NYSE:RVTY"),
+        "DGX": (1.86, 265.77, 494.33, 98.87, "NYSE:DGX"),
+        "GEHC": (5.9, 84.30, 497.37, 99.47, "NASDAQ:GEHC"),
+    }
+    rows = {p["id"]: p for p in POS["positions"]}
+    rrows = {p["id"]: p for p in RV["positions"]}
+    short = json.loads((ROOT / "data" / "apex_short.json").read_text(encoding="utf-8"))
+    for tk, (qty, px, expo, marge, tv) in specs.items():
+        pid = f"CFD-{tk}"
+        p = rows[pid]
+        assert p["ticker"] == f"{tk}-CFD"
+        assert p["sens"] == "short" and p["levier"] == 5 and p["cfd_badge"] == "CFD S x5"
+        assert p["quantite"] == qty and p["prix_moyen"] == px and p["cours"] == px
+        assert p["valeur_usd"] == expo and p["investi_usd"] == expo
+        assert p["exposition_usd"] == expo
+        assert p["marge_usd"] == marge
+        assert p["pnl_valeur"] == 0.0 and p["pnl_pct"] == 0.0
+        assert p["frais_ouverture_usd"] == 1.24
+        assert p["date_entree"] == "2026-12-01"
+        assert not p.get("date_execution")  # heure non relue, non inventée
+        assert p["fiche_tv"] == tv
+        assert pid in rrows
+        rec = short["by_tv"][tv]
+        assert rec.get("held_position") is True
+        assert rec.get("liste") is False
+        assert tv not in short["liste"]
+        assert tk in POS["cfd_alerte"]["tickers"]
+    assert POS["n_actives"] == 44
+    assert POS["cfd_alerte"]["n"] == 21
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19919.44
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22615.86
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2717.52
+    # Solde de compte non inventé, à relire
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
+    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["frais_cfd"]["projection_usd"] == 75.0
+    assert POS["frais_cfd"]["projection_eur"] == 68.52
+    assert POS["frais_cfd"]["projection_jour_usd"] == 2.5
+    for tk in specs:
+        assert not any(str(a.get("ticker") or "").upper() == tk for a in (POS["frais_cfd"].get("ajouts_journaliers") or []))
+    hyp = (POS["frais_cfd"].get("projection") or {}).get("hypothese") or ""
+    assert "sous-estimée" in hyp or "sous-estimee" in hyp or "sept nouveaux shorts" in hyp
+    assert short["n"] == 69
+    assert short["n_liste"] == 10
+    assert "NYSE:SJM" in short["liste"]
+    assert "NASDAQ:MDLZ" in short["liste"]
+    assert "NYSE:MDT" in short["liste"]
+    assert "NYSE:BRK.B" in short["liste"]
+
+
+def test_cloture_mstr_provisoire_01_12():
+    """Clôture du long MSTR:CFD le 01/12 au soir : P&L provisoire au dernier cours du livre, capture à venir."""
+    assert sum(1 for p in POS["positions"] if p["id"] == "CFD-MSTR") == 0
+    assert sum(1 for p in RV["positions"] if p["id"] == "CFD-MSTR") == 0
+    assert "MSTR" not in POS["cfd_alerte"]["tickers"]
+    cl = POS["clotures_cfd_mstr_2026_12_01"]
+    assert cl["provisoire"] is True
+    assert "provisoire, capture à venir" in cl["libelle"].lower() or "provisoire, capture à venir" in cl["libelle"]
+    assert cl["quantite"] == 67.0 and cl["pru"] == 83.7433
+    assert cl["prix_sortie"] == 81.5999984741211
+    assert cl["pnl_realise_estime_usd"] == -143.60
+    assert cl["pnl_realise_estime_eur"] == -131.19
+    assert cl["frais_usd"] is None  # non relu, non inventé
+    assert "capture à venir" in (cl.get("pnl_note") or "")
+    # Compte CFD inchangé, à relire
+    assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
+    assert POS["totaux"]["patrimoine_usd"] == 33480.14
