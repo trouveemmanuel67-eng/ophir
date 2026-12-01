@@ -125,7 +125,11 @@ def test_date_notes_plus_recente_que_maj():
     assert genere
     assert str(genere)[:10] == "2026-11-30"
     assert MAJ.get("date") == "2026-11-27"
-    assert "notesIso" in TPL
+    # L'en-tête distingue la date des notes d'actions (PILOT) et celle des obligations (30/11).
+    assert "apexParseGen" in TPL
+    assert "OB.apex250.genere" in TPL
+    assert "PILOT.generated" in TPL
+    assert "obligations " in TPL
     assert "notes " in TPL  # libellé compact « notes JJ/MM »
 
 

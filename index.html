@@ -24653,13 +24653,12 @@ function apex10FromKnown(tv){
   const MET_ALIAS={XAU:'OANDA:XAUUSD',XAG:'OANDA:XAGUSD',XPT:'OANDA:XPTUSD',XPD:'OANDA:XPDUSD'};
   if(MET_ALIAS[String(tv).toUpperCase()]) tv=MET_ALIAS[String(tv).toUpperCase()];
   const ok=a=>a&&a.note!=null&&a.display!=='–'?a:null;
-  const bars=(typeof APEX_BARS!=='undefined'&&APEX_BARS.bars)?APEX_BARS.bars:{};
-  if(ok((bars[tv]||{}).apex10)) return bars[tv].apex10;
   const scan=(arr,getTv,getA)=>{
     if(!arr) return null;
     for(const x of arr){ if(getTv(x)===tv){ const r=ok(getA(x)); if(r) return r; } }
     return null;
   };
+  /* Onglets d'abord (notes publiées Obligations / Métaux / etc.), puis barres génériques. */
   if(typeof T2!=='undefined'){
     let r=scan((T2.energie&&T2.energie.assets)||[],a=>a.tv||a.sym,a=>a.apex10); if(r) return r;
     const F=T2.crypto&&T2.crypto.fiches;
@@ -24679,6 +24678,8 @@ function apex10FromKnown(tv){
       if(r) return r;
     }
   }
+  const bars=(typeof APEX_BARS!=='undefined'&&APEX_BARS.bars)?APEX_BARS.bars:{};
+  if(ok((bars[tv]||{}).apex10)) return bars[tv].apex10;
   return null;
 }
 function posIsEquity(p){
@@ -25813,18 +25814,71 @@ function homeIncomeTip(cards){
   const s=homeIncomeSum(cards);
   return homeFxTip()+' Revenu annuel estimé = somme des secteurs dont le Rdt est connu sur toutes les lignes (hors CFD). Les secteurs en « — » ne sont pas interpolés.'+(s.miss?' Certains secteurs n\'ont pas de Rdt complet.':'');
 }
-function homeGlobalNote(cards){
-  /* Moyenne simple des notes de secteurs déjà affichées. Ne recalcule pas les notes. */
-  const notes=[];
-  (cards||[]).forEach(c=>{
-    if(!c||!c.id) return;
-    const st=(typeof sectionApexAvg==='function')?sectionApexAvg(c.id):null;
-    const a=st&&(st.apexV2||st.apex10);
-    if(a&&a.total!=null&&Number.isFinite(Number(a.total))) notes.push(Number(a.total));
+function homeCfdCompteUsd(){
+  const T=(typeof POS!=='undefined'&&POS&&POS.totaux)||{};
+  const off=(T.officiels&&T.officiels.revolut)||(T.courtiers&&T.courtiers.revolut)||{};
+  const v=off.cfd_compte_usd!=null?off.cfd_compte_usd:off.cfd_usd;
+  return (v!=null&&Number.isFinite(Number(v)))?Number(v):null;
+}
+function homeCfdExpoSum(list){
+  let s=0,any=false;
+  (list||[]).forEach(p=>{
+    if(!p||p.type!=='cfd') return;
+    const v=p.exposition_usd!=null&&p.exposition_usd!==''?Number(p.exposition_usd):homeValUsd(p);
+    if(v!=null&&Number.isFinite(v)&&v>0){s+=v;any=true;}
   });
-  if(!notes.length) return null;
-  const total=Math.round(notes.reduce((a,b)=>a+b,0)/notes.length);
-  return {total,n:notes.length,total_min:-50,total_max:250,v2:true,scale:250};
+  return any?s:null;
+}
+function homePosWeight(p,cfdAcct,cfdExpoSum){
+  if(!p) return null;
+  if(p.type==='cash'||p.tab==='liquidites') return null;
+  const v=homeValUsd(p);
+  if(v==null||!Number.isFinite(v)||!(v>0)) return null;
+  if(p.type==='cfd'){
+    if(cfdAcct!=null&&cfdExpoSum&&cfdExpoSum>0) return v/cfdExpoSum*cfdAcct;
+    return null;
+  }
+  return v;
+}
+function homePosPublishedRec(p){
+  /* Notes déjà publiées, sans recalcul : SHORT pour les shorts, sinon note d'achat / onglet. */
+  if(!p) return null;
+  if(typeof posBlocOf==='function'&&posBlocOf(p)==='short'){
+    if(typeof posShortRec==='function'){
+      const s=posShortRec(p);
+      if(s&&s.note!=null) return {total:Number(s.note),total_max:250,scale:250,kind:'short',ligne:s.ligne||''};
+    }
+    return null;
+  }
+  if(typeof posApexRec==='function'){
+    const rec=posApexRec(p);
+    if(rec&&rec.total!=null&&Number.isFinite(Number(rec.total))) return rec;
+  }
+  if(p.apex_score!=null&&Number.isFinite(Number(p.apex_score))){
+    return {total:Number(p.apex_score),total_max:250,scale:250,kind:'achat'};
+  }
+  return null;
+}
+function homeGlobalNote(cards){
+  /* Moyenne pondérée des notes APEX déjà publiées des positions détenues (actives, y compris vente en attente).
+     Poids = valeur USD ; pour les CFD, prorata du solde officiel du compte CFD (pas l'exposition).
+     Cash sans note exclu. Les notes des titres ne sont pas recalculées. */
+  const P=(typeof POS!=='undefined'&&POS)?POS:{positions:[]};
+  const held=(P.positions||[]).filter(p=>p&&(p.statut==='active'||p.statut==='en_attente'));
+  const cfdAcct=homeCfdCompteUsd();
+  const cfdExpoSum=homeCfdExpoSum(held);
+  let num=0,den=0,n=0;
+  held.forEach(p=>{
+    const rec=homePosPublishedRec(p);
+    const w=homePosWeight(p,cfdAcct,cfdExpoSum);
+    if(!rec||rec.total==null||!Number.isFinite(Number(rec.total))||w==null) return;
+    num+=Number(rec.total)*w;
+    den+=w;
+    n++;
+  });
+  if(!den||!n) return null;
+  const total=Math.round(num/den);
+  return {total,n,poids:den,total_min:-50,total_max:250,v2:true,scale:250};
 }
 function homeLatentOf(T){
   const pct=(T&&T.perf_debut_pct!=null&&Number.isFinite(Number(T.perf_debut_pct)))?Number(T.perf_debut_pct):null;
@@ -26059,7 +26113,7 @@ function homeHeroHTML(P,cards){
   }
   const totTip=(T.entete_detail||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.')+' '+homeFxTip();
   const latTip='Gain ou perte latent des positions avec prix de revient connu (Tesla non liquide exclu, P/L non calculé). Montant = investi × variation, d’après le % déjà affiché dans Mes positions. '+homeFxTip();
-  const noteTip=g?('Moyenne simple des notes APEX déjà affichées sur les secteurs ('+g.n+' note'+(g.n>1?'s':'')+', échelle −50 à 250). Aucune note n’est recalculée.'):'Aucune note de secteur disponible.';
+  const noteTip=g?('Moyenne pondérée des notes APEX déjà publiées des positions détenues ('+g.n+' ligne'+(g.n>1?'s':'')+' notée'+(g.n>1?'s':'')+', échelle −50 à 250). Poids = valeur en dollars ; CFD au prorata du solde officiel du compte, pas de l’exposition. Cash sans note exclu. Vente en attente encore détenue, incluse. Aucune note de titre n’est recalculée.'):'Aucune note de position disponible.';
   return `<div class="card home-hero no-acc no-group" id="homeHero">
     <div class="home-sum">
       <div class="home-sum-k" title="${homeEsc(totTip)}"><span class="l">Patrimoine</span><b class="home-big">${totTxt}</b>${totEur?`<small>${totEur}</small>`:''}</div>
@@ -31452,20 +31506,55 @@ function apexShowMaj(){
       var host=document.querySelector('#hh .hh-top')||document.getElementById('hh')||document.body;
       host.appendChild(n);
     }
-    var notesIso='';
-    try{ if(typeof OB!=='undefined'&&OB&&OB.apex250&&OB.apex250.genere) notesIso=String(OB.apex250.genere).slice(0,10); }catch(e){}
-    var dataIso=(j.date||(j.at||'')).toString().slice(0,10);
     function apexDayFr(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+    function apexParseGen(s){
+      var str=String(s||'');
+      var d=str.match(/(\d{4}-\d{2}-\d{2})/);
+      var t=str.match(/\b(\d{1,2}:\d{2})\b/);
+      return d?{iso:d[1],time:t?t[1]:''}:null;
+    }
+    var noteBits=[];
+    function addNote(src, tag){
+      var g=apexParseGen(src);
+      if(g) noteBits.push({iso:g.iso,time:g.time,tag:tag||''});
+    }
+    try{ if(typeof PILOT!=='undefined'&&PILOT&&PILOT.generated) addNote(PILOT.generated,'actions'); }catch(e){}
+    try{ if(typeof MT!=='undefined'&&MT&&MT.generated) addNote(MT.generated,'métaux'); }catch(e){}
+    try{
+      var cf=(typeof T2!=='undefined'&&T2&&T2.crypto&&T2.crypto.fiches)||null;
+      if(cf&&cf.generated) addNote(cf.generated,'crypto');
+    }catch(e){}
+    try{ if(typeof APEX_BARS!=='undefined'&&APEX_BARS&&APEX_BARS.generated) addNote(APEX_BARS.generated,'barres'); }catch(e){}
+    try{ if(typeof OB!=='undefined'&&OB&&OB.apex250&&OB.apex250.genere) addNote(OB.apex250.genere,'obligations'); }catch(e){}
+    try{ if(typeof OB!=='undefined'&&OB&&OB.generated) addNote(OB.generated,'obligations'); }catch(e){}
+    var dataIso=(j.date||(j.at||'')).toString().slice(0,10);
     var time='';
     var tm=String(j.label||'').match(/\b(\d{1,2}:\d{2})\b/);
     if(tm) time=tm[1];
     var label=j.label;
     var title='Dernière mise à jour des notes APEX (heure de Paris)';
-    if(notesIso&&dataIso&&notesIso!==dataIso){
-      var notesFr=apexDayFr(notesIso);
-      var dataFr=apexDayFr(dataIso)+(time?(' '+time):'');
-      label='notes '+notesFr+' · données '+dataFr;
-      title='Notes APEX : '+notesFr+(notesIso>dataIso?' (plus récentes)':'')+' · Autres données : '+dataFr+' (heure de Paris)';
+    if(noteBits.length){
+      noteBits.sort(function(a,b){return a.iso===b.iso?(a.time<b.time?-1:a.time>b.time?1:0):(a.iso<b.iso?-1:1);});
+      var main=noteBits[noteBits.length-1];
+      /* Si les obligations sont seules à une date plus tardive, garder la date principale des autres notes + mention obligations. */
+      var nonOb=noteBits.filter(function(b){return b.tag!=='obligations';});
+      var obBits=noteBits.filter(function(b){return b.tag==='obligations';});
+      if(nonOb.length){
+        nonOb.sort(function(a,b){return a.iso===b.iso?(a.time<b.time?-1:a.time>b.time?1:0):(a.iso<b.iso?-1:1);});
+        main=nonOb[nonOb.length-1];
+      }
+      var notesFr=apexDayFr(main.iso)+(main.time?(' '+main.time):'');
+      var dataFr=dataIso?apexDayFr(dataIso)+(time?(' '+time):''):'';
+      var parts=['notes '+notesFr];
+      if(obBits.length&&obBits[obBits.length-1].iso!==main.iso){
+        var ob=obBits[obBits.length-1];
+        parts.push('obligations '+apexDayFr(ob.iso)+(ob.time?(' '+ob.time):''));
+      }
+      if(dataFr) parts.push('données '+dataFr);
+      label=parts.join(' · ');
+      title='Notes APEX (heure de Paris) : '+label;
+    }else if(dataIso){
+      /* conserve l’ancien libellé si aucune date de note n’est lisible */
     }
     n.textContent='Mise à jour : '+label;
     n.setAttribute('title',title);
