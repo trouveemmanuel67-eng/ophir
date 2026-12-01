@@ -236,6 +236,12 @@ META = {
                "fiche_proxy": False, "note_tv_ok": True,
                "date_achat": "2026-12-01",
                "date_execution": "2026-12-01T00:01:00+01:00"},
+    "CFD-KO": {"nom": "Coca-Cola CFD", "type": "cfd", "tab": "actions",
+               "tv_note": "NYSE:KO", "fiche_tv": "NYSE:KO",
+               "fiche_nom": "The Coca-Cola Company",
+               "fiche_proxy": False, "note_tv_ok": True,
+               "date_achat": "2026-12-01",
+               "date_execution": "2026-12-01T13:39:00+01:00"},
 }
 
 
