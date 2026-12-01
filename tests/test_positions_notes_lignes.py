@@ -105,12 +105,12 @@ def test_smr_note_achat_dans_pilot():
 
 
 def test_mpc_note_short_hors_liste():
+    """Note SHORT de MPC conservée après la clôture du 01/12 ; hors liste des 10 (note 70)."""
     rec = SHORT["by_tv"]["NYSE:MPC"]
-    assert rec["held_position"] is True
-    assert rec["univers"] == "held"
-    assert rec["liste"] is False
+    assert rec.get("held_position") is not True  # short clôturé le 01/12
+    assert rec["liste"] is False  # note 70, sous la 10e ligne
     assert rec["mise"] is None
-    assert isinstance(rec["note"], int)
+    assert rec["note"] == 70
     assert -50 <= rec["note"] <= 250
     assert "NYSE:MPC" not in SHORT["liste"]
     assert SHORT["n"] == sum(1 for r in SHORT["by_tv"].values() if not r.get("held_position"))

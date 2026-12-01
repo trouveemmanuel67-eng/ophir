@@ -23,7 +23,7 @@ DATED = {
 UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",
     "CASH-REV", "CASH-REV-EUR-REG", "CASH-REV-USD-REG",
-    "CFD-MSTR", "CFD-XPD", "CFD-SMR", "CFD-MPC", "CFD-AMD", "CFD-COST",
+    "CFD-MSTR", "CFD-XPD", "CFD-SMR", "CFD-COST",
     "XTB-MAU", "CASH-XTB", "PEA-XTB", "TSLA-RSU",
 }
 CASH_IDS = {
@@ -53,7 +53,7 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     assert not rows["RDDT"].get("date_achat")
     assert not rows["RDDT"].get("date_execution")
     # Captures du 25/11 (positions déjà ouvertes) ≠ dates d'entrée.
-    for i in ("CFD-MSTR", "CFD-XPD", "CFD-SMR", "CFD-MPC", "CFD-AMD", "CFD-COST"):
+    for i in ("CFD-MSTR", "CFD-XPD", "CFD-SMR", "CFD-COST"):
         for k in ("date_entree", "date_achat", "date_execution", "date_ordre"):
             assert not rows[i].get(k), (i, k)
     # Cash / PEA / Tesla / MAU / titres sans journal.
