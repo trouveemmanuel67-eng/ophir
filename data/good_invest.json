@@ -1,7 +1,23 @@
 {
   "seuil": 75.0,
-  "n": 45,
+  "n": 64,
   "liste": [
+    {
+      "tv": "ETH",
+      "yahoo": "ETH",
+      "nom": "Ether",
+      "note": 222.0,
+      "display": "222",
+      "hex": "#00e5ff",
+      "flag": "cyan",
+      "bande": "cyan",
+      "av": -34.1,
+      "section": null,
+      "montant": 800,
+      "brokers": {},
+      "scale": 250,
+      "tab": "crypto"
+    },
     {
       "tv": "NYSE:PAAS",
       "yahoo": "PAAS",
@@ -96,6 +112,22 @@
       },
       "scale": 250,
       "tab": "metaux"
+    },
+    {
+      "tv": "BTC",
+      "yahoo": "BTC",
+      "nom": "Bitcoin",
+      "note": 189.0,
+      "display": "189",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -32.8,
+      "section": null,
+      "montant": 700,
+      "brokers": {},
+      "scale": 250,
+      "tab": "crypto"
     },
     {
       "tv": "CRYPTO:SOLUSD",
@@ -250,22 +282,6 @@
       "tab": "metaux"
     },
     {
-      "tv": "OANDA:XAUUSD",
-      "yahoo": null,
-      "nom": "OANDA:XAUUSD",
-      "note": 170.0,
-      "display": "170",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": null,
-      "section": null,
-      "montant": 600,
-      "brokers": {},
-      "scale": 250,
-      "tab": "metaux"
-    },
-    {
       "tv": "SIX:VACN",
       "yahoo": "VACN.SW",
       "nom": "VAT Group AG",
@@ -342,6 +358,82 @@
       "tab": "autres"
     },
     {
+      "tv": "XETR:IBC5",
+      "yahoo": "IBC5.DE",
+      "nom": "iShares $ TIPS UCITS ETF EUR Hedged (Acc)",
+      "note": 161.0,
+      "display": "161",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Obligations indexées sur l'inflation",
+      "montant": 600,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "EURONEXT:IBCI",
+      "yahoo": "IBCI.AS",
+      "nom": "iShares € Inflation Linked Govt Bond UCITS ETF EUR (Acc)",
+      "note": 160.0,
+      "display": "160",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Obligations indexées sur l'inflation",
+      "montant": 600,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:EH1Y",
+      "yahoo": "EH1Y.DE",
+      "nom": "iShares Broad € High Yield Corp Bond UCITS ETF EUR (Dist)",
+      "note": 160.0,
+      "display": "160",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – High yield (haut rendement)",
+      "montant": 600,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:XEIN",
+      "yahoo": "XEIN.DE",
+      "nom": "Xtrackers II Eurozone Inflation-Linked Bond UCITS ETF 1C",
+      "note": 160.0,
+      "display": "160",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Obligations indexées sur l'inflation",
+      "montant": 600,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
       "tv": "NASDAQ:NOVT",
       "yahoo": "NOVT",
       "nom": "Novanta Inc.",
@@ -359,6 +451,25 @@
       },
       "scale": 250,
       "tab": "autres"
+    },
+    {
+      "tv": "XETR:AEHY",
+      "yahoo": "AEHY.DE",
+      "nom": "Amundi Core EUR High Yield Bond UCITS ETF Acc",
+      "note": 159.0,
+      "display": "159",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – High yield (haut rendement)",
+      "montant": 600,
+      "brokers": {
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "obligations"
     },
     {
       "tv": "LSE:IPLT",
@@ -437,6 +548,25 @@
       "tab": "autres"
     },
     {
+      "tv": "XETR:LYQ7",
+      "yahoo": "LYQ7.DE",
+      "nom": "Amundi Euro Government Inflation-Linked Bond UCITS ETF Acc",
+      "note": 152.0,
+      "display": "152",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Obligations indexées sur l'inflation",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
       "tv": "EURONEXT:SU",
       "yahoo": "SU.PA",
       "nom": "Schneider Electric S.E.",
@@ -473,6 +603,44 @@
       },
       "scale": 250,
       "tab": "autres"
+    },
+    {
+      "tv": "XETR:PRAR",
+      "yahoo": "PRAR.DE",
+      "nom": "Amundi Index Solutions - Amundi Prime Euro Government Bond UCITS ETF Acc",
+      "note": 151.0,
+      "display": "151",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Souverains zone euro",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:SECA",
+      "yahoo": "SECA.DE",
+      "nom": "iShares € Govt Bond Climate UCITS ETF EUR (Acc)",
+      "note": 151.0,
+      "display": "151",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Souverains zone euro",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "obligations"
     },
     {
       "tv": "NYSE:TT",
@@ -530,6 +698,25 @@
       },
       "scale": 250,
       "tab": "autres"
+    },
+    {
+      "tv": "XETR:CBU1",
+      "yahoo": "CBU1.DE",
+      "nom": "iShares Broad $ High Yield Corp Bond UCITS ETF EUR Hedged (Acc)",
+      "note": 147.0,
+      "display": "147",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – High yield (haut rendement)",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "obligations"
     },
     {
       "tv": "NYSE:FSM",
@@ -722,6 +909,63 @@
       "tab": "autres"
     },
     {
+      "tv": "XETR:EXHD",
+      "yahoo": "EXHD.DE",
+      "nom": "iShares eb.rexx Government Germany 5.5-10.5yr UCITS ETF (DE)",
+      "note": 138.0,
+      "display": "138",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Bund / dette allemande",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:SYBC",
+      "yahoo": "SYBC.DE",
+      "nom": "State Street SPDR Bloomberg Euro Corporate Bond UCITS ETF",
+      "note": 138.0,
+      "display": "138",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Investment grade EUR",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:XGLE",
+      "yahoo": "XGLE.DE",
+      "nom": "Xtrackers II Eurozone Government Bond UCITS ETF 1C EUR",
+      "note": 138.0,
+      "display": "138",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Souverains zone euro",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
       "tv": "XETR:JEN",
       "yahoo": "JEN.DE",
       "nom": "Jenoptik AG",
@@ -739,6 +983,63 @@
       },
       "scale": 250,
       "tab": "autres"
+    },
+    {
+      "tv": "XETR:ENDH",
+      "yahoo": "ENDH.DE",
+      "nom": "L&G Emerging Markets Government Bond (USD) 0-5 Year Screened UCITS ETF EUR Hedged Accumulation",
+      "note": 137.0,
+      "display": "137",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Dette émergente",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:EXHA",
+      "yahoo": "EXHA.DE",
+      "nom": "iShares eb.rexx Government Germany UCITS ETF (DE)",
+      "note": 137.0,
+      "display": "137",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Bund / dette allemande",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:X03G",
+      "yahoo": "X03G.DE",
+      "nom": "Xtrackers II Germany Government Bond UCITS ETF 1C",
+      "note": 137.0,
+      "display": "137",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Bund / dette allemande",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
     },
     {
       "tv": "XETR:NEM",
@@ -760,42 +1061,61 @@
       "tab": "autres"
     },
     {
-      "tv": "NASDAQ:BKNG",
-      "yahoo": "BKNG",
-      "nom": "Booking Holdings Inc.",
-      "note": 136.0,
-      "display": "136",
+      "tv": "XETR:EXHC",
+      "yahoo": "EXHC.DE",
+      "nom": "iShares eb.rexx Government Germany 2.5-5.5yr UCITS ETF (DE)",
+      "note": 135.0,
+      "display": "135",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 3.5,
-      "section": "USA – XLY",
+      "av": null,
+      "section": "Obligations – Bund / dette allemande",
       "montant": 500,
       "brokers": {
         "revolut": true,
         "xtb": true
       },
       "scale": 250,
-      "tab": "autres"
+      "tab": "obligations"
     },
     {
-      "tv": "EURONEXT:ERA",
-      "yahoo": "ERA.PA",
-      "nom": "ERAMET S.A.",
+      "tv": "NASDAQ:RGLD",
+      "yahoo": "RGLD",
+      "nom": "Royal Gold, Inc.",
+      "note": 135.0,
+      "display": "135",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -13.3,
+      "section": "Métaux – Or",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "metaux"
+    },
+    {
+      "tv": "XETR:XEMB",
+      "yahoo": "XEMB.DE",
+      "nom": "Xtrackers II J.P. Morgan USD Emerging Markets Bond UCITS ETF 1C - EUR Hedged",
       "note": 134.0,
       "display": "134",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -7.2,
-      "section": "France – Matériaux",
+      "av": null,
+      "section": "Obligations – Dette émergente",
       "montant": 500,
       "brokers": {
         "revolut": true,
         "xtb": true
       },
       "scale": 250,
-      "tab": "autres"
+      "tab": "obligations"
     },
     {
       "tv": "NYSE:ANET",
@@ -836,16 +1156,54 @@
       "tab": "autres"
     },
     {
-      "tv": "XETR:IBC5",
-      "yahoo": "IBC5.DE",
-      "nom": "iShares $ TIPS UCITS ETF EUR Hedged (Acc)",
-      "note": 131.0,
-      "display": "131",
+      "tv": "XETR:XDGU",
+      "yahoo": "XDGU.DE",
+      "nom": "Xtrackers USD Corporate Bond UCITS ETF 1D",
+      "note": 132.0,
+      "display": "132",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 38.7,
-      "section": "Obligations – Obligations indexées sur l'inflation",
+      "av": null,
+      "section": "Obligations – Investment grade USD",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:2B7S",
+      "yahoo": "2B7S.DE",
+      "nom": "iShares $ Treasury Bond 1-3yr UCITS ETF EUR Hedged (Acc)",
+      "note": 130.0,
+      "display": "130",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Treasuries US courts (1-3 ans)",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "obligations"
+    },
+    {
+      "tv": "XETR:PR1C",
+      "yahoo": "PR1C.DE",
+      "nom": "Amundi Core EUR Corporate Bond UCITS ETF Dist",
+      "note": 130.0,
+      "display": "130",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": null,
+      "section": "Obligations – Investment grade EUR",
       "montant": 500,
       "brokers": {
         "revolut": true,
