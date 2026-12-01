@@ -27,6 +27,7 @@ ROOT = Path(os.environ.get('APEX_ROOT') or Path(__file__).resolve().parent.paren
 sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
 from apex import sentiment as S  # noqa: E402
 from apex.score import metaux_band  # noqa: E402
+from apply_attention import apply_plafond_fonda
 
 D = ROOT / 'data'
 MIN, MAX = -50, 250
@@ -158,7 +159,8 @@ def patch(rec, key, where):
     STATS['notes'] += 1
     if new != old:
         STATS['modifiees'] += 1
-    return before, total
+    apply_plafond_fonda(rec)
+    return before, rec.get('total', total)
 
 
 def walk(obj, ctx, where, file):

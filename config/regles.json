@@ -1314,7 +1314,7 @@
   },
   "apex_achat_v2": {
     "titre": "APEX ACHAT — nouvelles règles (en construction)",
-    "intro": "L’indicateur APEX ACHAT se construit par accumulation de points, critère par critère. Échelle −50 à 250 (APE-25, 24/11/2026 : technique et fondamental compressés de 10 %, × 0,9 — Technique 99 : RSI 27, MACD 27, Fibo 27, CCI 18 ; fondamental 81, 9 × 9 ; Fear & Greed ±50 ; H hype / attention ±27, à contre-courant ; total borné à −50…250). Ce règlement s’applique aux actions hors banques des USA et de la France. Les vagues d’Elliott ne font plus partie de la note.",
+    "intro": "L’indicateur APEX ACHAT se construit par accumulation de points, critère par critère. Échelle −50 à 250 (APE-25, 24/11/2026 : technique et fondamental compressés de 10 %, × 0,9 — Technique 99 : RSI 27, MACD 27, Fibo 27, CCI 18 ; fondamental 81, 9 × 9 ; Fear & Greed ±50 ; H hype / attention ±27, à contre-courant ; total borné à −50…250). Ce règlement s’applique aux actions hors banques des USA et de la France. Les vagues d’Elliott ne font plus partie de la note. Plafond fonda : sous-score < 40,5 / 81 (donnée manquante = pas bonne) → note plafonnée à 100 / 250 (actions seulement).",
     "utilise_par_le_calcul": true,
     "reference_titre": "Règles actuelles de la note APEX (référence)",
     "criteres": [
@@ -1635,7 +1635,7 @@
       ]
     },
     "couleurs_echelle": {
-      "regle": "APE-25 (24/11/2026) : échelle unique −50 à 250 pour toutes les classes. Technique 99 (RSI 27, MACD 27, Fibonacci 27, CCI 18) + Fondamental 81 (9 × 9) + H ±27 (validé le 24/11) + F&G ±50 : technique et fondamental compressés de 10 % (× 0,9) ; total borné à −50…250. Meilleures entrées : note ≥ 130 (début du vert).",
+      "regle": "APE-25 (24/11/2026) : échelle unique −50 à 250 pour toutes les classes. Technique 99 (RSI 27, MACD 27, Fibonacci 27, CCI 18) + Fondamental 81 (9 × 9) + H ±27 (validé le 24/11) + F&G ±50 : technique et fondamental compressés de 10 % (× 0,9) ; total borné à −50…250. Meilleures entrées : note ≥ 130 (début du vert). Plafond fonda : si le sous-score fonda est < 40,5 / 81 (donnée manquante = pas bonne), la note totale est plafonnée à 100 / 250 (actions seulement ; ETF, obligations, métaux et cryptos non concernés).",
       "bandes": [
         {
           "id": "violet",
@@ -1696,6 +1696,17 @@
           "regle_courte": "0 au-dessus ; linéaire 0 à +30 jusqu’à −40 % ; plafonné au-delà."
         }
       ]
+    },
+    "plafond_fonda": {
+      "id": "plafond_fonda",
+      "label": "Plafond fonda",
+      "utilise_par_le_calcul": true,
+      "max": 100,
+      "max_affiche": "100 / 250",
+      "seuil_fonda": 40.5,
+      "seuil_fonda_libelle": "40,5 / 81",
+      "regle": "Si le sous-score fonda est inférieur à 40,5 / 81 (une donnée manquante compte comme pas bonne), la note totale est plafonnée à 100 / 250. Actions seulement ; ETF, obligations, métaux et cryptos non concernés.",
+      "regle_courte": "Fonda < 40,5 / 81 (donnée manquante = pas bonne) → note plafonnée à 100 / 250. Actions seulement."
     }
   },
   "apex_achat_v2_banque": {

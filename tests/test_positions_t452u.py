@@ -992,9 +992,18 @@ def test_eramet_er7_01_12():
     assert p["fiche_tv"] == "EURONEXT:ERA" and p["fiche_proxy"] is True
     assert p["isin"] == "FR0000131757"
     assert p["section"] == "France – Matériaux" and p["pays"] == "France"
-    assert p["apex_score"] == 134 and p["apex_label"] == "vert"
+    assert p["apex_score"] == 100 and p["apex_label"] == "orange"
+    assert p["statut"] == "active"
+    assert p.get("vente_en_attente") is True
+    assert "ouverture 02/12" in (p.get("vente_en_attente_libelle") or p.get("vente_en_attente_note") or "")
+    assert p["vente_credit_estime"] == 494.41
+    assert p["vente_prix_estime"] == 18.52
+    assert p["vente_valeur_estimee"] == 495.41
+    assert p["vente_frais_eur"] == 1.00
+    assert p["cours"] == 18.58  # prix d'exécution non inventé
     assert any(x["id"] == "ER7" for x in RV["positions"])
     assert POS["n_actives"] == 47
+    assert POS["n_en_attente"] == 0
     # Cash et soldes officiels non inventés : le site ne suit pas le cash de courtage en livret
     cash = rows["CASH-REV"]
     assert cash["valeur_usd"] == 484.32
