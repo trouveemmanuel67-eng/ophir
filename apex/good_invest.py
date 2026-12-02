@@ -6,6 +6,7 @@ from pathlib import Path
 from . import paths
 from .config import actif, regles
 from .score import montant_template, montant_template_metaux, fmt10, bande_couleur, metaux_band, metaux_cfg
+from .gi_timing import evaluate as _timing_evaluate, timing_entree_ok, is_crypto as _timing_is_crypto
 
 
 def _held():
@@ -96,39 +97,12 @@ def _fonda_pts(rec):
 OBLIG_GI_MM40_SEUIL = -5.0
 
 
-def _timing_oblig_ok(note_rec):
-    """Au moins un signal technique d'entrée sur un ETF obligataire.
+def _timing_oblig_ok(note_rec, tv=None, yahoo=None):
+    """Compatibilité : même règle d'entrée que pour les actions et les ETF.
 
-    RSI hebdo < 40, CCI D < 20, Fibonacci ≥ 38,2 % (premier palier),
-    ou écart MM40 ≤ −5 %. Donnée manquante = pas de signal. La note n'est
-    pas recalculée. Le MACD sous zéro, seul, ne suffit pas.
+    Le Fibonacci historique de la note n'est plus un signal. Voir gi_timing.
     """
-    if not note_rec or not isinstance(note_rec, dict):
-        return False
-    d = note_rec.get('decomp') if isinstance(note_rec.get('decomp'), dict) else {}
-    tech = d.get('technique') if isinstance(d.get('technique'), dict) else {}
-    det = tech.get('detail') if isinstance(tech.get('detail'), dict) else {}
-    rsi = (det.get('rsi') or {}).get('valeur') if isinstance(det.get('rsi'), dict) else None
-    if rsi is not None and float(rsi) < 40:
-        return True
-    cci = (det.get('cci') or {}).get('valeur') if isinstance(det.get('cci'), dict) else None
-    if cci is not None and float(cci) < 20:
-        return True
-    fib = det.get('fibonacci') if isinstance(det.get('fibonacci'), dict) else {}
-    r = fib.get('r')
-    if r is not None and float(r) >= 0.382:
-        return True
-    rp = fib.get('r_pct')
-    if rp is not None and float(rp) >= 38.2:
-        return True
-    mm = d.get('mm40') if isinstance(d.get('mm40'), dict) else {}
-    ep = mm.get('ecart_pct')
-    if ep is not None and float(ep) <= OBLIG_GI_MM40_SEUIL:
-        return True
-    e = mm.get('ecart')
-    if e is not None and float(e) <= (OBLIG_GI_MM40_SEUIL / 100.0):
-        return True
-    return False
+    return timing_entree_ok(note_rec, tv=tv, yahoo=yahoo, classe='obligations')
 
 
 def _fonda_action_ok(tv, note_rec, classe, section, meta, by_tv):
@@ -187,6 +161,7 @@ def build() -> dict:
     fonda_by_tv = _fonda_lookup()
     rows = []
     seen = set()
+    timing_by_tv = {}
     mx_cfg = metaux_cfg()
     seuil_metaux = float((regles().get('apex_metaux') or {}).get('gi_seuil', mx_cfg.get('gi_seuil', 175)))
     # APE-25 : onglet d'origine de chaque tv (les barres individuelles n'ont pas de classe)
@@ -247,9 +222,21 @@ def build() -> dict:
             return
         if not _fonda_action_ok(tv, note_rec, classe, sec, meta, fonda_by_tv):
             return
-        is_oblig = (classe == 'obligations') or str(sec).startswith('Obligations')
-        if is_oblig and not _timing_oblig_ok(note_rec):
-            return
+        timing = None
+        if not _timing_is_crypto(tv=tv, classe=classe, section=sec, note_rec=note_rec):
+            timing = _timing_evaluate(note_rec, tv=tv, yahoo=yahoo or meta.get('yahoo'), classe=classe, section=sec)
+            timing_by_tv[tv] = {
+                'ok': bool(timing.get('ok')),
+                'surachat': bool(timing.get('surachat')),
+                'signaux': list(timing.get('signaux') or []),
+                'rsi': timing.get('rsi'),
+                'cci': timing.get('cci'),
+                'mm40_pct': timing.get('mm40_pct'),
+                'fib_mvt': timing.get('fib_mvt'),
+                'fib_mvt_pct': timing.get('fib_mvt_pct'),
+            }
+            if not timing.get('ok'):
+                return
         if tv in seen:
             return
         seen.add(tv)
@@ -286,6 +273,8 @@ def build() -> dict:
             'scale': scale,
             'tab': tab,
         })
+        if timing and timing.get('signaux'):
+            rows[-1]['signaux'] = list(timing['signaux'])
 
     # barres individuelles + enrichissement via config
     for tv, b in bars.items():
@@ -332,6 +321,7 @@ def build() -> dict:
         'seuil': seuil,
         'n': len(rows),
         'liste': rows,
+        'timing_by_tv': timing_by_tv,
     }
     dest = data / 'good_invest.json'
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

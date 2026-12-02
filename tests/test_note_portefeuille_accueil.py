@@ -134,8 +134,8 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     rows = _rows()
     den = sum(r["w"] for r in rows)
     avg = sum(r["w"] * r["note"] for r in rows) / den
-    assert len(rows) == 42
-    assert round(avg) == 129
+    assert len(rows) == 46
+    assert round(avg) == 128
     by = {r["id"]: r for r in rows}
     assert by["PAAS"]["note"] == 229
     assert by["EH1Y"]["note"] == 160
@@ -144,10 +144,11 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     assert by["ER7"]["note"] == 100
     assert "MSTR" not in by and "CFD-MSTR" not in by
     assert "CFD-SPCX" not in by
-    for pid in ("CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC"):
+    for pid in ("CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
+                "CFD-BRK.B", "CFD-PG", "CFD-GILD", "CFD-CHD"):
         assert pid in by
     ids = {p["id"] for p in POS["positions"] if p.get("statut") == "active"}
-    assert POS["n_actives"] == 46
+    assert POS["n_actives"] == 49
     assert "CASH-REV" in ids and "CASH-REV" not in by
     impacts = []
     for r in rows:
