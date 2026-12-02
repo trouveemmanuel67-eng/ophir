@@ -69,7 +69,7 @@ def test_etc_metaux_sortis_minieres_et_cryptos_restent():
     assert "ETH" in tvs
     assert "BTC" in tvs
     assert "CRYPTO:SOLUSD" in tvs
-    assert GI["n"] == 50
+    assert GI["n"] == 51
     assert GI["n"] == len(GI["liste"])
 
 
@@ -83,8 +83,8 @@ def test_crypto_absente_du_portefeuille():
 def test_shorts_deja_detenus_toujours_exclus_liste_inchangee():
     liste = SHORT.get("liste") or []
     assert liste[:10] == [
-        "NYSE:SJM", "NASDAQ:MDLZ", "NYSE:MDT", "NYSE:BRK.B", "NYSE:PG",
-        "NASDAQ:GILD", "NYSE:CHD", "NASDAQ:REGN", "NYSE:CL", "NYSE:TMO",
+        "NYSE:SJM", "NASDAQ:MDLZ", "NYSE:MDT", "NASDAQ:REGN", "NYSE:CL",
+        "NYSE:TMO", "NYSE:MA", "NYSE:MRSH", "NYSE:RSG", "NYSE:EXR",
     ]
     by = SHORT.get("by_tv") or {}
     assert by["NASDAQ:COST"]["held_position"] is True

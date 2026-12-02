@@ -8,10 +8,30 @@ function giSeuilOf(it){
   return Infinity; /* t506u : une note hors échelle −50..250 n'entre pas dans les Meilleures entrées */
 }
 
-/* Filtre timing ETF obligataires (validé 02/12/2026) : au moins un signal
-   d'entrée. Écart MM40 « franc » = ≤ −5 % (≈ 4 pts / 30, barème 0 à −40 %).
+/* Filtre timing Meilleures entrées (validé 02/12/2026 au soir) : actions et ETF
+   (obligations comprises, cryptos non concernées). Au moins un vrai signal :
+   RSI hebdo < 40, CCI D < 20, Fibonacci du dernier mouvement ≥ 38,2 %,
+   ou MM40 ≤ −5 %. Exclu si surachat (RSI hebdo > 60 ou CCI D > 80).
+   Le Fibonacci historique de la note (base → ATH) n'est pas un signal.
    Le MACD sous zéro, seul, ne suffit pas. Les notes ne sont pas recalculées. */
-const GI_OBLIG_MM40_SEUIL=-5;
+const GI_ENTREE_MM40_SEUIL=-5;
+function giIsCryptoTab(it,tab,rec){
+  const t=tab||(it&&it.tab)||'';
+  const sec=String((it&&(it.section))||'');
+  const tv=String((it&&it.tv)||'').toUpperCase();
+  if(t==='crypto'||sec.indexOf('Crypto')===0) return true;
+  if(tv==='BTC'||tv==='ETH'||tv==='SOL'||tv==='MSTR'||tv==='CRYPTO:SOLUSD') return true;
+  return false;
+}
+function giTimingMap(tv){
+  try{
+    const el=document.getElementById('dataGi');
+    if(!el||!tv) return null;
+    const j=JSON.parse(el.textContent||'null');
+    const m=j&&j.timing_by_tv;
+    return (m&&m[tv])||null;
+  }catch(e){ return null; }
+}
 function giApex10Oblig(it){
   if(it&&it.decomp) return it;
   if(it&&it.apex10) return it.apex10;
@@ -26,28 +46,32 @@ function giApex10Oblig(it){
   }
   return null;
 }
-function giIsObligation(it,tab){
-  const t=tab||(it&&it.tab)||'';
-  const sec=String((it&&it.section)||'');
-  return t==='obligations'||sec.indexOf('Obligations')===0;
-}
-function giTimingObligOk(it,rec,tab){
-  if(!giIsObligation(it,tab)) return true;
+function giTimingEntreeOk(it,rec,tab){
+  if(giIsCryptoTab(it,tab,rec)) return true;
+  const tv=it&&it.tv;
+  const mapped=giTimingMap(tv)||(it&&it.timing)||null;
+  if(mapped&&mapped.ok===false) return false;
+  if(mapped&&mapped.surachat) return false;
+  if(mapped&&mapped.ok===true) return true;
   const a=rec||(it&&it.apex10)||giApex10Oblig(it)||null;
-  if(!a) return false;
-  const d=a.decomp||{};
+  const d=(a&&a.decomp)||{};
   const det=((d.technique||{}).detail)||{};
   const rsi=(det.rsi||{}).valeur;
+  const cci=((det.cci||{}).valeur!=null?(det.cci||{}).valeur:((a&&a.cci)||{}).valeur);
+  if((rsi!=null&&Number(rsi)>60)||(cci!=null&&Number(cci)>80)) return false;
   if(rsi!=null&&Number(rsi)<40) return true;
-  const cci=(det.cci||{}).valeur;
   if(cci!=null&&Number(cci)<20) return true;
-  const fib=det.fibonacci||{};
-  if(fib.r!=null&&Number(fib.r)>=0.382) return true;
-  if(fib.r_pct!=null&&Number(fib.r_pct)>=38.2) return true;
-  const mm=d.mm40||{};
-  if(mm.ecart_pct!=null&&Number(mm.ecart_pct)<=GI_OBLIG_MM40_SEUIL) return true;
-  if(mm.ecart!=null&&Number(mm.ecart)<=GI_OBLIG_MM40_SEUIL/100) return true;
+  /* Fibonacci : uniquement le dernier mouvement, jamais le r historique de la note. */
+  const fm=mapped&&(mapped.fib_mvt!=null?mapped.fib_mvt:null);
+  if(fm!=null&&Number(fm)>=0.382) return true;
+  const mm=d.mm40||(a&&a.mm40)||{};
+  if(mm.ecart_pct!=null&&Number(mm.ecart_pct)<=GI_ENTREE_MM40_SEUIL) return true;
+  if(mm.ecart!=null&&Number(mm.ecart)<=GI_ENTREE_MM40_SEUIL/100) return true;
   return false;
+}
+function giTimingObligOk(it,rec,tab){
+  /* Alias conservé : la règle s'applique désormais à toutes les actions et ETF. */
+  return giTimingEntreeOk(it,rec,tab);
 }
 const GI_LIST_KEY='apex-gi-list';
 const GI_ELLIOTT_KEY='apex-gi-elliott-hide';
@@ -322,6 +346,7 @@ function giStockRecs(){
     if(r.kind&&r.kind!=='action'&&r.kind!=='etf'&&r.kind!=='panier') return;
     if(r.total<GI_SEUIL_V2) return;
     if(!giFondaActionOk(r, r.kind==='action'?'actions':(r.kind==='etf'?'etf':'panier'), r.kind)) return;
+    if(!giTimingEntreeOk({tv, nom:r.nom, tab:'actions', yahoo:r.yahoo}, r, 'actions')) return;
     const sc=(typeof PILOT!=='undefined'&&PILOT&&PILOT.scale&&PILOT.scale.max!=null)?Number(PILOT.scale.max):250;
     const it={tv, nom:r.nom||tv, section:r.kind==='panier'?'Panier APEX':(r.kind==='etf'?'ETF sectoriel':'Action'),
       note:r.total, display:String(r.total), hex:r.hex, flag:r.band, scale:sc, tab:'actions',

@@ -20,11 +20,10 @@ HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 # Exclus au 02/12/2026 : note inchangée, mais aucun signal RSI < 40,
 # CCI D < 20, Fibo ≥ 38,2 % ou MM40 ≤ −5 %.
 EXCLUS_TIMING = {
-    "XETR:XGLE": 138,   # RSI 48,9, CCI 56,78, Fibo 32,0 %, MM40 −0,8 %
-    "XETR:LYQ7": 152,
-    "XETR:XEMB": 134,
-    "XETR:ENDH": 137,
-    "XETR:2B7S": 130,
+    "XETR:XDGU": 132,   # Fibo historique 89 % (ATH 2020), dernier mvt 30,9 %
+    "XETR:EXHA": 137,   # surachat CCI D 80,24
+    "XETR:EXHC": 135,   # surachat CCI D 88,2
+    "XETR:2B7S": 130,   # surachat CCI D 80,98
 }
 
 
@@ -53,7 +52,7 @@ def _official_eligibles(require_timing=True):
                 continue
             if float(a["note"]) < 130:
                 continue
-            if require_timing and not _timing_oblig_ok(a):
+            if require_timing and not _timing_oblig_ok(a, tv, e.get("yahoo")):
                 continue
             rows.append((tv, float(a["note"]), s.get("nom") or s.get("key"), e.get("nom") or e.get("name")))
     return rows
@@ -65,12 +64,12 @@ def test_code_ignore_anciennes_notes_bars_retirees():
 
 
 def test_filtre_timing_dans_le_code():
-    assert "function giTimingObligOk" in JS
-    assert "giTimingObligOk" in HTML
+    assert "function giTimingEntreeOk" in JS
+    assert "giTimingEntreeOk" in JS
     assert "_timing_oblig_ok" in PY
-    assert "GI_OBLIG_MM40_SEUIL=-5" in JS
+    assert "timing_entree_ok" in (ROOT / "apex" / "gi_timing.py").read_text(encoding="utf-8")
+    assert "GI_ENTREE_MM40_SEUIL=-5" in JS
     assert OBLIG_GI_MM40_SEUIL == -5
-    # Actions / métaux / cryptos : le garde-fou fonda n'est pas modifié
     assert "giFondaActionOk" in JS
 
 
@@ -91,7 +90,8 @@ def test_timing_unites_sur_decomps_synthetiques():
         if "cci" in kw:
             det["cci"] = {"valeur": kw["cci"]}
         if "r" in kw:
-            det["fibonacci"] = {"r": kw["r"], "r_pct": kw["r"] * 100}
+            kind = kw.get("kind", "dernier_mouvement")
+            det["fibonacci"] = {"r": kw["r"], "r_pct": kw["r"] * 100, "kind": kind}
         if "mm40" in kw:
             mm["ecart_pct"] = kw["mm40"]
             mm["ecart"] = kw["mm40"] / 100.0
@@ -100,10 +100,17 @@ def test_timing_unites_sur_decomps_synthetiques():
     assert _timing_oblig_ok(with_detail(rsi=40)) is False
     assert _timing_oblig_ok(with_detail(cci=19.9)) is True
     assert _timing_oblig_ok(with_detail(cci=20)) is False
-    assert _timing_oblig_ok(with_detail(r=0.382)) is True
-    assert _timing_oblig_ok(with_detail(r=0.381)) is False
+    # Fibonacci historique (sans kind=dernier_mouvement) : pas un signal
+    hist = with_detail()
+    hist["decomp"]["technique"]["detail"]["fibonacci"] = {"r": 0.89, "r_pct": 89.0, "palier": "78,6 %"}
+    assert _timing_oblig_ok(hist) is False
+    assert _timing_oblig_ok(with_detail(r=0.382, kind="dernier_mouvement")) is True
+    assert _timing_oblig_ok(with_detail(r=0.381, kind="dernier_mouvement")) is False
     assert _timing_oblig_ok(with_detail(mm40=-5.0)) is True
     assert _timing_oblig_ok(with_detail(mm40=-4.9)) is False
+    # Surachat
+    assert _timing_oblig_ok(with_detail(rsi=60.1, mm40=-8)) is False
+    assert _timing_oblig_ok(with_detail(cci=80.1, mm40=-8)) is False
 
 
 def test_eligibles_officielles_dans_la_liste_avec_la_meme_note():
@@ -124,12 +131,12 @@ def test_sans_signal_timing_exclues_notes_inchangees():
         assert tv not in tvs, tv
         official = float((_apex10(tv) or {}).get("note"))
         assert official == note  # la note publiée ne bouge pas
-        assert _timing_oblig_ok(_apex10(tv)) is False
+        assert _timing_oblig_ok(_apex10(tv), tv) is False
     # Celles encore listées ont bien un signal
     for tv, rec in by.items():
         if rec.get("tab") != "obligations":
             continue
-        assert _timing_oblig_ok(_apex10(tv)) is True, tv
+        assert _timing_oblig_ok(_apex10(tv), tv) is True, tv
 
 
 def test_ibc5_note_officielle_pas_l_ancienne_barre():
@@ -150,5 +157,5 @@ def test_prar_exhd_au_seuil_avec_timing():
     by = {x["tv"]: x for x in GI["liste"]}
     assert float(by["XETR:PRAR"]["note"]) == 151
     assert float(by["XETR:EXHD"]["note"]) == 138
-    assert _timing_oblig_ok(_apex10("XETR:PRAR")) is True
-    assert _timing_oblig_ok(_apex10("XETR:EXHD")) is True
+    assert _timing_oblig_ok(_apex10("XETR:PRAR"), "XETR:PRAR") is True
+    assert _timing_oblig_ok(_apex10("XETR:EXHD"), "XETR:EXHD") is True
