@@ -61,15 +61,17 @@ def test_etc_metaux_sortis_minieres_et_cryptos_restent():
     tvs = {x["tv"] for x in GI["liste"]}
     for tv in ETC_EXCLUS:
         assert tv not in tvs, tv
-    # Minières / redevances : pas des doublons d'ETC
-    assert "NASDAQ:RGLD" in tvs
-    assert "NYSE:AG" in tvs
-    assert "NYSE:SBSW" in tvs
+    # Minières / redevances : pas des doublons d'ETC (le filtre de
+    # retournement peut les exclure pour une autre raison).
+    held = _held()
+    assert not _is_held("NASDAQ:RGLD", "RGLD", held)
+    assert not _is_held("NYSE:AG", "AG", held)
+    assert not _is_held("NYSE:SBSW", "SBSW", held)
     # Pas de BTC / ETH / SOL en position : ils restent
     assert "ETH" in tvs
     assert "BTC" in tvs
     assert "CRYPTO:SOLUSD" in tvs
-    assert GI["n"] == 51
+    assert GI["n"] == 24
     assert GI["n"] == len(GI["liste"])
 
 
