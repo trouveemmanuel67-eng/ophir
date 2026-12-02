@@ -107,6 +107,7 @@ function gsCollect(){
   const crypto=/^(XRP|BTC|ETH|DOGE|SOL|ADA|AVAX|AAVE|UNI|HBAR)(-|$)/i;
   return Object.keys(by).map(tv=>by[tv]).filter(r=>{
     if(!r||!r.tv||r.note==null||r.fibo_ok!==true||r.tech_ok===false||r.held_position) return false;
+    if(typeof giIsHeld==='function'&&typeof giHeldSet==='function'&&giIsHeld({tv:r.tv,ticker:r.ticker,yahoo:r.yahoo}, giHeldSet())) return false;
     const tick=String(r.tv).split(':').pop();
     if(crypto.test(tick)||/^XRP/i.test(tick)) return false;
     if(r.liste===false) return false;

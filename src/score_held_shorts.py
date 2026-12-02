@@ -57,8 +57,24 @@ def iter_held_shorts():
 
 
 
+def _held_keys():
+    """Toutes les formes déjà détenues (long ou short, spot, CFD, ETC, action)."""
+    import sys as _sys
+    root = ROOT
+    if str(root) not in _sys.path:
+        _sys.path.insert(0, str(root))
+    from apex import sous_jacents as SJ  # noqa: WPS433
+    held = set()
+    for path in HE._pos_files():
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        for p in doc.get('positions') or []:
+            SJ.add_position_keys(held, p)
+    return held
+
+
 def mark_held(doc):
-    """Marque tous les shorts déjà en position (même s'ils sont dans l'univers) et les retire de la liste."""
+    """Marque les shorts déjà en position, et tout titre du même sous-jacent déjà détenu en long ou en short."""
+    from apex import sous_jacents as SJ  # noqa: WPS433
     by = doc.get('by_tv') or {}
     keys = set(by)
     for a in iter_held_shorts():
@@ -77,6 +93,15 @@ def mark_held(doc):
         if found:
             by[found]['held_position'] = True
             by[found]['liste'] = False
+    # Anti-doublon : un long (ou un short d'une autre forme) sur le même sous-jacent
+    # exclut aussi l'entrée short, et inversement.
+    held = _held_keys()
+    for tv, rec in by.items():
+        if rec.get('held_position'):
+            continue
+        if SJ.is_held((tv, rec.get('ticker'), rec.get('yahoo')), held):
+            rec['held_position'] = True
+            rec['liste'] = False
     # Reconstruire la liste après exclusion des positions, puis plafonner à 10.
     # Sinon les shorts détenus occupent des places et, une fois retirés, la liste
     # reste incomplète (titres ≥ 70, fibo et signaux OK, jamais rappelés).

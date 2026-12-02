@@ -35,7 +35,7 @@ def test_titres_fonda_faible_sortis_et_non_concernes_intacts():
         assert tv not in tvs, tv
     # Obligations / métaux / crypto non filtrés par le garde-fou fonda
     assert "XETR:IBC5" in tvs
-    assert GI["n"] == 54
+    assert GI["n"] == 50
     assert GI["n"] == len(GI["liste"])
 
 

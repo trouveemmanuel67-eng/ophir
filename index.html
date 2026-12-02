@@ -6950,7 +6950,7 @@ if(navigator.serviceWorker){
 </script>
 <script type="application/json" id="dataGi">{
   "seuil": 75.0,
-  "n": 54,
+  "n": 50,
   "liste": [
     {
       "tv": "ETH",
@@ -7080,25 +7080,6 @@ if(navigator.serviceWorker){
       "tab": "crypto"
     },
     {
-      "tv": "LSE:ISLN",
-      "yahoo": "ISLN.L",
-      "nom": "iShares Physical Silver ETC",
-      "note": 185.0,
-      "display": "185",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 17.7,
-      "section": "Métaux – Argent",
-      "montant": 700,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux"
-    },
-    {
       "tv": "NYSE:CLS",
       "yahoo": "CLS",
       "nom": "Celestica Inc.",
@@ -7156,25 +7137,6 @@ if(navigator.serviceWorker){
       "tab": "autres"
     },
     {
-      "tv": "LSE:IPDM",
-      "yahoo": "IPDM.L",
-      "nom": "iShares Physical Palladium ETC",
-      "note": 172.0,
-      "display": "172",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -7.6,
-      "section": "Métaux – Palladium",
-      "montant": 600,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux"
-    },
-    {
       "tv": "NYSE:FCX",
       "yahoo": "FCX",
       "nom": "Freeport-McMoRan Inc.",
@@ -7192,25 +7154,6 @@ if(navigator.serviceWorker){
       },
       "scale": 250,
       "tab": "autres"
-    },
-    {
-      "tv": "LSE:IGLN",
-      "yahoo": "IGLN.L",
-      "nom": "iShares Physical Gold ETC",
-      "note": 170.0,
-      "display": "170",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 25.7,
-      "section": "Métaux – Or",
-      "montant": 600,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux"
     },
     {
       "tv": "SIX:VACN",
@@ -7382,25 +7325,6 @@ if(navigator.serviceWorker){
       },
       "scale": 250,
       "tab": "obligations"
-    },
-    {
-      "tv": "LSE:IPLT",
-      "yahoo": "IPLT.L",
-      "nom": "iShares Physical Platinum ETC",
-      "note": 158.0,
-      "display": "158",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 32.0,
-      "section": "Métaux – Platine",
-      "montant": 600,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux"
     },
     {
       "tv": "NASDAQ:SSRM",
@@ -28829,10 +28753,13 @@ function giEstActionHorsUnivers(it){
 
 /* Alias de tickers pour l'exclusion des titres déjà détenus (XAU = XAUUSD, etc.). */
 const GI_TICKER_ALIAS_GROUPS=[
-  ['XAU','XAUUSD','OANDA:XAUUSD'],
-  ['XAG','XAGUSD','OANDA:XAGUSD'],
-  ['XPT','XPTUSD','OANDA:XPTUSD'],
-  ['XPD','XPDUSD','OANDA:XPDUSD']
+  ['XAU','XAUUSD','OANDA:XAUUSD','TVC:GOLD','IGLN','LSE:IGLN','IGLN.L','EGLN','LSE:EGLN','GLDA','XETR:GLDA','GLDA.DE','8PSG','XETR:8PSG','8PSG.DE','SGLD','LSE:SGLD','SGLD.L','XAD5','XETR:XAD5','XAD5.DE','4GLD','XETR:4GLD','4GLD.DE','GLD','AMEX:GLD'],
+  ['XAG','XAGUSD','OANDA:XAGUSD','ISLN','LSE:ISLN','ISLN.L','8PSB','XETR:8PSB','8PSB.DE','XAD6','XETR:XAD6','XAD6.DE','SLV','AMEX:SLV'],
+  ['XPT','XPTUSD','OANDA:XPTUSD','IPLT','LSE:IPLT','IPLT.L'],
+  ['XPD','XPDUSD','OANDA:XPDUSD','IPDM','LSE:IPDM','IPDM.L','PHPD','EURONEXT:PHPD','PHPD.AS'],
+  ['BTC','BTCUSD','BTC-USD','CRYPTO:BTCUSD','BITSTAMP:BTCUSD','IBIT','NASDAQ:IBIT','FBTC','AMEX:FBTC','GBTC','AMEX:GBTC','BTCE','XETR:BTCE','BTCE.DE'],
+  ['ETH','ETHUSD','ETH-USD','CRYPTO:ETHUSD','BITSTAMP:ETHUSD','ETHA','NASDAQ:ETHA','ETHE','AMEX:ETHE','CETH','XETR:CETH'],
+  ['SOL','SOLUSD','SOL-USD','CRYPTO:SOLUSD']
 ];
 function giAliasKeys(s){
   const u=String(s||'').trim();
@@ -28866,7 +28793,7 @@ function giHeldSet(){
     const st=String(p.statut||'active').toLowerCase();
     if(st==='solde'||st==='sold'||st==='ferme'||st==='closed'||st==='annule') return;
     // Actives, ordres en attente et ventes en attente : déjà en portefeuille (ou en cours de sortie).
-    [p.fiche_tv,p.tv_note,p.tv,p.ticker,p.yahoo,p.sym].forEach(s=>{
+    [p.fiche_tv,p.tv_note,p.tv,p.ticker,p.yahoo,p.sym,p.sous_jacent].forEach(s=>{
       giAliasKeys(s).forEach(k=>set.add(k));
     });
   };
@@ -29361,6 +29288,7 @@ function gsCollect(){
   const crypto=/^(XRP|BTC|ETH|DOGE|SOL|ADA|AVAX|AAVE|UNI|HBAR)(-|$)/i;
   return Object.keys(by).map(tv=>by[tv]).filter(r=>{
     if(!r||!r.tv||r.note==null||r.fibo_ok!==true||r.tech_ok===false||r.held_position) return false;
+    if(typeof giIsHeld==='function'&&typeof giHeldSet==='function'&&giIsHeld({tv:r.tv,ticker:r.ticker,yahoo:r.yahoo}, giHeldSet())) return false;
     const tick=String(r.tv).split(':').pop();
     if(crypto.test(tick)||/^XRP/i.test(tick)) return false;
     if(r.liste===false) return false;

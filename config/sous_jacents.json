@@ -1,0 +1,143 @@
+{
+  "description": "Table de correspondance ticker → sous-jacent unique, pour exclure un doublon dans Meilleures entrées et Meilleurs SHORT lorsqu'une position existe déjà sur le même actif (spot, CFD, ETC, ETF ou ETP mono-sous-jacent). Les minières, les sociétés de redevances (RGLD, FNV) et les ETF indiciels larges ne sont pas des doublons d'un métal, d'une crypto ou d'une action seule.",
+  "groupes": [
+    {
+      "id": "or",
+      "nom": "Or",
+      "tickers": [
+        "XAU",
+        "XAUUSD",
+        "OANDA:XAUUSD",
+        "TVC:GOLD",
+        "IGLN",
+        "LSE:IGLN",
+        "IGLN.L",
+        "EGLN",
+        "LSE:EGLN",
+        "GLDA",
+        "XETR:GLDA",
+        "GLDA.DE",
+        "8PSG",
+        "XETR:8PSG",
+        "8PSG.DE",
+        "SGLD",
+        "LSE:SGLD",
+        "SGLD.L",
+        "XAD5",
+        "XETR:XAD5",
+        "XAD5.DE",
+        "4GLD",
+        "XETR:4GLD",
+        "4GLD.DE",
+        "GLD",
+        "AMEX:GLD"
+      ]
+    },
+    {
+      "id": "argent",
+      "nom": "Argent",
+      "tickers": [
+        "XAG",
+        "XAGUSD",
+        "OANDA:XAGUSD",
+        "ISLN",
+        "LSE:ISLN",
+        "ISLN.L",
+        "8PSB",
+        "XETR:8PSB",
+        "8PSB.DE",
+        "XAD6",
+        "XETR:XAD6",
+        "XAD6.DE",
+        "SLV",
+        "AMEX:SLV"
+      ]
+    },
+    {
+      "id": "platine",
+      "nom": "Platine",
+      "tickers": [
+        "XPT",
+        "XPTUSD",
+        "OANDA:XPTUSD",
+        "IPLT",
+        "LSE:IPLT",
+        "IPLT.L"
+      ]
+    },
+    {
+      "id": "palladium",
+      "nom": "Palladium",
+      "tickers": [
+        "XPD",
+        "XPDUSD",
+        "OANDA:XPDUSD",
+        "IPDM",
+        "LSE:IPDM",
+        "IPDM.L",
+        "PHPD",
+        "EURONEXT:PHPD",
+        "PHPD.AS"
+      ]
+    },
+    {
+      "id": "btc",
+      "nom": "Bitcoin",
+      "tickers": [
+        "BTC",
+        "BTCUSD",
+        "BTC-USD",
+        "CRYPTO:BTCUSD",
+        "BITSTAMP:BTCUSD",
+        "IBIT",
+        "NASDAQ:IBIT",
+        "FBTC",
+        "AMEX:FBTC",
+        "GBTC",
+        "AMEX:GBTC",
+        "BTCE",
+        "XETR:BTCE",
+        "BTCE.DE"
+      ]
+    },
+    {
+      "id": "eth",
+      "nom": "Ether",
+      "tickers": [
+        "ETH",
+        "ETHUSD",
+        "ETH-USD",
+        "CRYPTO:ETHUSD",
+        "BITSTAMP:ETHUSD",
+        "ETHA",
+        "NASDAQ:ETHA",
+        "ETHE",
+        "AMEX:ETHE",
+        "CETH",
+        "XETR:CETH"
+      ]
+    },
+    {
+      "id": "sol",
+      "nom": "Solana",
+      "tickers": [
+        "SOL",
+        "SOLUSD",
+        "SOL-USD",
+        "CRYPTO:SOLUSD"
+      ]
+    }
+  ],
+  "non_doublons": {
+    "RGLD": "Société de redevances minières, pas un ETC or.",
+    "FNV": "Société de redevances minières, pas un ETC or.",
+    "AG": "Minière argent, pas un ETC argent.",
+    "PAAS": "Minière argent, pas un ETC argent.",
+    "SBSW": "Minière de platinoïdes, pas un ETC platine ou palladium.",
+    "FCX": "Minière (cuivre / or), pas un ETC métal.",
+    "B": "Minière (Barrick), pas un ETC or.",
+    "AGI": "Minière or, pas un ETC or.",
+    "FSM": "Minière, pas un ETC métal.",
+    "MSTR": "Action, proxy bitcoin, pas un ETP Bitcoin."
+  }
+}
