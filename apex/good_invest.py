@@ -113,6 +113,48 @@ def _fonda_pts(rec):
     return None, 81
 
 
+
+# Écart MM40 hebdo « franc » pour une entrée obligataire dans Meilleures entrées.
+# Barème MM40 : 0 pt au-dessus ou à la MM40, +30 pts à −40 % (linéaire).
+# −5 % ≈ 4 points (30 × 5/40) : assez pour exclure un frôlement (XGLE −0,8 % = 1 pt).
+OBLIG_GI_MM40_SEUIL = -5.0
+
+
+def _timing_oblig_ok(note_rec):
+    """Au moins un signal technique d'entrée sur un ETF obligataire.
+
+    RSI hebdo < 40, CCI D < 20, Fibonacci ≥ 38,2 % (premier palier),
+    ou écart MM40 ≤ −5 %. Donnée manquante = pas de signal. La note n'est
+    pas recalculée. Le MACD sous zéro, seul, ne suffit pas.
+    """
+    if not note_rec or not isinstance(note_rec, dict):
+        return False
+    d = note_rec.get('decomp') if isinstance(note_rec.get('decomp'), dict) else {}
+    tech = d.get('technique') if isinstance(d.get('technique'), dict) else {}
+    det = tech.get('detail') if isinstance(tech.get('detail'), dict) else {}
+    rsi = (det.get('rsi') or {}).get('valeur') if isinstance(det.get('rsi'), dict) else None
+    if rsi is not None and float(rsi) < 40:
+        return True
+    cci = (det.get('cci') or {}).get('valeur') if isinstance(det.get('cci'), dict) else None
+    if cci is not None and float(cci) < 20:
+        return True
+    fib = det.get('fibonacci') if isinstance(det.get('fibonacci'), dict) else {}
+    r = fib.get('r')
+    if r is not None and float(r) >= 0.382:
+        return True
+    rp = fib.get('r_pct')
+    if rp is not None and float(rp) >= 38.2:
+        return True
+    mm = d.get('mm40') if isinstance(d.get('mm40'), dict) else {}
+    ep = mm.get('ecart_pct')
+    if ep is not None and float(ep) <= OBLIG_GI_MM40_SEUIL:
+        return True
+    e = mm.get('ecart')
+    if e is not None and float(e) <= (OBLIG_GI_MM40_SEUIL / 100.0):
+        return True
+    return False
+
+
 def _fonda_action_ok(tv, note_rec, classe, section, meta, by_tv):
     """Garde-fou Meilleures entrées : une action sans bonne fonda est exclue.
 
@@ -228,6 +270,9 @@ def build() -> dict:
         if _is_held(tv, yahoo or meta.get('yahoo'), held):
             return
         if not _fonda_action_ok(tv, note_rec, classe, sec, meta, fonda_by_tv):
+            return
+        is_oblig = (classe == 'obligations') or str(sec).startswith('Obligations')
+        if is_oblig and not _timing_oblig_ok(note_rec):
             return
         if tv in seen:
             return

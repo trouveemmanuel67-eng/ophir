@@ -33,9 +33,9 @@ def test_titres_fonda_faible_sortis_et_non_concernes_intacts():
     tvs = {x["tv"] for x in GI["liste"]}
     for tv in ("AMEX:DNN", "NYSE:CCJ", "XETR:WAF", "NASDAQ:MSTR", "NASDAQ:ENPH", "NYSE:SMR", "EURONEXT:ERA"):
         assert tv not in tvs, tv
-    # Obligations / métaux / crypto non filtrés par cette règle
+    # Obligations / métaux / crypto non filtrés par le garde-fou fonda
     assert "XETR:IBC5" in tvs
-    assert GI["n"] == 59
+    assert GI["n"] == 54
     assert GI["n"] == len(GI["liste"])
 
 

@@ -112,7 +112,7 @@ def test_eh1y_et_paas_sortis_des_meilleures_entrees():
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NYSE:PAAS" not in tvs
     assert "XETR:EH1Y" not in tvs
-    assert GI["n"] == 59
+    assert GI["n"] == 54
     assert GI["n"] == len(GI["liste"])
     start = HTML.find('id="dataGi">') + len('id="dataGi">')
     end = HTML.find("</script>", start)
@@ -120,7 +120,7 @@ def test_eh1y_et_paas_sortis_des_meilleures_entrees():
     embed_tv = {x["tv"] for x in embed["liste"]}
     assert "NYSE:PAAS" not in embed_tv
     assert "XETR:EH1Y" not in embed_tv
-    assert embed["n"] == 59
+    assert embed["n"] == 54
 
 
 def test_symbole_tv_paas():

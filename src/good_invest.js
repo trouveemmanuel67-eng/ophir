@@ -7,6 +7,48 @@ function giSeuilOf(it){
   if(it&&(it.tab==='metaux'||it.tab==='crypto'||Number(it.scale)===250)) return GI_SEUIL_METAUX;
   return Infinity; /* t506u : une note hors échelle −50..250 n'entre pas dans les Meilleures entrées */
 }
+
+/* Filtre timing ETF obligataires (validé 02/12/2026) : au moins un signal
+   d'entrée. Écart MM40 « franc » = ≤ −5 % (≈ 4 pts / 30, barème 0 à −40 %).
+   Le MACD sous zéro, seul, ne suffit pas. Les notes ne sont pas recalculées. */
+const GI_OBLIG_MM40_SEUIL=-5;
+function giApex10Oblig(it){
+  if(it&&it.decomp) return it;
+  if(it&&it.apex10) return it.apex10;
+  const tv=it&&it.tv;
+  if(!tv||typeof OB==='undefined'||!OB||!Array.isArray(OB.segments)) return null;
+  for(let i=0;i<OB.segments.length;i++){
+    const list=OB.segments[i].list||[];
+    for(let j=0;j<list.length;j++){
+      const r=list[j];
+      if((r.tv||r.yahoo)===tv) return r.apex10||null;
+    }
+  }
+  return null;
+}
+function giIsObligation(it,tab){
+  const t=tab||(it&&it.tab)||'';
+  const sec=String((it&&it.section)||'');
+  return t==='obligations'||sec.indexOf('Obligations')===0;
+}
+function giTimingObligOk(it,rec,tab){
+  if(!giIsObligation(it,tab)) return true;
+  const a=rec||(it&&it.apex10)||giApex10Oblig(it)||null;
+  if(!a) return false;
+  const d=a.decomp||{};
+  const det=((d.technique||{}).detail)||{};
+  const rsi=(det.rsi||{}).valeur;
+  if(rsi!=null&&Number(rsi)<40) return true;
+  const cci=(det.cci||{}).valeur;
+  if(cci!=null&&Number(cci)<20) return true;
+  const fib=det.fibonacci||{};
+  if(fib.r!=null&&Number(fib.r)>=0.382) return true;
+  if(fib.r_pct!=null&&Number(fib.r_pct)>=38.2) return true;
+  const mm=d.mm40||{};
+  if(mm.ecart_pct!=null&&Number(mm.ecart_pct)<=GI_OBLIG_MM40_SEUIL) return true;
+  if(mm.ecart!=null&&Number(mm.ecart)<=GI_OBLIG_MM40_SEUIL/100) return true;
+  return false;
+}
 const GI_LIST_KEY='apex-gi-list';
 const GI_ELLIOTT_KEY='apex-gi-elliott-hide';
 function giNow(){
@@ -257,6 +299,7 @@ function giPrecomputed(){
     const held=giHeldSet();
     return j.liste
       .filter(it=>it&&it.tv&&it.note!=null&&Number(it.note)>=giSeuilOf(it)&&!giIsHeld(it,held)&&!giEstActionHorsUnivers(it))
+      .filter(it=>giTimingObligOk(it))
       .filter(it=>{
         const rec=(typeof PILOT!=='undefined'&&PILOT&&PILOT.by_tv)?PILOT.by_tv[it.tv]:null;
         return giFondaActionOk(rec||it, it.tab, rec&&rec.kind, {keepIfUnknown:true});
@@ -300,6 +343,7 @@ function giCollect(){
   const take=(tv, nom, section, rec, av, tab, yahoo, ticker)=>{
     if(!tv||!rec||rec.note==null) return;
     if(!giFondaActionOk(rec, tab, null)) return;
+    if(!giTimingObligOk({tv, section, tab}, rec, tab)) return;
     const score=(av&&typeof av==='object')?av.score:av;
     giPush(out,{
       tv, nom:nom||tv, section:section||'', note:Number(rec.note),
