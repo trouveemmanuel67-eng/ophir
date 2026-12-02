@@ -12,8 +12,8 @@ JS = (ROOT / "src" / "good_invest.js").read_text(encoding="utf-8")
 def test_table_alias_metaux_dans_good_invest():
     assert "GI_TICKER_ALIAS_GROUPS" in JS
     assert "function giAliasKeys" in JS
-    assert "['XAU','XAUUSD','OANDA:XAUUSD']" in JS.replace(" ", "")
-    assert "['XAG','XAGUSD','OANDA:XAGUSD']" in JS.replace(" ", "")
+    assert "['XAU','XAUUSD','OANDA:XAUUSD'" in JS.replace(" ", "")
+    assert "['XAG','XAGUSD','OANDA:XAGUSD'" in JS.replace(" ", "")
     assert "giAliasKeys(s).forEach(k=>set.add(k))" in JS.replace(" ", "")
     assert "giAliasKeys(s).some(k=>held.has(k))" in JS.replace(" ", "")
 
@@ -41,16 +41,18 @@ def test_xau_detenue_exclut_xauusd():
         const held=giHeldSet();
         const xauusd=giIsHeld({tv:'OANDA:XAUUSD',ticker:'XAUUSD'}, held);
         const igln=giIsHeld({tv:'LSE:IGLN',ticker:'IGLN'}, held);
+        const rgld=giIsHeld({tv:'NASDAQ:RGLD',ticker:'RGLD'}, held);
         const nflx=giIsHeld({tv:'NASDAQ:NFLX',ticker:'NFLX'}, held);
         process.stdout.write(JSON.stringify({
           hasXAUUSD: held.has('OANDA:XAUUSD') && held.has('XAUUSD'),
-          xauusd, igln, nflx
+          xauusd, igln, rgld, nflx
         }));
         """
     )
     assert out["hasXAUUSD"] is True
     assert out["xauusd"] is True
-    assert out["igln"] is False
+    assert out["igln"] is True
+    assert out["rgld"] is False
     assert out["nflx"] is False
 
 

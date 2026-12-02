@@ -9,33 +9,16 @@ from .score import montant_template, montant_template_metaux, fmt10, bande_coule
 
 
 def _held():
+    from . import sous_jacents as SJ
     data = paths.data_dir()
     held = set()
-
-    def add(p):
-        if not p or not isinstance(p, dict):
-            return
-        st = str(p.get('statut') or 'active').lower()
-        if st in ('solde', 'sold', 'ferme', 'closed', 'annule'):
-            return
-        for s in (p.get('fiche_tv'), p.get('tv_note'), p.get('tv'), p.get('ticker'), p.get('yahoo'), p.get('sym')):
-            if not s:
-                continue
-            u = str(s).strip()
-            if not u or u == 'PEA':
-                continue
-            held.add(u)
-            held.add(u.upper())
-            if ':' in u:
-                held.add(u.split(':')[-1])
-
     for fn in ('positions.json', 'positions_revolut.json', 'positions_revolutx.json'):
         p = data / fn
         if not p.exists():
             continue
         raw = json.loads(p.read_text(encoding='utf-8'))
         for pos in raw.get('positions') or []:
-            add(pos)
+            SJ.add_position_keys(held, pos)
     return held
 
 
@@ -61,16 +44,9 @@ def _zone_rouge(ell, tv=None, bars=None):
     return (key in rouges) or (zone == 'rouge')
 
 
-def _is_held(tv, yahoo, held):
-    for s in (tv, yahoo):
-        if not s:
-            continue
-        u = str(s).strip()
-        if u in held or u.upper() in held:
-            return True
-        if ':' in u and u.split(':')[-1] in held:
-            return True
-    return False
+def _is_held(tv, yahoo, held, ticker=None):
+    from . import sous_jacents as SJ
+    return SJ.is_held((tv, yahoo, ticker), held)
 
 
 
@@ -267,7 +243,7 @@ def build() -> dict:
         # t322u : hors univers (pays retirés) et titres seulement en positions
         if meta.get('univers') in ('hors', 'positions_seulement') or meta.get('visible') is False or meta.get('visible')=='positions':
             return
-        if _is_held(tv, yahoo or meta.get('yahoo'), held):
+        if _is_held(tv, yahoo or meta.get('yahoo'), held, ticker=(yahoo or meta.get('yahoo') or tv)):
             return
         if not _fonda_action_ok(tv, note_rec, classe, sec, meta, fonda_by_tv):
             return

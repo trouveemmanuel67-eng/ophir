@@ -154,10 +154,13 @@ function giEstActionHorsUnivers(it){
 
 /* Alias de tickers pour l'exclusion des titres déjà détenus (XAU = XAUUSD, etc.). */
 const GI_TICKER_ALIAS_GROUPS=[
-  ['XAU','XAUUSD','OANDA:XAUUSD'],
-  ['XAG','XAGUSD','OANDA:XAGUSD'],
-  ['XPT','XPTUSD','OANDA:XPTUSD'],
-  ['XPD','XPDUSD','OANDA:XPDUSD']
+  ['XAU','XAUUSD','OANDA:XAUUSD','TVC:GOLD','IGLN','LSE:IGLN','IGLN.L','EGLN','LSE:EGLN','GLDA','XETR:GLDA','GLDA.DE','8PSG','XETR:8PSG','8PSG.DE','SGLD','LSE:SGLD','SGLD.L','XAD5','XETR:XAD5','XAD5.DE','4GLD','XETR:4GLD','4GLD.DE','GLD','AMEX:GLD'],
+  ['XAG','XAGUSD','OANDA:XAGUSD','ISLN','LSE:ISLN','ISLN.L','8PSB','XETR:8PSB','8PSB.DE','XAD6','XETR:XAD6','XAD6.DE','SLV','AMEX:SLV'],
+  ['XPT','XPTUSD','OANDA:XPTUSD','IPLT','LSE:IPLT','IPLT.L'],
+  ['XPD','XPDUSD','OANDA:XPDUSD','IPDM','LSE:IPDM','IPDM.L','PHPD','EURONEXT:PHPD','PHPD.AS'],
+  ['BTC','BTCUSD','BTC-USD','CRYPTO:BTCUSD','BITSTAMP:BTCUSD','IBIT','NASDAQ:IBIT','FBTC','AMEX:FBTC','GBTC','AMEX:GBTC','BTCE','XETR:BTCE','BTCE.DE'],
+  ['ETH','ETHUSD','ETH-USD','CRYPTO:ETHUSD','BITSTAMP:ETHUSD','ETHA','NASDAQ:ETHA','ETHE','AMEX:ETHE','CETH','XETR:CETH'],
+  ['SOL','SOLUSD','SOL-USD','CRYPTO:SOLUSD']
 ];
 function giAliasKeys(s){
   const u=String(s||'').trim();
@@ -191,7 +194,7 @@ function giHeldSet(){
     const st=String(p.statut||'active').toLowerCase();
     if(st==='solde'||st==='sold'||st==='ferme'||st==='closed'||st==='annule') return;
     // Actives, ordres en attente et ventes en attente : déjà en portefeuille (ou en cours de sortie).
-    [p.fiche_tv,p.tv_note,p.tv,p.ticker,p.yahoo,p.sym].forEach(s=>{
+    [p.fiche_tv,p.tv_note,p.tv,p.ticker,p.yahoo,p.sym,p.sous_jacent].forEach(s=>{
       giAliasKeys(s).forEach(k=>set.add(k));
     });
   };
