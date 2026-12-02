@@ -229,11 +229,16 @@ def build() -> dict:
                 'ok': bool(timing.get('ok')),
                 'surachat': bool(timing.get('surachat')),
                 'signaux': list(timing.get('signaux') or []),
+                'signaux_retournement': list(timing.get('signaux_retournement') or []),
+                'retournement_ok': bool(timing.get('retournement_ok')),
                 'rsi': timing.get('rsi'),
                 'cci': timing.get('cci'),
                 'mm40_pct': timing.get('mm40_pct'),
                 'fib_mvt': timing.get('fib_mvt'),
                 'fib_mvt_pct': timing.get('fib_mvt_pct'),
+                'histo_up': timing.get('histo_up'),
+                'macd_x_signal': timing.get('macd_x_signal'),
+                'cci20': timing.get('cci20'),
             }
             if not timing.get('ok'):
                 return
@@ -275,6 +280,8 @@ def build() -> dict:
         })
         if timing and timing.get('signaux'):
             rows[-1]['signaux'] = list(timing['signaux'])
+        if timing and timing.get('signaux_retournement'):
+            rows[-1]['signaux_retournement'] = list(timing['signaux_retournement'])
 
     # barres individuelles + enrichissement via config
     for tv, b in bars.items():

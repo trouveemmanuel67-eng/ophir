@@ -8,12 +8,16 @@ function giSeuilOf(it){
   return Infinity; /* t506u : une note hors échelle −50..250 n'entre pas dans les Meilleures entrées */
 }
 
-/* Filtre timing Meilleures entrées (validé 02/12/2026 au soir) : actions et ETF
+/* Filtre timing Meilleures entrées (validé 02/12/2026) : actions et ETF
    (obligations comprises, cryptos non concernées). Au moins un vrai signal :
    RSI hebdo < 40, CCI D < 20, Fibonacci du dernier mouvement ≥ 38,2 %,
    ou MM40 ≤ −5 %. Exclu si surachat (RSI hebdo > 60 ou CCI D > 80).
-   Le Fibonacci historique de la note (base → ATH) n'est pas un signal.
-   Le MACD sous zéro, seul, ne suffit pas. Les notes ne sont pas recalculées. */
+   Premier signe de retournement obligatoire (anti-couteau) : histogramme
+   MACD hebdo en hausse, ou MACD qui repasse au-dessus du signal, ou CCI 20
+   classique (échelle ±100) revenu au-dessus de 0 après un passage ≤ 0 ou
+   ≤ −100 sur 8 semaines clôturées. Le Fibonacci historique n'est pas un
+   signal. Le MACD sous zéro, seul, ne suffit pas. Les notes ne changent pas.
+   Le précalcul (dataGi.timing_by_tv.ok) porte déjà ces conditions. */
 const GI_ENTREE_MM40_SEUIL=-5;
 function giIsCryptoTab(it,tab,rec){
   const t=tab||(it&&it.tab)||'';

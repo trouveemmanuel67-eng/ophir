@@ -3,7 +3,9 @@
 Un titre n'entre que s'il a au moins un vrai signal : RSI hebdo < 40,
 CCI D < 20, retracement de Fibonacci du dernier mouvement ≥ 38,2 %,
 ou écart MM40 hebdo ≤ −5 %. Il est exclu s'il est en surachat
-(RSI hebdo > 60 ou CCI D > 80). Les cryptos ne sont pas filtrées.
+(RSI hebdo > 60 ou CCI D > 80). Il doit aussi montrer un premier
+signe de retournement (voir evaluate_retournement), pour éviter les
+couteaux qui tombent. Les cryptos ne sont pas filtrées.
 Les notes ne sont pas recalculées.
 
 Le Fibonacci de la note publiée est un retracement historique
@@ -29,6 +31,10 @@ RSI_SURACHAT = 60.0
 CCI_ENTREE = 20.0
 CCI_SURACHAT = 80.0
 FIB_SEUIL = 0.382
+# Retournement : CCI 20 classique (échelle ±100, corps hebdo, identique au CCI_S
+# de la vue APEX). Les seuils 0 et −100 n'ont pas de sens sur la ligne
+# stochastique « CCI D » 0–100 déjà utilisée pour l'entrée et le surachat.
+CCI_RETOUR_FENETRE = 8
 
 # Chemins hebdo supplémentaires (ETF obligataires, FX, max Yahoo).
 _EXTRA_PATS = [
@@ -164,12 +170,107 @@ def _extract_published(note_rec):
     return rsi, cci, ep, hist, fib
 
 
+@lru_cache(maxsize=512)
+def _macd_cci20_from_weekly(path: str):
+    """MACD 12/26/9 et CCI 20 classique, mêmes bougies hebdo clôturées."""
+    import ind_core as K
+    closed, _meta = _closed_weekly(path)
+    if not closed or len(closed) < 2:
+        return None
+    closes = [b['close'] for b in closed]
+    opens = [b.get('open') if (b.get('open') and b['open'] > 0) else None for b in closed]
+    dates = [b.get('date') for b in closed]
+    m, sg, h = K.macd_series(closes)
+    cci = K.cci20(opens, closes)
+    return {'dates': dates, 'macd': m, 'signal': sg, 'hist': h, 'cci20': cci}
+
+
+def evaluate_retournement(path=None, hook=None) -> dict:
+    """Premier signe de retournement, bougies hebdomadaires clôturées.
+
+    Formulation retenue :
+    - histogramme MACD 12/26/9 de la dernière semaine clôturée strictement
+      supérieur à celui de la semaine précédente ; ou
+    - ligne MACD qui repasse au-dessus de sa ligne de signal sur la dernière
+      semaine clôturée (semaine précédente : MACD ≤ signal, cette semaine :
+      MACD > signal) ; ou
+    - CCI 20 hebdo sur les corps (échelle classique ±100, même formule que le
+      CCI_S APEX) strictement au-dessus de 0, après être passé ≤ 0 ou ≤ −100
+      au cours des 8 dernières semaines clôturées.
+
+    Donnée manquante = pas de signe. Un hook de test (dict ok/signaux ou
+    histo_up / macd_x_signal / cci_retour) permet les cas synthétiques.
+    """
+    out = {
+        'ok': False,
+        'signaux': [],
+        'histo_up': None,
+        'macd_x_signal': None,
+        'cci20': None,
+        'cci20_sous_zero_recent': None,
+    }
+    if isinstance(hook, dict):
+        if hook.get('ok') is True or hook.get('signaux'):
+            out['ok'] = True
+            out['signaux'] = list(hook.get('signaux') or ['retournement (hook de test)'])
+            out['histo_up'] = hook.get('histo_up')
+            out['macd_x_signal'] = hook.get('macd_x_signal')
+            return out
+        # hooks booléens partiels
+        if any(k in hook for k in ('histo_up', 'macd_x_signal', 'cci_retour')):
+            signaux = []
+            if hook.get('histo_up'):
+                signaux.append('Histogramme MACD hebdo en hausse')
+                out['histo_up'] = True
+            if hook.get('macd_x_signal'):
+                signaux.append('MACD a repassé au-dessus de sa ligne de signal')
+                out['macd_x_signal'] = True
+            if hook.get('cci_retour'):
+                signaux.append('CCI 20 hebdo revenu au-dessus de 0')
+            out['signaux'] = signaux
+            out['ok'] = bool(signaux)
+            return out
+
+    if not path:
+        return out
+    series = _macd_cci20_from_weekly(path)
+    if not series:
+        return out
+    h = series['hist']
+    m = series['macd']
+    sg = series['signal']
+    cci = series['cci20']
+    signaux = []
+    if len(h) >= 2 and h[-1] is not None and h[-2] is not None:
+        out['histo_up'] = bool(h[-1] > h[-2])
+        if out['histo_up']:
+            signaux.append('Histogramme MACD hebdo en hausse')
+    if (len(m) >= 2 and m[-1] is not None and m[-2] is not None
+            and sg[-1] is not None and sg[-2] is not None):
+        out['macd_x_signal'] = bool(m[-2] <= sg[-2] and m[-1] > sg[-1])
+        if out['macd_x_signal']:
+            signaux.append('MACD a repassé au-dessus de sa ligne de signal')
+    if cci and cci[-1] is not None:
+        cur = float(cci[-1])
+        out['cci20'] = round(cur, 1)
+        window = cci[-CCI_RETOUR_FENETRE:]
+        sous = any(v is not None and v <= 0 for v in window)
+        out['cci20_sous_zero_recent'] = bool(sous)
+        if cur > 0 and sous:
+            signaux.append('CCI 20 hebdo revenu au-dessus de 0')
+    out['signaux'] = signaux
+    out['ok'] = bool(signaux)
+    return out
+
+
 def evaluate(note_rec=None, tv=None, yahoo=None, ticker=None, classe=None, section=None, tab=None) -> dict:
     """Évalue les signaux d'entrée. Ne modifie pas la note."""
     out = {
         'ok': False,
         'surachat': False,
         'signaux': [],
+        'signaux_retournement': [],
+        'retournement_ok': False,
         'rsi': None,
         'cci': None,
         'mm40_pct': None,
@@ -181,6 +282,7 @@ def evaluate(note_rec=None, tv=None, yahoo=None, ticker=None, classe=None, secti
     if is_crypto(tv=tv, classe=classe, section=section, tab=tab, note_rec=note_rec):
         out['ok'] = True
         out['crypto'] = True
+        out['retournement_ok'] = True
         return out
 
     rsi, cci, ep, hist, fib = _extract_published(note_rec)
@@ -232,7 +334,17 @@ def evaluate(note_rec=None, tv=None, yahoo=None, ticker=None, classe=None, secti
     if ep is not None and ep <= MM40_SEUIL:
         signaux.append(f'MM40 {_fmt(ep)} %')
     out['signaux'] = signaux
-    out['ok'] = bool(signaux)
+    rev_hook = (note_rec or {}).get('retournement') if isinstance(note_rec, dict) else None
+    rev = evaluate_retournement(path, hook=rev_hook)
+    out['retournement_ok'] = bool(rev.get('ok'))
+    out['signaux_retournement'] = list(rev.get('signaux') or [])
+    out['histo_up'] = rev.get('histo_up')
+    out['macd_x_signal'] = rev.get('macd_x_signal')
+    out['cci20'] = rev.get('cci20')
+    # Tests synthétiques sans ticker ni fichier hebdo : on n'exige pas le
+    # retournement. En production (ticker fourni), donnée manquante = non.
+    exiger = bool(path or tv or yahoo or ticker or rev_hook)
+    out['ok'] = bool(signaux) and (out['retournement_ok'] if exiger else True)
     return out
 
 

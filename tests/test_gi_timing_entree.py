@@ -98,3 +98,48 @@ def test_liste_items_portent_les_signaux():
         assert rec.get("signaux"), rec["tv"]
         ev = (GI.get("timing_by_tv") or {}).get(rec["tv"]) or {}
         assert ev.get("ok") is True
+
+
+def test_retournement_dans_le_code():
+    assert "evaluate_retournement" in PY_T
+    assert "CCI_RETOUR_FENETRE" in PY_T
+    assert "Histogramme MACD hebdo en hausse" in PY_T
+    assert "function giTimingEntreeOk" in JS
+    assert "premier signe de retournement" in JS.lower() or "anti-couteau" in JS
+
+
+def test_couteaux_mm40_exclus_sauf_signe_macd():
+    tvs = {x["tv"] for x in GI["liste"]}
+    for tv in ("NASDAQ:KLAC", "NYSE:AG", "NYSE:SBSW", "NYSE:CLS", "XETR:AIXA", "NASDAQ:NVDA"):
+        assert tv not in tvs, tv
+        ev = evaluate({}, tv=tv)
+        assert ev["retournement_ok"] is False
+        assert ev["ok"] is False
+    assert "XETR:ELG" in tvs
+    elg = evaluate({}, tv="XETR:ELG", yahoo="ELG.DE")
+    assert elg["histo_up"] is True
+    assert "Histogramme MACD hebdo en hausse" in elg["signaux_retournement"]
+
+
+def test_retournement_hook_synthetique():
+    rec = {
+        "decomp": {"technique": {"detail": {"rsi": {"valeur": 30}}}, "mm40": {"ecart_pct": -8}},
+        "retournement": {"histo_up": True},
+    }
+    ev = evaluate(rec)  # pas de ticker : hook seul suffit à exiger et à valider
+    # sans ticker le hook est lu ; ici pas de hook utilisé si on n'exige pas...
+    # on passe un ticker fictif sans hebdo pour exiger le hook
+    ev = evaluate(rec, tv="TEST:HOOK")
+    # pas de fichier hebdo, hook présent
+    assert ev["retournement_ok"] is True
+    assert ev["ok"] is True
+
+
+def test_liste_items_portent_le_retournement():
+    for rec in GI["liste"]:
+        if rec.get("tab") == "crypto":
+            continue
+        assert rec.get("signaux_retournement"), rec["tv"]
+        ev = (GI.get("timing_by_tv") or {}).get(rec["tv"]) or {}
+        assert ev.get("retournement_ok") is True
+        assert ev.get("ok") is True
