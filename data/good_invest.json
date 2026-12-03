@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 24,
+  "n": 23,
   "liste": [
     {
       "tv": "ETH",
@@ -45,22 +45,6 @@
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ]
-    },
-    {
-      "tv": "BTC",
-      "yahoo": "BTC",
-      "nom": "Bitcoin",
-      "note": 189.0,
-      "display": "189",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -32.8,
-      "section": null,
-      "montant": 700,
-      "brokers": {},
-      "scale": 250,
-      "tab": "crypto"
     },
     {
       "tv": "CRYPTO:SOLUSD",
@@ -701,26 +685,6 @@
       "histo_up": false,
       "macd_x_signal": false,
       "cci20": -206.8
-    },
-    "NASDAQ:NVDA": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 25,0",
-        "CCI D 0,00",
-        "Fibonacci 161,2 % (dernier mouvement)",
-        "MM40 -37,9 %"
-      ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": 25.0,
-      "cci": 0.0,
-      "mm40_pct": -37.87,
-      "fib_mvt": 1.6124,
-      "fib_mvt_pct": 161.2,
-      "histo_up": false,
-      "macd_x_signal": false,
-      "cci20": -320.3
     },
     "NYSE:ANET": {
       "ok": false,

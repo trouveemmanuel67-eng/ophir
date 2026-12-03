@@ -135,7 +135,7 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     den = sum(r["w"] for r in rows)
     avg = sum(r["w"] * r["note"] for r in rows) / den
     assert len(rows) == 49
-    assert round(avg) == 129
+    assert round(avg) == 130
     by = {r["id"]: r for r in rows}
     assert by["PAAS"]["note"] == 229
     assert by["EH1Y"]["note"] == 160
@@ -159,8 +159,8 @@ def test_note_portefeuille_128_orange_etat_du_jour():
         impacts.append((wo - avg, r["id"], r["note"]))
     impacts.sort(reverse=True)
     top3 = [x[1] for x in impacts[:3]]
-    assert top3 == ["TSLA-RSU", "ENPH", "ER7"]
-    assert POS["totaux"]["patrimoine_usd"] == 34490.21
+    assert top3 == ["TSLA-RSU", "ENPH", "CFD-SMR"]
+    assert POS["totaux"]["patrimoine_usd"] == 34465.01
     assert POS["totaux"]["officiels"]["revolut"]["cfd_compte_usd"] == 4996.26
 
 
