@@ -32,15 +32,14 @@ def test_paas_pru_hors_frais_et_classement_miniere():
     assert p["pays"] == "Canada"
     assert p["quantite"] == 15.33578913
     assert p["prix_moyen"] == 35.18
-    assert p["cours"] == 35.18
+    assert p["cours"] == 35.86
     assert p["devise"] == "USD"
     assert p["investi"] == 539.51
-    assert p["valeur"] == 539.51
+    assert p["valeur"] == 549.94
     assert p["investi_usd"] == 539.51
-    assert p["valeur_eur"] == 492.90
-    assert round(539.51 / FX, 2) == 492.90
-    assert p["pnl_valeur"] == 0.0
-    assert p["pnl_pct"] == 0.0
+    assert p["valeur_eur"] == 502.43
+    assert p["pnl_valeur"] == 10.43
+    assert p["pnl_pct"] == 1.93
     assert p["frais_achat_usd"] == 1.10
     assert p["cout_total_eur"] == 500.0
     assert p["pru_convention"] == "hors_frais"
@@ -65,14 +64,13 @@ def test_eh1y_position_spot_active_pru_hors_frais():
     assert p["tab"] == "obligations"
     assert p["quantite"] == 106.85224839
     assert p["prix_moyen"] == 4.67
-    assert p["cours"] == 4.67
+    assert p["cours"] == 4.6861
     assert p["devise"] == "EUR"
     assert p["investi"] == 499.00
-    assert p["valeur"] == 499.00
-    assert p["valeur_usd"] == 546.19
-    assert round(499.00 * FX, 2) == 546.19
-    assert p["pnl_valeur"] == 0.0
-    assert p["pnl_pct"] == 0.0
+    assert p["valeur"] == 500.72
+    assert p["valeur_usd"] == 548.07
+    assert p["pnl_valeur"] == 1.72
+    assert p["pnl_pct"] == 0.34
     assert p["frais_achat_eur"] == 1.00
     assert p["cout_total_eur"] == 500.0
     assert p["debit_usd"] == 544.39
@@ -96,8 +94,8 @@ def test_eh1y_position_spot_active_pru_hors_frais():
 
 def test_patrimoine_officiel_inchange():
     R = POS["totaux"]["courtiers"]["revolut"]
-    assert POS["totaux"]["patrimoine_usd"] == 34490.21
-    assert POS["totaux"]["patrimoine_eur"] == 31510.25
+    assert POS["totaux"]["patrimoine_usd"] == 34465.01
+    assert POS["totaux"]["patrimoine_eur"] == 31487.23
     assert R["compte_courtage_usd"] == 10128.42
     assert R["cfd_compte_usd"] == 4996.26
     assert R["matieres_usd"] == 2175.19
@@ -112,7 +110,7 @@ def test_eh1y_et_paas_sortis_des_meilleures_entrees():
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NYSE:PAAS" not in tvs
     assert "XETR:EH1Y" not in tvs
-    assert GI["n"] == 24
+    assert GI["n"] == 23
     assert GI["n"] == len(GI["liste"])
     start = HTML.find('id="dataGi">') + len('id="dataGi">')
     end = HTML.find("</script>", start)
@@ -120,7 +118,7 @@ def test_eh1y_et_paas_sortis_des_meilleures_entrees():
     embed_tv = {x["tv"] for x in embed["liste"]}
     assert "NYSE:PAAS" not in embed_tv
     assert "XETR:EH1Y" not in embed_tv
-    assert embed["n"] == 24
+    assert embed["n"] == 23
 
 
 def test_symbole_tv_paas():
@@ -145,7 +143,7 @@ def test_eramet_vente_en_attente_ouverture_02_12():
     assert p["vente_date_ouverture"] == "2026-12-02"
     assert p["vente_reglement"] == "2026-12-04"
     assert p["quantite"] == 26.74973089
-    assert p["cours"] == 18.58
+    assert p["cours"] == 17.36
     assert p["prix_moyen"] == 18.58
     assert p["investi"] == 497.01
     assert "date_vente" not in p or not p.get("date_vente")
@@ -177,16 +175,16 @@ def test_enph_vente_en_attente_01_12():
     assert p["vente_quantite"] == 26.22965816
     assert p["vente_date_ordre"] == "2026-12-01"
     assert p["vente_reglement"] == "2026-12-03"
-    assert p["cours"] == 21.700000762939453  # prix d'exécution non inventé
+    assert p["cours"] == 22.805  # cours TradingView du 03/12 ; PRU 20,77 $ inchangé
     assert p["prix_moyen"] == 20.77
     assert p["investi"] == 544.78
-    assert p["valeur_usd"] == 569.18
+    assert p["valeur_usd"] == 598.17
     assert p.get("prix_execution_vente") is None
     assert POS["n_actives"] == 52
     assert POS["n_en_attente"] == 1
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NASDAQ:ENPH" not in tvs
-    assert POS["totaux"]["patrimoine_usd"] == 34490.21
+    assert POS["totaux"]["patrimoine_usd"] == 34465.01
     assert POS["totaux"]["courtiers"]["revolut"]["compte_courtage_usd"] == 10128.42
     cash = _by_id(POS)["CASH-REV"]
     assert cash["valeur_usd"] == 484.32

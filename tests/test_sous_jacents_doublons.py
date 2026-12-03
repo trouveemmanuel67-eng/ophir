@@ -67,11 +67,11 @@ def test_etc_metaux_sortis_minieres_et_cryptos_restent():
     assert not _is_held("NASDAQ:RGLD", "RGLD", held)
     assert not _is_held("NYSE:AG", "AG", held)
     assert not _is_held("NYSE:SBSW", "SBSW", held)
-    # Pas de BTC / ETH / SOL en position : ils restent
+    # ETH et SOL restent (non détenus). BTC est détenu (Revolut X + IB1T) : sorti de la liste.
     assert "ETH" in tvs
-    assert "BTC" in tvs
+    assert "BTC" not in tvs
     assert "CRYPTO:SOLUSD" in tvs
-    assert GI["n"] == 24
+    assert GI["n"] == 23
     assert GI["n"] == len(GI["liste"])
 
 
