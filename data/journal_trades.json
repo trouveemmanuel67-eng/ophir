@@ -21,9 +21,9 @@
     "Ventes ENPH et ER7 encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 70,
+    "n_trades": 71,
     "n_clos": 19,
-    "n_ouverts": 48,
+    "n_ouverts": 49,
     "n_en_attente": 3,
     "n_avec_pnl": 14,
     "n_pnl_reel": 10,
@@ -56,7 +56,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 36,
+        "n": 37,
         "n_clos": 12,
         "n_avec_pnl": 8,
         "taux_reussite_pct": 85.7,
@@ -76,7 +76,7 @@
     "par_source": [
       {
         "cle": "idée du titulaire",
-        "n": 3,
+        "n": 4,
         "n_clos": 0,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
@@ -96,7 +96,7 @@
     "par_support": [
       {
         "cle": "CFD",
-        "n": 33,
+        "n": 34,
         "n_clos": 10,
         "n_avec_pnl": 6,
         "taux_reussite_pct": 100.0,
@@ -170,7 +170,7 @@
       },
       {
         "cle": "non renseigné",
-        "n": 68,
+        "n": 69,
         "n_clos": 19,
         "n_avec_pnl": 14,
         "taux_reussite_pct": 61.5,
@@ -469,6 +469,40 @@
         "Ligne absente du livre : date, PRU, levier d'ouverture non relus, non inventés."
       ],
       "devise": "USD"
+    },
+    {
+      "id": "cfd-mstr-2026-12-03",
+      "date": "2026-12-03",
+      "heure": null,
+      "heure_libelle": null,
+      "zone": "Europe/Paris",
+      "actif": "Strategy (ex-MicroStrategy) CFD",
+      "ticker": "MSTR",
+      "tv": "NASDAQ:MSTR",
+      "sens": "long",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 15.0,
+      "prix": 71.12,
+      "frais": null,
+      "montant": 1066.8,
+      "levier": 5.0,
+      "raison_entree": {
+        "note_apex": 100.0,
+        "signaux": null,
+        "source": "idée du titulaire"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut du 03/12/2026 à 12 h 33 (Europe/Paris) : position ouverte 15 MSTR:CFD, sens Acheter (long), compte CFD, levier ×5, prix d'entrée 71,12 $, cours 70,99 $, marge 213,18 $, exposition 1 065,90 $, P&L latent −1,95 $. Heure d'ouverture non relue (le 03/12 avant 12 h 33), non inventée. Frais d'ouverture non relus, non inventés. Note APEX action publiée 100 / 250 (NASDAQ:MSTR, plafonnée fonda).",
+        "data/positions.json (livre courant)."
+      ],
+      "devise": "USD",
+      "id_ligne": "CFD-MSTR"
     },
     {
       "id": "cfd-chd-2026-12-02-attente",
