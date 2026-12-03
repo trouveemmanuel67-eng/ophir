@@ -21,7 +21,7 @@ DATED = {
     "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
     "CFD-BRK.B", "CFD-PG", "CFD-GILD", "CFD-CHD",
-    "ER7", "PAAS", "EH1Y", "NVDA", "BKNG", "IB1T",
+    "ER7", "PAAS", "EH1Y", "NVDA", "BKNG", "IB1T", "CFD-MSTR",
 }
 UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",
@@ -99,6 +99,8 @@ def test_dates_connues_coherentes():
     assert rows["CFD-MCK"]["date_execution"] == "2026-11-27T07:07:00+01:00"
     assert rows["IB1T"]["date_entree"] == "2026-12-03"
     assert rows["IB1T"]["date_execution"] == "2026-12-03T12:08:00+01:00"
+    assert rows["CFD-MSTR"]["date_entree"] == "2026-12-03"
+    assert rows["CFD-MSTR"]["date_execution"] == "2026-12-03"  # heure non relue
     # Livre Revolut miroir
     rev = _by_id(REV)
     assert rev["URNU"]["date_entree"] == "2026-11-19"

@@ -99,6 +99,7 @@ process.stdout.write(JSON.stringify(out));
         "VACD": "EURONEXT:VK",
         "TSLA-RSU": "NASDAQ:TSLA",
         "IB1T": "XETR:IB1T",
+        "MSTR-CFD": "NASDAQ:MSTR",
     }
     for tk, sym in expected.items():
         assert tk in by, f"{tk} absent des positions testées"

@@ -101,3 +101,11 @@ def test_shorts_deja_detenus_toujours_exclus_liste_inchangee():
     doc = json.loads(json.dumps(SHORT))
     mark_held(doc)
     assert doc["liste"] == liste
+
+
+def test_mstr_detenue_pas_comptee_comme_btc():
+    """MSTR est détenu (CFD long) mais reste un proxy, pas un ETP Bitcoin."""
+    held = _held()
+    assert _is_held("NASDAQ:MSTR", "MSTR", "MSTR-CFD", held)
+    assert SJ.underlying_id("MSTR") != "btc"
+    assert "MSTR" in CFG["non_doublons"]

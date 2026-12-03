@@ -34,9 +34,9 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 70
+    assert k["n_trades"] == len(trades) == 71
     assert k["n_clos"] == 19
-    assert k["n_ouverts"] == 48
+    assert k["n_ouverts"] == 49
     assert k["n_en_attente"] == 3
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -134,6 +134,23 @@ def test_achat_ib1t_03_12():
     assert t.get("sortie") in (None, {})
 
 
+def test_long_mstr_cfd_03_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["cfd-mstr-2026-12-03"]
+    assert t["statut"] == "ouvert"
+    assert t["sens"] == "long" and t["support"] == "CFD"
+    assert t["compte"] == "CFD Revolut"
+    assert t["ticker"] == "MSTR" and t["tv"] == "NASDAQ:MSTR"
+    assert t["quantite"] == 15 and t["prix"] == 71.12
+    assert t["montant"] == 1066.8 and t["levier"] == 5
+    assert t["frais"] is None  # non relu, non inventé
+    assert t["date"] == "2026-12-03"
+    assert t["heure"] is None  # heure d'ouverture non relue
+    assert t["raison_entree"]["note_apex"] == 100
+    assert t["raison_entree"]["source"] == "idée d'Emmanuel"
+    assert t.get("sortie") in (None, {})
+
+
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
     assert trades[0]["id"] == "ib1t-2026-12-03"  # achat 03/12 à 12 h 08
@@ -182,4 +199,4 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 47  # 46 ouvertes + CHD en attente
+    assert len(invest) == 48  # 47 ouvertes + CHD en attente
