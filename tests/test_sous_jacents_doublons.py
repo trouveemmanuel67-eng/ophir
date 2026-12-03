@@ -77,7 +77,8 @@ def test_etc_metaux_sortis_minieres_et_cryptos_restent():
 
 def test_crypto_absente_du_portefeuille():
     held = _held()
-    assert not _is_held("BTC", "BTC-USD", held)
+    # BTC : deux ordres limités Revolut X en attente (02/12) → déjà détenu pour l'anti-doublon
+    assert _is_held("BTC", "BTC-USD", held)
     assert not _is_held("ETH", "ETH-USD", held)
     assert not _is_held("CRYPTO:SOLUSD", "SOL-USD", held)
 

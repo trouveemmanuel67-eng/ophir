@@ -11,19 +11,19 @@
   "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure ou de note d'entrée.",
   "genere_le": "2026-12-03",
   "trous": [
-    "Ordres BTC Revolut X à 58 000 $ et 57 000 $ : non trouvés dans le livre ni dans l'historique git de positions_revolutx.json après la vente BTC du 01/12 (n_en_attente = 0, poussières seulement). Non inventés.",
+    "Heure exacte de chaque ordre BTC limité (22 h 47 ou 22 h 48) non ventilée entre les deux tickets, non inventée.",
     "P&L de clôture non relus, donc absents : CFD ABBV, ED, MPC, AMD.",
     "Prix de sortie AMD:CFD non indiqué dans le commit de clôture, non inventé.",
     "Dates d'ouverture inconnues (antérieures au relevé du 25/11 ou ligne jamais saisie) : plusieurs spots (NFLX, VACD, XHYG, …), CFD-XPD, CFD-SMR, CFD-COST, MSTR, MPC, AMD, long NVDA:CFD, premier lot ETH, XTB-MAU.",
-    "Notes APEX au moment du trade et source (Meilleures entrées / Meilleurs SHORT / idée du titulaire) : renseignées seulement quand la fiche ou le livre le disent (ER7, PAAS, EH1Y, NVDA, BKNG spot). Sinon vides.",
+    "Notes APEX au moment du trade et source (Meilleures entrées / Meilleurs SHORT / idée du titulaire) : renseignées seulement quand la fiche ou le livre le disent (ER7, PAAS, EH1Y, NVDA, BKNG spot, ordres BTC Revolut X : 189). Sinon vides.",
     "Leçons : aucune n'est relue dans le dépôt, toutes à « non renseigné ».",
     "Ventes ENPH et ER7 encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 67,
+    "n_trades": 69,
     "n_clos": 19,
     "n_ouverts": 45,
-    "n_en_attente": 3,
+    "n_en_attente": 5,
     "n_avec_pnl": 14,
     "n_pnl_reel": 10,
     "n_pnl_estime": 4,
@@ -55,7 +55,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 33,
+        "n": 35,
         "n_clos": 12,
         "n_avec_pnl": 8,
         "taux_reussite_pct": 85.7,
@@ -73,6 +73,15 @@
       }
     ],
     "par_source": [
+      {
+        "cle": "idée du titulaire",
+        "n": 2,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
       {
         "cle": "non renseigné",
         "n": 67,
@@ -113,7 +122,7 @@
       },
       {
         "cle": "crypto spot",
-        "n": 3,
+        "n": 5,
         "n_clos": 3,
         "n_avec_pnl": 2,
         "taux_reussite_pct": 50.0,
@@ -140,6 +149,15 @@
       }
     ],
     "par_signal": [
+      {
+        "cle": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
+        "n": 2,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
       {
         "cle": "non renseigné",
         "n": 67,
@@ -471,6 +489,82 @@
         "data/positions.json (vente_en_attente). Le P&L n'est pas l'estimation du ticket."
       ],
       "devise": "EUR"
+    },
+    {
+      "id": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
+      "date": "2026-12-02",
+      "heure": null,
+      "heure_libelle": "22 h 47–22 h 48",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.00431034,
+      "prix": 58000,
+      "frais": null,
+      "montant": 250.0,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": 189,
+        "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
+        "source": "idée du titulaire"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [],
+      "sources_donnees": [
+        "data/positions_revolutx.json. Minutes 22 h 47–22 h 48 non ventilées entre les deux tickets."
+      ],
+      "devise": "USD",
+      "id_ordre": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
+      "id_ligne": "RX-BTC-LIM-58000",
+      "style": "swing",
+      "tp": null,
+      "sl": null,
+      "type_ordre": "limit"
+    },
+    {
+      "id": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
+      "date": "2026-12-02",
+      "heure": null,
+      "heure_libelle": "22 h 47–22 h 48",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.00438596,
+      "prix": 57000,
+      "frais": null,
+      "montant": 250.0,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": 189,
+        "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
+        "source": "idée du titulaire"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [],
+      "sources_donnees": [
+        "data/positions_revolutx.json. Minutes 22 h 47–22 h 48 non ventilées entre les deux tickets."
+      ],
+      "devise": "USD",
+      "id_ordre": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
+      "id_ligne": "RX-BTC-LIM-57000",
+      "style": "swing",
+      "tp": null,
+      "sl": null,
+      "type_ordre": "limit"
     },
     {
       "id": "cfd-spcx-2026-11-25",
