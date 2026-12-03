@@ -291,6 +291,10 @@ def _compte_et_support(p):
         support = "obligation" if tab == "obligations" else "ETF"
     elif typ == "crypto":
         support = "crypto spot"
+    elif typ in ("etp", "etc") and (tab == "crypto" or "bitcoin" in (p.get("nom") or "").lower()):
+        support = "ETP crypto"
+    elif typ == "etp":
+        support = "ETP"
     elif typ == "metal":
         support = "métal"
     elif typ == "equity":

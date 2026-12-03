@@ -115,6 +115,7 @@ WEEKLY_FILES = {
     'eth':  ('binance', 'binance_ETHUSDT_1w.json', None),
     'sol':  ('yahoo',   'yahoo_1wk_SOL-USD.json', 'sunday'),
     'mstr': ('yahoo',   'yahoo_1wk_MSTR.json',    'friday'),
+    'ib1t': ('yahoo',   'yahoo_1wk_IB1T.DE.json', 'friday'),
 }
 
 
@@ -167,7 +168,7 @@ def _yahoo_weeks_safe(path, close_after='friday'):
 
 
 def _closed_weekly(key):
-    """Clôtures hebdomadaires confirmées + opens, pour un actif (btc/eth/sol/mstr)."""
+    """Clôtures hebdomadaires confirmées + opens, pour un actif (btc/eth/sol/mstr/ib1t)."""
     cfg = WEEKLY_FILES.get(key)
     if not cfg:
         return None
