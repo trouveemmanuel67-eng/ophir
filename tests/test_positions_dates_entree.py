@@ -63,17 +63,18 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     for i in {"NFLX", "VACD", "XHYG", "XTB-MAU", "TSLA-RSU"} | CASH_IDS:
         for k in ("date_entree", "date_achat", "date_execution"):
             assert not rows[i].get(k), (i, k)
-    # Revolut X : BTC et ETH vendus le 01/12. Poussières sans date inventée.
-    # Deux ordres limités BTC du 02/12 encore en attente.
+    # Revolut X : ETH vendu le 01/12. Poussières sans date inventée.
+    # Position BTC rouverte le 03/12 (deux lots filled).
     rx = _by_id(RX)
-    assert set(rx) == {"RX-DUST", "RX-BTC-LIM-58000", "RX-BTC-LIM-57000"}
+    assert set(rx) == {"RX-DUST", "RX-BTC"}
     for k in ("date_entree", "date_achat", "date_execution", "date_renfort"):
         assert not rx["RX-DUST"].get(k)
-    for i in ("RX-BTC-LIM-58000", "RX-BTC-LIM-57000"):
-        assert rx[i]["statut"] == "en_attente"
-        assert rx[i]["date_entree"] == "2026-12-02"
-        assert rx[i]["date_execution"] is None
-        assert rx[i]["date_ordre"] == "2026-12-02"
+    btc = rx["RX-BTC"]
+    assert btc["statut"] == "active"
+    assert btc["date_entree"] == "2026-12-03"
+    assert btc["date_execution"] == "2026-12-03T06:23:05+01:00"
+    assert btc["date_renfort"] == "2026-12-03T06:54:51+01:00"
+    assert btc["date_ordre"] == "2026-12-02T22:47:59+01:00"
 
 
 def test_dates_connues_coherentes():

@@ -581,7 +581,7 @@ def test_long_bkng_01_12_cloture_03_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_marge_lignes_usd"] == 2145.47
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
     # Projection overnight inchangée : pas de nouvel overnight relu
     assert POS["frais_cfd"]["projection_jour_usd"] == 2.5
     assert POS["frais_cfd"]["projection_eur"] == 68.52
@@ -651,8 +651,8 @@ def test_cloture_abbv_01_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19431.98
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22165.46
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     # Overnight ABBV n'était pas dans la base : projection inchangée
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
@@ -682,8 +682,8 @@ def test_cloture_ed_01_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19431.98
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22165.46
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     # Overnight ED n'était pas dans la base : projection inchangée
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
@@ -716,8 +716,8 @@ def test_cloture_mpc_amd_01_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19431.98
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22165.46
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     # Overnight MPC/AMD compris dans le 2,34 $ du 24/11, pas de ligne unitaire : projection inchangée
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
@@ -747,12 +747,12 @@ def test_patrimoine_valeur_nette_01_12():
     T = POS["totaux"]
     R = T["courtiers"]["revolut"]
     assert POS["n_actives"] == 50
-    assert T["patrimoine_usd"] == 33480.14
-    assert T["patrimoine_eur"] == 30587.45
-    assert T["liquide_usd"] == 18659.39
-    assert T["liquide_eur"] == 17047.22
-    assert T["officiels"]["patrimoine_usd"] == 33480.14
-    assert T["officiels"]["liquide_usd"] == 18659.39
+    assert T["patrimoine_usd"] == 33980.14
+    assert T["patrimoine_eur"] == 31044.25
+    assert T["liquide_usd"] == 19159.39
+    assert T["liquide_eur"] == 17504.02
+    assert T["officiels"]["patrimoine_usd"] == 33980.14
+    assert T["officiels"]["liquide_usd"] == 19159.39
     assert T.get("perf_debut_pct") is None
     assert T["officiels"].get("perf_debut_pct") is None
     assert R["compte_courtage_usd"] == 10128.42
@@ -785,23 +785,35 @@ def test_patrimoine_valeur_nette_01_12():
     assert pea["valeur_eur"] == 11.05 and pea["pnl_valeur"] == -8.95
     assert pea["pnl_pct"] == -46.7
     assert xtb_cash["valeur_eur"] == 5.93
-    assert T["courtiers"]["revolutx"]["valeur_usd"] == 0.08
+    assert T["courtiers"]["revolutx"]["valeur_usd"] == 500.08
+    assert T["courtiers"]["revolutx"]["valeur_eur"] == 456.87
+    assert T["courtiers"]["revolutx"]["investi_usd"] == 500.00
     rx = {p["ticker"] for p in RX["positions"]}
     assert rx == {"DUST", "BTC"}
-    assert RX["n_en_attente"] == 2
-    assert RX["n_actives"] == 1
+    assert RX["n_en_attente"] == 0
+    assert RX["n_actives"] == 2
     assert not any(p.get("ticker") in {"BTC", "ETH"} and p.get("statut") == "active" for p in POS["positions"])
     assert not any(p.get("ticker") == "ETH" for p in RX["positions"])
-    assert not any(p.get("ticker") == "BTC" and p.get("statut") == "active" for p in RX["positions"])
-    pending = [p for p in RX["positions"] if p.get("statut") == "en_attente"]
-    assert {p["id"] for p in pending} == {"RX-BTC-LIM-58000", "RX-BTC-LIM-57000"}
-    by = {p["id"]: p for p in pending}
-    assert by["RX-BTC-LIM-58000"]["quantite"] == 0.00431034 and by["RX-BTC-LIM-58000"]["prix_limite"] == 58000
-    assert by["RX-BTC-LIM-57000"]["quantite"] == 0.00438596 and by["RX-BTC-LIM-57000"]["prix_limite"] == 57000
-    assert by["RX-BTC-LIM-58000"]["id_ordre"] == "82d0afbe-0e4a-43ea-a2e0-82575c7874ef"
-    assert by["RX-BTC-LIM-57000"]["id_ordre"] == "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"
-    assert all(p.get("valeur_usd") == 0 for p in pending)  # non exécutés, hors patrimoine
-    assert RX["positions"][0].get("a_confirmer") is False
+    assert not any(p.get("statut") == "en_attente" for p in RX["positions"])
+    btc = next(p for p in RX["positions"] if p["id"] == "RX-BTC")
+    assert btc["statut"] == "active"
+    assert btc["quantite"] == 0.00869630
+    assert btc["prix_moyen"] == 57495.65
+    assert btc["investi_usd"] == 500.00
+    assert btc["valeur_usd"] == 500.00  # cours de marché à relire : valeur au coût
+    assert btc["frais"] == 0.0
+    assert btc["cours"] is None
+    assert btc["date_execution"] == "2026-12-03T06:23:05+01:00"
+    assert btc["date_renfort"] == "2026-12-03T06:54:51+01:00"
+    lots = {lot["id_ordre"]: lot for lot in btc["lots"]}
+    assert lots["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["quantite"] == 0.00431034
+    assert lots["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["prix"] == 58000
+    assert lots["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["quantite"] == 0.00438596
+    assert lots["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["prix"] == 57000
+    dust = next(p for p in RX["positions"] if p["id"] == "RX-DUST")
+    assert dust["valeur_usd"] == 0.08
+    assert dust.get("a_confirmer") is False
+    assert btc.get("a_confirmer") is False
     cl = POS["clotures_crypto_2026_12_01"]
     assert cl["source"].startswith("API Revolut X")
     assert cl["pnl_realise_usd"] == 13.80
@@ -816,7 +828,7 @@ def test_patrimoine_valeur_nette_01_12():
     assert cl["produit_btc_dans_patrimoine"] is False
     assert "1 014 € de vente BTC à localiser" in T["entete_detail"]
     # Les 1 014,49 € ne sont pas entrés dans le patrimoine
-    assert T["patrimoine_usd"] == 33480.14
+    assert T["patrimoine_usd"] == 33980.14
     # Le compte Joint n'est pas une ligne du patrimoine
     assert not any("JOINT" in (p.get("id") or "").upper() or "Joint" in (p.get("nom") or "") for p in POS["positions"])
     assert "Joint" in T["entete_detail"] and "n'entre pas" in T["entete_detail"]
@@ -840,8 +852,8 @@ def test_cloture_dltr_01_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
     # Solde de compte non inventé
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     # Overnight DLTR absent de la base : projection inchangée
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
@@ -878,8 +890,8 @@ def test_cloture_tgt_01_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22165.46
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
     assert POS["frais_cfd"]["projection_jour_usd"] == 2.5
@@ -946,8 +958,8 @@ def test_shorts_01_12_lot():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
     # Solde de compte non inventé, à relire
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
     assert POS["frais_cfd"]["projection_jour_usd"] == 2.5
@@ -1025,8 +1037,8 @@ def test_shorts_02_12_brk_pg_gild_chd():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_marge_lignes_usd"] == 2145.47
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert POS["frais_cfd"]["projection_eur"] == 68.52
     assert POS["frais_cfd"]["projection_jour_usd"] == 2.5
@@ -1062,8 +1074,8 @@ def test_cloture_nvda_cfd_03_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_marge_lignes_usd"] == 2145.47
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_pl_usd"] == -2754.58
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
 
 
 def test_nvda_achat_courtage_03_12():
@@ -1097,7 +1109,7 @@ def test_nvda_achat_courtage_03_12():
     gi = json.loads((ROOT / "data" / "good_invest.json").read_text(encoding="utf-8"))
     assert "NASDAQ:NVDA" not in {x["tv"] for x in gi["liste"]}
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
     cash = rows["CASH-REV"]
     assert cash["valeur_usd"] == 484.32
 
@@ -1157,7 +1169,7 @@ def test_cloture_mstr_01_12():
     assert "capture à venir" not in (cl.get("pnl_note") or "").lower()
     # Compte CFD inchangé, à relire (clôture postérieure au relu de 17 h 47)
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
     assert "provisoire" not in POS["totaux"]["entete_detail"].lower()
 
 
@@ -1197,8 +1209,8 @@ def test_eramet_er7_01_12():
     assert cash["valeur_usd"] == 484.32
     assert POS["totaux"]["courtiers"]["revolut"]["compte_courtage_usd"] == 10128.42
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
-    assert POS["totaux"]["patrimoine_eur"] == 30587.45
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
+    assert POS["totaux"]["patrimoine_eur"] == 31044.25
 
 def test_cloture_spcx_01_12():
     """Clôture du long SPCX:CFD le 01/12 vers 22 h 06 : 8,5 u (toute la ligne), PM 136,356 $."""
@@ -1219,7 +1231,7 @@ def test_cloture_spcx_01_12():
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_exposition_usd"] == 19431.98
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_entree_usd"] == 22165.46
     assert POS["totaux"]["courtiers"]["revolut"]["cfd_compte_usd"] == 4996.26
-    assert POS["totaux"]["patrimoine_usd"] == 33480.14
+    assert POS["totaux"]["patrimoine_usd"] == 33980.14
     assert POS["frais_cfd"]["projection_usd"] == 75.0
     assert "SPCX" in (POS["frais_cfd"].get("projection") or {}).get("hypothese", "")
 
