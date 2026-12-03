@@ -18,7 +18,7 @@ DATED = {
     "XPD", "XAU", "XPT", "XAG",
     "CFD-BDX", "CFD-EG",
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
-    "CFD-BKNG", "CFD-MTD",
+    "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
     "CFD-BRK.B", "CFD-PG", "CFD-GILD", "CFD-CHD",
     "ER7", "PAAS", "EH1Y", "NVDA", "BKNG",
@@ -87,8 +87,6 @@ def test_dates_connues_coherentes():
     assert rows["CFD-KR"]["date_execution"] == "2026-12-01T00:01:00+01:00"
     assert rows["CFD-KO"]["date_entree"] == "2026-12-01"
     assert rows["CFD-KO"]["date_execution"] == "2026-12-01T13:39:00+01:00"
-    assert rows["CFD-BKNG"]["date_entree"] == "2026-12-01"
-    assert rows["CFD-BKNG"]["date_execution"] == "2026-12-01T16:16:00+01:00"
     assert rows["CFD-MTD"]["date_entree"] == "2026-12-01"
     assert rows["CFD-MTD"]["date_execution"] == "2026-12-01T17:01:00+01:00"
     assert rows["CFD-MCK"]["date_execution"] == "2026-11-27T07:07:00+01:00"
@@ -100,7 +98,6 @@ def test_dates_connues_coherentes():
     assert rev["CFD-CAH"]["date_entree"] == "2026-11-30"
     assert rev["CFD-KR"]["date_entree"] == "2026-12-01"
     assert rev["CFD-KO"]["date_entree"] == "2026-12-01"
-    assert rev["CFD-BKNG"]["date_entree"] == "2026-12-01"
     assert rev["CFD-MTD"]["date_entree"] == "2026-12-01"
     assert rev["CFD-WAT"]["date_renfort"] == "2026-12-01T16:22:00+01:00"
 

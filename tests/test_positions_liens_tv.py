@@ -83,7 +83,7 @@ process.stdout.write(JSON.stringify(out));
         "CAH-CFD": "NYSE:CAH",
         "KR-CFD": "NYSE:KR",
         "KO-CFD": "NYSE:KO",
-        "BKNG-CFD": "NASDAQ:BKNG",
+        "BKNG": "NASDAQ:BKNG",
         "MTD-CFD": "NYSE:MTD",
         "WMT-CFD": "NASDAQ:WMT",
         "CRL-CFD": "NYSE:CRL",
