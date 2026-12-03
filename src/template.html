@@ -918,6 +918,61 @@ body{display:flex;flex-direction:column;min-height:100vh}
 }
 
 
+
+
+/* ===== JOURNAL (sous Meilleurs short, même rail) ===== */
+#journalCard{padding:10px 10px 8px;margin-top:10px}
+#journalCard .pos-rail-h{cursor:pointer;user-select:none}
+#journalCard .pos-chev{flex:none;width:14px;color:var(--mut,#bababa);font-size:12px;line-height:1;transition:transform .2s ease}
+#journalCard:not(.pos-collapsed) .pos-chev{transform:rotate(90deg)}
+#journalCard .pos-head-tot{margin-left:auto;display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:750;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#journalCard .pos-head-tot small{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#b5b5b5);margin-left:4px}
+#journalCard.pos-collapsed .gi-body{display:none}
+#journalCard.pos-collapsed{padding:8px 10px}
+#journalCard .pos-rail-h:focus-visible{outline:1px solid rgba(255,255,255,.35);outline-offset:2px;border-radius:8px}
+#journalCard h2{text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:750;margin:0;color:#fff;white-space:nowrap}
+.jnl-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.jnl-kpis>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:6px 6px 5px}
+.jnl-kpis .l{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#b5b5b5);font-weight:650}
+.jnl-kpis b{display:block;margin-top:2px;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;color:#fff}
+.jnl-kpis b.is-up{color:#7dce9a}
+.jnl-kpis b.is-down{color:#ef8b8b}
+.jnl-warn{font-size:11px;line-height:1.35;color:var(--mut,#b5b5b5);margin:0 0 8px}
+.jnl-list{display:flex;flex-direction:column;gap:0}
+.jnl-row{display:grid;grid-template-columns:64px 1fr 42px 64px 72px;gap:4px;align-items:baseline;padding:5px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;font-variant-numeric:tabular-nums;cursor:pointer}
+.jnl-row:hover{background:rgba(255,255,255,.04)}
+.jnl-date{color:var(--mut,#b5b5b5);font-size:10px;white-space:nowrap}
+.jnl-tk{font-weight:700;color:#fff;letter-spacing:.02em}
+.jnl-sens{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut,#b5b5b5)}
+.jnl-sens.is-short{color:#ef8b8b}
+.jnl-sens.is-long{color:#7dce9a}
+.jnl-st{font-size:10px;color:var(--mut,#b5b5b5);text-align:right}
+.jnl-st.is-cloture{color:#fff}
+.jnl-st.is-ordre_en_attente{color:#e6c27a}
+.jnl-pnl{text-align:right;font-weight:700;color:#fff}
+.jnl-pnl.is-up{color:#7dce9a}
+.jnl-pnl.is-down{color:#ef8b8b}
+.jnl-pnl small{display:block;font-size:9px;font-weight:600;color:var(--mut,#b5b5b5);letter-spacing:.04em}
+.jnl-detail{display:none;padding:4px 2px 8px;font-size:11px;color:var(--mut,#b5b5b5);line-height:1.4}
+.jnl-row.is-open + .jnl-detail{display:block}
+.jnl-detail>div{display:grid;grid-template-columns:42% 1fr;gap:4px;padding:1px 0}
+.jnl-detail dt{color:var(--mut,#9a9a9a)}
+.jnl-detail dd{margin:0;color:#e8e8e8}
+.jnl-ev{margin-top:4px}
+.jnl-bilan{margin:8px 0 0;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
+.jnl-bilan summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;list-style:none}
+.jnl-bilan summary::-webkit-details-marker{display:none}
+.jnl-mini{width:100%;border-collapse:collapse;margin-top:6px;font-size:11px;font-variant-numeric:tabular-nums}
+.jnl-mini th,.jnl-mini td{text-align:right;padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.jnl-mini th:first-child,.jnl-mini td:first-child{text-align:left}
+.jnl-mini .is-up{color:#7dce9a}
+.jnl-mini .is-down{color:#ef8b8b}
+.jnl-tiny{font-size:9px;color:var(--mut,#b5b5b5);font-weight:600}
+@media (max-width:1099px){
+  #mes-pos:not(.is-expanded) #journalCard{margin-top:0}
+  #mes-pos:not(.is-expanded) #journalCard.pos-collapsed{background:#141414;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+}
+
 /* ===== INDICE ROTATION (sous Meilleurs short, même rail) ===== */
 #indiceRotationCard{padding:10px 10px 8px;margin-top:10px}
 #indiceRotationCard .pos-rail-h{cursor:pointer;user-select:none}
@@ -2217,7 +2272,7 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
 </header>
 <div class="page">
 <div class="layout"><main id="tabs"></main><div class="side"><aside id="duo" aria-label="Sentiment de marché et Achat / Vente"></aside><aside id="ind" hidden></aside><aside id="av" hidden></aside></div></div>
-<aside id="mes-pos" class="pos-rail" aria-label="Mes positions, Meilleures entrées, Meilleurs short, INDICE ROTATION, NARRATIF et ÉVÈNEMENT"></aside>
+<aside id="mes-pos" class="pos-rail" aria-label="Mes positions, Meilleures entrées, Meilleurs short, Journal, INDICE ROTATION, NARRATIF et ÉVÈNEMENT"></aside>
 </div>
 <div id="pos-overlay" hidden></div>
 <button type="button" id="posReopen" class="pos-reopen" aria-controls="mes-pos" aria-expanded="false">Mes positions →</button>
@@ -2304,6 +2359,7 @@ if(navigator.serviceWorker){
 <script type="application/json" id="dataGi">__GI__</script>
 <script type="application/json" id="dataPilot">__DATA_PILOT__</script>
 <script type="application/json" id="dataShort">__DATA_SHORT__</script>
+<script type="application/json" id="dataJournal">__JOURNAL__</script>
 <script type="application/json" id="dataEtfRef">__DATA_ETF__</script>
 <script type="application/json" id="dataRotation">__DATA_ROTATION__</script>
 <script type="application/json" id="dataRotationCapitaux">__DATA_ROTATION_CAPITAUX__</script>
@@ -2536,6 +2592,7 @@ function chartTrends(){
 /*__BDGJS__*/
 /*__GIJS__*/
 /*__GSJS__*/
+/*__JOURNALJS__*/
 /*__IRJS__*/
 /*__EVTJS__*/
 /*__NARJS__*/

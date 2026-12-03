@@ -69,7 +69,7 @@ gi=''
 _gp=_P(B+'data/good_invest.json')
 if _gp.exists():
     gi=_gp.read_text()
-t=t.replace('__GI__', esc(gi) if gi else 'null')
+t=t.replace('__GI__', esc(gi) if gi else 'null').replace('__JOURNAL__', esc(open(B+'data/journal_trades.json').read()) if os.path.exists(B+'data/journal_trades.json') else 'null').replace('/*__JOURNALJS__*/', open(B+'src/journal.js').read() if os.path.exists(B+'src/journal.js') else '')
 
 _rot=_P(B+'data/rotation.json')
 rot=_rot.read_text() if _rot.exists() else ''

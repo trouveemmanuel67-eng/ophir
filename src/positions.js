@@ -862,6 +862,7 @@ function renderMesPositions(){
   }
   posApplyListState();
   if(typeof giRender==='function') giRender();
+  if(typeof journalRender==='function') journalRender();
 }
 /* recharge éventuelle depuis positions.json (mise à jour sans reconstruire index.html) */
 function posInit(){
