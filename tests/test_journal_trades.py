@@ -1,0 +1,149 @@
+"""APE-121 : journal de bord des trades (données, KPIs, affichage, ajout)."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JOURNAL = json.loads((ROOT / "data" / "journal_trades.json").read_text(encoding="utf-8"))
+JS = (ROOT / "src" / "journal.js").read_text(encoding="utf-8")
+TPL = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
+BUILD = (ROOT / "src" / "build.py").read_text(encoding="utf-8")
+POSJS = (ROOT / "src" / "positions.js").read_text(encoding="utf-8")
+POS = json.loads((ROOT / "data" / "positions.json").read_text(encoding="utf-8"))
+
+CHAMPS = {
+    "id", "date", "heure", "actif", "ticker", "sens", "support", "compte",
+    "quantite", "prix", "frais", "montant", "levier", "raison_entree",
+    "sortie", "duree", "lecon", "statut",
+}
+
+
+def test_journal_fichier_et_mode_emploi():
+    assert JOURNAL["version"] == 1
+    assert "mode_emploi" in JOURNAL
+    assert "journal_ajouter.py" in JOURNAL["mode_emploi"]
+    assert (ROOT / "scripts" / "journal_ajouter.py").is_file()
+    assert (ROOT / "scripts" / "journal_trades.py").is_file()
+
+
+def test_trades_repris_sans_doublon():
+    trades = JOURNAL["trades"]
+    ids = [t["id"] for t in trades]
+    assert len(ids) == len(set(ids))
+    k = JOURNAL["kpis"]
+    assert k["n_trades"] == len(trades) == 67
+    assert k["n_clos"] == 19
+    assert k["n_ouverts"] == 45
+    assert k["n_en_attente"] == 3
+    assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
+
+
+def test_champs_et_statuts():
+    for t in JOURNAL["trades"]:
+        assert CHAMPS <= set(t)
+        assert t["statut"] in {"ouvert", "cloture", "ordre_en_attente"}
+        assert t["sens"] in {"long", "short", None} or t["sens"] in {"long", "short"}
+        assert t["lecon"] in (None, "non renseigné") or isinstance(t["lecon"], str)
+        r = t["raison_entree"]
+        assert "note_apex" in r and "signaux" in r and "source" in r
+
+
+def test_pas_de_pnl_invente_sur_clotures_sans_capture():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    for tid in ("cfd-abbv-2026-11-25", "cfd-ed-2026-11-27", "cfd-mpc-2026-11-25", "cfd-amd-2026-11-25"):
+        so = by[tid]["sortie"]
+        assert so["pnl_usd"] is None
+    assert by["cfd-amd-2026-11-25"]["sortie"]["prix"] is None  # prix de sortie non relu
+    # Aller-retour BTC : ≈ 0, qualité approx, pas un P&L inventé au-delà
+    ar = by["crypto-btc-usd-aller-retour-2026-11-24"]
+    assert ar["sortie"]["pnl_qualite"] == "approx"
+    assert ar["sortie"]["pnl_usd"] == 0.0
+
+
+def test_chiffres_deja_au_site():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    assert by["cfd-nvda-2026-12-03"]["sortie"]["pnl_usd"] == 4.26
+    assert by["cfd-nvda-2026-12-03"]["sortie"]["prix"] == 152.5
+    assert by["cfd-bkng-2026-12-01"]["sortie"]["pnl_usd"] == 0.0
+    assert by["cfd-bkng-2026-12-01"]["quantite"] == 6.0
+    assert by["cfd-bkng-2026-12-01"]["prix"] == 147.81
+    assert by["cfd-bkng-2026-12-01"]["sortie"]["prix"] == 150.78
+    assert by["cfd-mstr-ouvert-avant-2026-11-25"]["sortie"]["pnl_usd"] == 153.42
+    assert by["cfd-spcx-2026-11-25"]["sortie"]["pnl_usd"] == 82.08
+    nvda = by["nvda-2026-12-03"]
+    assert nvda["statut"] == "ouvert" and nvda["prix"] == 150.39 and nvda["quantite"] == 3.57276106
+    assert nvda["frais"] == 1.09 and nvda["raison_entree"]["note_apex"] == 180
+    bkng = by["bkng-2026-12-03"]
+    assert bkng["prix"] == 152.26 and bkng["frais"] == 1.09 and bkng["raison_entree"]["note_apex"] == 136
+    assert by["cfd-chd-2026-12-02-attente"]["statut"] == "ordre_en_attente"
+    assert by["cfd-chd-2026-12-02-attente"]["prix"] == 112.99
+    assert by["enph-vente-attente-2026-12-01"]["statut"] == "ordre_en_attente"
+    assert by["er7-vente-attente-2026-12-02"]["statut"] == "ordre_en_attente"
+    # Ventes encore en attente : pas de P&L inventé
+    assert by["enph-vente-attente-2026-12-01"].get("sortie") in (None, {}) or by["enph-vente-attente-2026-12-01"]["sortie"] is None
+
+
+def test_pas_d_ordres_btc_inventes():
+    ids = " ".join(t["id"] for t in JOURNAL["trades"])
+    assert "58000" not in ids and "57000" not in ids
+    pending_btc = [
+        t for t in JOURNAL["trades"]
+        if t.get("ticker") == "BTC" and t.get("statut") == "ordre_en_attente"
+    ]
+    assert pending_btc == []
+    trous = " ".join(JOURNAL["trous"])
+    assert "58 000" in trous and "57 000" in trous
+
+
+def test_tri_recent_vers_ancien():
+    trades = JOURNAL["trades"]
+    assert trades[0]["id"] in {"cfd-bkng-2026-12-01", "bkng-2026-12-03", "cfd-nvda-2026-12-03", "nvda-2026-12-03"}
+    # Les dates inconnues sont en fin de liste
+    last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
+    assert last_ids
+    assert all(t["statut"] == "ouvert" for t in trades if t["id"] in last_ids)
+
+
+def test_kpis_coherence():
+    k = JOURNAL["kpis"]
+    assert k["n_gains"] == 8 and k["n_pertes"] == 5 and k["n_nuls"] == 1
+    assert k["taux_reussite_pct"] == 61.5
+    assert k["pnl_realise_reel_usd"] == -1.22
+    assert k["pnl_realise_estime_usd"] == 256.33
+    assert k["pnl_realise_total_usd"] == 255.11
+    assert k["gain_moyen_usd"] == 34.95
+    assert k["perte_moyenne_usd"] == -4.89
+    assert k["seuil_echantillon"] == 20
+    assert "trop petit pour conclure" in k["avertissement_echantillon"]
+    assert all(not row["echantillon_suffisant"] for row in JOURNAL["bilans"]["par_mois"])
+
+
+def test_affichage_et_build():
+    assert "function journalRender" in JS
+    assert "id=\"journalCard\"" in JS or "id='journalCard'" in JS
+    assert "id=\"dataJournal\"" in TPL
+    assert "__JOURNAL__" in TPL
+    assert "/*__JOURNALJS__*/" in TPL
+    assert "__JOURNAL__" in BUILD
+    assert "journal.js" in BUILD
+    assert "journalRender" in POSJS
+    assert "#journalCard" in TPL
+    assert "Journal" in JS
+
+
+def test_commande_ajouter_documentee():
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "journal_ajouter.py"), "-h"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert r.returncode == 0
+    assert "--id" in r.stdout and "--cloturer" in r.stdout and "--sync" in r.stdout
+    # Le livre courant a bien autant de lignes d'investissement que d'entrées ouvertes + CHD
+    invest = [
+        p for p in POS["positions"]
+        if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
+    ]
+    assert len(invest) == 46  # 45 ouvertes + CHD en attente
