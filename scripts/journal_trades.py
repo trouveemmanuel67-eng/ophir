@@ -339,7 +339,7 @@ def _skip_position(p):
 
 
 def trades_depuis_revolutx(rx=None):
-    """Lignes Revolut X (hors poussières), notamment les ordres en attente."""
+    """Lignes Revolut X (hors poussières). Un trade par lot si la ligne en porte."""
     if rx is None:
         if not RX_PATH.exists():
             return []
@@ -348,45 +348,76 @@ def trades_depuis_revolutx(rx=None):
     for p in rx.get("positions") or []:
         if _skip_position(p):
             continue
-        date_e, heure_e = _split_iso(p.get("date_execution") or p.get("date_ordre"))
-        if not date_e:
-            date_e = p.get("date_entree") or p.get("date_achat")
-        statut = "ordre_en_attente" if p.get("statut") == "en_attente" else "ouvert"
         raison = p.get("raison_entree") if isinstance(p.get("raison_entree"), dict) else None
         note = (raison or {}).get("note_apex")
         if note is None:
             fiche = (p.get("fiche_note") or "")
             if "Note APEX" in fiche and p.get("apex_score") is not None:
                 note = p.get("apex_score")
-        tid = p.get("id_ordre") or p.get("id")
-        t = _base(
-            id=tid,
-            date=date_e,
-            heure=heure_e,
-            heure_libelle=p.get("heure_libelle"),
-            actif=p.get("nom") or p.get("ticker"),
-            ticker=p.get("ticker"),
-            tv=p.get("fiche_tv") or p.get("tv_note"),
-            sens=p.get("sens") or "long",
-            support="crypto spot",
-            compte="Revolut X",
-            quantite=p.get("quantite"),
-            prix=p.get("prix_limite") if statut == "ordre_en_attente" else p.get("prix_moyen"),
-            frais=p.get("frais"),
-            montant=p.get("montant_ordre_usd") if p.get("montant_ordre_usd") is not None else p.get("investi_usd"),
-            levier=p.get("levier"),
-            raison_entree=raison or _raison(note=note),
-            statut=statut,
-            sources_donnees=["data/positions_revolutx.json. Minutes 22 h 47–22 h 48 non ventilées entre les deux tickets."],
-            devise=p.get("devise") or "USD",
-        )
-        t["id_ordre"] = p.get("id_ordre") or p.get("id")
-        t["id_ligne"] = p.get("id")
-        t["style"] = p.get("style")
-        t["tp"] = p.get("tp")
-        t["sl"] = p.get("sl")
-        t["type_ordre"] = p.get("type_ordre")
-        out.append(t)
+        lots = p.get("lots") if isinstance(p.get("lots"), list) and p.get("lots") else [None]
+        statut_ligne = "ordre_en_attente" if p.get("statut") == "en_attente" else "ouvert"
+        for lot in lots:
+            src = dict(p)
+            ev = []
+            if lot:
+                src.update({k: lot[k] for k in lot if k not in {"evenements"}})
+                ev = list(lot.get("evenements") or [])
+            date_e, heure_e = _split_iso(src.get("date_execution") or src.get("date_ordre"))
+            if not date_e:
+                date_e = src.get("date_entree") or src.get("date_achat") or p.get("date_entree")
+            heure_lib = src.get("heure_libelle") or src.get("heure_execution_libelle")
+            if not heure_lib and src.get("date_execution"):
+                _d, hhm = _split_iso(src.get("date_execution"))
+                # conserver les secondes dans le libellé si elles sont dans l'ISO
+                iso = str(src.get("date_execution"))
+                sec = None
+                if "T" in iso:
+                    rest = iso.split("T", 1)[1]
+                    if len(rest) >= 8 and rest[2] == ":" and rest[5] == ":":
+                        sec = rest[6:8]
+                        heure_lib = f"{int(rest[0:2])} h {rest[3:5]}:{sec}"
+            statut = statut_ligne
+            if (src.get("statut") or "").lower() in {"filled", "fill", "execute", "exécuté"}:
+                statut = "ouvert"
+            tid = src.get("id_ordre") or src.get("id") or p.get("id")
+            prix = src.get("prix") or src.get("prix_limite") or (
+                p.get("prix_limite") if statut == "ordre_en_attente" else p.get("prix_moyen")
+            )
+            montant = src.get("montant") if src.get("montant") is not None else src.get("montant_ordre_usd")
+            if montant is None and not lot:
+                montant = p.get("investi_usd")
+            frais = src.get("frais") if src.get("frais") is not None else p.get("frais")
+            t = _base(
+                id=tid,
+                date=date_e,
+                heure=heure_e,
+                heure_libelle=heure_lib,
+                actif=p.get("nom") or p.get("ticker"),
+                ticker=p.get("ticker"),
+                tv=p.get("fiche_tv") or p.get("tv_note"),
+                sens=p.get("sens") or "long",
+                support="crypto spot",
+                compte="Revolut X",
+                quantite=src.get("quantite"),
+                prix=prix,
+                frais=frais,
+                montant=montant,
+                levier=p.get("levier"),
+                raison_entree=raison or _raison(note=note),
+                statut=statut,
+                evenements=ev,
+                sources_donnees=src.get("sources_donnees") or [
+                    "data/positions_revolutx.json ; exécutions confirmées par la CLI revx (lecture seule) le 03/12/2026 vers 7 h 45 Europe/Paris."
+                ],
+                devise=p.get("devise") or "USD",
+            )
+            t["id_ordre"] = src.get("id_ordre") or p.get("id_ordre") or tid
+            t["id_ligne"] = p.get("id")
+            t["style"] = p.get("style")
+            t["tp"] = p.get("tp") if "tp" in src or "tp" in p else p.get("tp")
+            t["sl"] = p.get("sl")
+            t["type_ordre"] = src.get("type_ordre") or p.get("type_ordre")
+            out.append(t)
     return out
 
 
@@ -910,7 +941,8 @@ def build_journal(pos=None):
         "mode_emploi": MODE_EMPLOI,
         "genere_le": "2026-12-03",
         "trous": [
-            "Heure exacte de chaque ordre BTC limité (22 h 47 ou 22 h 48) non ventilée entre les deux tickets, non inventée.",
+            "Cours de marché BTC au 03/12 non relu : la ligne Revolut X est portée au coût d'acquisition 500,00 $ (PRU 57 495,65 $), P&L latent non inventé.",
+            "Solde officiel de l'app Revolut X non relu le 03/12 ; seuls les deux fills, le solde BTC 0,00869630 (available, reserved 0) et l'absence d'ordre ouvert sont confirmés par revx (lecture seule, vers 7 h 45). Les autres poussières restent celles du 01/12 (0,08 $), non réinventées. La source des 500 $ (liquidités déjà comptées ou apport) n'est pas relue : cash et Personnel inchangés.",
             "P&L de clôture non relus, donc absents : CFD ABBV, ED, MPC, AMD.",
             "Prix de sortie AMD:CFD non indiqué dans le commit de clôture, non inventé.",
             "Dates d'ouverture inconnues (antérieures au relevé du 25/11 ou ligne jamais saisie) : plusieurs spots (NFLX, VACD, XHYG, …), CFD-XPD, CFD-SMR, CFD-COST, MSTR, MPC, AMD, long NVDA:CFD, premier lot ETH, XTB-MAU.",
