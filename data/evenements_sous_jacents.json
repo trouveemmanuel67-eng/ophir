@@ -1,14 +1,14 @@
 {
  "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
- "maj": "2026-12-02T06:30:00+01:00",
- "maj_label": "02/12/2026 à 06 h 30 (heure de Paris)",
- "horizon": "90 jours (jusqu'au 1er mars 2027)",
+ "maj": "2026-12-03T06:30:00+01:00",
+ "maj_label": "03/12/2026 à 06 h 30 (heure de Paris)",
+ "horizon": "90 jours (jusqu'au 2 mars 2027)",
  "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
  "methode": [
-  "Veille du 2 décembre 2026 : lectures publiques X (comptages sur 7 jours et recherches depuis le 25 novembre), ISW, Taipei Times (Reuters), Focus Taiwan, TaiwanPlus, Zaobao, USDA APHIS, CDC, GenomicEpi (visualisation non officielle des données USDA), KOLD, AltsHarbor, AltStreet, Glitch in the Credit, CrowdfundedWealth, FRED (spread high yield, VIX) et recherches web. Reddit n'a pas été relu cette fois : aucun fait nouveau vérifiable n'en est issu ; les rumeurs sociales ne sont pas des preuves.",
+  "Veille du 3 décembre 2026 : lectures publiques X (comptages sur 7 jours, du 26 novembre 6 h 10 au 3 décembre 6 h, heure de Paris, et recherches depuis le 1er décembre), Reddit (recherche web), ISW, Focus Taiwan, Taipei Times, ministère taïwanais de la Défense, USDA APHIS, KRGV, MyRGV, Cattle Range, Successful Farming, AltsHarbor, CrowdfundedWealth, KBRA, Fed Money Flow, FDIC, OMS et FRED (spread high yield, VIX, WTI, lus sur les pages des séries). Les rumeurs sociales ne sont pas des preuves.",
   "Classement de surveillance (pas classement des probabilités) : intensité du signal /25 + corroboration indépendante /25 + sous-exposition médiatique estimée /25 + impact potentiel /25. Les quatre composantes sont des appréciations éditoriales, non des mesures statistiques. Les scores ne modifient pas les notes APEX des actifs.",
   "Probabilités subjectives sur 90 jours : non calibrées, sans modèle prédictif ni backtest ; ce ne sont pas des fréquences observées ou des probabilités de marché. La confiance porte sur le scénario, pas seulement sur l'existence des faits. Les événements sont indépendants : leurs pourcentages ne doivent pas totaliser 100 %.",
-  "Médiatisation : échantillon exploratoire de requêtes X du 25 novembre 6 h au 2 décembre 6 h (heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (15 343 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
+  "Médiatisation : échantillon exploratoire de requêtes X du 26 novembre 6 h 10 au 3 décembre 6 h (heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (13 354 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
   "Trois fenêtres de surveillance par scénario, reliées à des échéances connues ou à un précédent daté. Il n'existe pas de base vérifiable pour désigner les trois dates de déclenchement les plus probables. Une échéance est un point de contrôle, pas une prédiction ; aucune probabilité n'est attribuée aux dates."
  ],
  "evenements": [
@@ -21,8 +21,8 @@
    "score": 83,
    "probabilite": 30,
    "confiance": "faible",
-   "resume": "Au 3e trimestre, les huit plus grands fonds n'ont payé que 5,4 Md$ sur 13,6 Md$ demandés ; l'offre BCRED du 4e trimestre s'est close le 1er décembre à 23 h 59 (New York) et aucun résultat n'est encore publié (AltsHarbor, 1er décembre, 15 h 15 ET). Le crédit coté se détend (spread high yield 3,60 % le 30 novembre, VIX 21,96) : ces échéances sont des tests de liquidité, pas la preuve d'un défaut imminent.",
-   "resume_court": "Les grands fonds ne remboursent qu'environ la moitié des sorties; les résultats des offres closes cette semaine testeront leur liquidité.",
+   "resume": "Au 3e trimestre, les huit plus grands fonds n'ont payé que 5,4 Md$ sur 13,6 Md$ demandés ; les offres BCRED (1er décembre) et Bain Capital Private Credit (2 décembre) sont closes, mais au 2 décembre à 17 h 45 (New York) un seul résultat du 4e trimestre est publié sur 36 offres suivies (AltsHarbor). Le crédit coté continue de se détendre (spread high yield 3,51 % le 1er décembre, VIX 19,26) : ces échéances sont des tests de liquidité, pas la preuve d'un défaut imminent.",
+   "resume_court": "Les grands fonds ne remboursent qu'environ la moitié des sorties ; les résultats des offres closes sont attendus.",
    "evenement_mesure": "Au moins un fonds de crédit privé non coté de plus de 5 Md$ suspend ses rachats, n'honore pas son offre trimestrielle ou annonce une baisse marquée de sa valeur liquidative, d'ici le 1er mars 2027.",
    "actifs": [
     "BDC cotées (ARCC, BXSL, OBDC, GSBD)",
@@ -32,61 +32,64 @@
    ],
    "mediatisation": {
     "niveau": "angle spécialisé, couverture partielle",
-    "mesure": "103 posts X en 7 jours (25 novembre 6 h au 2 décembre 6 h, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) », contre 15 343 pour « Fed hike ».",
-    "pourquoi": "Le crédit privé est déjà médiatisé (note Wells Fargo reprise par Investing.com le 25 novembre, articles FT et WSJ au premier semestre). L'angle retenu est le calendrier précis des offres et le rationnement des sorties ; les 103 posts (96 au relevé précédent) viennent surtout de petits comptes et de rappels d'épisodes passés, ce qui ne prouve pas à lui seul une faible couverture générale.",
+    "mesure": "95 posts X en 7 jours (26 novembre 6 h 10 au 3 décembre 6 h, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) », contre 13 354 pour « Fed hike ».",
+    "pourquoi": "Le crédit privé est déjà médiatisé (note Wells Fargo reprise par Investing.com le 25 novembre, articles FT et WSJ au premier semestre). L'angle retenu est le calendrier précis des offres et le rationnement des sorties ; les 95 posts (103 au relevé précédent) viennent surtout de petits comptes, ce qui ne prouve pas à lui seul une faible couverture générale.",
     "requete_x": "(private credit) (redemptions OR gated OR prorated)"
    },
    "signaux": [
+    "Au 2 décembre (17 h 45, heure de New York), AltsHarbor recense 36 offres de rachat valorisées au 4e trimestre : une seule a publié son résultat (KREST, payée en entier) ; BCRED (jusqu'à 87,46 millions de parts, close le 1er décembre) reste « sans résultat publié ». Bain Capital Private Credit (environ 5 % des parts, 2 227 873 parts) a clos son offre le 2 décembre à 23 h 59 (New York), avec rachat au prorata si la demande dépasse (dépôt SEC du 2 novembre).",
+    "CrowdfundedWealth (10-Q lus au 28 novembre) : 70 des 87 BDC non cotées affichent une valeur liquidative par part en baisse depuis fin 2025 (médiane −1,97 %) ; BCRED −5,16 % (24,79 $ à 23,51 $), Onex Direct Lending −18,12 %.",
     "Sorties nettes de 4,1 Md$ au 3e trimestre (3e trimestre de suite) ; 8,2 Md$ de demandes de rachat non satisfaites (Stanger, 6 novembre 2026).",
     "Glitch in the Credit (vérifié le 26 novembre, d'après les dépôts SEC) : au 3e trimestre, les 8 plus grands fonds non cotés ont reçu 13,6 Md$ de demandes de rachat et n'ont payé que 5,4 Md$ ; 6 sur 8 ont rationné (Blue Owl Credit Income 29,8 %, Blue Owl Technology Income 12,8 %, Ares Strategic Income 38,2 %). Ventes de parts nouvelles : 1,1 Md$, contre 10,9 Md$ un an plus tôt.",
     "Au 3e trimestre, BCRED n'a accepté que 49,9 % des parts présentées, HLEND 43,7 % et Apollo Debt Solutions 33,9 % ; l'offre BCRED du 4e trimestre porte sur 87,46 millions de parts (environ 5 %) et expire le 1er décembre (CrowdfundedWealth, d'après les dépôts SEC).",
     "Cedarpool (24 novembre 2026, 162 BDC) : la part de la dette des BDC valorisée sous 90 cents passe de 7,23 % à 7,40 % (4e trimestre de hausse de suite) ; les encours stagnent à 460,0 Md$ pour le 3e trimestre consécutif.",
     "KBRA a révisé la perspective de Goldman Sachs BDC à négative le 23 novembre ; les prêts non productifs atteignent 7,3 % du coût au 30 septembre, contre 2,8 % fin 2025.",
-    "Spread high yield ICE BofA (FRED BAMLH0A0HYM2) : 3,77 % les 25 et 26 novembre, 3,68 % le 27 puis 3,60 % le 30 ; spread CCC (BAMLH0A3HYC) 14,17 % le 26 puis 14,09 % le 27. VIX (FRED VIXCLS) 35,89 le 20 novembre, 23,81 le 27 ; 21,96 le 30 novembre (FRED) : détente, pas aggravation.",
+    "Spread high yield ICE BofA (FRED BAMLH0A0HYM2) : 3,77 % les 25 et 26 novembre, 3,68 % le 27, 3,60 % le 30 puis 3,51 % le 1er décembre. VIX (FRED VIXCLS) 28,29 le 25 novembre, 21,96 le 30, 19,26 le 1er décembre : détente, pas aggravation.",
     "Nouvelles offres déposées le 24 novembre : Goldman Sachs Private Credit Corp. (environ 9,6 Md$ d'actif net, jusqu'à 19,26 millions de parts, soit environ 5 %) et Fortress Private Lending Fund, toutes deux jusqu'au 22 décembre (Schedule TO-I, via CrowdfundedWealth). En Australie, le prêteur CVS Lane (2,1 Md$) a déprécié 27,6 M$ de prêts immobiliers (−4,9 % de VNI) et prolongé le gel des rachats jusqu'à l'an prochain (AFR, 25 novembre) : fonds trop petit pour le seuil de 5 Md$, mais signe de contagion des gels. Le 25 novembre, de nouvelles offres ont été déposées par Blue Owl Technology Income, Blue Owl Credit Income et Crescent Private Credit Income (jusqu'à 1,13 million de parts, environ 5 %, expiration le 24 décembre, valorisation au 30 novembre, dépôt SEC).",
     "Wells Fargo Securities (via Investing.com, 25 novembre 2026) : les données de rachat du 4e trimestre des cinq plus grands fonds (BCRED, Blue Owl Credit Income, Apollo Debt Solutions, HLEND, Ares Strategic Income), attendues début décembre, pourraient peser sur le sentiment envers les gérants alternatifs. AltsHarbor (29 novembre) : 32 des 33 offres valorisées au 4e trimestre n'ont encore publié aucun résultat, dont BCRED.",
     "Coût du financement : la hausse de 25 points de base de la Fed au 9 décembre est jugée quasi certaine (99,4 % selon CME FedWatch le 26 novembre, via Invezz), après un PCE d'octobre à 3,8 % sur un an ; le Nasdaq 100 a brièvement touché le marché baissier le 25 novembre (vente des valeurs IA).",
     "Semaine chargée : une vingtaine d'offres de rachat se closent du 30 novembre au 4 décembre, dont BCRED et Cliffwater Corporate Lending Fund le 1er décembre (relevé Fission sur X, 30 novembre). L'offre BCRED (jusqu'à 87,46 millions de parts, environ 5 %) expire le 1er décembre à 23 h 59, heure de New York, soit le 2 décembre à 5 h 59 (heure de Paris) ; au 30 novembre, AltsHarbor n'affiche encore aucun résultat publié pour BCRED (ReadTheDrift, AltsHarbor).",
     "Liquidité de fin de mois : les banques ont emprunté près de 65 Md$ à la facilité de repo permanente de la Fed les 27 et 30 novembre (près de 42 Md$ le 30), plus forte ponction sur deux jours depuis fin décembre 2025 ; ING y voit surtout un effet de fin de mois (Reuters via Investing.com, 30 novembre 2026).",
     "Contre-signal : les demandes ont baissé de 12,5 % de la VNI au T2 à 11,5 % au T3 et 40 % ont été satisfaites (37 % au T2) (Stanger) ; la part de dette payée en nature (PIK) recule de 11,93 % à 11,30 % et celle sous 80 cents de 4,15 % à 3,91 % (Cedarpool). Un plafonnement contractuel n'est pas un défaut. Goldman Sachs Private Credit Corp. n'a reçu que 2,03 % de demandes au 3e trimestre et a tout payé (CrowdfundedWealth).",
-    "AltsHarbor (1er décembre 2026, 15 h 15 ET) : 35 offres valorisées au 31 décembre, une seule avec résultat publié (KREST, payée en totalité) ; BCRED « no result printed yet ». Au 3e trimestre BCRED a payé 2,1 Md$ sur 4,3 Md$ demandés (49,9 %), contre 302 M$ de ventes nouvelles (Glitch in the Credit)."
+    "AltsHarbor (1er décembre 2026, 15 h 15 ET) : 35 offres valorisées au 31 décembre, une seule avec résultat publié (KREST, payée en totalité) ; BCRED « no result printed yet ». Au 3e trimestre BCRED a payé 2,1 Md$ sur 4,3 Md$ demandés (49,9 %), contre 302 M$ de ventes nouvelles (Glitch in the Credit).",
+    "Contre-signal (KBRA, 2 décembre 2026) : les fondamentaux des BDC notées restent « globalement sains », avec un levier modéré et une capacité à absorber de nouvelles baisses de valeur ; les BDC perpétuelles ont des prêts non productifs stables (0,2 % au coût). KBRA relève toutefois une décote moyenne de 29 % des BDC cotées sur leur valeur liquidative (20 novembre) et des risques de dégradation en 2027."
    ],
    "sources": [
     {
-     "nom": "Stanger : Non-Listed BDC Net Outflows Surpass $4 Billion in Q3 2026",
-     "url": "https://www.rastanger.com/news/non-listed-bdc-net-outflows-surpass-4-billion-in-q3-as-fundraising-continues-to-decline",
-     "date": "2026-11-06"
+     "nom": "AltsHarbor : What offers of about 5% a quarter delivered (2 décembre 2026)",
+     "url": "https://altsharbor.com/news/research/tender-offers",
+     "date": "2026-12-02"
     },
     {
-     "nom": "CrowdfundedWealth : Q4 2026 Redemption Dates (dépôts SEC)",
+     "nom": "CrowdfundedWealth : Q4 2026 redemption and tender deadlines",
      "url": "https://www.crowdfundedwealth.com/articles/q4-2026-redemption-tender-deadlines-non-traded-reit-bdc-interval",
      "date": "2026-11-23"
     },
     {
-     "nom": "AltsHarbor : offres d'environ 5 % par trimestre, parts présentées, acceptées et rationnées (dépôts SEC)",
-     "url": "https://altsharbor.com/news/research/tender-offers",
-     "date": "2026-11-30"
+     "nom": "CrowdfundedWealth : Non-Traded BDC NAV Per Share, 70 of 87 Funds Fell in 2026",
+     "url": "https://www.crowdfundedwealth.com/articles/non-traded-bdc-nav-per-share-change-2026-87-funds-december-to-september",
+     "date": "2026-11-28"
     },
     {
-     "nom": "Reuters via Investing.com : US banks tap Fed repo facility for $65 billion as month-end funding pressure weighs",
-     "url": "https://www.investing.com/news/economy-news/us-banks-tap-fed-repo-facility-for-65-billion-as-monthend-funding-pressure-weighs-5057074",
-     "date": "2026-11-30"
+     "nom": "KBRA : BDC Ratings Compendium, 3Q 2026 and 2027 Outlook",
+     "url": "https://www.kbra.com/publications/LgwLQpsd/kbra-releases-research-private-credit-business-development-company-bdc-ratings-compendium-third-quarter-2026-and-2027-outlook",
+     "date": "2026-12-02"
     }
    ],
    "dates": [
     {
-     "fenetre": "1er – 4 déc. 2026",
+     "fenetre": "1er – 11 déc. 2026",
      "debut": "2026-12-01",
-     "fin": "2026-12-04",
-     "fait": "Expiration de l'offre de rachat du 4e trimestre de BCRED et de Cliffwater Corporate Lending Fund le 1er décembre (23 h 59 à New York, soit le 2 décembre à 5 h 59 heure de Paris pour BCRED), puis Bain, StepStone, New Mountain, TPG Twin Brook et North Haven (2 au 4 décembre). Les résultats peuvent être publiés plus tard. Au 1er décembre à 15 h 15 (heure de New York), AltsHarbor n'affichait aucun résultat pour BCRED.",
-     "source": "https://www.crowdfundedwealth.com/articles/q4-2026-redemption-tender-deadlines-non-traded-reit-bdc-interval",
+     "fin": "2026-12-11",
+     "fait": "Offres closes : BCRED le 1er décembre, Bain Capital Private Credit le 2 décembre (23 h 59, New York). Au 2 décembre, aucun résultat publié pour BCRED (AltsHarbor) ; la publication du taux de service (avenant Schedule TO-I/A) est le point de contrôle.",
+     "source": "https://altsharbor.com/news/research/tender-offers",
      "label": "rachat BCRED"
     },
     {
      "fenetre": "9 déc. 2026",
      "debut": "2026-12-09",
      "fin": "2026-12-09",
-     "fait": "Réunion FOMC les 8–9 décembre : une hausse de 25 points de base (vers 4,00–4,25 %) est jugée quasi certaine par les marchés (99,4 % selon CME FedWatch le 26 novembre, via Invezz) ; expiration des offres HLEND, HPS et BlackRock le 9 décembre selon CrowdfundedWealth. La décision n'est pas connue.",
+     "fait": "Décision de la Fed du 9 décembre : hausse de 25 points de base jugée à 91,5 % et de 50 points à 8,5 % par CME FedWatch le 2 décembre (CNBC, via Fed Money Flow). Un coût de financement plus élevé pèse sur les emprunteurs des fonds.",
      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
      "label": "FOMC"
     },
@@ -131,11 +134,11 @@
    "titre": "Taïwan : exercice de blocus nommé ou « quarantaine » douanière par les garde-côtes chinois",
    "titre_court": "Blocus ou quarantaine de Taïwan",
    "categorie": "Géopolitique / guerre",
-   "score": 77,
-   "probabilite": 29,
+   "score": 76,
+   "probabilite": 28,
    "confiance": "faible",
-   "resume": "Deux jours après les élections locales du 28 novembre, les garde-côtes chinois ont annoncé le 30 novembre des « patrouilles d'application de la loi » à l'est de Taïwan, que Taipei rejette ; l'activité militaire relevée reste faible. La pression record des garde-côtes en 2026 reste le signal de fond, sans exercice annoncé. Le 1er décembre, l'armée taïwanaise ne relève aucun signe de préparation d'un grand exercice de l'APL.",
-   "resume_court": "Pékin revendique des patrouilles de police à l'est de Taïwan ; pas d'exercice militaire annoncé.",
+   "resume": "Après les élections locales du 28 novembre, les garde-côtes chinois ont annoncé le 30 novembre des « patrouilles d'application de la loi » à l'est de Taïwan, que Taipei rejette. Le 1er décembre, l'armée taïwanaise ne relève aucun signe de préparation d'un grand exercice de l'APL, et l'activité militaire reste faible le 2 (7 sorties aériennes, 8 navires). L'ISW juge que les exercices amphibies avec navires civils préparent une invasion, sans échéance.",
+   "resume_court": "Patrouilles chinoises à l'est de Taïwan ; aucun signe de grand exercice militaire pour l'instant.",
    "evenement_mesure": "Un exercice militaire chinois nommé simulant un blocus, ou une inspection/quarantaine effective de navires à destination de Taïwan, d'ici le 1er mars 2027.",
    "actifs": [
     "Semi-conducteurs (TSM, ASML, NVDA, AMD, SOXX)",
@@ -147,7 +150,7 @@
    ],
    "mediatisation": {
     "niveau": "partielle / non établie",
-    "mesure": "15 posts X en 7 jours (25 novembre 6 h au 2 décembre 6 h, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard », contre 15 343 pour « Fed hike » (6 le 30 novembre, 2 le 1er décembre).",
+    "mesure": "15 posts X en 7 jours (26 novembre 6 h 10 au 3 décembre 6 h, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard », contre 13 354 pour « Fed hike » (6 le 30 novembre, 3 le 2 décembre).",
     "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
     "requete_x": "Taiwan (blockade OR quarantine) coast guard"
    },
@@ -161,7 +164,8 @@
     "Taiwan Security Monitor (24 novembre) : du 16 au 22 novembre, 55 sorties aériennes de l'APL (−8,3 %), 45 entrées en ADIZ (+21,6 %), 54 navires de l'APL et une patrouille de préparation au combat conjointe le 21 novembre.",
     "Le 30 novembre, les garde-côtes chinois annoncent que le groupe mené par le Zhujiajian (2503) mène des « patrouilles régulières d'application de la loi » à l'est de Taïwan et « renforce le contrôle » de ces eaux depuis début novembre (Xinhua, 30 novembre 2026). Les garde-côtes taïwanais répondent que le Zhujiajian est rentré en Chine le 27 novembre et suivent deux autres navires chinois, le Hushi et le Sanmen, à l'est de l'île Verte et de l'île des Orchidées (Taiwan News, Liberty Times, 30 novembre). Précédents d'annonces similaires le 29 septembre et le 31 octobre (Taiwan Defence).",
     "Contre-signal important : le CSIS juge qu'il n'y a pas de preuve solide d'un exercice unique coordonné et sans précédent ; Xi Jinping, Donald Trump et Vladimir Poutine ont publié une « déclaration de paix » commune après leur rencontre du 19 novembre (ISW, 24 novembre 2026). Le ministère taïwanais de la Défense ne relève aucun avion et 9 navires de l'APL (plus 4 navires officiels) du 28 au 29 novembre, puis 3 sorties aériennes, 7 navires et 3 navires officiels du 29 au 30 novembre (6 h, heure de Taïwan) : pas de montée en puissance après le scrutin.",
-    "Le 1er décembre, un responsable du renseignement du ministère taïwanais de la Défense (Pan Chun-kuang) dit n'avoir détecté aucun signe inhabituel de préparation d'exercices de grande ampleur de l'APL, tout en surveillant un exercice amphibie chinois avec navires civils à Dacheng Bay (Fujian) ce mois-ci (Focus Taiwan, 1er décembre 2026). Taipei dénonce la patrouille du 30 novembre comme contraire au droit international ; au moins sept patrouilles publicisées depuis juin (Taipei Times / Reuters, 1er décembre). Contre-signal supplémentaire : pas d'escalade militaire visible."
+    "Le 1er décembre, un responsable du renseignement du ministère taïwanais de la Défense (Pan Chun-kuang) dit n'avoir détecté aucun signe inhabituel de préparation d'exercices de grande ampleur de l'APL, tout en surveillant un exercice amphibie chinois avec navires civils à Dacheng Bay (Fujian) ce mois-ci (Focus Taiwan, 1er décembre 2026). Taipei dénonce la patrouille du 30 novembre comme contraire au droit international ; au moins sept patrouilles publicisées depuis juin (Taipei Times / Reuters, 1er décembre). Contre-signal supplémentaire : pas d'escalade militaire visible.",
+    "Ministère taïwanais de la Défense : du 1er décembre 6 h au 2 décembre 6 h (heure de Taïwan), 7 sorties aériennes de l'APL (6 au-delà de la ligne médiane), 8 navires de l'APL et 1 navire officiel ; la veille, 6 sorties, 7 navires et 1 navire officiel. ISW (1er décembre) : le DPP gagne 10 des 22 postes locaux sans reprendre Taipei ni New Taipei ; l'ingérence chinoise a été « largement inefficace » ; les exercices de l'APL avec navires civils indiquent une préparation à un débarquement. Contre-signal : pas de montée en puissance militaire après le scrutin."
    ],
    "sources": [
     {
@@ -170,19 +174,19 @@
      "date": "2026-11"
     },
     {
-     "nom": "ISW-CDOT : China & Taiwan Update, 24 novembre 2026",
-     "url": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-november-24-2026/",
-     "date": "2026-11-24"
-    },
-    {
-     "nom": "Xinhua : China Coast Guard patrols waters east of Taiwan Island",
-     "url": "https://english.news.cn/20261130/907228fca6b340ddbfd3a5f62cd6ad8a/c.html",
-     "date": "2026-11-30"
-    },
-    {
-     "nom": "Focus Taiwan : Taiwan military sees no immediate sign of PLA planning major drills",
-     "url": "https://focustaiwan.tw/politics/202612010012",
+     "nom": "ISW-CDOT : China & Taiwan Update, 1er décembre 2026",
+     "url": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-1-2026/",
      "date": "2026-12-01"
+    },
+    {
+     "nom": "Taipei Times : No sign yet of any major PLA drills: military",
+     "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736",
+     "date": "2026-12-02"
+    },
+    {
+     "nom": "Ministère taïwanais de la Défense : PLA activities around Taiwan (2 décembre 2026)",
+     "url": "https://www.mnd.gov.tw/En/news/plaact/88389",
+     "date": "2026-12-02"
     }
    ],
    "dates": [
@@ -212,7 +216,7 @@
     }
    ],
    "decomposition_score": {
-    "intensite": 18,
+    "intensite": 17,
     "corroboration": 20,
     "sous_exposition": 15,
     "impact": 24
@@ -239,11 +243,11 @@
    "titre": "Lucilie bouchère (screwworm) : flambée au sud des États-Unis, risque de nouvelle fermeture aux bovins mexicains",
    "titre_court": "Lucilie bouchère au sud des États-Unis",
    "categorie": "Épizootie / réglementation",
-   "score": 73,
+   "score": 71,
    "probabilite": 43,
    "confiance": "faible",
-   "resume": "La lucilie bouchère accélère (191 cas animaux aux États-Unis depuis juin, dont 104 en novembre, selon l'USDA via TPR au 29 novembre ; 115 exploitations touchées dans 30 comtés du Texas au 1er décembre selon la TAHC), les mouches stériles manquent, et l'USDA a malgré tout rouvert Nogales le 30 novembre en promettant de refermer les ports si les protocoles échouent.",
-   "resume_court": "Les cas ont triplé en novembre ; Nogales a rouvert le 30 novembre, refermeture possible si les contrôles échouent.",
+   "resume": "La lucilie bouchère accélère : 207 détections confirmées aux États-Unis au 1er décembre contre 170 une semaine plus tôt (USDA via Cattle Range), 19 cas actifs dans la vallée du Rio Grande le 2 décembre (KRGV) et tout le comté de Hidalgo en zone infestée. L'USDA maintient la réouverture de Nogales (30 novembre), qui a fait chuter les futures de bovins d'engraissement à la limite le 2 décembre.",
+   "resume_court": "Les cas continuent de monter près de la frontière ; Nogales reste ouvert, refermeture possible si les contrôles échouent.",
    "evenement_mesure": "L'USDA suspend de nouveau des importations de bovins mexicains, ou des cas apparaissent dans les grandes zones d'engraissement du Texas, d'ici le 1er mars 2027.",
    "actifs": [
     "Futures bovins (Live Cattle LE, Feeder Cattle GF)",
@@ -252,12 +256,14 @@
     "Inflation alimentaire US"
    ],
    "mediatisation": {
-    "niveau": "couvert par Reuters et la presse agricole, angle sectoriel",
-    "mesure": "977 posts X en 7 jours (25 novembre 6 h au 2 décembre 6 h, heure de Paris) sur « screwworm » dont 510 le 1er décembre (361 sur la semaine précédente), contre 15 343 pour « Fed hike » (requêtes de portée différente).",
-    "pourquoi": "Reuters, DTN, Texas Public Radio, KJZZ et les télévisions locales (KOLD, Spectrum News) suivent les cas et la réouverture de Nogales : ce n'est pas un événement caché. Le comptage X a fortement augmenté le 1er décembre (510 posts), sans cause établie ici : l'attention monte, d'où une sous-exposition revue à la baisse. Le risque d'une pause des réouvertures reste une hypothèse sectorielle, que DTN pose ouvertement le 27 novembre.",
+    "niveau": "couvert par Reuters, NPR et la presse agricole",
+    "mesure": "1 230 posts X en 7 jours (26 novembre 6 h 10 au 3 décembre 6 h, heure de Paris) sur « screwworm », dont 510 le 1er décembre et 476 le 2 décembre (UTC), contre 13 354 pour « Fed hike » (requêtes de portée différente).",
+    "pourquoi": "Reuters, NPR (1er décembre), Transport Topics, DTN et les télévisions locales (KRGV, KOLD) suivent les cas : ce n'est pas un événement caché, et l'attention X reste élevée deux jours de suite (510 puis 476 posts). La sous-exposition est donc revue à la baisse ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
     "requete_x": "screwworm"
    },
    "signaux": [
+    "USDA (via Cattle Range, 2 décembre 2026) : 207 détections confirmées au total aux États-Unis pour la semaine close le 1er décembre, contre 170 une semaine plus tôt ; la plupart chez des bovins. KRGV (2 décembre) : 5 nouveaux cas dans le comté de Hidalgo (un chien, un mouton, trois bovins), 19 infestations actives dans la vallée du Rio Grande et 18 cas juste de l'autre côté du fleuve au Mexique, surtout à Camargo ; la TAHC classe tout le comté de Hidalgo en zone infestée (MyRGV, 2 décembre).",
+    "Marché (Successful Farming, 2 décembre 2026) : les futures bovins d'engraissement de janvier clôturent en baisse de 8,50 $ (limite) à 325,40 $ le quintal, le bétail vivant de décembre perd 4,65 $ à 220,05 $, après la réouverture de Nogales et des liquidations de positions ; la veille, la hausse des cas avait soutenu les prix.",
     "USDA via Texas Public Radio (29 novembre 2026) : 191 infestations animales confirmées aux États-Unis depuis juin, dont 104 en novembre (36 en octobre) ; 97 actives. Au Texas, 104 sites dans 30 comtés, restrictions de mouvement dans des parties de 45 comtés (TAHC).",
     "TAHC (page consultée le 1er décembre) : 115 exploitations avec au moins une détection dans 30 comtés du Texas, contre 104 le 27 novembre ; nouveaux ordres de restriction les 28 et 30 novembre (Webb, Jim Hogg, Zapata, Atascosa, La Salle, Live Oak, McMullen, Brooks, Duval, Jim Wells, Starr). Le vétérinaire d'État juge que les cas de Nouveau-Mexique et d'Arizona détournent des mouches stériles du Texas (Spectrum News, 30 novembre).",
     "DTN (27 novembre 2026) : la question d'un seuil de cas qui ferait suspendre les réouvertures est posée ; plus de 53 000 cas au Mexique depuis novembre 2024, dont 1 707 actifs, plusieurs près de la frontière. KJZZ (27 novembre) : la Sonora compte plus de 70 cas actifs.",
@@ -271,32 +277,32 @@
    ],
    "sources": [
     {
-     "nom": "USDA APHIS : Current Status of New World Screwworm",
+     "nom": "USDA APHIS : Current Status of New World Screwworm (modifié le 2 décembre 2026)",
      "url": "https://direct.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/current-status",
-     "date": "2026-11-30"
+     "date": "2026-12-02"
     },
     {
-     "nom": "Texas Public Radio : Screwworm cases surpass 190 in U.S. as November infestations surge",
-     "url": "https://www.tpr.org/public-health/2026-07-03/31-confirmed-new-world-screwworm-infestations-texas-tracker-and-what-you-need-to-know",
-     "date": "2026-11-29"
+     "nom": "Cattle Range : New World Screwworm Update for Week Ending December 1, 2026",
+     "url": "https://www.cattlerange.com/articles/2026/12/new-world-screwworm-update-for-week-ending-december-1-2026",
+     "date": "2026-12-02"
     },
     {
-     "nom": "DTN : Rising NWS Cases Raise Questions About Cattle Imports",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/livestock/article/2026/11/27/rising-nws-cases-raise-questions",
-     "date": "2026-11-27"
+     "nom": "KRGV : Ranchers from Starr County and Mexico meet as Rio Grande Valley screwworm cases climb",
+     "url": "https://www.krgv.com/news/ranchers-from-starr-county-and-mexico-meet-as-rio-grande-valley-screwworm-cases-climb/",
+     "date": "2026-12-02"
     },
     {
-     "nom": "KOLD : Nogales port of entry reopens to Mexican cattle amid screwworm cases in Arizona",
-     "url": "https://www.kold.com/2026/12/01/nogales-port-entry-reopens-mexican-cattle-amid-screwworm-cases-arizona/",
-     "date": "2026-11-30"
+     "nom": "Successful Farming : Grains Close Higher While Feeder Cattle Fall Limit Down (2 décembre 2026)",
+     "url": "https://www.agriculture.com/grains-close-higher-while-feeder-cattle-fall-limit-down-or-wednesday-dec-2-2026-12295609",
+     "date": "2026-12-02"
     }
    ],
    "dates": [
     {
-     "fenetre": "1er – 4 déc. 2026",
-     "debut": "2026-12-01",
-     "fin": "2026-12-04",
-     "fait": "Premiers jours d'importations par Nogales, rouvert le 30 novembre (308 bovins le premier jour, montée progressive) ; le tableau de bord USDA des cas est mis à jour les mardis et jeudis à 17 h, heure de l'Est (23 h à Paris), soit les 1er et 3 décembre.",
+     "fenetre": "3 – 8 déc. 2026",
+     "debut": "2026-12-03",
+     "fin": "2026-12-08",
+     "fait": "Mises à jour de la carte USDA des cas les jeudi 3 et mardi 8 décembre à 17 h, heure de l'Est (23 h à Paris), pendant la première semaine complète d'importations par Nogales (rouvert le 30 novembre). L'USDA dit qu'il refermera les ports si les protocoles échouent.",
      "source": "https://direct.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/current-status",
      "label": "Nogales"
     },
@@ -320,7 +326,7 @@
    "decomposition_score": {
     "intensite": 24,
     "corroboration": 24,
-    "sous_exposition": 9,
+    "sous_exposition": 7,
     "impact": 16
    },
    "impacts": [
@@ -382,8 +388,18 @@
   },
   {
    "sujet": "Tensions de financement court terme (repo) en fin d'année",
-   "raison": "Près de 65 Md$ empruntés à la facilité de repo permanente de la Fed les 27 et 30 novembre (record depuis fin 2025) et repo GC jusqu'à 4,13 % le 30 : signal réel mais déjà couvert par Reuters, et attribué surtout à la fin de mois et aux règlements du Trésor. À surveiller vers le 31 décembre.",
-   "url": "https://www.investing.com/news/economy-news/us-banks-tap-fed-repo-facility-for-65-billion-as-monthend-funding-pressure-weighs-5057074"
+   "raison": "SOFR à 4,02 % le 1er décembre, 12 points de base au-dessus du taux de rémunération des réserves ; 34,0 Md$ empruntés à la facilité de repo permanente le 1er décembre, puis 2,6 Md$ le 2 (Fed Money Flow, d'après la Fed de New York). Signal réel mais attribué surtout à la fin de mois et déjà couvert par Reuters et CNBC ; à surveiller vers le 31 décembre.",
+   "url": "https://fedmoneyflow.com/en/analysis/daily-2026-12-03"
+  },
+  {
+   "sujet": "Faillite d'United Fidelity Bank (Evansville, Indiana) le 27 novembre, prêts immobiliers multifamiliaux",
+   "raison": "Plus grosse faillite bancaire américaine depuis 2024 (coût estimé 1,83 Md$ pour le fonds de garantie FDIC, reprise par First Citizens) : déjà couverte par AP et Fortune, sujet médiatisé, hors Top 3. À relier au risque immobilier des banques régionales.",
+   "url": "https://www.fdic.gov/bank-failures/failed-bank-list/united-fidelity-bank-fsb"
+  },
+  {
+   "sujet": "Taux américain à 10 ans au-dessus de 5 % (5,08 % le 2 décembre selon CNBC)",
+   "raison": "Signal de marché majeur mais en une de CNBC et des agences : médiatisé, hors Top 3 ; sert de contexte au crédit privé.",
+   "url": "https://fedmoneyflow.com/en/analysis/daily-2026-12-03"
   }
  ],
  "limites": [
@@ -391,6 +407,6 @@
   "La probabilité d'un choc de marché de grande ampleur n'est pas quantifiée ici ; le pourcentage porte uniquement sur l'événement défini.",
   "Les conséquences pour les actifs sont des canaux de risque plausibles, non une prévision de cours ni une recommandation.",
   "La mise à jour est manuelle / par routine agent ; aucun flux temps réel ni routine quotidienne n'est activé par ce module.",
-  "2 décembre : résultats des offres BCRED et Cliffwater toujours non publiés ; ISW sans nouvelle mise à jour Chine-Taïwan relue ; chiffres Taïwan du ministère de la Défense non relus directement ; tableau de bord USDA dynamique non lu directement (chiffres repris via GenomicEpi, non officiel, et 25 News Now) ; Reddit et ProMED non consultés ; la cause du pic de 510 posts X « screwworm » du 1er décembre n'est pas établie. Aucun nouveau candidat n'a pu être vérifié avec des sources solides : le classement de la veille est conservé."
+  "3 décembre : FRED inaccessible en téléchargement CSV depuis la machine (délais dépassés) ; spread high yield, VIX et WTI relus sur les pages des séries FRED. Résultat BCRED du 4e trimestre toujours non publié. Page ISW du 1er décembre protégée contre la lecture automatique (contenu repris d'après le résumé de recherche). Tableau de bord USDA dynamique non lu directement (chiffres via Cattle Range et KRGV). ProMED non consulté ; OMS sans nouveau bulletin depuis le 24 novembre. Aucun nouveau candidat n'a pu être vérifié avec des sources solides et peu médiatisées : le classement de la veille est conservé."
  ]
 }
