@@ -298,8 +298,8 @@ function cxFichesHTML(){
   const ok=S.filter(s=>s.ok),d=ok[0]&&ok[0].date;
   const cnt=z=>ok.filter(s=>s.av&&s.av.label&&s.av.label.includes(z)).length;
   const ordered=apexSortByNote(S);
-  return `<div class="card no-group no-acc" id="cxFiches"><h2>BTC, ETH, SOL et MSTR · notes APEX</h2>
-   <div class="desc acc-sum">Bitcoin, Ether, Solana et Strategy (action NASDAQ, proxy bitcoin) · ${d?('clôtures hebdomadaires au '+dshort(d)):'dates indisponibles'} · <i>Achat</i> <b>${cnt('Achat')}</b> · <i>Neutre</i> <b>${cnt('Neutre')}</b> · <i>Vente</i> <b>${cnt('Vente')}</b></div>
+  return `<div class="card no-group no-acc" id="cxFiches"><h2>BTC, ETH, SOL, MSTR et IB1T · notes APEX</h2>
+   <div class="desc acc-sum">Bitcoin, Ether, Solana, Strategy (action NASDAQ, proxy bitcoin) et iShares Bitcoin ETP (IB1T, Xetra) · ${d?('clôtures hebdomadaires au '+dshort(d)):'dates indisponibles'} · <i>Achat</i> <b>${cnt('Achat')}</b> · <i>Neutre</i> <b>${cnt('Neutre')}</b> · <i>Vente</i> <b>${cnt('Vente')}</b></div>
    <div class="sec-grid">${typeof srHead==='function'?srHead('Actif'):''}${ordered.map((s,k)=>cxTile(s,all.indexOf(s),'crypto',k+1)).join('')}</div>
    <details class="ind-meth"><summary>Méthode et pondérations</summary>
      <p><b>Sentiment Peur / Euphorie (0-100).</b> ${apexPlain(F.method_sent)}</p>
@@ -307,7 +307,7 @@ function cxFichesHTML(){
      <p>Le S&amp;P 500 sert de référence pour la force relative, comme sur l'onglet Actions. MSTR n'est pas du bitcoin au comptant. Calcul reproductible avec <code>src/build_crypto_fiches.py</code>.</p>
      <p><b>Note APEX −50 à 250 et liquidité.</b> Technique 110 (RSI 30, MACD 30, Fibonacci 30, CCI 20) + Liquidité 45 + Hype 45 + Fear &amp; Greed ±50 + MM40 hebdo 0 à +125. La liquidité est lue sur les cartes CoinAnk de liquidités accumulées non encore liquidées : la part au-dessus du prix (plus au-dessus = achat, plus en dessous = vente ; carte 1 an 70 %, carte 1 mois 30 %) est convertie en 0 à 45 points. Sans carte saisie (ex. SOL, MSTR), la liquidité compte 0, sans redistribution. <b>MM40 hebdo</b> : écart à la moyenne mobile 40 semaines des clôtures hebdomadaires (équivalent de la MM200 jours), à contre-courant — 0 point si le cours est au-dessus, montée linéaire de 0 à +125 entre 0 % et −40 %, plafonnée à +125 au-delà ; le total reste borné à 250. Grille détaillée : page Règles, Crypto.</p>
    </details>
-   <div class="src">Sources : ${lnk('https://www.binance.com/fr/trade/BTC_USDT','Binance (BTC/USDT et ETH/USDT, klines 1w)')} · ${lnk('https://finance.yahoo.com/quote/SOL-USD/history/','Yahoo Finance (SOL-USD, MSTR et S&P 500)')} · ${lnk('https://coinmetrics.io/community-network-data/','CoinMetrics')} (préfixe de l'historique Fibonacci BTC et ETH) · ${lnk('https://alternative.me/crypto/fear-and-greed-index/','alternative.me')} (Fear &amp; Greed, contexte) · ${lnk('https://coinank.com/liqHeatMap','CoinAnk Liquidation Heatmap')} (liquidité accumulée, saisie manuelle des captures d'Emmanuel, 23/11/2026). Récupéré le ${(F.retrieved&&F.retrieved.binance_btc||'').replace(' ',' à ')} (heure de Paris).</div></div>`;
+   <div class="src">Sources : ${lnk('https://www.binance.com/fr/trade/BTC_USDT','Binance (BTC/USDT et ETH/USDT, klines 1w)')} · ${lnk('https://finance.yahoo.com/quote/SOL-USD/history/','Yahoo Finance (SOL-USD, MSTR, IB1T.DE et S&P 500)')} · ${lnk('https://coinmetrics.io/community-network-data/','CoinMetrics')} (préfixe de l'historique Fibonacci BTC et ETH) · ${lnk('https://alternative.me/crypto/fear-and-greed-index/','alternative.me')} (Fear &amp; Greed, contexte) · ${lnk('https://coinank.com/liqHeatMap','CoinAnk Liquidation Heatmap')} (liquidité accumulée, saisie manuelle des captures d'Emmanuel, 23/11/2026). Récupéré le ${(F.retrieved&&F.retrieved.binance_btc||'').replace(' ',' à ')} (heure de Paris).</div></div>`;
 }
 
 /* ================= CRYPTO ================= */

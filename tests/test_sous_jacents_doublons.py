@@ -77,8 +77,10 @@ def test_etc_metaux_sortis_minieres_et_cryptos_restent():
 
 def test_crypto_absente_du_portefeuille():
     held = _held()
-    # BTC : deux ordres limités Revolut X en attente (02/12) → déjà détenu pour l'anti-doublon
+    # BTC spot Revolut X et ETP IB1T (courtage) : même sous-jacent, tous deux détenus
     assert _is_held("BTC", "BTC-USD", held)
+    assert _is_held("XETR:IB1T", "IB1T.DE", held)
+    assert SJ.underlying_id("IB1T") == "btc"
     assert not _is_held("ETH", "ETH-USD", held)
     assert not _is_held("CRYPTO:SOLUSD", "SOL-USD", held)
 

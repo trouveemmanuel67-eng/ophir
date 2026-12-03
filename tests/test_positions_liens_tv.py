@@ -98,6 +98,7 @@ process.stdout.write(JSON.stringify(out));
         "FUC": "XETR:FUC",  # note TV sur Francfort, pas TSE:6954
         "VACD": "EURONEXT:VK",
         "TSLA-RSU": "NASDAQ:TSLA",
+        "IB1T": "XETR:IB1T",
     }
     for tk, sym in expected.items():
         assert tk in by, f"{tk} absent des positions testées"

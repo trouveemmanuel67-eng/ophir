@@ -472,17 +472,19 @@ function posTvIsFull(s){
 function posTvChartSymbol(p){
   /* Symbole du graphique APEX (Price Note). CASH / PEA : pas de lien. */
   if(!p) return '';
-  const tick=String((p.sous_jacent||p.ticker)||'').toUpperCase().replace(/-CFD$/,'');
+  const tick=String((p.ticker)||'').toUpperCase().replace(/-CFD$/,'');
   if(tick==='CASH'||tick==='PEA'||tick.indexOf('CASH-')===0) return '';
   if(p.type==='cash'||p.tab==='liquidites'||p.reglement) return '';
+  /* Symbole propre de l'instrument (ETP, action) avant l'alias du sous-jacent. */
+  if(posTvIsFull(p.tv_note)) return String(p.tv_note);
+  if(posTvIsFull(p.fiche_tv)) return String(p.fiche_tv);
+  if(posTvIsFull(p.tv)) return String(p.tv);
   const CHART={BTC:'BITSTAMP:BTCUSD',ETH:'BITSTAMP:ETHUSD',XAU:'TVC:GOLD',WAT:'NYSE:WAT',ED:'NYSE:ED',DLTR:'NASDAQ:DLTR'};
   if(CHART[tick]) return CHART[tick];
   const fromFiche=posTvBare(p.fiche_tv).toUpperCase();
   if(CHART[fromFiche]) return CHART[fromFiche];
-  /* tv_note si c'est un symbole complet (là où est la note), sinon fiche_tv. */
-  if(posTvIsFull(p.tv_note)) return String(p.tv_note);
-  if(posTvIsFull(p.fiche_tv)) return String(p.fiche_tv);
-  if(posTvIsFull(p.tv)) return String(p.tv);
+  const und=String((p.sous_jacent)||'').toUpperCase().replace(/-CFD$/,'');
+  if(CHART[und]) return CHART[und];
   return '';
 }
 function posTvChartUrl(sym){

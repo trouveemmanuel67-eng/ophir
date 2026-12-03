@@ -821,7 +821,7 @@ function rgMetauxGrid(){
 function rgCryptoChamp(){
   const cx=(RG&&RG.apex_crypto)||{};
   if(cx.intro_courte) return String(cx.intro_courte);
-  return 'BTC, ETH, SOL et MSTR. Note −50 à 250 (points entiers). HYPE 45 comptée depuis le 24/11.';
+  return 'BTC, ETH, SOL, MSTR et IB1T. Note −50 à 250 (points entiers). HYPE 45 comptée depuis le 24/11.';
 }
 function rgCryptoScale(){
   const cx=(RG&&RG.apex_crypto)||{};

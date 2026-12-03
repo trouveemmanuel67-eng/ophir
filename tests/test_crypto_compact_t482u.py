@@ -1,4 +1,4 @@
-"""Lignes Crypto compactes, univers BTC / ETH / SOL / MSTR."""
+"""Lignes Crypto compactes, univers BTC / ETH / SOL / MSTR / IB1T."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_titre_et_sources_sans_mention_retiree():
     js = (ROOT / "src" / "tabs.js").read_text(encoding="utf-8")
-    assert "BTC, ETH, SOL et MSTR · notes APEX" in js
-    assert "Bitcoin, Ether, Solana et Strategy" in js
+    assert "BTC, ETH, SOL, MSTR et IB1T · notes APEX" in js
+    assert "Bitcoin, Ether, Solana, Strategy (action NASDAQ, proxy bitcoin) et iShares Bitcoin ETP (IB1T, Xetra)" in js
     fiche = js.split("function cxFichesHTML")[1].split("function renderCrypto")[0]
     assert "function cxApexAssets" not in js
 
@@ -45,11 +45,11 @@ def test_data_cx_reste_index_dans_la_liste_complete():
 def test_fiches_et_panier_univers_courant():
     data = json.loads((ROOT / "data" / "crypto_fiches.json").read_text(encoding="utf-8"))
     keys = [a.get("key") for a in data.get("assets") or []]
-    assert keys == ["btc", "eth", "sol", "mstr"]
+    assert keys == ["btc", "eth", "sol", "mstr", "ib1t"]
     assert data.get("apex10", {}).get("n_moy") == 4
     tabs = json.loads((ROOT / "data" / "tabs_data.json").read_text(encoding="utf-8"))
     tkeys = [a.get("key") for a in ((tabs.get("crypto") or {}).get("fiches") or {}).get("assets") or []]
-    assert tkeys == ["btc", "eth", "sol", "mstr"]
+    assert tkeys == ["btc", "eth", "sol", "mstr", "ib1t"]
     top = ((tabs.get("crypto") or {}).get("global") or {}).get("top") or []
     known = {"btc", "eth", "usdt", "bnb", "usdc", "sol", "trx", "ada", "doge", "ton", "avax"}
     assert all(str(row[0]).lower() in known for row in top)

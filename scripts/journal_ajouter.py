@@ -31,7 +31,7 @@ if str(ROOT / "scripts") not in sys.path:
 
 from journal_trades import (  # noqa: E402
     JOURNAL_PATH, POS_PATH, VIDE, add_trade, cloturer_trade, load_journal,
-    save_journal, trades_depuis_positions, _raison,
+    save_journal, trades_depuis_positions, trades_depuis_revolutx, _raison,
 )
 
 
@@ -52,7 +52,7 @@ def main(argv=None):
     p.add_argument("--ticker")
     p.add_argument("--tv", help="Symbole TradingView")
     p.add_argument("--sens", choices=("long", "short"))
-    p.add_argument("--support", choices=("action", "ETF", "CFD", "crypto spot", "obligation", "métal"))
+    p.add_argument("--support", choices=("action", "ETF", "CFD", "crypto spot", "ETP crypto", "ETP", "obligation", "métal"))
     p.add_argument("--compte", choices=("courtage Revolut", "CFD Revolut", "Revolut X", "XTB"))
     p.add_argument("--quantite", type=float)
     p.add_argument("--prix", type=float)

@@ -1,4 +1,4 @@
-"""Onglet Crypto · fiches APEX Achat / Vente pour BTC, ETH, SOL et MSTR (proxy bitcoin).
+"""Onglet Crypto · fiches APEX Achat / Vente pour BTC, ETH, SOL, MSTR (proxy bitcoin) et IB1T (ETP Bitcoin).
 
 Même méthode et pondérations que l'onglet Actions (src/ind_core.py, 17/11/2026) : Elliott 15 %,
 Fibonacci 15 %, Charte graphique 20 % (src/charte.py), Divergence RSI / MACD weekly 10 % (seulement si
@@ -7,7 +7,7 @@ force relative vs S&P 500 6 et sentiment technique contrarien 4 sur les 40 % res
 Indicateurs hebdomadaires sur bougies clôturées. Fibonacci lu sur les corps ; structure d'Elliott
 de la Charte graphique lue sur les mèches. CCI 20 : en zone ±100, critère facultatif 6 % (même formule et mêmes seuils que CCI_S, ligne violette = +100).
 
-Sources : Binance (BTC/USDT, ETH/USDT, bougies 1w) ; Yahoo Finance (SOL-USD, MSTR, S&P 500) ;
+Sources : Binance (BTC/USDT, ETH/USDT, bougies 1w) ; Yahoo Finance (SOL-USD, MSTR, IB1T.DE, S&P 500) ;
 CoinMetrics (préfixe Fibonacci BTC/ETH, historique plus long que Binance / Yahoo) ;
 alternative.me (Fear & Greed, contexte, hors note).
 
@@ -256,6 +256,13 @@ RISK_MSTR = (
     "Ce n'est pas du bitcoin au comptant. On n'entre jamais sur un plus haut historique."
 )
 
+RISK_IB1T = (
+    "IB1T (iShares Bitcoin ETP, ISIN XS2940466316, WKN A4A59K) est un ETP coté en EUR sur Xetra, "
+    "adossé physiquement au bitcoin (cryptoasset entitlement), émis par iShares Digital Assets AG. "
+    "Ce n'est pas du bitcoin au comptant : écart de suivi, frais (TER), risque d'émetteur et de garde, "
+    "cotation en euro contre un sous-jacent en dollar. On n'entre jamais sur un plus haut historique."
+)
+
 ASSETS = [
     {
         'key': 'btc', 'sym': 'BTC', 'nom': 'Bitcoin',
@@ -311,6 +318,22 @@ ASSETS = [
         'fsym': 'MSTR', 'syms': ['NASDAQ:MSTR', 'MSTR'],
         'retrieved_key': 'crypto/yahoo_1wk_MSTR.json',
         'risks': [RISK_COMMON, RISK_MSTR],
+    },
+    {
+        'key': 'ib1t', 'sym': 'IB1T', 'nom': 'iShares Bitcoin ETP',
+        'sous': 'XETR:IB1T · ETP Bitcoin (iShares), ISIN XS2940466316',
+        'kind': 'etp',
+        'src_name': 'Yahoo Finance · IB1T.DE (Xetra, EUR)',
+        'url': 'https://www.ishares.com/de/privatanleger/de/produkte/337088/ishares-bitcoin-etp-ib1t',
+        'currency': 'EUR',
+        'unit': '€',
+        'loader': 'yahoo', 'yahoo': 'crypto/yahoo_1wk_IB1T.DE.json',
+        'fsym': 'IB1T.DE', 'syms': ['XETR:IB1T', 'IB1T', 'IB1T.DE'],
+        'tv': 'XETR:IB1T',
+        'close_after': 'friday',
+        'fibo_adjust_splits': False,
+        'retrieved_key': 'crypto/yahoo_1wk_IB1T.DE.json',
+        'risks': [RISK_COMMON, RISK_IB1T],
     },
 ]
 
@@ -412,13 +435,14 @@ out = {
         "Score = Σ (poids × note) ÷ Σ (poids disponibles). Zones : ≤ −60 vente forte · −60 à −20 vente · "
         "−20 à +20 neutre · +20 à +60 achat · ≥ +60 achat fort. BTC et ETH : cours Binance (USDT). "
         "SOL : cours Yahoo Finance (SOL-USD). "
-        "MSTR : cours Yahoo Finance (action, hors dividendes). Aucun rendement n'est promis."
+        "MSTR : cours Yahoo Finance (action, hors dividendes). IB1T : cours Yahoo Finance (IB1T.DE, ETP Bitcoin coté à Xetra en EUR). Aucun rendement n'est promis."
     ),
     'retrieved': {
         'binance_btc': mtime('crypto/binance_BTCUSDT_1w.json'),
         'binance_eth': mtime('crypto/binance_ETHUSDT_1w.json'),
         'yahoo_sol': mtime('crypto/yahoo_1wk_SOL-USD.json'),
         'yahoo_mstr': mtime('crypto/yahoo_1wk_MSTR.json'),
+        'yahoo_ib1t': mtime('crypto/yahoo_1wk_IB1T.DE.json'),
         'spx': mtime('actions/yahoo_1wk_%5EGSPC.json'),
         'fng': mtime('crypto/alternative_fng.json'),
         'coinmetrics_btc': mtime('crypto/coinmetrics_btc_daily.json'),
@@ -435,7 +459,7 @@ if ONLY:
         fresh = {s['key']: s for s in fiches if s['key'] in ONLY}
         oldmap = {s['key']: s for s in prev.get('assets') or []}
         oldmap.update(fresh)
-        order = ['btc', 'eth', 'sol', 'mstr']
+        order = ['btc', 'eth', 'sol', 'mstr', 'ib1t']
         assets = [oldmap[k] for k in order if k in oldmap]
         seen = {s['key'] for s in assets}
         for s in (prev.get('assets') or []) + fiches:

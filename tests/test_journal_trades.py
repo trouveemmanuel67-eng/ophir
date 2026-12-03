@@ -34,9 +34,9 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 69
+    assert k["n_trades"] == len(trades) == 70
     assert k["n_clos"] == 19
-    assert k["n_ouverts"] == 47
+    assert k["n_ouverts"] == 48
     assert k["n_en_attente"] == 3
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -117,9 +117,26 @@ def test_ordres_btc_limite_02_12():
         assert t.get("id_ligne") == "RX-BTC"
 
 
+def test_achat_ib1t_03_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["ib1t-2026-12-03"]
+    assert t["statut"] == "ouvert"
+    assert t["sens"] == "long" and t["support"] == "ETP crypto"
+    assert t["compte"] == "courtage Revolut"
+    assert t["ticker"] == "IB1T" and t["tv"] == "XETR:IB1T"
+    assert t["quantite"] == 95.68788501 and t["prix"] == 4.87
+    assert t["montant"] == 466.0 and t["frais"] == 1.0
+    assert t["date"] == "2026-12-03" and t["heure"] == "12:08"
+    assert t.get("heure_libelle") == "12 h 08"
+    assert t["devise"] == "EUR"
+    assert t["raison_entree"]["note_apex"] == 136
+    assert t["raison_entree"]["source"] == "idée d'Emmanuel"
+    assert t.get("sortie") in (None, {})
+
+
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"  # fill 03/12 à 6 h 54:51
+    assert trades[0]["id"] == "ib1t-2026-12-03"  # achat 03/12 à 12 h 08
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -165,4 +182,4 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 46  # 45 ouvertes + CHD en attente
+    assert len(invest) == 47  # 46 ouvertes + CHD en attente

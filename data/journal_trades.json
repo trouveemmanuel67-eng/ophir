@@ -21,9 +21,9 @@
     "Ventes ENPH et ER7 encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 69,
+    "n_trades": 70,
     "n_clos": 19,
-    "n_ouverts": 47,
+    "n_ouverts": 48,
     "n_en_attente": 3,
     "n_avec_pnl": 14,
     "n_pnl_reel": 10,
@@ -56,7 +56,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 35,
+        "n": 36,
         "n_clos": 12,
         "n_avec_pnl": 8,
         "taux_reussite_pct": 85.7,
@@ -76,7 +76,7 @@
     "par_source": [
       {
         "cle": "idée d'Emmanuel",
-        "n": 2,
+        "n": 3,
         "n_clos": 0,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
@@ -105,6 +105,15 @@
       },
       {
         "cle": "ETF",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
+        "cle": "ETP crypto",
         "n": 1,
         "n_clos": 0,
         "n_avec_pnl": 0,
@@ -161,7 +170,7 @@
       },
       {
         "cle": "non renseigné",
-        "n": 67,
+        "n": 68,
         "n_clos": 19,
         "n_avec_pnl": 14,
         "taux_reussite_pct": 61.5,
@@ -172,6 +181,38 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 20 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "ib1t-2026-12-03",
+      "date": "2026-12-03",
+      "heure": "12:08",
+      "heure_libelle": "12 h 08",
+      "zone": "Europe/Paris",
+      "actif": "iShares Bitcoin ETP",
+      "ticker": "IB1T",
+      "tv": "XETR:IB1T",
+      "sens": "long",
+      "support": "ETP crypto",
+      "compte": "courtage Revolut",
+      "quantite": 95.68788501,
+      "prix": 4.87,
+      "frais": 1.0,
+      "montant": 466.0,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": 136,
+        "signaux": null,
+        "source": "idée d'Emmanuel"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut du 03/12/2026 à 12 h 08 (Europe/Paris) : achat au marché exécuté de 95,68788501 IB1T à 4,87 €, valeur négociée 466 €, frais 1 €, montant / coût total 467 €, compte de courtage Revolut. ISIN XS2940466316 (iShares / BlackRock, Xetra, WKN A4A59K). Note APEX 136 / 250 calculée le 03/12 selon les règles crypto sur les clôtures hebdomadaires Yahoo IB1T.DE (88 semaines clôturées)."
+      ],
+      "devise": "EUR"
+    },
     {
       "id": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
       "date": "2026-12-03",
