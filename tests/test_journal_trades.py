@@ -34,10 +34,10 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 67
+    assert k["n_trades"] == len(trades) == 69
     assert k["n_clos"] == 19
     assert k["n_ouverts"] == 45
-    assert k["n_en_attente"] == 3
+    assert k["n_en_attente"] == 5
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
 
@@ -86,16 +86,24 @@ def test_chiffres_deja_au_site():
     assert by["enph-vente-attente-2026-12-01"].get("sortie") in (None, {}) or by["enph-vente-attente-2026-12-01"]["sortie"] is None
 
 
-def test_pas_d_ordres_btc_inventes():
-    ids = " ".join(t["id"] for t in JOURNAL["trades"])
-    assert "58000" not in ids and "57000" not in ids
-    pending_btc = [
-        t for t in JOURNAL["trades"]
-        if t.get("ticker") == "BTC" and t.get("statut") == "ordre_en_attente"
-    ]
-    assert pending_btc == []
-    trous = " ".join(JOURNAL["trous"])
-    assert "58 000" in trous and "57 000" in trous
+def test_ordres_btc_limite_02_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    a = by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]
+    b = by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]
+    for t, px, qty in ((a, 58000, 0.00431034), (b, 57000, 0.00438596)):
+        assert t["statut"] == "ordre_en_attente"
+        assert t["sens"] == "long" and t["support"] == "crypto spot"
+        assert t["compte"] == "Revolut X"
+        assert t["quantite"] == qty and t["prix"] == px
+        assert t["montant"] == 250.0
+        assert t["date"] == "2026-12-02"
+        assert t.get("heure_libelle") == "22 h 47–22 h 48"
+        assert t["raison_entree"]["note_apex"] == 189
+        assert t["raison_entree"]["source"] == "idée d'Emmanuel"
+        assert "CoinAnk" in (t["raison_entree"]["signaux"] or "")
+        assert t.get("style") == "swing"
+        assert t.get("tp") is None and t.get("sl") is None
+        assert t.get("sortie") in (None, {})
 
 
 def test_tri_recent_vers_ancien():

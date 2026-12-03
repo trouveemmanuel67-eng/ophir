@@ -787,9 +787,20 @@ def test_patrimoine_valeur_nette_01_12():
     assert xtb_cash["valeur_eur"] == 5.93
     assert T["courtiers"]["revolutx"]["valeur_usd"] == 0.08
     rx = {p["ticker"] for p in RX["positions"]}
-    assert rx == {"DUST"}
-    assert not any(p.get("ticker") in {"BTC", "ETH"} for p in POS["positions"])
-    assert not any(p.get("ticker") in {"BTC", "ETH"} for p in RX["positions"])
+    assert rx == {"DUST", "BTC"}
+    assert RX["n_en_attente"] == 2
+    assert RX["n_actives"] == 1
+    assert not any(p.get("ticker") in {"BTC", "ETH"} and p.get("statut") == "active" for p in POS["positions"])
+    assert not any(p.get("ticker") == "ETH" for p in RX["positions"])
+    assert not any(p.get("ticker") == "BTC" and p.get("statut") == "active" for p in RX["positions"])
+    pending = [p for p in RX["positions"] if p.get("statut") == "en_attente"]
+    assert {p["id"] for p in pending} == {"RX-BTC-LIM-58000", "RX-BTC-LIM-57000"}
+    by = {p["id"]: p for p in pending}
+    assert by["RX-BTC-LIM-58000"]["quantite"] == 0.00431034 and by["RX-BTC-LIM-58000"]["prix_limite"] == 58000
+    assert by["RX-BTC-LIM-57000"]["quantite"] == 0.00438596 and by["RX-BTC-LIM-57000"]["prix_limite"] == 57000
+    assert by["RX-BTC-LIM-58000"]["id_ordre"] == "82d0afbe-0e4a-43ea-a2e0-82575c7874ef"
+    assert by["RX-BTC-LIM-57000"]["id_ordre"] == "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"
+    assert all(p.get("valeur_usd") == 0 for p in pending)  # non exécutés, hors patrimoine
     assert RX["positions"][0].get("a_confirmer") is False
     cl = POS["clotures_crypto_2026_12_01"]
     assert cl["source"].startswith("API Revolut X")

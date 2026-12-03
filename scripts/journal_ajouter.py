@@ -83,7 +83,7 @@ def main(argv=None):
         pos = json.loads(POS_PATH.read_text(encoding="utf-8"))
         have = {t.get("id") for t in doc.get("trades") or []}
         added = 0
-        for t in trades_depuis_positions(pos):
+        for t in trades_depuis_positions(pos) + trades_depuis_revolutx():
             if t["id"] not in have:
                 doc.setdefault("trades", []).append(t)
                 added += 1

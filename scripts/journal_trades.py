@@ -41,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL_PATH = ROOT / "data" / "journal_trades.json"
 POS_PATH = ROOT / "data" / "positions.json"
+RX_PATH = ROOT / "data" / "positions_revolutx.json"
 FX_SITE = 1.094571
 ZONE = "Europe/Paris"
 VIDE = "non renseigné"
@@ -336,6 +337,59 @@ def _skip_position(p):
     return False
 
 
+
+def trades_depuis_revolutx(rx=None):
+    """Lignes Revolut X (hors poussières), notamment les ordres en attente."""
+    if rx is None:
+        if not RX_PATH.exists():
+            return []
+        rx = json.loads(RX_PATH.read_text(encoding="utf-8"))
+    out = []
+    for p in rx.get("positions") or []:
+        if _skip_position(p):
+            continue
+        date_e, heure_e = _split_iso(p.get("date_execution") or p.get("date_ordre"))
+        if not date_e:
+            date_e = p.get("date_entree") or p.get("date_achat")
+        statut = "ordre_en_attente" if p.get("statut") == "en_attente" else "ouvert"
+        raison = p.get("raison_entree") if isinstance(p.get("raison_entree"), dict) else None
+        note = (raison or {}).get("note_apex")
+        if note is None:
+            fiche = (p.get("fiche_note") or "")
+            if "Note APEX" in fiche and p.get("apex_score") is not None:
+                note = p.get("apex_score")
+        tid = p.get("id_ordre") or p.get("id")
+        t = _base(
+            id=tid,
+            date=date_e,
+            heure=heure_e,
+            heure_libelle=p.get("heure_libelle"),
+            actif=p.get("nom") or p.get("ticker"),
+            ticker=p.get("ticker"),
+            tv=p.get("fiche_tv") or p.get("tv_note"),
+            sens=p.get("sens") or "long",
+            support="crypto spot",
+            compte="Revolut X",
+            quantite=p.get("quantite"),
+            prix=p.get("prix_limite") if statut == "ordre_en_attente" else p.get("prix_moyen"),
+            frais=p.get("frais"),
+            montant=p.get("montant_ordre_usd") if p.get("montant_ordre_usd") is not None else p.get("investi_usd"),
+            levier=p.get("levier"),
+            raison_entree=raison or _raison(note=note),
+            statut=statut,
+            sources_donnees=["data/positions_revolutx.json. Minutes 22 h 47–22 h 48 non ventilées entre les deux tickets."],
+            devise=p.get("devise") or "USD",
+        )
+        t["id_ordre"] = p.get("id_ordre") or p.get("id")
+        t["id_ligne"] = p.get("id")
+        t["style"] = p.get("style")
+        t["tp"] = p.get("tp")
+        t["sl"] = p.get("sl")
+        t["type_ordre"] = p.get("type_ordre")
+        out.append(t)
+    return out
+
+
 def trades_depuis_positions(pos):
     out = []
     for p in pos.get("positions") or []:
@@ -352,6 +406,7 @@ def trades_depuis_positions(pos):
         note_ok = note if (
             "Note APEX déjà publiée" in fiche or "note APEX déjà publiée" in fiche
             or (p.get("id") in {"ER7", "PAAS", "EH1Y", "NVDA", "BKNG"} and note is not None)
+            or (isinstance(p.get("raison_entree"), dict) and p["raison_entree"].get("note_apex") is not None)
         ) else None
         ev = []
         if p.get("date_renfort"):
@@ -841,6 +896,7 @@ def build_journal(pos=None):
             sortie=so,
         ))
     trades += trades_depuis_positions(pos)
+    trades += trades_depuis_revolutx()
     trades.sort(key=_sort_key, reverse=True)
     # Dates inconnues (sort key 0) already at bottom because reverse=True puts 1 first... 
     # (1, recent) first, (0, 1970) last. Good.
@@ -854,11 +910,11 @@ def build_journal(pos=None):
         "mode_emploi": MODE_EMPLOI,
         "genere_le": "2026-12-03",
         "trous": [
-            "Ordres BTC Revolut X à 58 000 $ et 57 000 $ : non trouvés dans le livre ni dans l'historique git de positions_revolutx.json après la vente BTC du 01/12 (n_en_attente = 0, poussières seulement). Non inventés.",
+            "Heure exacte de chaque ordre BTC limité (22 h 47 ou 22 h 48) non ventilée entre les deux tickets, non inventée.",
             "P&L de clôture non relus, donc absents : CFD ABBV, ED, MPC, AMD.",
             "Prix de sortie AMD:CFD non indiqué dans le commit de clôture, non inventé.",
             "Dates d'ouverture inconnues (antérieures au relevé du 25/11 ou ligne jamais saisie) : plusieurs spots (NFLX, VACD, XHYG, …), CFD-XPD, CFD-SMR, CFD-COST, MSTR, MPC, AMD, long NVDA:CFD, premier lot ETH, XTB-MAU.",
-            "Notes APEX au moment du trade et source (Meilleures entrées / Meilleurs SHORT / idée d'Emmanuel) : renseignées seulement quand la fiche ou le livre le disent (ER7, PAAS, EH1Y, NVDA, BKNG spot). Sinon vides.",
+            "Notes APEX au moment du trade et source (Meilleures entrées / Meilleurs SHORT / idée d'Emmanuel) : renseignées seulement quand la fiche ou le livre le disent (ER7, PAAS, EH1Y, NVDA, BKNG spot, ordres BTC Revolut X : 189). Sinon vides.",
             "Leçons : aucune n'est relue dans le dépôt, toutes à « non renseigné ».",
             "Ventes ENPH et ER7 encore « en attente » au livre : non traitées comme exécutées, P&L non inventé.",
         ],
