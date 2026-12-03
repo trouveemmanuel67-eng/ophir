@@ -1,28 +1,28 @@
 {
   "titre": "INDICE ROTATION",
   "cadre": "Charles Gave · ratio S&P 500 / WTI",
-  "updated": "2026-12-02 06:06",
+  "updated": "2026-12-03 06:10",
   "updated_tz": "Europe/Paris",
   "ma_mois": 84,
   "officiel": {
     "month": "2026-11",
     "spx": 7344.73,
     "spx_date": "2026-11-30",
-    "wti": 90.43,
-    "wti_date": "2026-11-24",
-    "wti_src": "FRED DCOILWTICO (moyenne de 17 séances, WTISPLC non encore publié)",
-    "ratio": 81.2174,
-    "ma84": 71.9584,
-    "ecart_pct": 12.87,
+    "wti": 89.38,
+    "wti_date": "2026-11-01",
+    "wti_src": "FRED WTISPLC (moyenne mensuelle)",
+    "ratio": 82.1742,
+    "ma84": 71.9697,
+    "ecart_pct": 14.18,
     "above": true
   },
   "provisoire": {
-    "date": "2026-11-24",
-    "spx": 7201.09,
-    "wti": 82.24,
-    "ratio": 87.5619,
-    "ma84": 71.9584,
-    "ecart_pct": 21.68,
+    "date": "2026-12-01",
+    "spx": 7404.2,
+    "wti": 86.72,
+    "ratio": 85.3805,
+    "ma84": 71.9697,
+    "ecart_pct": 18.63,
     "above": true
   },
   "regime_officiel": {
@@ -4482,8 +4482,8 @@
     },
     {
       "m": "2026-11",
-      "r": 81.2174,
-      "ma": 71.9584
+      "r": 82.1742,
+      "ma": 71.9697
     }
   ],
   "recent": [
@@ -4561,11 +4561,11 @@
       "month": "2026-11",
       "spx": 7344.73,
       "spx_date": "2026-11-30",
-      "wti": 90.43,
-      "wti_date": "2026-11-24",
-      "ratio": 81.2174,
-      "ma84": 71.9584,
-      "ecart_pct": 12.87
+      "wti": 89.38,
+      "wti_date": "2026-11-01",
+      "ratio": 82.1742,
+      "ma84": 71.9697,
+      "ecart_pct": 14.18
     }
   ],
   "historique": {
@@ -4575,11 +4575,11 @@
     "n_mois": 971,
     "n_ma": 888,
     "spx_premier": "1927-12-30",
-    "spx_dernier": "2026-11-30",
+    "spx_dernier": "2026-12-02",
     "wti_daily_premier": "1986-01-02",
-    "wti_daily_dernier": "2026-11-24",
+    "wti_daily_dernier": "2026-12-01",
     "wti_mensuel_premier": "1946-01-01",
-    "wti_mensuel_dernier": "2026-10-01"
+    "wti_mensuel_dernier": "2026-11-01"
   },
   "methode": "Ratio officiel = dernier cours du S&P 500 du mois (Yahoo Finance ^GSPC) divisé par la moyenne mensuelle du WTI spot (FRED WTISPLC). Si cette moyenne n’est pas encore publiée pour un mois déjà achevé, on utilise la moyenne des séances FRED DCOILWTICO de ce mois. Moyenne mobile arithmétique sur 84 mois (7 ans). Le régime officiel de Charles Gave se lit sur le dernier mois calendaire achevé. Une lecture provisoire est donnée au dernier jour commun aux deux séries quotidiennes (S&P 500 Yahoo et WTI spot FRED DCOILWTICO), comparée à la moyenne mobile du mois achevé — le mois en cours n’entre pas dans la moyenne.",
   "sources_donnees": [
