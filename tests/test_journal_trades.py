@@ -18,6 +18,8 @@ CHAMPS = {
     "id", "date", "heure", "actif", "ticker", "sens", "support", "compte",
     "quantite", "prix", "frais", "montant", "levier", "raison_entree",
     "sortie", "duree", "lecon", "statut",
+    "stop", "objectif", "r_prevu", "risque_usd",
+    "risque_pct_patrimoine", "r_realise",
 }
 
 
@@ -49,6 +51,10 @@ def test_champs_et_statuts():
         assert t["lecon"] in (None, "non renseigné") or isinstance(t["lecon"], str)
         r = t["raison_entree"]
         assert "note_apex" in r and "signaux" in r and "source" in r
+        assert "note_apex_date" in r
+        # Anciennes lignes : rien n'est inventé
+        assert t.get("stop") is None and t.get("objectif") is None
+        assert t.get("r_prevu") is None and t.get("r_realise") is None
 
 
 def test_pas_de_pnl_invente_sur_clotures_sans_capture():
@@ -170,7 +176,7 @@ def test_kpis_coherence():
     assert k["pnl_realise_total_usd"] == 255.11
     assert k["gain_moyen_usd"] == 34.95
     assert k["perte_moyenne_usd"] == -4.89
-    assert k["seuil_echantillon"] == 20
+    assert k["seuil_echantillon"] == 30
     assert "trop petit pour conclure" in k["avertissement_echantillon"]
     assert all(not row["echantillon_suffisant"] for row in JOURNAL["bilans"]["par_mois"])
 
@@ -195,6 +201,7 @@ def test_commande_ajouter_documentee():
     )
     assert r.returncode == 0
     assert "--id" in r.stdout and "--cloturer" in r.stdout and "--sync" in r.stdout
+    assert "--stop" in r.stdout and "--objectif" in r.stdout and "--note-apex-date" in r.stdout
     # Le livre courant a bien autant de lignes d'investissement que d'entrées ouvertes + CHD
     invest = [
         p for p in POS["positions"]
@@ -225,3 +232,46 @@ def test_vente_fuc_attente_04_12():
     assert ev["heure"] == "07:02"
     # L'achat FUC reste ouvert : l'ordre de vente n'est pas une clôture
     assert by["fuc-2026-11-19"]["statut"] == "ouvert"
+
+
+def test_risque_calculs_et_avertissements():
+    sys.path[:0] = [str(ROOT / "scripts")]
+    from journal_trades import (  # noqa: WPS433
+        apply_risque_calcs, avertissements_trade, calc_r_prevu, calc_r_realise,
+        calc_risque_usd, _raison,
+    )
+    # Exemple chiffré du module (short COST) : 1 R = 48,00 $, R prévu = 2
+    assert calc_risque_usd(1091.02, 1178.30, 0.55) == 48.0
+    assert calc_r_prevu(1091.02, 1178.30, 916.46) == 2.0
+    assert calc_r_realise(48.0, 48.0) == 1.0
+    # Ligne antérieure au 05/12 : pas d'avertissement pour champs vides
+    old = {"date": "2026-12-04", "raison_entree": _raison(), "statut": "ouvert"}
+    assert avertissements_trade(old) == []
+    # Nouvelle ligne incomplète : avertissement, pas d'exception
+    bare = {"date": "2026-12-05", "raison_entree": _raison(), "statut": "ouvert"}
+    w = avertissements_trade(bare)
+    assert w and "non bloquant" in w[0]
+    for champ in ("source", "note APEX datée", "signaux", "stop", "objectif", "R prévu", "levier"):
+        assert champ in w[0]
+    t = {
+        "date": "2026-12-05",
+        "prix": 100,
+        "stop": 90,
+        "objectif": 105,
+        "quantite": 10,
+        "levier": 1,
+        "devise": "USD",
+        "raison_entree": _raison(note=140, signaux="RSI", source="idée du titulaire", note_apex_date="2026-12-05"),
+        "statut": "ouvert",
+    }
+    apply_risque_calcs(t, patrimoine_usd=34465.01)
+    assert t["risque_usd"] == 100.0
+    assert t["r_prevu"] == 0.5
+    warns = avertissements_trade(t)
+    assert any("2:1" in x for x in warns)
+    t2 = dict(t)
+    t2["stop"] = 1
+    t2["objectif"] = 3
+    apply_risque_calcs(t2, patrimoine_usd=34465.01)
+    assert t2["risque_usd"] == 990.0
+    assert any("1 %" in x for x in avertissements_trade(t2))

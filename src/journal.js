@@ -74,21 +74,27 @@
       ['Frais d\'entrée', t.frais!=null?jFmt(t.frais,2,' $'):VIDE],
       ['Montant', t.montant!=null?jFmt(t.montant,2,' $'):VIDE],
       ['Levier', t.levier!=null?('×'+t.levier):VIDE],
-      ['Note APEX à l\'entrée', r.note_apex!=null?(r.note_apex+' / 250'):VIDE],
+      ['Stop', t.stop!=null?t.stop:VIDE],
+      ['Objectif', t.objectif!=null?t.objectif:VIDE],
+      ['R prévu', t.r_prevu!=null?t.r_prevu:VIDE],
+      ['Risque', t.risque_usd!=null?(jFmt(t.risque_usd,2,' $')+(t.risque_pct_patrimoine!=null?(' ('+String(t.risque_pct_patrimoine).replace('.',',')+' % du patrimoine)'):'')):VIDE],
+      ['Note APEX à l\'entrée', r.note_apex!=null?(r.note_apex+' / 250'+(r.note_apex_date?(' ('+r.note_apex_date+')'):'')):VIDE],
       ['Signaux', r.signaux||VIDE],
       ['Source', r.source||VIDE],
       ['Sortie', so.date?(so.date+(so.heure?(' '+so.heure):'')+(so.prix!=null?(' @ '+so.prix):'')):VIDE],
       ['P&L', so.pnl_usd==null?VIDE:(jPnl(so.pnl_usd)+(so.pnl_qualite&&so.pnl_qualite!=='reel'?' ('+so.pnl_qualite+')':''))],
+      ['R réalisé', t.r_realise!=null?t.r_realise:VIDE],
       ['Durée', t.duree||VIDE],
       ['Leçon', t.lecon||VIDE],
     ].filter(x=>x[1]!=null&&x[1]!=='').map(([k,v])=>`<div><dt>${jEsc(k)}</dt><dd>${jEsc(String(v))}</dd></div>`).join('');
     return `<div class="jnl-detail">${rows}${ev?`<div class="jnl-ev">${ev}</div>`:''}</div>`;
   }
-  function jBilan(title, rows, avert){
+  function jBilan(title, rows, avert, seuil){
+    const nMin=seuil||30;
     const body=(rows||[]).map(r=>{
       const taux=r.taux_reussite_pct==null?'—':(String(r.taux_reussite_pct).replace('.',',')+' %');
       const pnl=r.pnl_usd==null?'—':jPnl(r.pnl_usd);
-      const warn=r.echantillon_suffisant?'':' <span class="jnl-tiny">n&lt;20</span>';
+      const warn=r.echantillon_suffisant?'':' <span class="jnl-tiny">n&lt;'+nMin+'</span>';
       return `<tr><td>${jEsc(r.cle)}</td><td>${r.n}</td><td>${r.n_clos}</td><td>${taux}${warn}</td><td class="${jCls(r.pnl_usd)}">${pnl}</td></tr>`;
     }).join('');
     return `<details class="jnl-bilan"><summary>${jEsc(title)}</summary>
@@ -141,9 +147,9 @@
         </div>
         <p class="jnl-warn">${jEsc(avert)} ${k.n_pnl_estime?jEsc(k.n_pnl_estime+' P&L estimé(s) déjà au site inclus dans le total. P&L relus comme réels : ')+jPnl(k.pnl_realise_reel_usd)+'.':''}</p>
         <div class="jnl-list">${rows||'<div class="gi-empty">Aucun trade au journal.</div>'}</div>
-        ${jBilan('Bilan par mois', (J.bilans||{}).par_mois, avert)}
-        ${jBilan('Bilan par source', (J.bilans||{}).par_source, avert)}
-        ${jBilan('Bilan par type (support)', (J.bilans||{}).par_support, avert)}
+        ${jBilan('Bilan par mois', (J.bilans||{}).par_mois, avert, k.seuil_echantillon)}
+        ${jBilan('Bilan par source', (J.bilans||{}).par_source, avert, k.seuil_echantillon)}
+        ${jBilan('Bilan par type (support)', (J.bilans||{}).par_support, avert, k.seuil_echantillon)}
       </div>
     </div>`;
     let saved=null;

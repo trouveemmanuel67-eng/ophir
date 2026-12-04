@@ -47,3 +47,7 @@ Rendre fluide le paramétrage de chaque indicateur, l'affichage des prix, les no
 
 **Repo :** https://github.com/trouveemmanuel67-eng/ophir
 **Site :** https://trouveemmanuel67-eng.github.io/ophir/
+
+## Journal et risque (depuis le 05/12/2026)
+
+Le journal de bord (`data/journal_trades.json`, `JOURNAL.md`) applique le module MODULE-APEX-RISQUE-v2026-12-04-a : stop, objectif, R prévu, 7 champs attendus sur les nouvelles lignes (avertissement, pas de blocage), R réalisé et leçon à la clôture, seuil statistique de 30 observations, et une ligne d'exposition CFD par jour (`data/exposition_cfd.json`).

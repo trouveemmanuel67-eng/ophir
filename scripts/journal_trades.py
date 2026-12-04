@@ -8,11 +8,12 @@ Les P&L ne viennent que des captures ou des données déjà au site / dans les c
 
 Ajouter un trade (ouverture, ajout, clôture, ordre en attente) :
 
-    python3 scripts/journal_ajouter.py --id mon-id --date 2026-12-03 --heure 06:19 \\
+    python3 scripts/journal_ajouter.py --id mon-id --date 2026-12-05 --heure 09:00 \\
         --actif NVIDIA --ticker NVDA --sens long --support action \\
         --compte "courtage Revolut" --quantite 3.57276106 --prix 150.39 \\
-        --frais 1.09 --montant 537.31 --statut ouvert \\
-        --note-apex 180 --source "non renseigné"
+        --frais 1.09 --montant 537.31 --statut ouvert --levier 1 \\
+        --stop 140 --objectif 172 --note-apex 180 --note-apex-date 2026-12-05 \\
+        --signaux "RSI hebdo" --source "idée du titulaire"
 
 Clôturer un trade déjà au journal :
 
@@ -49,10 +50,21 @@ VIDE = "non renseigné"
 MODE_EMPLOI = (
     "Source unique du journal de bord APEX. Une entrée = un trade "
     "(cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). "
-    "Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py). "
+    "Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py "
+    "et JOURNAL.md). "
     "Champs inconnus : null, affichés « non renseigné ». "
-    "Ne pas inventer de P&L, de frais, d'heure ou de note d'entrée."
+    "Ne pas inventer de P&L, de frais, d'heure, de stop, d'objectif ou de note d'entrée. "
+    "Depuis le 05/12/2026 (MODULE-APEX-RISQUE-v2026-12-04-a) : 7 champs attendus sur chaque "
+    "nouvelle ligne (source, note APEX datée, signaux, stop, objectif, R prévu, levier) ; "
+    "à la clôture, R réalisé et leçon de 25 mots au plus. Un champ manquant est signalé, "
+    "jamais bloqué. Seuil statistique : 30 observations par catégorie."
 )
+
+SEUIL_ECHANTILLON = 30
+DATE_REGLE_RISQUE = "2026-12-05"
+GAIN_RISQUE_MIN = 2.0
+RISQUE_PCT_MAX = 1.0
+LECON_MOTS_MAX = 25
 
 # Clôtures présentes dans les commits / le livre, mais sans bloc clotures_* dédié.
 # Uniquement des faits relus (messages de commit, livre juste avant la clôture).
@@ -228,12 +240,152 @@ def _duree(d0, h0, d1, h1):
     return " ".join(bits) or "0 min"
 
 
-def _raison(note=None, signaux=None, source=None):
+def _raison(note=None, signaux=None, source=None, note_apex_date=None):
     return {
         "note_apex": note,
+        "note_apex_date": note_apex_date,
         "signaux": signaux,
         "source": source if source not in (None, "") else VIDE,
     }
+
+
+def _n_mots(s):
+    return len([w for w in str(s or "").split() if w])
+
+
+def _depuis_regle(d):
+    if not d:
+        return False
+    return str(d)[:10] >= DATE_REGLE_RISQUE
+
+
+def _fx_vers_usd(devise):
+    d = (devise or "USD").upper()
+    if d == "USD":
+        return 1.0
+    if d == "EUR":
+        return FX_SITE
+    return None
+
+
+def patrimoine_site_usd():
+    try:
+        pos = json.loads(POS_PATH.read_text(encoding="utf-8"))
+        v = (pos.get("totaux") or {}).get("patrimoine_usd")
+        return float(v) if v is not None else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def calc_risque_usd(entree, stop, quantite, devise="USD"):
+    if any(v is None for v in (entree, stop, quantite)):
+        return None
+    fx = _fx_vers_usd(devise)
+    if fx is None:
+        return None
+    return round(abs(float(entree) - float(stop)) * abs(float(quantite)) * fx, 2)
+
+
+def calc_r_prevu(entree, stop, objectif):
+    if any(v is None for v in (entree, stop, objectif)):
+        return None
+    den = abs(float(entree) - float(stop))
+    if den == 0:
+        return None
+    return round(abs(float(objectif) - float(entree)) / den, 2)
+
+
+def calc_r_realise(pnl_usd, risque_usd):
+    if pnl_usd is None or risque_usd in (None, 0, 0.0):
+        return None
+    return round(float(pnl_usd) / float(risque_usd), 2)
+
+
+def apply_risque_calcs(t, patrimoine_usd=None):
+    """Calcule risque, R prévu et R réalisé quand les entrées sont présentes. N'invente rien."""
+    if not t:
+        return t
+    risque = calc_risque_usd(t.get("prix"), t.get("stop"), t.get("quantite"), t.get("devise") or "USD")
+    if risque is not None:
+        t["risque_usd"] = risque
+        pat = patrimoine_usd if patrimoine_usd is not None else patrimoine_site_usd()
+        if pat:
+            t["risque_pct_patrimoine"] = round(100.0 * risque / pat, 4)
+    r_prev = calc_r_prevu(t.get("prix"), t.get("stop"), t.get("objectif"))
+    if r_prev is not None:
+        t["r_prevu"] = r_prev
+    so = t.get("sortie") or {}
+    r_real = calc_r_realise(so.get("pnl_usd"), t.get("risque_usd"))
+    if r_real is not None:
+        t["r_realise"] = r_real
+    return t
+
+
+def avertissements_trade(t, a_la_cloture=False):
+    """Avertissements (jamais un blocage). Les lignes antérieures au 05/12 ne sont pas signalées pour les 7 champs."""
+    warn = []
+    if not t:
+        return warn
+    d = t.get("date")
+    so = t.get("sortie") or {}
+    r = t.get("raison_entree") or {}
+    if _depuis_regle(d):
+        manquants = []
+        src = r.get("source")
+        if src in (None, "", VIDE):
+            manquants.append("source")
+        if r.get("note_apex") is None or r.get("note_apex_date") in (None, "", VIDE):
+            manquants.append("note APEX datée")
+        if r.get("signaux") in (None, "", VIDE, []):
+            manquants.append("signaux")
+        if t.get("stop") is None:
+            manquants.append("stop")
+        if t.get("objectif") is None:
+            manquants.append("objectif")
+        if t.get("r_prevu") is None:
+            manquants.append("R prévu")
+        if t.get("levier") is None:
+            manquants.append("levier")
+        if manquants:
+            warn.append(
+                "Champs manquants (règle du 05/12, non bloquant) : " + ", ".join(manquants) + "."
+            )
+    if t.get("r_prevu") is not None and float(t["r_prevu"]) < GAIN_RISQUE_MIN:
+        warn.append(
+            f"Gain/risque {t['r_prevu']}:1 inférieur au minimum de {GAIN_RISQUE_MIN:.0f}:1."
+        )
+    pct = t.get("risque_pct_patrimoine")
+    if pct is not None and float(pct) > RISQUE_PCT_MAX:
+        warn.append(
+            f"Risque {str(pct).replace('.', ',')} % du patrimoine, au-dessus du seuil de {RISQUE_PCT_MAX:.0f} %."
+        )
+    d_close = so.get("date") or (d if a_la_cloture or t.get("statut") == "cloture" else None)
+    if a_la_cloture or t.get("statut") == "cloture":
+        if _depuis_regle(d_close or d):
+            if t.get("r_realise") is None:
+                warn.append("R réalisé manquant à la clôture (non bloquant).")
+            lec = t.get("lecon")
+            if lec in (None, "", VIDE):
+                warn.append("Leçon manquante à la clôture (non bloquant).")
+        lec = t.get("lecon")
+        if lec not in (None, "", VIDE) and _n_mots(lec) > LECON_MOTS_MAX:
+            warn.append(
+                f"Leçon trop longue : {_n_mots(lec)} mots (maximum {LECON_MOTS_MAX})."
+            )
+    return warn
+
+
+def ensure_risque_fields(t):
+    if not t:
+        return t
+    for k in ("stop", "objectif", "r_prevu", "risque_usd", "risque_pct_patrimoine", "r_realise"):
+        t.setdefault(k, None)
+    r = t.get("raison_entree")
+    if not isinstance(r, dict):
+        t["raison_entree"] = _raison()
+    else:
+        r.setdefault("note_apex_date", None)
+    return t
 
 
 def _base(**kw):
@@ -254,6 +406,12 @@ def _base(**kw):
         "frais": kw.get("frais"),
         "montant": kw.get("montant"),
         "levier": kw.get("levier"),
+        "stop": kw.get("stop"),
+        "objectif": kw.get("objectif"),
+        "r_prevu": kw.get("r_prevu"),
+        "risque_usd": kw.get("risque_usd"),
+        "risque_pct_patrimoine": kw.get("risque_pct_patrimoine"),
+        "r_realise": kw.get("r_realise"),
         "raison_entree": kw.get("raison_entree") or _raison(),
         "sortie": kw.get("sortie"),
         "duree": kw.get("duree"),
@@ -270,6 +428,7 @@ def _base(**kw):
             t["duree"] = VIDE
     elif t["duree"] is None:
         t["duree"] = VIDE
+    ensure_risque_fields(t)
     return t
 
 
@@ -854,9 +1013,9 @@ def compute_kpis(trades):
             "L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. "
             "Les nuls (P&L exact 0) sont exclus du taux de réussite."
         ),
-        "seuil_echantillon": 20,
+        "seuil_echantillon": SEUIL_ECHANTILLON,
         "avertissement_echantillon": (
-            "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 20 trades par catégorie."
+            "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
         ),
     }
 
@@ -896,7 +1055,7 @@ def bilans(trades):
                 "n_avec_pnl": len(utiles),
                 "taux_reussite_pct": None if not n_wl else round(100.0 * len(wins) / n_wl, 1),
                 "pnl_usd": round(sum(utiles), 2) if utiles else None,
-                "echantillon_suffisant": len(utiles) >= 20,
+                "echantillon_suffisant": len(utiles) >= SEUIL_ECHANTILLON,
             })
         return rows
     by_mois, by_src, by_sup, by_sig = {}, {}, {}, {}
@@ -913,7 +1072,7 @@ def bilans(trades):
         "par_support": pack(by_sup),
         "par_signal": pack(by_sig),
         "avertissement": (
-            "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 20 trades par catégorie."
+            "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
         ),
     }
 
@@ -987,16 +1146,20 @@ def add_trade(doc, trade):
     if trade["id"] in ids:
         raise ValueError(f"id déjà présent : {trade['id']}")
     t = _base(**trade)
+    apply_risque_calcs(t)
     doc.setdefault("trades", []).append(t)
     return t
 
 
-def cloturer_trade(doc, trade_id, sortie):
+def cloturer_trade(doc, trade_id, sortie, lecon=None):
     for t in doc.get("trades") or []:
         if t.get("id") == trade_id:
             t["sortie"] = sortie
             t["statut"] = "cloture"
             t["duree"] = _duree(t.get("date"), t.get("heure"), sortie.get("date"), sortie.get("heure")) or VIDE
+            if lecon not in (None, ""):
+                t["lecon"] = lecon
+            apply_risque_calcs(t)
             return t
     raise KeyError(trade_id)
 
