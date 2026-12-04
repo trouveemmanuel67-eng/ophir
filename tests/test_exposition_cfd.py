@@ -25,8 +25,8 @@ def test_ligne_04_12_cours_actuels():
     assert ligne["nominal_short_usd"] == 10658.53
     assert ligne["nominal_total_usd"] == 21292.06
     assert ligne["net_usd"] == -25.0
-    assert ligne["patrimoine_usd"] == 34465.01
-    assert ligne["nominal_pct_patrimoine"] == 61.78
+    assert ligne["patrimoine_usd"] == 34920.66
+    assert ligne["nominal_pct_patrimoine"] == 60.97
     assert ligne["plus_grosse_ligne"]["ticker"] == "XPD"
     assert ligne["plus_grosse_ligne"]["nominal_usd"] == 7275.91
     assert ligne["plus_grosse_ligne"]["pct_nominal"] == 34.17

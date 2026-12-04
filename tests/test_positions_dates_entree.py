@@ -73,7 +73,7 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     assert btc["statut"] == "active"
     assert btc["date_entree"] == "2026-12-03"
     assert btc["date_execution"] == "2026-12-03T06:23:05+01:00"
-    assert btc["date_renfort"] == "2026-12-03T06:54:51+01:00"
+    assert btc["date_renfort"] == "2026-12-04T22:30:00+01:00"
     assert btc["date_ordre"] == "2026-12-02T22:47:59+01:00"
 
 

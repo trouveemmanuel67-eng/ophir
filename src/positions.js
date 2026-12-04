@@ -567,6 +567,13 @@ function posMoneyUsdEur(usd,eur){
   if(!b||b==='—') return a;
   return a+' / '+b;
 }
+function posExpoBtcHTML(){
+  const E=(POS&&POS.totaux&&POS.totaux.exposition_btc)||{};
+  const txt=E.libelle||'';
+  if(!txt) return '';
+  const tip=(E.note||txt).replace(/"/g,'&quot;');
+  return '<div class="pos-cfd-expo pos-btc-expo" title="'+tip+'">'+String(txt).replace(/</g,'')+'</div>';
+}
 function posExpoCfdHTML(){
   let E=window.EXPO_CFD;
   if(!E){
@@ -853,6 +860,7 @@ function renderMesPositions(){
         <div class="pos-total-v" title="${((T.entete_detail||((POS.totaux&&POS.totaux.officiels&&POS.totaux.officiels.entete_detail)||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.'))+' '+headTip).replace(/"/g,'&quot;')}">${posAmt(T.total_usd||0,'USD')} <small>${totDeb}</small></div>
         ${posCfdAlertHTML()}
         ${posExpoCfdHTML()}
+        ${posExpoBtcHTML()}
         ${posBtcLocateHTML()}
       </div>
       ${(()=>{

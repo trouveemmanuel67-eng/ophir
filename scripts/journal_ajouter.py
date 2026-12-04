@@ -166,6 +166,8 @@ def main(argv=None):
     t = add_trade(doc, trade)
     save_journal(doc, path)
     print(f"ajouté : {args.id}")
+    if args.stop is None or args.objectif is None:
+        print("Avertissement : stop et/ou objectif non renseignés (non bloquant).")
     if t.get("risque_usd") is not None:
         print(f"risque : {t['risque_usd']} $", end="")
         if t.get("risque_pct_patrimoine") is not None:
