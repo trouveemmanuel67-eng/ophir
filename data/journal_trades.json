@@ -21,9 +21,9 @@
     "Ventes ENPH, ER7 et FUC encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 72,
+    "n_trades": 73,
     "n_clos": 19,
-    "n_ouverts": 49,
+    "n_ouverts": 50,
     "n_en_attente": 4,
     "n_avec_pnl": 14,
     "n_pnl_reel": 10,
@@ -56,7 +56,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 38,
+        "n": 39,
         "n_clos": 12,
         "n_avec_pnl": 8,
         "taux_reussite_pct": 85.7,
@@ -74,6 +74,15 @@
       }
     ],
     "par_source": [
+      {
+        "cle": "capture Revolut",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
       {
         "cle": "idée du titulaire",
         "n": 4,
@@ -132,7 +141,7 @@
       },
       {
         "cle": "crypto spot",
-        "n": 5,
+        "n": 6,
         "n_clos": 3,
         "n_avec_pnl": 2,
         "taux_reussite_pct": 50.0,
@@ -170,7 +179,7 @@
       },
       {
         "cle": "non renseigné",
-        "n": 70,
+        "n": 71,
         "n_clos": 19,
         "n_avec_pnl": 14,
         "taux_reussite_pct": 61.5,
@@ -181,6 +190,47 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "btc-usd-2026-12-04",
+      "date": "2026-12-04",
+      "heure": "22:30",
+      "heure_libelle": "22 h 30",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.01,
+      "prix": 47917.0,
+      "frais": null,
+      "montant": 500.0,
+      "levier": null,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 189.0,
+        "note_apex_date": "2026-11-27",
+        "signaux": null,
+        "source": "capture Revolut"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut crypto du 04/12/2026 à 22 h 30 (Europe/Paris) : achat au marché de 0,010 BTC-USD à 47 917 $ pour 500 $. Prix d'entrée réel, définitif, non estimé. saisie journal_ajouter.py.",
+        "Note APEX Bitcoin 189 / 250, dernière génération des fiches le 27/11/2026 (non recalculée).",
+        "Stop et objectif non renseignés, non inventés. Frais non isolés sur la capture, non inventés."
+      ],
+      "devise": "USD"
+    },
     {
       "id": "fuc-vente-attente-2026-12-04",
       "date": "2026-12-04",
