@@ -9,7 +9,7 @@
     "source": "Yahoo EURUSD 27/11/2026 16:32 Europe/Paris (taux du site)."
   },
   "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure ou de note d'entrée.",
-  "genere_le": "2026-12-03",
+  "genere_le": "2026-12-04",
   "trous": [
     "Cours de marché BTC au 03/12 non relu : la ligne Revolut X est portée au coût d'acquisition 500,00 $ (PRU 57 495,65 $), P&L latent non inventé.",
     "Solde officiel de l'app Revolut X non relu le 03/12 ; seuls les deux fills, le solde BTC 0,00869630 (available, reserved 0) et l'absence d'ordre ouvert sont confirmés par revx (lecture seule, vers 7 h 45). Les autres poussières restent celles du 01/12 (0,08 $), non réinventées. La source des 500 $ (liquidités déjà comptées ou apport) n'est pas relue : cash et Personnel inchangés.",
@@ -18,13 +18,13 @@
     "Dates d'ouverture inconnues (antérieures au relevé du 25/11 ou ligne jamais saisie) : plusieurs spots (NFLX, VACD, XHYG, …), CFD-XPD, CFD-SMR, CFD-COST, MSTR, MPC, AMD, long NVDA:CFD, premier lot ETH, XTB-MAU.",
     "Notes APEX au moment du trade et source (Meilleures entrées / Meilleurs SHORT / idée du titulaire) : renseignées seulement quand la fiche ou le livre le disent (ER7, PAAS, EH1Y, NVDA, BKNG spot, ordres BTC Revolut X : 189). Sinon vides.",
     "Leçons : aucune n'est relue dans le dépôt, toutes à « non renseigné ».",
-    "Ventes ENPH et ER7 encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
+    "Ventes ENPH, ER7 et FUC encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 71,
+    "n_trades": 72,
     "n_clos": 19,
     "n_ouverts": 49,
-    "n_en_attente": 3,
+    "n_en_attente": 4,
     "n_avec_pnl": 14,
     "n_pnl_reel": 10,
     "n_pnl_estime": 4,
@@ -56,7 +56,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 37,
+        "n": 38,
         "n_clos": 12,
         "n_avec_pnl": 8,
         "taux_reussite_pct": 85.7,
@@ -85,7 +85,7 @@
       },
       {
         "cle": "non renseigné",
-        "n": 67,
+        "n": 68,
         "n_clos": 19,
         "n_avec_pnl": 14,
         "taux_reussite_pct": 61.5,
@@ -123,7 +123,7 @@
       },
       {
         "cle": "action",
-        "n": 23,
+        "n": 24,
         "n_clos": 5,
         "n_avec_pnl": 5,
         "taux_reussite_pct": 20.0,
@@ -170,7 +170,7 @@
       },
       {
         "cle": "non renseigné",
-        "n": 69,
+        "n": 70,
         "n_clos": 19,
         "n_avec_pnl": 14,
         "taux_reussite_pct": 61.5,
@@ -181,6 +181,48 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 20 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "fuc-vente-attente-2026-12-04",
+      "date": "2026-12-04",
+      "heure": "07:02",
+      "heure_libelle": "7 h 02",
+      "zone": "Europe/Paris",
+      "actif": "Fanuc Corporation",
+      "ticker": "FUC",
+      "tv": "XETR:FUC",
+      "sens": "long",
+      "support": "action",
+      "compte": "courtage Revolut",
+      "quantite": 22.59053425,
+      "prix": null,
+      "frais": 1.0,
+      "montant": null,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": null,
+        "signaux": null,
+        "source": "non renseigné"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [
+        {
+          "type": "ordre_vente",
+          "date": "2026-12-04",
+          "heure": "07:02",
+          "prix_estime": 33.4,
+          "valeur_estimee": 754.41,
+          "credit_estime": 753.41,
+          "note": "Ordre de vente au marché non encore exécuté au livre. Prix, crédit et P&L d'exécution non relus, non inventés."
+        }
+      ],
+      "sources_donnees": [
+        "data/positions.json (vente_en_attente). Le P&L n'est pas l'estimation du ticket."
+      ],
+      "devise": "EUR"
+    },
     {
       "id": "ib1t-2026-12-03",
       "date": "2026-12-03",

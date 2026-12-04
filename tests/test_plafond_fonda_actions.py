@@ -145,3 +145,25 @@ def test_site_et_tableau_des_regles():
     m = re.search(r'<script[^>]*id="dataRegles"[^>]*>', HTML)
     embed = json.loads(HTML[m.end(): HTML.find("</script>", m.end())])
     assert embed["apex_achat_v2"]["plafond_fonda"]["max"] == 100
+
+
+def test_slim_pilot_conserve_plafond_et_tickers_publies():
+    """_slim_pilot doit reproduire le fichier site publié (plafonds + SPCX, sans retirer ces champs)."""
+    import json as _json
+    from pathlib import Path as _P
+    code = (ROOT / "src" / "build.py").read_text(encoding="utf-8")
+    start = code.index("def _slim_pilot(raw):")
+    end = code.index("\n_pp=", start)
+    ns = {"_P": _P, "B": str(ROOT) + "/"}
+    exec(code[start:end], ns)  # noqa: S102 — isole la fonction sans lancer le build
+    origin = (ROOT / "data" / "apex_achat_v2_site.json").read_text(encoding="utf-8")
+    slim = ns["_slim_pilot"]((ROOT / "data" / "apex_achat_v2_pilot.json").read_text(encoding="utf-8"))
+    slim_file = slim if slim.endswith("\n") else slim + "\n"
+    assert slim_file == origin
+    site = _json.loads(origin)
+    by = site["by_tv"]
+    assert "NASDAQ:SPCX" in by
+    for tv in ("NASDAQ:ENPH", "NASDAQ:MSTR", "NYSE:SMR", "EURONEXT:ERA"):
+        rec = by[tv]
+        assert rec.get("plafon_fonda") is True
+        assert "total_avant_plafond" in rec and "av_label" in rec

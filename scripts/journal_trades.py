@@ -493,8 +493,11 @@ def trades_depuis_positions(pos):
             vd = p.get("vente_date_ordre") or p.get("vente_date_ouverture")
             vh = None
             hl = p.get("vente_heure_ordre")
-            if hl and "22 h 04" in str(hl):
-                vh = "22:04"
+            if hl:
+                import re as _re
+                m = _re.search(r"(\d{1,2})\s*h\s*(\d{2})", str(hl))
+                if m:
+                    vh = f"{int(m.group(1)):02d}:{m.group(2)}"
             out.append(_base(
                 id=f"{str(p.get('ticker') or p['id']).lower()}-vente-attente-{vd or 'sans-date'}",
                 date=vd,

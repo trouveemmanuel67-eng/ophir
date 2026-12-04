@@ -197,3 +197,30 @@ def test_spcx_clos_et_enph_toujours_en_attente():
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NASDAQ:ENPH" not in tvs
     assert "NASDAQ:SPCX" not in tvs
+
+
+def test_fuc_vente_en_attente_04_12():
+    p = _by_id(POS)["FUC"]
+    r = _by_id(REV)["FUC"]
+    assert p["statut"] == "active"
+    assert r["statut"] == "active"
+    assert p.get("vente_en_attente") is True
+    assert r.get("vente_en_attente") is True
+    mark = (p.get("vente_en_attente_libelle") or "").lower()
+    note = (p.get("vente_en_attente_note") or "").lower()
+    assert "vente en attente" in mark or "vente en attente" in note
+    assert "ouverture 04/12" in (p.get("vente_en_attente_libelle") or "")
+    assert p["vente_credit_estime"] == 753.41
+    assert p["vente_valeur_estimee"] == 754.41
+    assert p["vente_frais_eur"] == 1.0
+    assert p["vente_prix_estime"] == 33.4
+    assert p["vente_quantite"] == 22.59053425
+    assert p["vente_date_ordre"] == "2026-12-04"
+    assert p["vente_heure_ordre"] == "7 h 02"
+    assert p["vente_date_ouverture"] == "2026-12-04"
+    assert p.get("vente_reglement") is None  # non relu sur la capture, non inventé
+    assert p.get("prix_execution_vente") is None
+    assert p["quantite"] == 22.59053425
+    assert p["prix_moyen"] == 30.07
+    assert POS["n_actives"] == 52
+    assert POS["n_en_attente"] == 1  # CHD seulement ; FUC reste active
