@@ -567,6 +567,25 @@ function posMoneyUsdEur(usd,eur){
   if(!b||b==='—') return a;
   return a+' / '+b;
 }
+function posExpoCfdHTML(){
+  let E=window.EXPO_CFD;
+  if(!E){
+    try{
+      const el=document.getElementById('dataExpoCfd');
+      if(el&&el.textContent&&el.textContent.trim()&&el.textContent.trim()!=='null')
+        E=JSON.parse(el.textContent);
+    }catch(e){ E=null; }
+  }
+  const lignes=(E&&E.lignes)||[];
+  if(!lignes.length) return '';
+  const L=lignes[lignes.length-1];
+  const txt=L.libelle||'';
+  if(!txt) return '';
+  const alerts=L.alertes||[];
+  const tip=(L.note||txt).replace(/"/g,'&quot;');
+  const cls=alerts.length?' pos-cfd-risk is-alert':'';
+  return '<div class="pos-cfd-expo'+cls+'" title="'+tip+'">'+String(txt).replace(/</g,'')+'</div>';
+}
 function posCfdAlertHTML(){
   /* Encadré rouge retiré (t672u). Encart neutre : exposition à part, patrimoine = solde. */
   const al=POS.cfd_alerte||{};
@@ -833,6 +852,7 @@ function renderMesPositions(){
       <div class="pos-total">
         <div class="pos-total-v" title="${((T.entete_detail||((POS.totaux&&POS.totaux.officiels&&POS.totaux.officiels.entete_detail)||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.'))+' '+headTip).replace(/"/g,'&quot;')}">${posAmt(T.total_usd||0,'USD')} <small>${totDeb}</small></div>
         ${posCfdAlertHTML()}
+        ${posExpoCfdHTML()}
         ${posBtcLocateHTML()}
       </div>
       ${(()=>{

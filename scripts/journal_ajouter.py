@@ -4,10 +4,12 @@
 
 Exemples :
 
-  python3 scripts/journal_ajouter.py --id nvda-2026-12-03 --date 2026-12-03 --heure 06:19 \\
+  python3 scripts/journal_ajouter.py --id exemple-2026-12-05 --date 2026-12-05 --heure 09:00 \\
       --actif NVIDIA --ticker NVDA --sens long --support action \\
       --compte "courtage Revolut" --quantite 3.57276106 --prix 150.39 \\
-      --frais 1.09 --montant 537.31 --statut ouvert --note-apex 180
+      --stop 140 --objectif 172 --levier 1 --frais 1.09 --montant 537.31 \\
+      --statut ouvert --note-apex 180 --note-apex-date 2026-12-05 \\
+      --signaux "RSI hebdo" --source "idée d'Emmanuel"
 
   python3 scripts/journal_ajouter.py --cloturer cfd-bkng-2026-12-01 \\
       --sortie-date 2026-12-03 --sortie-heure 06:22 --sortie-prix 150.78 \\
@@ -30,8 +32,9 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from journal_trades import (  # noqa: E402
-    JOURNAL_PATH, POS_PATH, VIDE, add_trade, cloturer_trade, load_journal,
-    save_journal, trades_depuis_positions, trades_depuis_revolutx, _raison,
+    JOURNAL_PATH, POS_PATH, VIDE, add_trade, avertissements_trade,
+    cloturer_trade, load_journal, save_journal, trades_depuis_positions,
+    trades_depuis_revolutx, _raison,
 )
 
 
@@ -64,7 +67,13 @@ def main(argv=None):
     p.add_argument("--note-apex", type=float)
     p.add_argument("--signaux", help="Signaux d'entrée tels que relus, sinon omis")
     p.add_argument("--source", default=VIDE, help="Meilleures entrées, Meilleurs SHORT, idée d'Emmanuel, ou non renseigné")
-    p.add_argument("--lecon", default=VIDE)
+    p.add_argument("--lecon", default=None, help="Leçon de clôture, 25 mots au plus")
+    p.add_argument("--stop", type=float, help="Stop (même devise que le prix d'entrée)")
+    p.add_argument("--objectif", type=float, help="Objectif (même devise que le prix d'entrée)")
+    p.add_argument("--r-prevu", dest="r_prevu", type=float, help="R prévu ; calculé si stop, objectif et entrée sont fournis")
+    p.add_argument("--risque-usd", dest="risque_usd", type=float, help="Risque en USD ; calculé si stop, entrée et quantité sont fournis")
+    p.add_argument("--note-apex-date", dest="note_apex_date", help="Date de la note APEX (YYYY-MM-DD)")
+    p.add_argument("--r-realise", dest="r_realise", type=float, help="R réalisé à la clôture ; calculé si P&L et 1 R sont connus")
     p.add_argument("--cloturer", metavar="ID", help="Clôturer un trade déjà au journal")
     p.add_argument("--sortie-date")
     p.add_argument("--sortie-heure")
@@ -103,9 +112,13 @@ def main(argv=None):
             "pnl_qualite": args.pnl_qualite,
             "frais": args.frais_sortie,
         }
-        t = cloturer_trade(doc, args.cloturer, sortie)
+        t = cloturer_trade(doc, args.cloturer, sortie, lecon=args.lecon)
+        if args.r_realise is not None and t.get("r_realise") is None:
+            t["r_realise"] = args.r_realise
         save_journal(doc, path)
         print(f"clôturé : {t['id']}")
+        for w in avertissements_trade(t, a_la_cloture=True):
+            print(f"Avertissement : {w}")
         return 0
 
     if not args.id:
@@ -127,7 +140,17 @@ def main(argv=None):
         "levier": args.levier,
         "devise": args.devise,
         "statut": args.statut,
-        "raison_entree": _raison(note=args.note_apex, signaux=args.signaux, source=args.source),
+        "raison_entree": _raison(
+            note=args.note_apex,
+            signaux=args.signaux,
+            source=args.source,
+            note_apex_date=args.note_apex_date,
+        ),
+        "stop": args.stop,
+        "objectif": args.objectif,
+        "r_prevu": args.r_prevu,
+        "risque_usd": args.risque_usd,
+        "r_realise": args.r_realise,
         "lecon": args.lecon,
         "sources_donnees": ["saisie journal_ajouter.py"],
     }
@@ -140,9 +163,18 @@ def main(argv=None):
             "pnl_qualite": args.pnl_qualite,
             "frais": args.frais_sortie,
         }
-    add_trade(doc, trade)
+    t = add_trade(doc, trade)
     save_journal(doc, path)
     print(f"ajouté : {args.id}")
+    if t.get("risque_usd") is not None:
+        print(f"risque : {t['risque_usd']} $", end="")
+        if t.get("risque_pct_patrimoine") is not None:
+            print(f" ({str(t['risque_pct_patrimoine']).replace('.', ',')} % du patrimoine)", end="")
+        print()
+    if t.get("r_prevu") is not None:
+        print(f"R prévu : {t['r_prevu']}")
+    for w in avertissements_trade(t, a_la_cloture=t.get("statut") == "cloture"):
+        print(f"Avertissement : {w}")
     return 0
 
 

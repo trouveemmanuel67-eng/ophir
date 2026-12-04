@@ -8,7 +8,7 @@
     "taux": 1.094571,
     "source": "Yahoo EURUSD 27/11/2026 16:32 Europe/Paris (taux du site)."
   },
-  "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure ou de note d'entrée.",
+  "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py et JOURNAL.md). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure, de stop, d'objectif ou de note d'entrée. Depuis le 05/12/2026 (MODULE-APEX-RISQUE-v2026-12-04-a) : 7 champs attendus sur chaque nouvelle ligne (source, note APEX datée, signaux, stop, objectif, R prévu, levier) ; à la clôture, R réalisé et leçon de 25 mots au plus. Un champ manquant est signalé, jamais bloqué. Seuil statistique : 30 observations par catégorie.",
   "genere_le": "2026-12-04",
   "trous": [
     "Cours de marché BTC au 03/12 non relu : la ligne Revolut X est portée au coût d'acquisition 500,00 $ (PRU 57 495,65 $), P&L latent non inventé.",
@@ -40,8 +40,8 @@
     "gain_moyen_usd": 34.95,
     "perte_moyenne_usd": -4.89,
     "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (10 relus comme réels, 4 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
-    "seuil_echantillon": 20,
-    "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 20 trades par catégorie."
+    "seuil_echantillon": 30,
+    "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "bilans": {
     "par_mois": [
@@ -178,7 +178,7 @@
         "echantillon_suffisant": false
       }
     ],
-    "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 20 trades par catégorie."
+    "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
     {
@@ -201,7 +201,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -221,7 +222,13 @@
       "sources_donnees": [
         "data/positions.json (vente_en_attente). Le P&L n'est pas l'estimation du ticket."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "ib1t-2026-12-03",
@@ -243,7 +250,8 @@
       "raison_entree": {
         "note_apex": 136,
         "signaux": null,
-        "source": "idée d'Emmanuel"
+        "source": "idée d'Emmanuel",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -253,7 +261,13 @@
       "sources_donnees": [
         "Capture Revolut du 03/12/2026 à 12 h 08 (Europe/Paris) : achat au marché exécuté de 95,68788501 IB1T à 4,87 €, valeur négociée 466 €, frais 1 €, montant / coût total 467 €, compte de courtage Revolut. ISIN XS2940466316 (iShares / BlackRock, Xetra, WKN A4A59K). Note APEX 136 / 250 calculée le 03/12 selon les règles crypto sur les clôtures hebdomadaires Yahoo IB1T.DE (88 semaines clôturées)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
@@ -275,7 +289,8 @@
       "raison_entree": {
         "note_apex": 189,
         "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
-        "source": "idée d'Emmanuel"
+        "source": "idée d'Emmanuel",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -307,7 +322,13 @@
       "style": "swing",
       "tp": null,
       "sl": null,
-      "type_ordre": "limit"
+      "type_ordre": "limit",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
@@ -329,7 +350,8 @@
       "raison_entree": {
         "note_apex": 189,
         "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
-        "source": "idée d'Emmanuel"
+        "source": "idée d'Emmanuel",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -361,7 +383,13 @@
       "style": "swing",
       "tp": null,
       "sl": null,
-      "type_ordre": "limit"
+      "type_ordre": "limit",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-bkng-2026-12-01",
@@ -383,7 +411,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-03",
@@ -403,7 +432,13 @@
       "sources_donnees": [
         "positions.json / clotures_cfd_bkng_2026_12_03 et livre d'ouverture du 01/12 à 16 h 16."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "bkng-2026-12-03",
@@ -425,7 +460,8 @@
       "raison_entree": {
         "note_apex": 136,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -435,7 +471,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "nvda-2026-12-03",
@@ -457,7 +499,8 @@
       "raison_entree": {
         "note_apex": 180,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -467,7 +510,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-nvda-2026-12-03",
@@ -489,7 +538,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-03",
@@ -510,7 +560,13 @@
         "positions.json / clotures_cfd_nvda_2026_12_03 (capture 03/12 à 6 h 17).",
         "Ligne absente du livre : date, PRU, levier d'ouverture non relus, non inventés."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-mstr-2026-12-03",
@@ -532,7 +588,8 @@
       "raison_entree": {
         "note_apex": 100.0,
         "signaux": null,
-        "source": "idée d'Emmanuel"
+        "source": "idée d'Emmanuel",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -544,7 +601,13 @@
         "data/positions.json (livre courant)."
       ],
       "devise": "USD",
-      "id_ligne": "CFD-MSTR"
+      "id_ligne": "CFD-MSTR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-chd-2026-12-02-attente",
@@ -566,7 +629,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -576,7 +640,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-gild-2026-12-02",
@@ -598,7 +668,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -608,7 +679,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-pg-2026-12-02",
@@ -630,7 +707,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -640,7 +718,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-brk-b-2026-12-02",
@@ -662,7 +746,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -672,7 +757,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "er7-vente-attente-2026-12-02",
@@ -694,7 +785,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -714,7 +806,13 @@
       "sources_donnees": [
         "data/positions.json (vente_en_attente). Le P&L n'est pas l'estimation du ticket."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-spcx-2026-11-25",
@@ -736,7 +834,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -775,7 +874,13 @@
         "Ouverture 25/11 vers 20 h 04 (4 @ 126,26 $). Frais de première exécution non visibles, non inventés.",
         "Renforts relus : 20 h 08 (1,5 @ 126,97 $, frais 0,48 $) et 20 h 36 (3 @ 127,29 $)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "enph-vente-attente-2026-12-01",
@@ -797,7 +902,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -817,7 +923,13 @@
       "sources_donnees": [
         "data/positions.json (vente_en_attente). Le P&L n'est pas l'estimation du ticket."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "paas-2026-12-01",
@@ -839,7 +951,8 @@
       "raison_entree": {
         "note_apex": 229,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -849,7 +962,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "er7-2026-12-01",
@@ -871,7 +990,8 @@
       "raison_entree": {
         "note_apex": 100,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -881,7 +1001,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-mstr-ouvert-avant-2026-11-25",
@@ -903,7 +1029,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -924,7 +1051,13 @@
         "positions.json / clotures_cfd_mstr_2026_12_01.",
         "Ouverture antérieure au relevé du 25/11 10 h 14, date non relue, non inventée."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-tgt-2026-11-27",
@@ -946,7 +1079,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -970,7 +1104,13 @@
         "positions.json / clotures_cfd_tgt_2026_12_01.",
         "Ouverture relu au livre avant clôture : 27/11 à 07 h 22, PRU 172 $, frais d'ouverture 1,25 $."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-dltr-2026-11-27",
@@ -992,7 +1132,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1013,7 +1154,13 @@
         "positions.json / clotures_cfd_dltr_2026_12_01.",
         "Ouverture relu au livre avant clôture : 27/11 à 07 h 25, PRU 151,58 $."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-amd-2026-11-25",
@@ -1035,7 +1182,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1054,7 +1202,13 @@
         "Commit 1397164 (clôture 2,65 u ; prix de sortie non indiqué dans le message, non inventé).",
         "Livre juste avant clôture : PRU 283,1547 $, investi 750,36 $, levier ×3. Date d'ouverture antérieure au relevé du 25/11 10 h 14, non relue. P&L de clôture non relu, non inventé."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-mpc-2026-11-25",
@@ -1076,7 +1230,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1095,7 +1250,13 @@
         "Commit 1397164 (clôture 3 @ 382,36 $), releve_libelle : vers 17 h 32–17 h 35.",
         "Livre juste avant clôture : PRU 272,8567 $, investi 818,57 $, levier ×2. Date d'ouverture antérieure au relevé du 25/11 10 h 14, non relue. P&L de clôture non relu, non inventé."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-ed-2026-11-27",
@@ -1117,7 +1278,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1135,7 +1297,13 @@
         "Commit 6473e7f (clôture 4,15 @ 117,94 $).",
         "Livre juste avant clôture : ouverture 27/11 à 15 h 31, PRU 119,67 $, levier ×5. Frais d'ouverture et P&L de clôture non relus, non inventés."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-abbv-2026-11-25",
@@ -1157,7 +1325,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1177,7 +1346,13 @@
         "Livre juste avant clôture : ouverture 25/11 à 19 h 41, PRU 296,84 $, frais d'ouverture 1,86 $, levier ×5.",
         "P&L de clôture non relu, non inventé."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-mtd-2026-12-01",
@@ -1199,7 +1374,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1209,7 +1385,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-ko-2026-12-01",
@@ -1231,7 +1413,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1241,7 +1424,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "crypto-eth-2026-12-01",
@@ -1263,7 +1452,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1294,7 +1484,13 @@
         "positions.json / clotures_crypto_2026_12_01 (API Revolut X, 01/12 à 08 h 54).",
         "Date et prix d'ouverture du premier lot non relus, non inventés. Coût total relu 1 006,09 $."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "crypto-btc-eur-2026-11-24",
@@ -1316,7 +1512,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-12-01",
@@ -1337,7 +1534,13 @@
       "sources_donnees": [
         "positions.json / clotures_crypto_2026_12_01. Achat 24/11 à 20 h 00 relu dans le bloc."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-kr-2026-12-01",
@@ -1359,7 +1562,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1369,7 +1573,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "eh1y-2026-12-01",
@@ -1391,7 +1601,8 @@
       "raison_entree": {
         "note_apex": 160,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1401,7 +1612,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-wmt-2026-12-01",
@@ -1423,7 +1640,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1433,7 +1651,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-vlto-2026-12-01",
@@ -1455,7 +1679,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1465,7 +1690,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-rvty-2026-12-01",
@@ -1487,7 +1718,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1497,7 +1729,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-gehc-2026-12-01",
@@ -1519,7 +1757,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1529,7 +1768,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-dgx-2026-12-01",
@@ -1551,7 +1796,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1561,7 +1807,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-crl-2026-12-01",
@@ -1583,7 +1835,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1593,7 +1846,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-bby-2026-12-01",
@@ -1615,7 +1874,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1625,7 +1885,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-cah-2026-11-30",
@@ -1647,7 +1913,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1657,7 +1924,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-lh-2026-11-30",
@@ -1679,7 +1952,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1689,7 +1963,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-wat-2026-11-27",
@@ -1711,7 +1991,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1730,7 +2011,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-mck-2026-11-27",
@@ -1752,7 +2039,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1762,7 +2050,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-bdx-2026-11-25",
@@ -1784,7 +2078,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -1794,7 +2089,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "spot-xutl-vente-2026-11-25",
@@ -1816,7 +2117,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-25",
@@ -1836,7 +2138,13 @@
       "sources_donnees": [
         "positions.json / ventes_2026_11_25 (captures du 25/11, ordres exécutés)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "spot-mc-vente-2026-11-25",
@@ -1858,7 +2166,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-25",
@@ -1878,7 +2187,13 @@
       "sources_donnees": [
         "positions.json / ventes_2026_11_25 (captures du 25/11, ordres exécutés)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "spot-dash-vente-2026-11-25",
@@ -1900,7 +2215,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-25",
@@ -1920,7 +2236,13 @@
       "sources_donnees": [
         "positions.json / ventes_2026_11_25 (captures du 25/11, ordres exécutés)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "spot-hmi-vente-2026-11-25",
@@ -1942,7 +2264,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-25",
@@ -1962,7 +2285,13 @@
       "sources_donnees": [
         "positions.json / ventes_2026_11_25 (captures du 25/11, ordres exécutés)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "spot-bkng-vente-2026-11-25",
@@ -1984,7 +2313,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-25",
@@ -2004,7 +2334,13 @@
       "sources_donnees": [
         "positions.json / ventes_2026_11_25 (captures du 25/11, ordres exécutés)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "spot-ppx-vente-2026-11-25",
@@ -2026,7 +2362,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-25",
@@ -2046,7 +2383,13 @@
       "sources_donnees": [
         "positions.json / ventes_2026_11_25 (captures du 25/11, ordres exécutés)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-eg-2026-11-25",
@@ -2068,7 +2411,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2078,7 +2422,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cat-2026-11-24",
@@ -2100,7 +2450,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2110,7 +2461,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "avgo-2026-11-24",
@@ -2132,7 +2489,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2142,7 +2500,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "crypto-btc-usd-aller-retour-2026-11-24",
@@ -2164,7 +2528,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": {
         "date": "2026-11-24",
@@ -2183,7 +2548,13 @@
       "sources_donnees": [
         "positions.json / aller_retour_btc_usd_2026_11_24. P&L ≈ 0, non inventé au-delà."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "xpt-2026-11-24",
@@ -2205,7 +2576,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2215,7 +2587,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "xpd-2026-11-24",
@@ -2237,7 +2615,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2247,7 +2626,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "xau-2026-11-24",
@@ -2269,7 +2654,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2279,7 +2665,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "xag-2026-11-24",
@@ -2301,7 +2693,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2311,7 +2704,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "mu-2026-11-24",
@@ -2333,7 +2732,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2343,7 +2743,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "lrcx-2026-11-24",
@@ -2365,7 +2771,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2375,7 +2782,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "hwm-2026-11-24",
@@ -2397,7 +2810,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2407,7 +2821,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "googl-2026-11-24",
@@ -2429,7 +2849,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2439,7 +2860,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "enph-2026-11-24",
@@ -2461,7 +2888,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2471,7 +2899,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "urnu-2026-11-19",
@@ -2493,7 +2927,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2503,7 +2938,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "fuc-2026-11-19",
@@ -2525,7 +2966,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2535,7 +2977,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "xtb-mau-ouvert",
@@ -2557,7 +3005,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2567,7 +3016,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "xhyg-ouvert",
@@ -2589,7 +3044,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2599,7 +3055,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "vacd-ouvert",
@@ -2621,7 +3083,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2631,7 +3094,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "EUR"
+      "devise": "EUR",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "rddt-ouvert",
@@ -2653,7 +3122,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2672,7 +3142,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "nflx-ouvert",
@@ -2694,7 +3170,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2704,7 +3181,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-xpd-ouvert",
@@ -2726,7 +3209,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2736,7 +3220,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-smr-ouvert",
@@ -2758,7 +3248,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2768,7 +3259,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     },
     {
       "id": "cfd-cost-ouvert",
@@ -2790,7 +3287,8 @@
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
-        "source": "non renseigné"
+        "source": "non renseigné",
+        "note_apex_date": null
       },
       "sortie": null,
       "duree": "non renseigné",
@@ -2800,7 +3298,13 @@
       "sources_donnees": [
         "data/positions.json (livre courant)."
       ],
-      "devise": "USD"
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     }
   ]
 }

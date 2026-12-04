@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "zone": "Europe/Paris",
+  "module": "MODULE-APEX-RISQUE-v2026-12-04-a",
+  "mode_emploi": "Une ligne par jour de marché, calculée sur les CFD actifs du livre (statut active ; les ordres en attente sont exclus). Nominal = quantité × cours (exposition_usd). Net = nominal long − nominal short. Le pourcentage du patrimoine porte sur le nominal total, avec le patrimoine officiel affiché (non inventé). Alerte si une ligne dépasse 25 % du nominal CFD, ou si le net (en points de pourcentage du patrimoine) varie de plus de 10 points par rapport à la veille. La marge utilisée est la somme des marges déjà saisies ; les lignes sans marge relue restent hors total, sans invention.",
+  "seuils": {
+    "ligne_pct_nominal": 25.0,
+    "variation_net_pp": 10.0
+  },
+  "lignes": [
+    {
+      "date": "2026-12-04",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-04T20:19:59+01:00",
+      "n_lignes": 23,
+      "n_long": 3,
+      "n_short": 20,
+      "nominal_long_usd": 10633.53,
+      "nominal_short_usd": 10658.53,
+      "nominal_total_usd": 21292.06,
+      "net_usd": -25.0,
+      "patrimoine_usd": 34465.01,
+      "nominal_pct_patrimoine": 61.78,
+      "net_pct_patrimoine": -0.07,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 7275.91,
+        "pct_nominal": 34.17
+      },
+      "marge_utilisee_usd": 2358.65,
+      "marge_n_lignes": 21,
+      "marge_sans_relecture": [
+        "CFD-XPD",
+        "CFD-SMR"
+      ],
+      "ordres_en_attente_exclus": [
+        "CFD-CHD"
+      ],
+      "cours_maj": {
+        "at": "2026-12-03T18:59:00+01:00",
+        "source": "TradingView",
+        "label": "03/12/2026 18:59 Europe/Paris"
+      },
+      "cfd_compte_usd": 4996.26,
+      "alertes": [
+        "XPD : 34,17 % du nominal CFD, au-dessus du seuil de 25 %."
+      ],
+      "libelle": "CFD 04/12 · long 10 633,53 $ · short 10 658,53 $ · net −25,00 $ · 61,8 % du patrimoine · XPD 34,2 % du nominal · marge 2 358,65 $ (hors XPD, SMR, non relue) · alerte : XPD : 34,17 % du nominal CFD, au-dessus du seuil de 25 %.",
+      "note": "Cours : derniers cours au livre (TradingView 03/12/2026 18:59 Europe/Paris). Solde du compte CFD 4 996,26 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Ordres en attente exclus de l'exposition : CFD-CHD."
+    }
+  ]
+}
