@@ -123,6 +123,9 @@ def _slim_pilot(raw):
     d=_json.loads(raw)
     keep=('tv','ticker','nom','kind','ok','erreur','total','total_max','total_min',
           'display','band','hex','ligne','points','is_bank','regles','watchlist_tv','attention','sentiment')
+    # Plafond fonda : ne conserver av_label / total_avant_plafond / plafon_fonda
+    # que sur les titres déjà plafonnés (sinon av_label fuirait sur tout l'univers).
+    keep_plafond=('total_avant_plafond','plafon_fonda','av_label')
     def v2_band(total):
         try:
             n=float(total)
@@ -136,7 +139,8 @@ def _slim_pilot(raw):
         return 'violet','#9d54ff'
     def rec(r):
         if not r: return r
-        out={k:r[k] for k in keep if k in r}
+        keys=keep + (keep_plafond if r.get('plafon_fonda') else ())
+        out={k:r[k] for k in keys if k in r}
         if out.get('total') is not None:
             b,h=v2_band(out['total'])
             if b:
@@ -180,6 +184,25 @@ def _slim_pilot(raw):
                         by[k]=hit
     except Exception:
         pass
+    # Ancrer le slim sur le fichier site déjà publié : ne retire plus les
+    # tickers présents (ex. NASDAQ:SPCX) et n'en ajoute pas d'absents (ex. NYSE:PAAS).
+    try:
+        _published_path=_P(B+'data/apex_achat_v2_site.json')
+        if _published_path.exists():
+            published=_json.loads(_published_path.read_text()).get('by_tv') or {}
+            if published:
+                pinned={}
+                src=d.get('by_tv') or {}
+                for tv in published:
+                    if tv in by:
+                        pinned[tv]=by[tv]
+                    elif tv in src:
+                        pinned[tv]=rec(src[tv])
+                    else:
+                        pinned[tv]=published[tv]
+                by=pinned
+    except Exception:
+        pass
     pilotes={}
     for sid,pl in pil_all.items():
         if sid not in keep_ids:
@@ -216,7 +239,7 @@ pilot=''
 if _pp.exists():
     pilot=_slim_pilot(_pp.read_text())
     _spj=_P(B+'data/apex_achat_v2_site.json')
-    _spj.write_text(pilot)
+    _spj.write_text(pilot if pilot.endswith('\n') else pilot+'\n')
     print('pilot slim', len(pilot), 'from', _pp.stat().st_size)
 t=t.replace('__DATA_PILOT__', esc(pilot) if pilot else 'null')
 

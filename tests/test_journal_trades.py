@@ -34,10 +34,10 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 71
+    assert k["n_trades"] == len(trades) == 72
     assert k["n_clos"] == 19
     assert k["n_ouverts"] == 49
-    assert k["n_en_attente"] == 3
+    assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
 
@@ -82,6 +82,7 @@ def test_chiffres_deja_au_site():
     assert by["cfd-chd-2026-12-02-attente"]["prix"] == 112.99
     assert by["enph-vente-attente-2026-12-01"]["statut"] == "ordre_en_attente"
     assert by["er7-vente-attente-2026-12-02"]["statut"] == "ordre_en_attente"
+    assert by["fuc-vente-attente-2026-12-04"]["statut"] == "ordre_en_attente"
     # Ventes encore en attente : pas de P&L inventé
     assert by["enph-vente-attente-2026-12-01"].get("sortie") in (None, {}) or by["enph-vente-attente-2026-12-01"]["sortie"] is None
 
@@ -153,7 +154,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "ib1t-2026-12-03"  # achat 03/12 à 12 h 08
+    assert trades[0]["id"] == "fuc-vente-attente-2026-12-04"  # vente en attente 04/12 à 7 h 02
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -200,3 +201,27 @@ def test_commande_ajouter_documentee():
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
     assert len(invest) == 48  # 47 ouvertes + CHD en attente
+
+
+def test_vente_fuc_attente_04_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["fuc-vente-attente-2026-12-04"]
+    assert t["statut"] == "ordre_en_attente"
+    assert t["sens"] == "long" and t["support"] == "action"
+    assert t["compte"] == "courtage Revolut"
+    assert t["ticker"] == "FUC" and t["tv"] == "XETR:FUC"
+    assert t["devise"] == "EUR"
+    assert t["date"] == "2026-12-04" and t["heure"] == "07:02"
+    assert t["heure_libelle"] == "7 h 02"
+    assert t["quantite"] == 22.59053425
+    assert t["prix"] is None and t["montant"] is None  # non exécuté, non inventé
+    assert t["frais"] == 1.0
+    assert t.get("sortie") in (None, {}) or t["sortie"] is None
+    ev = t["evenements"][0]
+    assert ev["type"] == "ordre_vente"
+    assert ev["prix_estime"] == 33.4
+    assert ev["valeur_estimee"] == 754.41
+    assert ev["credit_estime"] == 753.41
+    assert ev["heure"] == "07:02"
+    # L'achat FUC reste ouvert : l'ordre de vente n'est pas une clôture
+    assert by["fuc-2026-11-19"]["statut"] == "ouvert"
