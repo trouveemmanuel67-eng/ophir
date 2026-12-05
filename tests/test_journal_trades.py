@@ -36,9 +36,9 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 73
+    assert k["n_trades"] == len(trades) == 74
     assert k["n_clos"] == 19
-    assert k["n_ouverts"] == 50
+    assert k["n_ouverts"] == 51
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -160,7 +160,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "btc-usd-2026-12-04"  # achat 04/12 à 22 h 30
+    assert trades[0]["id"] == "btc-usd-2026-12-05"  # achat 05/12 à 5 h 00
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -295,5 +295,30 @@ def test_achat_btc_usd_04_12():
     assert t["raison_entree"]["note_apex"] == 189
     assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
     # Les deux fills limités du 03/12 restent ouverts, distincts
+    assert by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["statut"] == "ouvert"
+    assert by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["statut"] == "ouvert"
+
+
+def test_achat_btc_usd_05_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["btc-usd-2026-12-05"]
+    assert t["statut"] == "ouvert"
+    assert t["sens"] == "long" and t["support"] == "crypto spot"
+    assert t["compte"] == "Revolut X"
+    assert t["ticker"] == "BTC"
+    assert t["date"] == "2026-12-05" and t["heure"] == "05:00"
+    assert t["heure_libelle"] == "5 h 00"
+    assert t["quantite"] == 0.01089568  # réelle, ticket arrondi à 0,010
+    assert t["prix"] == 44014  # réel, définitif
+    assert t["montant"] == 480.0
+    assert t["frais"] is None  # non isolés, non inventés
+    assert t["levier"] == 1
+    assert t["stop"] is None and t["objectif"] is None and t["r_prevu"] is None
+    assert t["raison_entree"]["source"] == "capture Revolut"
+    assert t["raison_entree"]["note_apex"] == 189
+    assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
+    assert t["raison_entree"]["signaux"]
+    # Lots antérieurs toujours ouverts, distincts ; stop/objectif non confirmés, non inscrits
+    assert by["btc-usd-2026-12-04"]["statut"] == "ouvert"
     assert by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["statut"] == "ouvert"
     assert by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["statut"] == "ouvert"

@@ -9,7 +9,7 @@
     "source": "Yahoo EURUSD 27/11/2026 16:32 Europe/Paris (taux du site)."
   },
   "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py et JOURNAL.md). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure, de stop, d'objectif ou de note d'entrée. Depuis le 05/12/2026 (MODULE-APEX-RISQUE-v2026-12-04-a) : 7 champs attendus sur chaque nouvelle ligne (source, note APEX datée, signaux, stop, objectif, R prévu, levier) ; à la clôture, R réalisé et leçon de 25 mots au plus. Un champ manquant est signalé, jamais bloqué. Seuil statistique : 30 observations par catégorie.",
-  "genere_le": "2026-12-04",
+  "genere_le": "2026-12-05",
   "trous": [
     "Cours de marché BTC au 03/12 non relu : la ligne Revolut X est portée au coût d'acquisition 500,00 $ (PRU 57 495,65 $), P&L latent non inventé.",
     "Solde officiel de l'app Revolut X non relu le 03/12 ; seuls les deux fills, le solde BTC 0,00869630 (available, reserved 0) et l'absence d'ordre ouvert sont confirmés par revx (lecture seule, vers 7 h 45). Les autres poussières restent celles du 01/12 (0,08 $), non réinventées. La source des 500 $ (liquidités déjà comptées ou apport) n'est pas relue : cash et Personnel inchangés.",
@@ -21,9 +21,9 @@
     "Ventes ENPH, ER7 et FUC encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 73,
+    "n_trades": 74,
     "n_clos": 19,
-    "n_ouverts": 50,
+    "n_ouverts": 51,
     "n_en_attente": 4,
     "n_avec_pnl": 14,
     "n_pnl_reel": 10,
@@ -56,7 +56,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 39,
+        "n": 40,
         "n_clos": 12,
         "n_avec_pnl": 8,
         "taux_reussite_pct": 85.7,
@@ -76,7 +76,7 @@
     "par_source": [
       {
         "cle": "capture Revolut",
-        "n": 1,
+        "n": 2,
         "n_clos": 0,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
@@ -141,7 +141,7 @@
       },
       {
         "cle": "crypto spot",
-        "n": 6,
+        "n": 7,
         "n_clos": 3,
         "n_avec_pnl": 2,
         "taux_reussite_pct": 50.0,
@@ -169,6 +169,15 @@
     ],
     "par_signal": [
       {
+        "cle": "Fiches APEX du 27/11/2026 (clôture hebdo 20/11, non recalculées) : note 189 / 250 ; RSI hebdo 35,4 ; MACD sous le signal, histogramme en baisse ; Fibonacci entre 50 % et 61,8 % ; CCI 20 neutre (−99,5) ; liquidité CoinAnk +34 ; sentiment technique Peur 40 ; Fear & Greed 12 (peur extrême) ; vague C en cours (comptage manuel du titulaire, 23/11).",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
         "n": 2,
         "n_clos": 0,
@@ -190,6 +199,47 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "btc-usd-2026-12-05",
+      "date": "2026-12-05",
+      "heure": "05:00",
+      "heure_libelle": "5 h 00",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.01089568,
+      "prix": 44014.0,
+      "frais": null,
+      "montant": 480.0,
+      "levier": 1.0,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 189.0,
+        "note_apex_date": "2026-11-27",
+        "signaux": "Fiches APEX du 27/11/2026 (clôture hebdo 20/11, non recalculées) : note 189 / 250 ; RSI hebdo 35,4 ; MACD sous le signal, histogramme en baisse ; Fibonacci entre 50 % et 61,8 % ; CCI 20 neutre (−99,5) ; liquidité CoinAnk +34 ; sentiment technique Peur 40 ; Fear & Greed 12 (peur extrême) ; vague C en cours (comptage manuel du titulaire, 23/11).",
+        "source": "capture Revolut"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut crypto du 05/12/2026 à 05 h 00 (Europe/Paris) : achat au marché BTC-USD pour 480 $ à 44 014 $. Prix d'entrée réel, définitif, non estimé. Quantité ticket arrondie à 0,010 BTC ; quantité réelle 0,01089568 BTC (0,03001716 − 0,01912148). saisie journal_ajouter.py.",
+        "Note APEX Bitcoin 189 / 250, dernière génération des fiches le 27/11/2026 (clôture hebdo 20/11), non recalculée. Signaux repris de ces fiches déjà publiées.",
+        "Levier ×1 (spot). Stop et objectif demandés au titulaire, non confirmés : non renseignés, non inventés. R prévu non calculé en l'absence de stop et d'objectif. Frais non isolés sur la capture, non inventés."
+      ],
+      "devise": "USD"
+    },
     {
       "id": "btc-usd-2026-12-04",
       "date": "2026-12-04",

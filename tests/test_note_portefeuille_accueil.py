@@ -160,7 +160,7 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     impacts.sort(reverse=True)
     top3 = [x[1] for x in impacts[:3]]
     assert top3 == ["TSLA-RSU", "ENPH", "CFD-SMR"]
-    assert POS["totaux"]["patrimoine_usd"] == 34920.66
+    assert POS["totaux"]["patrimoine_usd"] == 35327.25
     assert POS["totaux"]["officiels"]["revolut"]["cfd_compte_usd"] == 4996.26
 
 
