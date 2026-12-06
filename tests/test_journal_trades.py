@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import pytest
 import subprocess
 import sys
 from pathlib import Path
@@ -36,9 +37,9 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 74
-    assert k["n_clos"] == 19
-    assert k["n_ouverts"] == 51
+    assert k["n_trades"] == len(trades) == 76
+    assert k["n_clos"] == 25
+    assert k["n_ouverts"] == 47
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -52,9 +53,11 @@ def test_champs_et_statuts():
         r = t["raison_entree"]
         assert "note_apex" in r and "signaux" in r and "source" in r
         assert "note_apex_date" in r
-        # Anciennes lignes : rien n'est inventé
+        # Stop / objectif / R prévu : non inventés. R réalisé peut être
+        # « non calculable » sur les clôtures BTC du 06/12 (aucun stop défini).
         assert t.get("stop") is None and t.get("objectif") is None
-        assert t.get("r_prevu") is None and t.get("r_realise") is None
+        assert t.get("r_prevu") is None
+        assert t.get("r_realise") in (None, "non calculable (aucun stop défini)")
 
 
 def test_pas_de_pnl_invente_sur_clotures_sans_capture():
@@ -102,7 +105,7 @@ def test_ordres_btc_limite_02_12():
         (b, 57000, 0.00438596, "06:54", "6 h 54:51", "22:48:00", "06:54:51"),
     )
     for t, px, qty, heure, lib, h_ord, h_ex in specs:
-        assert t["statut"] == "ouvert"
+        assert t["statut"] == "cloture"
         assert t["sens"] == "long" and t["support"] == "crypto spot"
         assert t["compte"] == "Revolut X"
         assert t["quantite"] == qty and t["prix"] == px
@@ -116,7 +119,9 @@ def test_ordres_btc_limite_02_12():
         assert "CoinAnk" in (t["raison_entree"]["signaux"] or "")
         assert t.get("style") == "swing"
         assert t.get("tp") is None and t.get("sl") is None
-        assert t.get("sortie") in (None, {})
+        assert (t.get("sortie") or {}).get("date") == "2026-12-06"
+        assert (t.get("sortie") or {}).get("pnl_usd") is None  # P&L porté sur les ventes
+        assert t.get("r_realise") == "non calculable (aucun stop défini)"
         ev = {e["type"]: e for e in (t.get("evenements") or [])}
         assert ev["ordre"]["date"] == "2026-12-02" and ev["ordre"]["heure"] == h_ord
         assert ev["execution"]["date"] == "2026-12-03" and ev["execution"]["heure"] == h_ex
@@ -160,7 +165,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "btc-usd-2026-12-05"  # achat 05/12 à 5 h 00
+    assert trades[0]["id"] == "btc-usd-vente-2026-12-06-46713"  # vente 06/12 à 21 h 51
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -169,13 +174,13 @@ def test_tri_recent_vers_ancien():
 
 def test_kpis_coherence():
     k = JOURNAL["kpis"]
-    assert k["n_gains"] == 8 and k["n_pertes"] == 5 and k["n_nuls"] == 1
-    assert k["taux_reussite_pct"] == 61.5
-    assert k["pnl_realise_reel_usd"] == -1.22
+    assert k["n_gains"] == 8 and k["n_pertes"] == 7 and k["n_nuls"] == 1
+    assert k["taux_reussite_pct"] == 53.3
+    assert k["pnl_realise_reel_usd"] == -99.26
     assert k["pnl_realise_estime_usd"] == 256.33
-    assert k["pnl_realise_total_usd"] == 255.11
+    assert k["pnl_realise_total_usd"] == 157.07
     assert k["gain_moyen_usd"] == 34.95
-    assert k["perte_moyenne_usd"] == -4.89
+    assert k["perte_moyenne_usd"] == -17.50
     assert k["seuil_echantillon"] == 30
     assert "trop petit pour conclure" in k["avertissement_echantillon"]
     assert all(not row["echantillon_suffisant"] for row in JOURNAL["bilans"]["par_mois"])
@@ -280,7 +285,7 @@ def test_risque_calculs_et_avertissements():
 def test_achat_btc_usd_04_12():
     by = {t["id"]: t for t in JOURNAL["trades"]}
     t = by["btc-usd-2026-12-04"]
-    assert t["statut"] == "ouvert"
+    assert t["statut"] == "cloture"
     assert t["sens"] == "long" and t["support"] == "crypto spot"
     assert t["compte"] == "Revolut X"
     assert t["ticker"] == "BTC"
@@ -295,14 +300,14 @@ def test_achat_btc_usd_04_12():
     assert t["raison_entree"]["note_apex"] == 189
     assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
     # Les deux fills limités du 03/12 restent ouverts, distincts
-    assert by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["statut"] == "ouvert"
-    assert by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["statut"] == "ouvert"
+    assert by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["statut"] == "cloture"
+    assert by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["statut"] == "cloture"
 
 
 def test_achat_btc_usd_05_12():
     by = {t["id"]: t for t in JOURNAL["trades"]}
     t = by["btc-usd-2026-12-05"]
-    assert t["statut"] == "ouvert"
+    assert t["statut"] == "cloture"
     assert t["sens"] == "long" and t["support"] == "crypto spot"
     assert t["compte"] == "Revolut X"
     assert t["ticker"] == "BTC"
@@ -319,6 +324,47 @@ def test_achat_btc_usd_05_12():
     assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
     assert t["raison_entree"]["signaux"]
     # Lots antérieurs toujours ouverts, distincts ; stop/objectif non confirmés, non inscrits
-    assert by["btc-usd-2026-12-04"]["statut"] == "ouvert"
-    assert by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["statut"] == "ouvert"
-    assert by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["statut"] == "ouvert"
+    assert by["btc-usd-2026-12-04"]["statut"] == "cloture"
+    assert by["82d0afbe-0e4a-43ea-a2e0-82575c7874ef"]["statut"] == "cloture"
+    assert by["1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"]["statut"] == "cloture"
+
+
+def test_ventes_btc_usd_06_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    a = by["btc-usd-vente-2026-12-06-46713"]
+    b = by["btc-usd-vente-2026-12-06-44821"]
+    lecon = "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid."
+    rnote = "non calculable (aucun stop défini)"
+    for t, px, qty, mont, pnl in (
+        (a, 46713, 881.05 / 46713, 881.05, -48.34),
+        (b, 44821, 500.05 / 44821, 500.05, -49.70),
+    ):
+        assert t["statut"] == "cloture"
+        assert t["sens"] == "long" and t["support"] == "crypto spot"
+        assert t["compte"] == "Revolut X"
+        assert t["ticker"] == "BTC"
+        assert t["date"] == "2026-12-06" and t["heure"] == "21:51"
+        assert t["heure_libelle"] == "21 h 51"
+        assert t["quantite"] == pytest.approx(qty, rel=0, abs=1e-15)
+        assert t["prix"] == px
+        assert t["montant"] == mont
+        assert t["levier"] == 1
+        assert t["stop"] is None and t["objectif"] is None and t["r_prevu"] is None
+        assert t["raison_entree"]["source"] == "capture Revolut 6/12"
+        assert t["raison_entree"]["note_apex"] == 189
+        assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
+        assert t["raison_entree"]["signaux"] in (None, "non renseigné")
+        assert t["sortie"]["pnl_usd"] == pnl and t["sortie"]["pnl_qualite"] == "reel"
+        assert t["r_realise"] == rnote
+        assert t["lecon"] == lecon
+        assert t["frais"] is None
+    # Lots d'achat clos, P&L non répété
+    for lid in ("btc-usd-2026-12-05", "btc-usd-2026-12-04",
+                "82d0afbe-0e4a-43ea-a2e0-82575c7874ef", "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1"):
+        t = by[lid]
+        assert t["statut"] == "cloture"
+        assert (t.get("sortie") or {}).get("pnl_usd") is None
+        assert t["r_realise"] == rnote
+        assert t["lecon"] == lecon
+    # IB1T reste ouvert
+    assert by["ib1t-2026-12-03"]["statut"] == "ouvert"

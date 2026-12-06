@@ -9,7 +9,7 @@
     "source": "Yahoo EURUSD 27/11/2026 16:32 Europe/Paris (taux du site)."
   },
   "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py et JOURNAL.md). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure, de stop, d'objectif ou de note d'entrée. Depuis le 05/12/2026 (MODULE-APEX-RISQUE-v2026-12-04-a) : 7 champs attendus sur chaque nouvelle ligne (source, note APEX datée, signaux, stop, objectif, R prévu, levier) ; à la clôture, R réalisé et leçon de 25 mots au plus. Un champ manquant est signalé, jamais bloqué. Seuil statistique : 30 observations par catégorie.",
-  "genere_le": "2026-12-05",
+  "genere_le": "2026-12-06",
   "trous": [
     "Cours de marché BTC au 03/12 non relu : la ligne Revolut X est portée au coût d'acquisition 500,00 $ (PRU 57 495,65 $), P&L latent non inventé.",
     "Solde officiel de l'app Revolut X non relu le 03/12 ; seuls les deux fills, le solde BTC 0,00869630 (available, reserved 0) et l'absence d'ordre ouvert sont confirmés par revx (lecture seule, vers 7 h 45). Les autres poussières restent celles du 01/12 (0,08 $), non réinventées. La source des 500 $ (liquidités déjà comptées ou apport) n'est pas relue : cash et Personnel inchangés.",
@@ -21,25 +21,25 @@
     "Ventes ENPH, ER7 et FUC encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 74,
-    "n_clos": 19,
-    "n_ouverts": 51,
+    "n_trades": 76,
+    "n_clos": 25,
+    "n_ouverts": 47,
     "n_en_attente": 4,
-    "n_avec_pnl": 14,
-    "n_pnl_reel": 10,
+    "n_avec_pnl": 16,
+    "n_pnl_reel": 12,
     "n_pnl_estime": 4,
     "n_pnl_approx_exclus": 1,
     "n_gains": 8,
-    "n_pertes": 5,
+    "n_pertes": 7,
     "n_nuls": 1,
-    "taux_reussite": 0.6154,
-    "taux_reussite_pct": 61.5,
-    "pnl_realise_reel_usd": -1.22,
+    "taux_reussite": 0.5333,
+    "taux_reussite_pct": 53.3,
+    "pnl_realise_reel_usd": -99.26,
     "pnl_realise_estime_usd": 256.33,
-    "pnl_realise_total_usd": 255.11,
+    "pnl_realise_total_usd": 157.07,
     "gain_moyen_usd": 34.95,
-    "perte_moyenne_usd": -4.89,
-    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (10 relus comme réels, 4 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
+    "perte_moyenne_usd": -17.5,
+    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (12 relus comme réels, 4 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
     "seuil_echantillon": 30,
     "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
@@ -56,11 +56,11 @@
       },
       {
         "cle": "2026-12",
-        "n": 40,
-        "n_clos": 12,
-        "n_avec_pnl": 8,
-        "taux_reussite_pct": 85.7,
-        "pnl_usd": 274.39,
+        "n": 42,
+        "n_clos": 18,
+        "n_avec_pnl": 10,
+        "taux_reussite_pct": 66.7,
+        "pnl_usd": 176.35,
         "echantillon_suffisant": false
       },
       {
@@ -77,16 +77,25 @@
       {
         "cle": "capture Revolut",
         "n": 2,
-        "n_clos": 0,
+        "n_clos": 2,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
         "echantillon_suffisant": false
       },
       {
+        "cle": "capture Revolut 6/12",
+        "n": 2,
+        "n_clos": 2,
+        "n_avec_pnl": 2,
+        "taux_reussite_pct": 0.0,
+        "pnl_usd": -98.04,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "idée du titulaire",
         "n": 4,
-        "n_clos": 0,
+        "n_clos": 2,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
@@ -141,11 +150,11 @@
       },
       {
         "cle": "crypto spot",
-        "n": 7,
-        "n_clos": 3,
-        "n_avec_pnl": 2,
-        "taux_reussite_pct": 50.0,
-        "pnl_usd": 13.8,
+        "n": 9,
+        "n_clos": 9,
+        "n_avec_pnl": 4,
+        "taux_reussite_pct": 25.0,
+        "pnl_usd": -84.24,
         "echantillon_suffisant": false
       },
       {
@@ -171,7 +180,7 @@
       {
         "cle": "Fiches APEX du 27/11/2026 (clôture hebdo 20/11, non recalculées) : note 189 / 250 ; RSI hebdo 35,4 ; MACD sous le signal, histogramme en baisse ; Fibonacci entre 50 % et 61,8 % ; CCI 20 neutre (−99,5) ; liquidité CoinAnk +34 ; sentiment technique Peur 40 ; Fear & Greed 12 (peur extrême) ; vague C en cours (comptage manuel du titulaire, 23/11).",
         "n": 1,
-        "n_clos": 0,
+        "n_clos": 1,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
@@ -180,7 +189,7 @@
       {
         "cle": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
         "n": 2,
-        "n_clos": 0,
+        "n_clos": 2,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
@@ -188,17 +197,115 @@
       },
       {
         "cle": "non renseigné",
-        "n": 71,
-        "n_clos": 19,
-        "n_avec_pnl": 14,
-        "taux_reussite_pct": 61.5,
-        "pnl_usd": 255.11,
+        "n": 73,
+        "n_clos": 22,
+        "n_avec_pnl": 16,
+        "taux_reussite_pct": 53.3,
+        "pnl_usd": 157.07,
         "echantillon_suffisant": false
       }
     ],
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "btc-usd-vente-2026-12-06-46713",
+      "date": "2026-12-06",
+      "heure": "21:51",
+      "heure_libelle": "21 h 51",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.018860916661314838,
+      "prix": 46713.0,
+      "frais": null,
+      "montant": 881.05,
+      "levier": 1.0,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": "non calculable (aucun stop défini)",
+      "raison_entree": {
+        "note_apex": 189.0,
+        "note_apex_date": "2026-11-27",
+        "signaux": "non renseigné",
+        "source": "capture Revolut 6/12"
+      },
+      "sortie": {
+        "date": "2026-12-06",
+        "heure": "21:51",
+        "prix": 46713.0,
+        "pnl_usd": -48.34,
+        "pnl_qualite": "reel",
+        "frais": null,
+        "note": "Capture Revolut, onglet Commandes, 06/12/2026 à 21 h 51 (Europe/Paris). Quantité affichée arrondie à 0.018 BTC ; quantité réelle = 881.05 / 46,713 = 0.018860916661314838. Prix réel, définitif. P&L = produit − PRU × quantité réelle = 881.05 − 49 275,73 × q = -48.34 $. Heure d'exécution non isolée sur l'onglet Commandes (libellé « aujourd'hui ») : on retient l'heure de la capture, non une heure inventée. Frais non isolés, non inventés."
+      },
+      "duree": "0 min",
+      "lecon": "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid.",
+      "statut": "cloture",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut du titulaire, onglet Commandes, 06/12/2026 à 21 h 51 (Europe/Paris) : Au marché Vente BTC-USD 0.018 BTC · 46,713 $ +881.05 $. Prix réel, définitif. saisie journal_ajouter.py.",
+        "Note APEX Bitcoin 189 / 250, dernière génération des fiches le 27/11/2026 (non recalculée). Signaux non renseignés.",
+        "Levier ×1 (spot). Stop, objectif et R prévu non renseignés, non inventés. R réalisé non calculable (aucun stop défini). P&L de la position entière : 1 381,10 − 1 479,12 = −98,02 $ ; somme des P&L au ticket −98,04 $ (écart d'arrondi 0,02 $)."
+      ],
+      "devise": "USD"
+    },
+    {
+      "id": "btc-usd-vente-2026-12-06-44821",
+      "date": "2026-12-06",
+      "heure": "21:51",
+      "heure_libelle": "21 h 51",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.011156600700564467,
+      "prix": 44821.0,
+      "frais": null,
+      "montant": 500.05,
+      "levier": 1.0,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": "non calculable (aucun stop défini)",
+      "raison_entree": {
+        "note_apex": 189.0,
+        "note_apex_date": "2026-11-27",
+        "signaux": "non renseigné",
+        "source": "capture Revolut 6/12"
+      },
+      "sortie": {
+        "date": "2026-12-06",
+        "heure": "21:51",
+        "prix": 44821.0,
+        "pnl_usd": -49.7,
+        "pnl_qualite": "reel",
+        "frais": null,
+        "note": "Capture Revolut, onglet Commandes, 06/12/2026 à 21 h 51 (Europe/Paris). Quantité affichée arrondie à 0.011 BTC ; quantité réelle = 500.05 / 44,821 = 0.011156600700564467. Prix réel, définitif. P&L = produit − PRU × quantité réelle = 500.05 − 49 275,73 × q = -49.7 $. Heure d'exécution non isolée sur l'onglet Commandes (libellé « aujourd'hui ») : on retient l'heure de la capture, non une heure inventée. Frais non isolés, non inventés."
+      },
+      "duree": "0 min",
+      "lecon": "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid.",
+      "statut": "cloture",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut du titulaire, onglet Commandes, 06/12/2026 à 21 h 51 (Europe/Paris) : Au marché Vente BTC-USD 0.011 BTC · 44,821 $ +500.05 $. Prix réel, définitif. saisie journal_ajouter.py.",
+        "Note APEX Bitcoin 189 / 250, dernière génération des fiches le 27/11/2026 (non recalculée). Signaux non renseignés.",
+        "Levier ×1 (spot). Stop, objectif et R prévu non renseignés, non inventés. R réalisé non calculable (aucun stop défini). P&L de la position entière : 1 381,10 − 1 479,12 = −98,02 $ ; somme des P&L au ticket −98,04 $ (écart d'arrondi 0,02 $)."
+      ],
+      "devise": "USD"
+    },
     {
       "id": "btc-usd-2026-12-05",
       "date": "2026-12-05",
@@ -221,22 +328,30 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null,
+      "r_realise": "non calculable (aucun stop défini)",
       "raison_entree": {
         "note_apex": 189.0,
         "note_apex_date": "2026-11-27",
         "signaux": "Fiches APEX du 27/11/2026 (clôture hebdo 20/11, non recalculées) : note 189 / 250 ; RSI hebdo 35,4 ; MACD sous le signal, histogramme en baisse ; Fibonacci entre 50 % et 61,8 % ; CCI 20 neutre (−99,5) ; liquidité CoinAnk +34 ; sentiment technique Peur 40 ; Fear & Greed 12 (peur extrême) ; vague C en cours (comptage manuel du titulaire, 23/11).",
         "source": "capture Revolut"
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-06",
+        "heure": "21:51",
+        "prix": null,
+        "pnl_usd": null,
+        "frais": null,
+        "note": "Position BTC spot entièrement soldée le 06/12/2026 (capture 21 h 51, Europe/Paris) par les deux ventes au marché btc-usd-vente-2026-12-06-46713 et btc-usd-vente-2026-12-06-44821. P&L réalisé calculé sur ces ventes (produit − PRU × quantité), non répété ici. Heure d'exécution non isolée, heure de la capture retenue. R réalisé non calculable (aucun stop défini)."
+      },
+      "duree": "1 j 16 h",
+      "lecon": "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "Capture Revolut crypto du 05/12/2026 à 05 h 00 (Europe/Paris) : achat au marché BTC-USD pour 480 $ à 44 014 $. Prix d'entrée réel, définitif, non estimé. Quantité ticket arrondie à 0,010 BTC ; quantité réelle 0,01089568 BTC (0,03001716 − 0,01912148). saisie journal_ajouter.py.",
         "Note APEX Bitcoin 189 / 250, dernière génération des fiches le 27/11/2026 (clôture hebdo 20/11), non recalculée. Signaux repris de ces fiches déjà publiées.",
-        "Levier ×1 (spot). Stop et objectif demandés au titulaire, non confirmés : non renseignés, non inventés. R prévu non calculé en l'absence de stop et d'objectif. Frais non isolés sur la capture, non inventés."
+        "Levier ×1 (spot). Stop et objectif demandés au titulaire, non confirmés : non renseignés, non inventés. R prévu non calculé en l'absence de stop et d'objectif. Frais non isolés sur la capture, non inventés.",
+        "Clôture 06/12/2026 (capture Commandes 21 h 51) : P&L porté sur les deux lignes de vente, non répété sur ce lot."
       ],
       "devise": "USD"
     },
@@ -262,24 +377,170 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null,
+      "r_realise": "non calculable (aucun stop défini)",
       "raison_entree": {
         "note_apex": 189.0,
         "note_apex_date": "2026-11-27",
         "signaux": null,
         "source": "capture Revolut"
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-06",
+        "heure": "21:51",
+        "prix": null,
+        "pnl_usd": null,
+        "frais": null,
+        "note": "Position BTC spot entièrement soldée le 06/12/2026 (capture 21 h 51, Europe/Paris) par les deux ventes au marché btc-usd-vente-2026-12-06-46713 et btc-usd-vente-2026-12-06-44821. P&L réalisé calculé sur ces ventes (produit − PRU × quantité), non répété ici. Heure d'exécution non isolée, heure de la capture retenue. R réalisé non calculable (aucun stop défini)."
+      },
+      "duree": "1 j 23 h",
+      "lecon": "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "Capture Revolut crypto du 04/12/2026 à 22 h 30 (Europe/Paris) : achat au marché de 0,010 BTC-USD à 47 917 $ pour 500 $. Prix d'entrée réel, définitif, non estimé. saisie journal_ajouter.py.",
         "Note APEX Bitcoin 189 / 250, dernière génération des fiches le 27/11/2026 (non recalculée).",
-        "Stop et objectif non renseignés, non inventés. Frais non isolés sur la capture, non inventés."
+        "Stop et objectif non renseignés, non inventés. Frais non isolés sur la capture, non inventés.",
+        "Clôture 06/12/2026 (capture Commandes 21 h 51) : P&L porté sur les deux lignes de vente, non répété sur ce lot."
       ],
       "devise": "USD"
+    },
+    {
+      "id": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
+      "date": "2026-12-03",
+      "heure": "06:23",
+      "heure_libelle": "6 h 23:05",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.00431034,
+      "prix": 58000,
+      "frais": 0.0,
+      "montant": 250.0,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": 189,
+        "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
+        "source": "idée du titulaire",
+        "note_apex_date": null
+      },
+      "sortie": {
+        "date": "2026-12-06",
+        "heure": "21:51",
+        "prix": null,
+        "pnl_usd": null,
+        "frais": null,
+        "note": "Position BTC spot entièrement soldée le 06/12/2026 (capture 21 h 51, Europe/Paris) par les deux ventes au marché btc-usd-vente-2026-12-06-46713 et btc-usd-vente-2026-12-06-44821. P&L réalisé calculé sur ces ventes (produit − PRU × quantité), non répété ici. Heure d'exécution non isolée, heure de la capture retenue. R réalisé non calculable (aucun stop défini)."
+      },
+      "duree": "3 j 15 h",
+      "lecon": "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid.",
+      "statut": "cloture",
+      "evenements": [
+        {
+          "type": "ordre",
+          "date": "2026-12-02",
+          "heure": "22:47:59",
+          "note": "Ordre d'achat à cours limité créé via la CLI revx."
+        },
+        {
+          "type": "execution",
+          "date": "2026-12-03",
+          "heure": "06:23:05",
+          "prix": 58000,
+          "frais": 0.0,
+          "montant": 250.0,
+          "note": "Statut filled, frais 0 USD. Confirmé par revx (lecture seule) le 03/12 vers 7 h 45."
+        }
+      ],
+      "sources_donnees": [
+        "CLI revx (lecture seule) le 03/12/2026 vers 7 h 45 Europe/Paris : ordre filled, achat 0,00431034 BTC @ 58 000 $, montant 250 $, frais 0 USD. Créé le 02/12 à 22 h 47:59, exécuté le 03/12 à 6 h 23:05 (Europe/Paris).",
+        "Clôture 06/12/2026 (capture Commandes 21 h 51) : P&L porté sur les deux lignes de vente, non répété sur ce lot."
+      ],
+      "devise": "USD",
+      "id_ordre": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
+      "id_ligne": "RX-BTC",
+      "style": "swing",
+      "tp": null,
+      "sl": null,
+      "type_ordre": "limit",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": "non calculable (aucun stop défini)"
+    },
+    {
+      "id": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
+      "date": "2026-12-03",
+      "heure": "06:54",
+      "heure_libelle": "6 h 54:51",
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BTC",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.00438596,
+      "prix": 57000,
+      "frais": 0.0,
+      "montant": 250.0,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": 189,
+        "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
+        "source": "idée du titulaire",
+        "note_apex_date": null
+      },
+      "sortie": {
+        "date": "2026-12-06",
+        "heure": "21:51",
+        "prix": null,
+        "pnl_usd": null,
+        "frais": null,
+        "note": "Position BTC spot entièrement soldée le 06/12/2026 (capture 21 h 51, Europe/Paris) par les deux ventes au marché btc-usd-vente-2026-12-06-46713 et btc-usd-vente-2026-12-06-44821. P&L réalisé calculé sur ces ventes (produit − PRU × quantité), non répété ici. Heure d'exécution non isolée, heure de la capture retenue. R réalisé non calculable (aucun stop défini)."
+      },
+      "duree": "3 j 14 h",
+      "lecon": "Position soldée sans stop ni objectif ; les fixer dès l'ouverture pour mesurer le R et décider à froid.",
+      "statut": "cloture",
+      "evenements": [
+        {
+          "type": "ordre",
+          "date": "2026-12-02",
+          "heure": "22:48:00",
+          "note": "Ordre d'achat à cours limité créé via la CLI revx."
+        },
+        {
+          "type": "execution",
+          "date": "2026-12-03",
+          "heure": "06:54:51",
+          "prix": 57000,
+          "frais": 0.0,
+          "montant": 250.0,
+          "note": "Statut filled, frais 0 USD. Confirmé par revx (lecture seule) le 03/12 vers 7 h 45."
+        }
+      ],
+      "sources_donnees": [
+        "CLI revx (lecture seule) le 03/12/2026 vers 7 h 45 Europe/Paris : ordre filled, achat 0,00438596 BTC @ 57 000 $, montant 250 $, frais 0 USD. Créé le 02/12 à 22 h 48:00, exécuté le 03/12 à 6 h 54:51 (Europe/Paris).",
+        "Clôture 06/12/2026 (capture Commandes 21 h 51) : P&L porté sur les deux lignes de vente, non répété sur ce lot."
+      ],
+      "devise": "USD",
+      "id_ordre": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
+      "id_ligne": "RX-BTC",
+      "style": "swing",
+      "tp": null,
+      "sl": null,
+      "type_ordre": "limit",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "fuc-vente-attente-2026-12-04",
@@ -362,128 +623,6 @@
         "Capture Revolut du 03/12/2026 à 12 h 08 (Europe/Paris) : achat au marché exécuté de 95,68788501 IB1T à 4,87 €, valeur négociée 466 €, frais 1 €, montant / coût total 467 €, compte de courtage Revolut. ISIN XS2940466316 (iShares / BlackRock, Xetra, WKN A4A59K). Note APEX 136 / 250 calculée le 03/12 selon les règles crypto sur les clôtures hebdomadaires Yahoo IB1T.DE (88 semaines clôturées)."
       ],
       "devise": "EUR",
-      "stop": null,
-      "objectif": null,
-      "r_prevu": null,
-      "risque_usd": null,
-      "risque_pct_patrimoine": null,
-      "r_realise": null
-    },
-    {
-      "id": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
-      "date": "2026-12-03",
-      "heure": "06:54",
-      "heure_libelle": "6 h 54:51",
-      "zone": "Europe/Paris",
-      "actif": "Bitcoin",
-      "ticker": "BTC",
-      "tv": "BTC",
-      "sens": "long",
-      "support": "crypto spot",
-      "compte": "Revolut X",
-      "quantite": 0.00438596,
-      "prix": 57000,
-      "frais": 0.0,
-      "montant": 250.0,
-      "levier": null,
-      "raison_entree": {
-        "note_apex": 189,
-        "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
-        "source": "idée du titulaire",
-        "note_apex_date": null
-      },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
-      "evenements": [
-        {
-          "type": "ordre",
-          "date": "2026-12-02",
-          "heure": "22:48:00",
-          "note": "Ordre d'achat à cours limité créé via la CLI revx."
-        },
-        {
-          "type": "execution",
-          "date": "2026-12-03",
-          "heure": "06:54:51",
-          "prix": 57000,
-          "frais": 0.0,
-          "montant": 250.0,
-          "note": "Statut filled, frais 0 USD. Confirmé par revx (lecture seule) le 03/12 vers 7 h 45."
-        }
-      ],
-      "sources_donnees": [
-        "CLI revx (lecture seule) le 03/12/2026 vers 7 h 45 Europe/Paris : ordre filled, achat 0,00438596 BTC @ 57 000 $, montant 250 $, frais 0 USD. Créé le 02/12 à 22 h 48:00, exécuté le 03/12 à 6 h 54:51 (Europe/Paris)."
-      ],
-      "devise": "USD",
-      "id_ordre": "1c3512ff-6480-497f-99d6-ab4b0ec3a4f1",
-      "id_ligne": "RX-BTC",
-      "style": "swing",
-      "tp": null,
-      "sl": null,
-      "type_ordre": "limit",
-      "stop": null,
-      "objectif": null,
-      "r_prevu": null,
-      "risque_usd": null,
-      "risque_pct_patrimoine": null,
-      "r_realise": null
-    },
-    {
-      "id": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
-      "date": "2026-12-03",
-      "heure": "06:23",
-      "heure_libelle": "6 h 23:05",
-      "zone": "Europe/Paris",
-      "actif": "Bitcoin",
-      "ticker": "BTC",
-      "tv": "BTC",
-      "sens": "long",
-      "support": "crypto spot",
-      "compte": "Revolut X",
-      "quantite": 0.00431034,
-      "prix": 58000,
-      "frais": 0.0,
-      "montant": 250.0,
-      "levier": null,
-      "raison_entree": {
-        "note_apex": 189,
-        "signaux": "Heatmap des liquidations CoinAnk BTC 1w (radar ↑61 850, ↓57 475 ; grosse liquidité au-dessus) ; entrée en deux fois.",
-        "source": "idée du titulaire",
-        "note_apex_date": null
-      },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
-      "evenements": [
-        {
-          "type": "ordre",
-          "date": "2026-12-02",
-          "heure": "22:47:59",
-          "note": "Ordre d'achat à cours limité créé via la CLI revx."
-        },
-        {
-          "type": "execution",
-          "date": "2026-12-03",
-          "heure": "06:23:05",
-          "prix": 58000,
-          "frais": 0.0,
-          "montant": 250.0,
-          "note": "Statut filled, frais 0 USD. Confirmé par revx (lecture seule) le 03/12 vers 7 h 45."
-        }
-      ],
-      "sources_donnees": [
-        "CLI revx (lecture seule) le 03/12/2026 vers 7 h 45 Europe/Paris : ordre filled, achat 0,00431034 BTC @ 58 000 $, montant 250 $, frais 0 USD. Créé le 02/12 à 22 h 47:59, exécuté le 03/12 à 6 h 23:05 (Europe/Paris)."
-      ],
-      "devise": "USD",
-      "id_ordre": "82d0afbe-0e4a-43ea-a2e0-82575c7874ef",
-      "id_ligne": "RX-BTC",
-      "style": "swing",
-      "tp": null,
-      "sl": null,
-      "type_ordre": "limit",
       "stop": null,
       "objectif": null,
       "r_prevu": null,

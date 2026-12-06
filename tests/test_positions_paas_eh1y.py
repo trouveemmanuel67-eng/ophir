@@ -94,8 +94,8 @@ def test_eh1y_position_spot_active_pru_hors_frais():
 
 def test_patrimoine_officiel_inchange():
     R = POS["totaux"]["courtiers"]["revolut"]
-    assert POS["totaux"]["patrimoine_usd"] == 35327.25
-    assert POS["totaux"]["patrimoine_eur"] == 32274.97
+    assert POS["totaux"]["patrimoine_usd"] == 35385.45
+    assert POS["totaux"]["patrimoine_eur"] == 32328.14
     assert R["compte_courtage_usd"] == 10128.42
     assert R["cfd_compte_usd"] == 4996.26
     assert R["matieres_usd"] == 2175.19
@@ -184,7 +184,7 @@ def test_enph_vente_en_attente_01_12():
     assert POS["n_en_attente"] == 1
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NASDAQ:ENPH" not in tvs
-    assert POS["totaux"]["patrimoine_usd"] == 35327.25
+    assert POS["totaux"]["patrimoine_usd"] == 35385.45
     assert POS["totaux"]["courtiers"]["revolut"]["compte_courtage_usd"] == 10128.42
     cash = _by_id(POS)["CASH-REV"]
     assert cash["valeur_usd"] == 484.32
