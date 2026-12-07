@@ -38,8 +38,8 @@ def test_trades_repris_sans_doublon():
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
     assert k["n_trades"] == len(trades) == 76
-    assert k["n_clos"] == 25
-    assert k["n_ouverts"] == 47
+    assert k["n_clos"] == 26
+    assert k["n_ouverts"] == 46
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -165,7 +165,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "btc-usd-vente-2026-12-06-46713"  # vente 06/12 à 21 h 51
+    assert trades[0]["id"] == "xtb-mau-ouvert"  # clôture 07/12 à 17 h 12
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -174,12 +174,12 @@ def test_tri_recent_vers_ancien():
 
 def test_kpis_coherence():
     k = JOURNAL["kpis"]
-    assert k["n_gains"] == 8 and k["n_pertes"] == 7 and k["n_nuls"] == 1
-    assert k["taux_reussite_pct"] == 53.3
-    assert k["pnl_realise_reel_usd"] == -99.26
+    assert k["n_gains"] == 9 and k["n_pertes"] == 7 and k["n_nuls"] == 1
+    assert k["taux_reussite_pct"] == 56.2
+    assert k["pnl_realise_reel_usd"] == -90.39
     assert k["pnl_realise_estime_usd"] == 256.33
-    assert k["pnl_realise_total_usd"] == 157.07
-    assert k["gain_moyen_usd"] == 34.95
+    assert k["pnl_realise_total_usd"] == 165.94
+    assert k["gain_moyen_usd"] == 32.05
     assert k["perte_moyenne_usd"] == -17.50
     assert k["seuil_echantillon"] == 30
     assert "trop petit pour conclure" in k["avertissement_echantillon"]
@@ -212,7 +212,7 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 48  # 47 ouvertes + CHD en attente
+    assert len(invest) == 47  # 46 ouvertes + CHD en attente
 
 
 def test_vente_fuc_attente_04_12():
@@ -368,3 +368,28 @@ def test_ventes_btc_usd_06_12():
         assert t["lecon"] == lecon
     # IB1T reste ouvert
     assert by["ib1t-2026-12-03"]["statut"] == "ouvert"
+
+
+def test_cloture_xtb_mau_07_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["xtb-mau-ouvert"]
+    lecon = (
+        "Clôture MAU à +8,10 € sans stop ni objectif préalables ; "
+        "les fixer dès l'ouverture pour mesurer le R et décider à froid."
+    )
+    assert t["statut"] == "cloture"
+    assert t["ticker"] == "MAU" and t["compte"] == "XTB"
+    assert t["support"] == "action" and t["sens"] == "long"
+    assert t["quantite"] == 81
+    assert t["date"] == "2026-11-24" and t["heure"] == "12:05"
+    assert t["prix"] == 6.47
+    assert t["stop"] is None and t["objectif"] is None and t["r_prevu"] is None
+    assert t["r_realise"] == "non calculable (aucun stop défini)"
+    assert t["lecon"] == lecon
+    so = t["sortie"]
+    assert so["date"] == "2026-12-07" and so["heure"] == "17:12"
+    assert so["prix"] == 6.57
+    assert so["montant"] == 532.17
+    assert so["pnl_eur"] == 8.10 and so["pnl_usd"] == 8.87
+    assert so["pnl_qualite"] == "reel"
+    assert so["frais"] == 0.0

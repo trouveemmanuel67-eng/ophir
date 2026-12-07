@@ -27,7 +27,7 @@ UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",
     "CASH-REV", "CASH-REV-PERS",
     "CFD-XPD", "CFD-SMR", "CFD-COST",
-    "XTB-MAU", "CASH-XTB", "PEA-XTB", "TSLA-RSU",
+    "CASH-XTB", "PEA-XTB", "TSLA-RSU",
 }
 CASH_IDS = {
     "CASH-REV", "CASH-REV-PERS", "CASH-XTB", "PEA-XTB",
@@ -60,7 +60,7 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
         for k in ("date_entree", "date_achat", "date_execution", "date_ordre"):
             assert not rows[i].get(k), (i, k)
     # Cash / PEA / Tesla / MAU / titres sans journal.
-    for i in {"NFLX", "VACD", "XHYG", "XTB-MAU", "TSLA-RSU"} | CASH_IDS:
+    for i in {"NFLX", "VACD", "XHYG", "TSLA-RSU"} | CASH_IDS:
         for k in ("date_entree", "date_achat", "date_execution"):
             assert not rows[i].get(k), (i, k)
     # Revolut X : ETH vendu le 01/12, BTC spot soldé le 06/12. Poussières sans date inventée.
