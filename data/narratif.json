@@ -1,11 +1,11 @@
 {
   "titre": "Narratif",
-  "maj": "2026-11-30T21:02:00+01:00",
-  "maj_label": "30/11/2026 à 21 h 02 (heure de Paris)",
+  "maj": "2026-12-07T21:30:00+01:00",
+  "maj_label": "07/12/2026 à 21 h 30 (heure de Paris)",
   "horizon": "2 à 6 semaines",
   "avertissement": "Lectures à contre-courant, pas des conseils ni des ordres. Aucun rendement n’est promis. Un récit peut se réaliser, s’essouffler ou arriver plus tard.",
   "methode": [
-    "Veille du 30 novembre 2026 : issue de l’OPEC+ (29/11), incidents à Ormuz (CNBC), S&P et Insee sur la France (27/11), cotes Fed du 9/12 (Kalshi, Polymarket, CME), bilan IA de novembre (Reuters) et agenda des auditions de Jensen Huang (Sénat, 3/12). Google Trends indisponible (erreur 429) ; Reuters et Les Échos RSS inaccessibles depuis la veille automatique, consultés par recherche web.",
+    "Veille du 7 décembre 2026 : retard du 10-Q de Nvidia (SEC, FT, CNBC), peur de l’IA sur le chiffrement (FT, Reuters, Fortune), BRI (7/12), FOMC du 9/12 (ING), Cliffwater (Bloomberg), OAT (L’Agefi), pétrole (CNBC) et shorts déclarés de Michael Burry (Business Insider). Reuters et Les Échos RSS inaccessibles depuis la veille automatique, consultés par recherche web.",
     "Le stade (naissant / en montée / déjà grand public) est une appréciation éditoriale selon le type de source, pas une mesure d’audience. La date d’arrivée dans les médias traditionnels est une estimation liée à un catalyseur connu, pas une prédiction.",
     "Un acteur n’est relié à un récit en cours que si une source le documente. En l’absence de position déclarée récente, c’est indiqué « non trouvé ». Aucun chiffre n’est inventé.",
     "Rafraîchissement prévu chaque semaine : relancer `python3 src/build_narratif.py --veille` pour collecter les titres récents, puis mettre à jour `data/narratif.json` à la main (jugement éditorial), valider avec `python3 src/build_narratif.py`, et reconstruire le site.",
@@ -13,11 +13,92 @@
   ],
   "narratifs": [
     {
+      "id": "ia-casse-chiffrement",
+      "titre": "L’IA casse le chiffrement (crypto)",
+      "type": "Peur",
+      "stade": "déjà grand public",
+      "arrivee_estimee": "déjà là (FT, Reuters, Fortune, 1er-7/12)",
+      "arrivee_debut": "2026-11-29",
+      "secteurs": [
+        "Cryptos",
+        "cybersécurité",
+        "quantique"
+      ],
+      "actifs": [
+        "BTC / IB1T",
+        "MSTR",
+        "CRWD"
+      ],
+      "lecture": "La peur post-quantique a poussé le BTC vers un plus bas de près de 3 ans : risque = vraie faille démontrée.",
+      "risque": "Si une attaque pratique sur le chiffrement actuel était confirmée, la baisse des cryptos pourrait s’aggraver fortement. Ce n’est pas un conseil.",
+      "contrarien": "Récit déjà grand public. Anthropic dit que ses travaux n’ont pas de conséquence pratique pour les systèmes actuels ; la peur est peut-être déjà dans les prix, sans en faire un signal d’achat.",
+      "acteurs": [
+        "medias-amplificateurs"
+      ],
+      "signaux": [
+        {
+          "date": "2026-12-07",
+          "texte": "FT : le bitcoin est tombé ce week-end à 41 185 $, plus bas de près de trois ans, sur la crainte que l’IA casse la cryptographie ; Coinbase, Binance et OKX accélèrent leur passage au post-quantique après l’alerte de la NSA.",
+          "source": {
+            "nom": "Financial Times",
+            "url": "https://www.ft.com/content/41f99224-273b-444b-9823-3da7eee1bc1b"
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "texte": "Reuters : une coalition d’entreprises tech américaines appelle les organisations à adopter « dès que possible » un chiffrement avancé. Investing.com : Palo Alto +14 %, CrowdStrike +13 %, Fortinet +11 % ; valeurs quantiques en forte hausse, cryptos en baisse.",
+          "source": {
+            "nom": "Reuters (via Investing.com)",
+            "url": "https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298"
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "texte": "Fortune : Elon Musk a répondu « I’ve heard this from a few people » à un post affirmant qu’un labo d’IA aurait cassé RSA 2048 ; Anthropic a ensuite publié des travaux théoriques sur la cryptographie à réseaux, sans conséquence pratique immédiate selon la société.",
+          "source": {
+            "nom": "Fortune",
+            "url": "https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/"
+          }
+        }
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "cryptos"
+        ],
+        "en_face": "Hypothèse, pas un fait : pendant que le public vend ses cryptos par peur, d’autres achètent la cybersécurité et le quantique, ou rachètent des cryptos décotées."
+      },
+      "manipulation": {
+        "qui": "Les relais de rumeurs sur X (post sur RSA 2048) et les détenteurs de titres cybersécurité et quantique qui ont bondi.",
+        "inverse": "Si la rumeur est démentie dans les faits, BTC et MSTR peuvent rebondir et les titres cyber rendre leur hausse."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "CRWD",
+            "raison": "Cybersécurité recherchée après l’alerte de la NSA."
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "IB1T",
+            "nom": "iShares Bitcoin ETP",
+            "raison": "Bitcoin directement visé par la peur ; en position."
+          },
+          {
+            "ticker": "MSTR",
+            "raison": "Société chargée en bitcoins ; en position."
+          }
+        ]
+      }
+    },
+    {
       "id": "pression-usa-iran",
       "titre": "Pression maximale USA–Iran",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là (mines à Ormuz relayées par CNBC le 30/11)",
+      "arrivee_estimee": "déjà là (attaques de pétroliers relayées par CNBC le 7/12)",
       "arrivee_debut": "2026-11-22",
       "secteurs": [
         "Énergie",
@@ -30,12 +111,20 @@
         "argent (XAG)",
         "URNU"
       ],
-      "lecture": "Ormuz fait la une mais le Brent a perdu environ 20 % en novembre : risque = vrai blocage des flux.",
+      "lecture": "Les attaques de pétroliers font la une mais le Brent reste vers 90 $ : risque = vrai blocage des flux.",
       "risque": "Si les exportations du Golfe (environ 15 Mb/j) sont touchées, pétrole et refuges peuvent bondir vite. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-07",
+          "texte": "CNBC/Reuters : six pétroliers attaqués au large des Émirats en environ 48 h (Marisks) et un projectile a touché un pétrolier à Ormuz (UKMTO). Le Brent recule pourtant à 90,47 $ (−1,3 %) : chargements du Moyen-Orient au-dessus de 80 % de l’avant-guerre en novembre (Vortexa), marché attendu en surplus ce trimestre. Ole Hansen (Saxo) : pétrole probablement dans un range jusqu’à fin décembre.",
+          "source": {
+            "nom": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/07/wti-brent-oil-prices.html"
+          }
+        },
         {
           "date": "2026-11-30",
           "texte": "CNBC : selon les Gardiens de la révolution, un troisième pétrolier a heurté une mine près de l’île de Ghanam ; le CENTCOM dit avoir frappé un drone de surface iranien qui posait des mines et assure que les routes principales restent dégagées. 109 passages en 72 h contre environ 138 par jour en 2025 (JMIC).",
@@ -181,137 +270,6 @@
       "contrarien": "Récit déjà grand public, mais le pétrole baisse : le marché parie sur la poursuite des exportations, pas sur l’escalade."
     },
     {
-      "id": "opec-surplus-2027",
-      "titre": "Surplus pétrole en 2027",
-      "type": "Peur",
-      "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là ; décision 2027 repoussée au 6/6/2027 (ou avant)",
-      "arrivee_debut": "2026-11-29",
-      "secteurs": [
-        "Énergie",
-        "pétrole"
-      ],
-      "actifs": [
-        "Brent",
-        "WTI",
-        "ETC pétrole"
-      ],
-      "lecture": "Le surplus 2027 est déjà repris partout et le pétrole a chuté : risque = choc d’offre à Ormuz.",
-      "risque": "L’OPEC+ n’a fixé aucun quota 2027 ; un incident sur les flux du Golfe peut inverser le récit en quelques jours. Ce n’est pas un conseil.",
-      "acteurs": [
-        "banques-recherche"
-      ],
-      "signaux": [
-        {
-          "date": "2026-11-29",
-          "texte": "OPEC+ (communiqué du 29/11) : pas de nouveaux quotas, consultations poursuivies ; décision sur les niveaux de production au plus tard le 6 juin 2027. Reuters : objectifs actuels maintenus au 1er trimestre 2027, l’Irak bloque l’audit des capacités ; « la crainte d’un surplus pèse sur les prix ».",
-          "source": {
-            "nom": "OPEC (communiqué)",
-            "url": "https://www.opec.org/pr-detail/628-29-november-2026.html"
-          }
-        },
-        {
-          "date": "2026-11-26",
-          "texte": "MUFG : réunion ministérielle OPEC+ le 29 novembre pour les cibles 2027 ; surplus 2027 « grandissant dans le consensus », avec une baisse attendue de l’appel à l’OPEC selon les dernières estimations de l’AIE. Objectif MUFG : Brent en moyenne 88,75 $ en 2027 contre 93 $ en 2026, sous réserve de stabilité géopolitique. Production des membres dépendant d’Ormuz encore inférieure de 1,8 million de barils/jour à leurs cibles en octobre. Environ 3,6 millions de barils/jour de capacité pourraient revenir si les bases actuelles sont conservées, surtout côté Arabie saoudite.",
-          "source": {
-            "nom": "MUFG Research",
-            "url": "https://www.mufgresearch.com/commodities/commodities-update-november-26-2026/"
-          }
-        },
-        {
-          "date": "2026-11-26",
-          "texte": "Bloomberg, le jour même : l’OPEC+ envisage de maintenir les quotas, avec des tensions sur l’audit des capacités.",
-          "source": {
-            "nom": "Bloomberg",
-            "url": "https://www.bloomberg.com/news/articles/2026-11-26/opec-considers-sticking-with-current-oil-quotas-delegates-say"
-          }
-        }
-      ],
-      "but_probable": {
-        "action": "faire vendre",
-        "secteurs": [
-          "pétrole",
-          "énergie"
-        ],
-        "en_face": "Hypothèse, pas un fait : un consensus « surplus 2027 » arrange les déjà shorts pétrole ; en face, l’OPEC+ ou des longs auraient intérêt à un rebond si le récit est excessif."
-      },
-      "manipulation": {
-        "qui": "Les notes de banques qui ancrent un surplus 2027 (ici MUFG, reprise Bloomberg) et les déjà positionnés à la baisse sur le pétrole.",
-        "inverse": "Si le récit est faux ou si le Moyen-Orient se tend, WTI, Brent, MAU et les ETC pétrole rebondissent ; un short sur un raffineur (MPC) alors souffre."
-      },
-      "si_le_recit_prend": {
-        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
-        "monter": [
-          {
-            "ticker": "BKNG",
-            "nom": "Booking",
-            "tv": "NASDAQ:BKNG",
-            "note": 136,
-            "en_position": false,
-            "sens": null,
-            "raison": "Un pétrole moins cher allège le coût du voyage."
-          },
-          {
-            "ticker": "ABNB",
-            "nom": "Airbnb",
-            "tv": "NASDAQ:ABNB",
-            "note": 98,
-            "en_position": false,
-            "sens": null,
-            "raison": "Même logique voyage et consommation discrétionnaire."
-          }
-        ],
-        "baisser": [
-          {
-            "ticker": "WTI",
-            "nom": "Pétrole WTI",
-            "tv": "NYMEX:CL1!",
-            "note": 35,
-            "en_position": false,
-            "sens": null,
-            "raison": "Prix directement visé par un récit de surplus."
-          },
-          {
-            "ticker": "BRENT",
-            "nom": "Pétrole Brent",
-            "tv": "TVC:UKOIL",
-            "note": 33,
-            "en_position": false,
-            "sens": null,
-            "raison": "Référence internationale, même direction que le WTI."
-          },
-          {
-            "ticker": "MAU",
-            "nom": "Maurel et Prom",
-            "tv": "EURONEXT:MAU",
-            "note": 172,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Producteur : un pétrole plus bas pèse sur le titre."
-          },
-          {
-            "ticker": "MPC",
-            "nom": "Marathon Petroleum",
-            "tv": "NYSE:MPC",
-            "note": null,
-            "en_position": true,
-            "sens": "short",
-            "raison": "Raffineur et énergie US : un repli du complexe pétrolier le tire souvent vers le bas."
-          },
-          {
-            "ticker": "CRUD",
-            "nom": "ETC pétrole WTI",
-            "tv": "LSE:CRUD",
-            "note": 90,
-            "en_position": false,
-            "sens": null,
-            "raison": "ETC de la watchlist qui suit le WTI."
-          }
-        ]
-      },
-      "contrarien": "Récit déjà grand public (Reuters, CNBC) après environ −20 % en novembre : la peur du surplus est peut-être déjà dans les prix."
-    },
-    {
       "id": "fed-recession-decembre",
       "titre": "Fed de décembre et récession",
       "type": "Peur",
@@ -336,6 +294,14 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-07",
+          "texte": "ING : une hausse de 25 pb est entièrement intégrée dans les prix pour le FOMC du 9/12, avec une hausse supplémentaire probable signalée pour 2027 (croissance de 4,3 % annualisée au T3, chômage à 4,1 %).",
+          "source": {
+            "nom": "ING THINK",
+            "url": "https://think.ing.com/articles/fed-returns-to-hiking-and-will-signal-more-for-2027/"
+          }
+        },
         {
           "date": "2026-11-30",
           "texte": "Cotes du 9/12 : hausse de 25 pb à 94 % sur Kalshi et 96 % sur Polymarket (9 h 05 heure de New York). Pour janvier, la probabilité CME d’une nouvelle hausse recule à 58,4 % contre 70,4 % une semaine plus tôt (FXStreet) : une minorité commence à parier sur une pause liée à la Bourse ou à la récession.",
@@ -487,6 +453,14 @@
       ],
       "signaux": [
         {
+          "date": "2026-12-07",
+          "texte": "Reuters : la BRI juge la vente massive sur l’IA « saine » et ne voit pas de signe de vente désordonnée ; les CDS médians ont pris environ 36 pb pour les hyperscalers et 64 pb pour les autres firmes IA.",
+          "source": {
+            "nom": "Reuters (via Investing.com)",
+            "url": "https://www.investing.com/news/economy-news/ai-market-selloff-healthy-development-central-bank-body-bis-says-5070708"
+          }
+        },
+        {
           "date": "2026-11-30",
           "texte": "Reuters : pire mois de novembre du Nasdaq depuis 2008, NVDA −27 % sur le mois mais meilleure semaine depuis plus de trois ans vendredi ; PER prévisionnel du Nasdaq à 19,55 (LSEG), le plus bas depuis mars 2020. Note HSBC citée : de bonnes surprises devraient « remettre les fondamentaux au premier plan ».",
           "source": {
@@ -603,12 +577,12 @@
       }
     },
     {
-      "id": "huang-congres-ia",
-      "titre": "Nvidia devant le Congrès (Chine, data centers)",
+      "id": "nvidia-10q-gouvernance",
+      "titre": "Nvidia : 10-Q en retard et gouvernance",
       "type": "Peur",
-      "stade": "en montée",
-      "arrivee_estimee": "1er-3/12/2026 (audition au Sénat le 3/12)",
-      "arrivee_debut": "2026-12-01",
+      "stade": "déjà grand public",
+      "arrivee_estimee": "déjà là ; 10-Q attendu au plus tard le 9/12 (même jour que la Fed)",
+      "arrivee_debut": "2026-12-04",
       "secteurs": [
         "Tech",
         "semi-conducteurs",
@@ -619,26 +593,42 @@
         "panier IA",
         "Nasdaq"
       ],
-      "lecture": "Les auditions peuvent relancer la peur Chine/régulation sur l’IA : risque = audition sans surprise et rebond.",
-      "risque": "Si l’audition se passe bien, la peur retombe vite (NVDA a déjà fortement rebondi). Ce n’est pas un conseil.",
+      "lecture": "Toute la presse parle du 10-Q en retard : risque = un rapport sans mauvaise surprise le 9/12 et un rebond rapide.",
+      "risque": "Si le 10-Q révèle des écarts avec le témoignage de Huang ou de nouveaux risques, la baisse peut continuer et toucher tout le panier IA. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
         {
-          "date": "2026-12-03",
-          "texte": "Commission bancaire du Sénat : audition publique de Jensen Huang le jeudi 3 décembre à 10 h (heure de Washington), sur le contrôle des exportations d’IA.",
+          "date": "2026-12-07",
+          "texte": "FT : l’action Nvidia recule de 7 % après le report de son rapport trimestriel. MarketWatch : baisse de plus de 5 % lundi matin ; les analystes attendent mercredi, fin du délai, de nouveaux facteurs de risque.",
           "source": {
-            "nom": "U.S. Senate Banking Committee",
-            "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+            "nom": "Financial Times",
+            "url": "https://www.ft.com/content/54af2c26-88e7-4e4a-8371-a02648bab32a"
           }
         },
         {
-          "date": "2026-11-30",
-          "texte": "Reuters : la volatilité devrait durer jusqu’à la fin des auditions et la publication des transcriptions (Peter Andersen, Andersen Capital Management) ; Congrès démocrate depuis le 3/11, craintes de contrôles plus stricts et de freins locaux aux data centers.",
+          "date": "2026-12-04",
+          "texte": "Formulaire SEC 12b-25 : Nvidia notifie le dépôt tardif de son 10-Q (trimestre clos le 25/10) ; Axios rapporte que la société reconnaît des « faiblesses significatives » de contrôle interne, nouveau délai jusqu’au 9/12.",
           "source": {
-            "nom": "Reuters (via Investing.com)",
-            "url": "https://www.investing.com/news/economy-news/ai-trades-wild-november-ride-batters-nasdaq-5056490"
+            "nom": "SEC (formulaire 12b-25)",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "texte": "CNBC : le retard s’ajoute aux auditions au Congrès de cette semaine, critiquées par les deux camps ; Jensen Huang a été réintégré après avoir démissionné à la suite d’articles sur une liaison avec une espionne chinoise présumée. Mike Khouw (Tidal) : « c’est la partie alarmante pour moi ».",
+          "source": {
+            "nom": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html"
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "texte": "Commission bancaire du Sénat : audition publique de Jensen Huang le 3 décembre sur le contrôle des exportations d’IA.",
+          "source": {
+            "nom": "U.S. Senate Banking Committee",
+            "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
           }
         }
       ],
@@ -648,11 +638,11 @@
           "IA",
           "semi-conducteurs"
         ],
-        "en_face": "Hypothèse, pas un fait : les déjà shorts sur l’IA profitent d’un regain de peur ; en face, des acheteurs du repli récupèrent des titres."
+        "en_face": "Hypothèse, pas un fait : les déjà shorts sur l’IA profitent du feuilleton ; en face, des acheteurs patients récupèrent des titres avant le 10-Q."
       },
       "manipulation": {
-        "qui": "Les médias qui feront des auditions un feuilleton et les déjà positionnés à la baisse sur l’IA.",
-        "inverse": "Si l’audition est sans surprise, NVDA, AVGO, LRCX et MU peuvent reprendre ; un short IA (AMD) alors souffre."
+        "qui": "Les médias qui font du retard un feuilleton et les déjà positionnés à la baisse sur Nvidia et l’IA.",
+        "inverse": "Si le 10-Q arrive le 9/12 sans surprise, NVDA, AVGO, LRCX et MU peuvent reprendre ; un short IA (AMD) alors souffre."
       },
       "si_le_recit_prend": {
         "avertissement": "Si le récit prend. Estimation, pas un conseil.",
@@ -670,12 +660,7 @@
         "baisser": [
           {
             "ticker": "NVDA",
-            "nom": "NVIDIA Corporation",
-            "tv": "NASDAQ:NVDA",
-            "note": 180,
-            "en_position": false,
-            "sens": null,
-            "raison": "Directement visé par les auditions."
+            "raison": "Directement visé par le retard du 10-Q ; en position."
           },
           {
             "ticker": "AVGO",
@@ -714,7 +699,8 @@
             "raison": "Short en position : une baisse lui profiterait."
           }
         ]
-      }
+      },
+      "contrarien": "Récit déjà grand public (CNBC, FT, MarketWatch, Axios). La chute est peut-être déjà dans les prix ; la date butoir du 9/12 peut retourner le récit dans un sens comme dans l’autre, sans en faire un signal d’achat."
     },
     {
       "id": "credit-prive-banques",
@@ -741,6 +727,14 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-03",
+          "texte": "Bloomberg (repris par Investing.com) : Cliffwater limite les retraits de son fonds de 30 Md$ à 5 % pour le 4e trimestre consécutif, alors que les demandes atteignent environ 15 % des parts.",
+          "source": {
+            "nom": "Investing.com (Bloomberg)",
+            "url": "https://www.investing.com/news/economy-news/cliffwater-limits-q4-redemptions-at-5-as-investors-seek-to-pull-15--bloomberg-5065156"
+          }
+        },
         {
           "date": "2026-11-19",
           "texte": "BCE (priorités de supervision 2027-29) : nouvelle campagne d’inspections sur le financement de fonds, le crédit privé et le private equity ; expositions directes jugées « relativement faibles » (Claudia Buch).",
@@ -1123,6 +1117,14 @@
       ],
       "signaux": [
         {
+          "date": "2026-12-01",
+          "texte": "Business Insider : Michael Burry annonce sur Substack des shorts sur Apple, Costco, Coca-Cola, JPMorgan, Morgan Stanley, GE Aerospace et Apollo, et dit vouloir shorter Palo Alto et CrowdStrike ; il maintient que l’IA est une bulle qui fera chuter le marché.",
+          "source": {
+            "nom": "Business Insider",
+            "url": "https://www.businessinsider.com/michael-burry-big-short-apple-coke-jpmorgan-costco-buffett-munger-2026-12"
+          }
+        },
+        {
           "date": "2026-11-23",
           "texte": "Fortune titre sur une bulle IA « qui a éclaté ». UBS, cité plus tôt par Fortune (21/11) : le débat a changé, il ne s’agit plus de savoir si l’investissement IA continue, mais s’il rapporte assez aux actionnaires.",
           "source": {
@@ -1240,13 +1242,21 @@
         "spread OAT-Bund",
         "banques françaises"
       ],
-      "lecture": "Si la peur d’une « crise de la dette » revient en boucle à la télévision alors que les enchères trouvent encore preneur, les OAT déjà décotées peuvent devenir intéressantes à regarder pour un détenteur de long terme, pas pour spéculer sur les taux.",
+      "lecture": "La peur de la dette reflue (OAT 10 ans à 4,48 %) : risque = rechute si le budget 2027 échoue.",
       "risque": "Une hausse des taux de 1 point fait beaucoup baisser le prix d’une obligation longue. Le rendement n’est acquis que si on porte le titre jusqu’à l’échéance. Flat tax 30 %, hors PEA. Taux exact des OAT 10 ans au 26/11/2026 : non trouvé dans cette mise à jour (derniers chiffres publics cités en octobre).",
       "acteurs": [
         "medias-amplificateurs",
         "banques-recherche"
       ],
       "signaux": [
+        {
+          "date": "2026-12-07",
+          "texte": "L’Agefi : l’OAT 10 ans revient à 4,48 %, plus bas depuis le 23/09 (pic de plus de 5,1 % en octobre) ; écart avec l’Allemagne à 126 pb contre 173 pb le 22/10, aidé par la perspective d’un 49-3 sur le budget 2027 cette semaine.",
+          "source": {
+            "nom": "L’Agefi",
+            "url": "https://www.agefi.fr/news/economie-marches/le-taux-souverain-francais-poursuit-sa-detente-grace-au-budget-et-au-gre-des-sondages"
+          }
+        },
         {
           "date": "2026-11-27",
           "texte": "S&P maintient la France à A+ mais passe la perspective à négative (déficits plus élevés, polarisation politique après 2027). Reuters : l’OAT 10 ans a dépassé 5,14 % en octobre, plus haut depuis 2002.",
@@ -1439,6 +1449,15 @@
         "Démenti ou précision du gérant sur le coût réel des options"
       ],
       "exemples": [
+        {
+          "titre": "Shorts « Generals », Substack de décembre 2026",
+          "date": "2026-12-01",
+          "fait": "Burry publie sur Substack une liste de shorts sur des valeurs réputées sûres (Apple, Costco, Coca-Cola, JPMorgan…) et des puts sur Apple, Apollo et Morgan Stanley, en se disant « loaded for bear ». Position déclarée par le gérant lui-même.",
+          "source": {
+            "nom": "Business Insider",
+            "url": "https://www.businessinsider.com/michael-burry-big-short-apple-coke-jpmorgan-costco-buffett-munger-2026-12"
+          }
+        },
         {
           "titre": "Puts Nvidia et Palantir, 13F de 2025",
           "date": "2025-11-04",
