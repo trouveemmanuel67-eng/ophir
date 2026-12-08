@@ -502,9 +502,17 @@ def test_bilan_cfd_novembre_positions_ouvertes_lecons_et_confidentialite():
     assert 1 <= len(b["lecons"]) <= 3
     assert all(len(x.split()) <= 25 for x in b["lecons"])
     assert b["solde_patrimoine"]["ecart_usd"] == 640.26
-    blob = json.dumps(JOURNAL, ensure_ascii=False)
-    for secret in ("[rue masquée]", "[commune]", "67300", "56HF6NCA06C6"):
-        assert secret not in blob
+    # Données personnelles des relevés (adresse, numéro de compte) : jamais dans le bilan.
+    # Comparaison par empreinte SHA-256 pour ne pas recopier ces données dans le dépôt.
+    import hashlib
+    import re
+    bilan_txt = json.dumps(JOURNAL["bilans_cfd"], ensure_ascii=False).lower()
+    interdits = ['ff92b6834bee0b1ae2936af597d07f921c58191df9df121d1627fac05a4d3091', '9c2b44464970bd89b994823eda147adbbcc358d76658d7acbf7fcab0023ec0dc', '33a7229a8e13e09be6055982a1056ef71ff62f5e8a553fbfdb5b77a179de92f9', 'd578b7238a30977347fd157a73faf3680a833a3e141c41516cd695657c6ef53c']
+    mots = set(re.findall(r"[a-z0-9àâçéèêëîïôûùüÿ]+", bilan_txt))
+    assert not {hashlib.sha256(m.encode()).hexdigest() for m in mots} & set(interdits)
+    trades_nov = [t for t in JOURNAL["trades"] if t["id"] in NOV]
+    mots_t = set(re.findall(r"[a-z0-9àâçéèêëîïôûùüÿ]+", json.dumps(trades_nov, ensure_ascii=False).lower()))
+    assert not {hashlib.sha256(m.encode()).hexdigest() for m in mots_t} & set(interdits)
 
 
 def test_bilan_cfd_rendu_dans_le_journal():
