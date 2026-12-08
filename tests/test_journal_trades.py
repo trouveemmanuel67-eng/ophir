@@ -37,8 +37,8 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 77
-    assert k["n_clos"] == 26
+    assert k["n_trades"] == len(trades) == 84
+    assert k["n_clos"] == 33
     assert k["n_ouverts"] == 47
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
@@ -174,13 +174,14 @@ def test_tri_recent_vers_ancien():
 
 def test_kpis_coherence():
     k = JOURNAL["kpis"]
-    assert k["n_gains"] == 9 and k["n_pertes"] == 7 and k["n_nuls"] == 1
-    assert k["taux_reussite_pct"] == 56.2
-    assert k["pnl_realise_reel_usd"] == -90.39
+    assert k["n_gains"] == 12 and k["n_pertes"] == 11 and k["n_nuls"] == 1
+    assert k["taux_reussite_pct"] == 52.2
+    # +7 clôtures CFD de novembre (relevé Revolut du 08/12) : -2 150,33 $ réels.
+    assert k["pnl_realise_reel_usd"] == -2240.72
     assert k["pnl_realise_estime_usd"] == 256.33
-    assert k["pnl_realise_total_usd"] == 165.94
-    assert k["gain_moyen_usd"] == 32.05
-    assert k["perte_moyenne_usd"] == -17.50
+    assert k["pnl_realise_total_usd"] == -1984.39
+    assert k["gain_moyen_usd"] == 56.72
+    assert k["perte_moyenne_usd"] == -242.27
     assert k["seuil_echantillon"] == 30
     assert "trop petit pour conclure" in k["avertissement_echantillon"]
     assert all(not row["echantillon_suffisant"] for row in JOURNAL["bilans"]["par_mois"])
@@ -415,3 +416,97 @@ def test_ouverture_spcx_cfd_08_12():
     assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
     assert t["raison_entree"]["signaux"]
     assert t.get("sortie") in (None, {})
+
+
+NOV = {
+    "cfd-nke-cloture-2026-11-23": ("NKE", "long", 5, -1424.70, 8),
+    "cfd-mstr-cloture-2026-11-23": ("MSTR", "long", 5, -936.53, 1),
+    "cfd-mu-cloture-2026-11-05": ("MU", "short", 5, -161.62, 4),
+    "cfd-ewt-cloture-2026-11-05": ("EWT", "short", 5, -19.61, 2),
+    "cfd-amd-cloture-2026-11-23": ("AMD", "short", 5, 9.25, 1),
+    "cfd-spcx-2026-11-05": ("SPCX", "long", 4, 21.78, 2),
+    "cfd-xpd-cloture-2026-11-12": ("XPD", "long", 10, 361.10, 3),
+}
+
+
+def test_clotures_cfd_novembre_pnl_reels_du_releve():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    total = 0.0
+    for tid, (tk, sens, lev, pnl, n_lots) in NOV.items():
+        t = by[tid]
+        assert t["ticker"] == tk and t["sens"] == sens and t["levier"] == lev
+        assert t["statut"] == "cloture" and t["support"] == "CFD"
+        so = t["sortie"]
+        assert so["pnl_usd"] == pnl and so["pnl_qualite"] == "reel"
+        assert t["r_realise"] is None  # stop inconnu : « non renseigné »
+        assert t["stop"] is None and t["objectif"] is None
+        assert any(f"{n_lots} lot" in x for x in t["sources_donnees"])
+        total += pnl
+    assert round(total, 2) == -2150.33
+    assert by["cfd-amd-cloture-2026-11-23"]["sortie"]["pnl_usd"] == 9.25
+    # La clôture AMD 2,65 u du 01/12 reste sans P&L relu : lot distinct.
+    assert by["cfd-amd-2026-11-25"]["sortie"]["pnl_usd"] is None
+
+
+def _bilan():
+    return JOURNAL["bilans_cfd"][0]
+
+
+def test_bilan_cfd_novembre_totaux_et_cash():
+    b = _bilan()
+    assert b["titre"] == "Bilan CFD – novembre 2026" and b["cle"] == "2026-11"
+    t = b["totaux"]
+    assert t["pnl_brut_usd"] == -2150.33 and t["pnl_brut_eur"] == -1971.34
+    assert t["gains_usd"] == 527.80 and t["pertes_usd"] == -2678.13
+    assert t["overnight_usd"] == -67.66 and t["n_lignes_overnight"] == 20
+    assert t["frais_trading_usd"] == -65.92 and t["frais_trading_resume_pnl_usd"] == 0.0
+    assert t["net_usd"] == -2283.91 and t["net_selon_resume_pnl_usd"] == -2217.99
+    c = b["cash"]
+    assert (c["depots_usd"], c["n_depots"]) == (4642.0, 17)
+    assert (c["retraits_usd"], c["n_retraits"]) == (-3973.0, 15)
+    assert c["net_usd"] == 669.0
+    assert c["valeur_debut_usd"] == 3663.15 and c["valeur_fin_usd"] == 4356.0
+    assert c["non_realise_debut_usd"] == -5621.18 and c["non_realise_fin_usd"] == -3310.12
+    assert c["marge_debut_usd"] == 691.86 and c["marge_fin_usd"] == 833.03
+    recon = c["net_usd"] + t["net_usd"] + c["variation_non_realise_usd"] + c["residuel_usd"]
+    assert round(recon, 2) == c["variation_usd"] == 692.85
+
+
+def test_bilan_cfd_novembre_tableau_stats_long_short():
+    b = _bilan()
+    rows = {r["ticker"]: r for r in b["par_sous_jacent"]}
+    assert set(rows) == {tk for tk, *_ in NOV.values()}
+    assert rows["NKE"]["n_lots"] == 8 and rows["NKE"]["pnl_usd"] == -1424.70
+    assert round(sum(r["pnl_usd"] for r in rows.values()), 2) == -2150.33
+    assert all(rows[tk]["sens"] == v[1] and rows[tk]["levier"] == v[2] for v in NOV.values() for tk in [v[0]])
+    s = b["stats"]
+    assert s["n_lots"] == 21 and s["n_gains"] == 7 and s["n_pertes"] == 14
+    assert s["taux_reussite_pct"] == 33.3
+    assert s["gain_moyen_usd"] == 75.40 and s["perte_moyenne_usd"] == -191.30
+    assert s["plus_gros_gain"]["usd"] == 188.99 and s["plus_grosse_perte"]["usd"] == -936.53
+    assert s["part_pertes_nke_mstr_pct"] == 88.2
+    assert "30 observations" in s["avertissement"] and "aucune conclusion" in s["avertissement"]
+    ls = b["long_short"]
+    assert ls["long"]["pnl_usd"] == -1978.35 and ls["short"]["pnl_usd"] == -171.98
+    assert ls["overnight_usd"] == -67.66 and "non ventilable" in ls["overnight_ventile"]
+    assert "frais négatifs ou nuls" in ls["rappel"]
+
+
+def test_bilan_cfd_novembre_positions_ouvertes_lecons_et_confidentialite():
+    b = _bilan()
+    po = b["positions_ouvertes_30_11"]
+    assert po["n_lignes"] == 40 and po["total_marge_releve_usd"] == 833.03
+    assert po["total_exposition_releve_usd"] == 4377.20
+    spcx = {r["ticker"]: r for r in po["lignes"]}["SPCX"]
+    assert spcx["qte"] == 8.5 and spcx["levier"] == 4
+    assert 1 <= len(b["lecons"]) <= 3
+    assert all(len(x.split()) <= 25 for x in b["lecons"])
+    assert b["solde_patrimoine"]["ecart_usd"] == 640.26
+    blob = json.dumps(JOURNAL, ensure_ascii=False)
+    for secret in ("[rue masquée]", "[commune]", "67300", "56HF6NCA06C6"):
+        assert secret not in blob
+
+
+def test_bilan_cfd_rendu_dans_le_journal():
+    assert "function jBilanCfd" in JS and "jBilanCfd(J.bilans_cfd)" in JS
+    assert "jnl-sub" in TPL

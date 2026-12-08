@@ -104,6 +104,67 @@
     </details>`;
   }
 
+  function jN(v,d=2){ return jFmt(v,d); }
+  function jSens(s){ return s==='short'?'short':s==='long'?'long':'—'; }
+  function jBilanCfd(list){
+    return (list||[]).map(b=>{
+      const t=b.totaux||{}, c=b.cash||{}, st=b.stats||{}, ls=b.long_short||{}, po=b.positions_ouvertes_30_11||{}, sp=st.par_actif||{};
+      const tr=(k,v,cls)=>`<tr><td>${jEsc(k)}</td><td class="${cls||''}">${v}</td></tr>`;
+      const totaux=[
+        tr('PnL brut (clôtures)', jPnl(t.pnl_brut_usd)+' · '+jFmt(t.pnl_brut_eur,2,' €'), jCls(t.pnl_brut_usd)),
+        tr('Gains / pertes', jPnl(t.gains_usd)+' / '+jPnl(t.pertes_usd)),
+        tr('Overnight ('+t.n_lignes_overnight+' lignes)', jPnl(t.overnight_usd), jCls(t.overnight_usd)),
+        tr('Frais de trading (relevé CFDs)', jPnl(t.frais_trading_usd), jCls(t.frais_trading_usd)),
+        tr('<b>Net</b>', '<b>'+jPnl(t.net_usd)+'</b>', jCls(t.net_usd)),
+        tr('Net selon le seul résumé P&amp;L (frais de trading 0 $)', jPnl(t.net_selon_resume_pnl_usd), jCls(t.net_selon_resume_pnl_usd)),
+      ].join('');
+      const cash=[
+        tr('Valeur du compte au 01/11', jFmt(c.valeur_debut_usd,2,' $')),
+        tr('Dépôts ('+c.n_depots+')', jPnl(c.depots_usd)),
+        tr('Retraits ('+c.n_retraits+')', jPnl(c.retraits_usd)),
+        tr('Flux de cash nets', jPnl(c.net_usd)),
+        tr('PnL non réalisé début → fin', jFmt(c.non_realise_debut_usd,2,' $')+' → '+jFmt(c.non_realise_fin_usd,2,' $')),
+        tr('Marge investie début → fin', jFmt(c.marge_debut_usd,2,' $')+' → '+jFmt(c.marge_fin_usd,2,' $')),
+        tr('Valeur du compte au 30/11', jFmt(c.valeur_fin_usd,2,' $')),
+        tr('Variation', jPnl(c.variation_usd)),
+        tr('Résiduel non expliqué', jPnl(c.residuel_usd)),
+      ].join('');
+      const par=(b.par_sous_jacent||[]).map(r=>`<tr><td>${jEsc(r.ticker)}</td><td>${r.n_lots}</td><td class="${jCls(r.pnl_usd)}">${jPnl(r.pnl_usd)}</td><td>${jSens(r.sens)}</td><td>×${r.levier}</td><td>${jN(r.duree_moy_jours,1)} j</td></tr>`).join('');
+      const stats=[
+        tr('Lots clôturés / actifs', st.n_lots+' / '+sp.n),
+        tr('Taux de réussite', jFmt(st.taux_reussite_pct,1,' %')+' ('+st.n_gains+' sur '+st.n_lots+' lots) · '+jFmt(sp.taux_reussite_pct,1,' %')+' ('+sp.n_gains+' sur '+sp.n+' actifs)'),
+        tr('Gain moyen', jPnl(st.gain_moyen_usd)+' (lots) · '+jPnl(sp.gain_moyen_usd)+' (actifs)','is-up'),
+        tr('Perte moyenne', jPnl(st.perte_moyenne_usd)+' (lots) · '+jPnl(sp.perte_moyenne_usd)+' (actifs)','is-down'),
+        tr('Plus gros gain', jEsc(st.plus_gros_gain.ticker)+' '+jPnl(st.plus_gros_gain.usd)+' (lot) · '+jEsc(sp.plus_gros_gain.ticker)+' '+jPnl(sp.plus_gros_gain.usd)+' (actif)','is-up'),
+        tr('Plus grosse perte', jEsc(st.plus_grosse_perte.ticker)+' '+jPnl(st.plus_grosse_perte.usd)+' (lot) · '+jEsc(sp.plus_grosse_perte.ticker)+' '+jPnl(sp.plus_grosse_perte.usd)+' (actif)','is-down'),
+        tr('Part des pertes venant de NKE et MSTR', jFmt(st.part_pertes_nke_mstr_pct,1,' %')+' ('+jPnl(st.pertes_nke_mstr_usd)+')'),
+        tr('Durée moyenne de détention', jN(st.duree_moy_jours,1)+' j (lots)'),
+      ].join('');
+      const lsRow=(k,x,o)=>`<tr><td>${k}</td><td>${x.n_lots}</td><td class="${jCls(x.pnl_usd)}">${jPnl(x.pnl_usd)}</td><td>${jPnl(x.frais_trading_usd)}</td><td>${o}</td></tr>`;
+      const lsRows=lsRow('Longs ('+(ls.long.actifs||[]).join(', ')+')',ls.long,'non ventilé')+lsRow('Shorts ('+(ls.short.actifs||[]).join(', ')+')',ls.short,'non ventilé')
+        +`<tr><td><b>Total</b></td><td>${(ls.long.n_lots||0)+(ls.short.n_lots||0)}</td><td class="${jCls(t.pnl_brut_usd)}">${jPnl(t.pnl_brut_usd)}</td><td>${jPnl(t.frais_trading_usd)}</td><td>${jPnl(ls.overnight_usd)}</td></tr>`;
+      const ouv=(po.lignes||[]).map(r=>`<tr><td>${jEsc(r.ticker)}</td><td>${jSens(r.sens)}</td><td>${r.n_lots}</td><td>${jN(r.qte,r.qte%1?2:0)}</td><td>${jN(r.exposition_releve_usd)}</td><td>${jN(r.marge_releve_usd)}</td><td>×${r.levier}</td></tr>`).join('');
+      return `<details class="jnl-bilan jnl-bilan-cfd" id="bilanCfd-${jEsc(b.cle)}"><summary>${jEsc(b.titre)}</summary>
+        <p class="jnl-warn">${jEsc(b.compte)} · ${jEsc(b.periode)} · sources : relevés Revolut P&amp;L Statement et CFDs Statement générés le 08/12/2026.</p>
+        <p class="jnl-sub">Totaux du mois</p><table class="jnl-mini jnl-kv"><tbody>${totaux}</tbody></table>
+        <p class="jnl-sub">Flux de cash et valeur du compte</p><table class="jnl-mini jnl-kv"><tbody>${cash}</tbody></table>
+        <p class="jnl-warn">${jEsc(c.explication||'')}</p>
+        <p class="jnl-sub">Par sous-jacent (clôtures)</p>
+        <table class="jnl-mini"><thead><tr><th></th><th>trades</th><th>PnL</th><th>sens</th><th>levier</th><th>durée moy.</th></tr></thead><tbody>${par}</tbody></table>
+        <p class="jnl-sub">Statistiques</p><table class="jnl-mini jnl-kv"><tbody>${stats}</tbody></table>
+        <p class="jnl-warn">${jEsc(st.avertissement||'')}</p>
+        <p class="jnl-sub">Longs contre shorts</p>
+        <table class="jnl-mini"><thead><tr><th></th><th>lots</th><th>PnL</th><th>frais trading</th><th>overnight</th></tr></thead><tbody>${lsRows}</tbody></table>
+        <p class="jnl-warn">${jEsc(ls.overnight_ventile||'')} ${jEsc(ls.rappel||'')}</p>
+        <p class="jnl-sub">Positions ouvertes au 30/11 (Portfolio breakdown)</p>
+        <table class="jnl-mini"><thead><tr><th></th><th>sens</th><th>lots</th><th>qté</th><th>Exposure</th><th>Margin</th><th>levier</th></tr></thead><tbody>${ouv}</tbody></table>
+        <p class="jnl-warn">${po.n_lignes} lignes, ${po.n_actifs} actifs · Exposure ${jFmt(po.total_exposition_releve_usd,2,' $')} · marge investie ${jFmt(po.total_marge_releve_usd,2,' $')}. ${jEsc(po.note||'')}</p>
+        <p class="jnl-sub">Leçons</p><ul class="jnl-list-l">${(b.lecons||[]).map(x=>'<li>'+jEsc(x)+'</li>').join('')}</ul>
+        <p class="jnl-sub">Écarts et points à noter</p><ul class="jnl-list-l">${(b.ecarts||[]).map(x=>'<li>'+jEsc(x)+'</li>').join('')}</ul>
+      </details>`;
+    }).join('');
+  }
+
   function journalRender(){
     const host=document.getElementById('mes-pos');
     if(!host) return;
@@ -150,6 +211,7 @@
         ${jBilan('Bilan par mois', (J.bilans||{}).par_mois, avert, k.seuil_echantillon)}
         ${jBilan('Bilan par source', (J.bilans||{}).par_source, avert, k.seuil_echantillon)}
         ${jBilan('Bilan par type (support)', (J.bilans||{}).par_support, avert, k.seuil_echantillon)}
+        ${jBilanCfd(J.bilans_cfd)}
       </div>
     </div>`;
     let saved=null;
