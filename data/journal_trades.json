@@ -9,7 +9,7 @@
     "source": "Yahoo EURUSD 27/11/2026 16:32 Europe/Paris (taux du site)."
   },
   "mode_emploi": "Source unique du journal de bord APEX. Une entrée = un trade (cycle ouverture → ajouts éventuels → clôture, ou un ordre encore en attente). Ajouter : python3 scripts/journal_ajouter.py (voir l'en-tête de scripts/journal_trades.py et JOURNAL.md). Champs inconnus : null, affichés « non renseigné ». Ne pas inventer de P&L, de frais, d'heure, de stop, d'objectif ou de note d'entrée. Depuis le 05/12/2026 (MODULE-APEX-RISQUE-v2026-12-04-a) : 7 champs attendus sur chaque nouvelle ligne (source, note APEX datée, signaux, stop, objectif, R prévu, levier) ; à la clôture, R réalisé et leçon de 25 mots au plus. Un champ manquant est signalé, jamais bloqué. Seuil statistique : 30 observations par catégorie.",
-  "genere_le": "2026-12-07",
+  "genere_le": "2026-12-08",
   "trous": [
     "Cours de marché BTC au 03/12 non relu : la ligne Revolut X est portée au coût d'acquisition 500,00 $ (PRU 57 495,65 $), P&L latent non inventé.",
     "Solde officiel de l'app Revolut X non relu le 03/12 ; seuls les deux fills, le solde BTC 0,00869630 (available, reserved 0) et l'absence d'ordre ouvert sont confirmés par revx (lecture seule, vers 7 h 45). Les autres poussières restent celles du 01/12 (0,08 $), non réinventées. La source des 500 $ (liquidités déjà comptées ou apport) n'est pas relue : cash et Personnel inchangés.",
@@ -21,9 +21,9 @@
     "Ventes ENPH, ER7 et FUC encore « en attente » au livre : non traitées comme exécutées, P&L non inventé."
   ],
   "kpis": {
-    "n_trades": 76,
+    "n_trades": 77,
     "n_clos": 26,
-    "n_ouverts": 46,
+    "n_ouverts": 47,
     "n_en_attente": 4,
     "n_avec_pnl": 17,
     "n_pnl_reel": 13,
@@ -56,7 +56,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 43,
+        "n": 44,
         "n_clos": 19,
         "n_avec_pnl": 11,
         "taux_reussite_pct": 70.0,
@@ -93,6 +93,15 @@
         "echantillon_suffisant": false
       },
       {
+        "cle": "capture Revolut 8/12 07:29",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "idée du titulaire",
         "n": 4,
         "n_clos": 2,
@@ -114,7 +123,7 @@
     "par_support": [
       {
         "cle": "CFD",
-        "n": 34,
+        "n": 35,
         "n_clos": 10,
         "n_avec_pnl": 6,
         "taux_reussite_pct": 100.0,
@@ -178,6 +187,15 @@
     ],
     "par_signal": [
       {
+        "cle": "Fiche APEX du 27/11/2026 (clôture hebdo 20/11, non recalculée) : note 30 / 250 ; RSI 0 ; MACD 0 ; Fibo 0 ; CCI 0 ; Fond +36 ; Sentiment Industrie (XLI) 31 : +10 ; H −16 ; historique court (24 semaines depuis l'IPO).",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "Fiches APEX du 27/11/2026 (clôture hebdo 20/11, non recalculées) : note 189 / 250 ; RSI hebdo 35,4 ; MACD sous le signal, histogramme en baisse ; Fibonacci entre 50 % et 61,8 % ; CCI 20 neutre (−99,5) ; liquidité CoinAnk +34 ; sentiment technique Peur 40 ; Fear & Greed 12 (peur extrême) ; vague C en cours (comptage manuel du titulaire, 23/11).",
         "n": 1,
         "n_clos": 1,
@@ -208,6 +226,49 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "cfd-spcx-2026-12-08",
+      "date": "2026-12-08",
+      "heure": "07:29",
+      "heure_libelle": "7 h 29",
+      "zone": "Europe/Paris",
+      "actif": "SPCX (SpaceX) CFD",
+      "ticker": "SPCX",
+      "tv": "NASDAQ:SPCX",
+      "sens": "long",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 7.0,
+      "prix": 130.43,
+      "frais": 2.28,
+      "montant": 913.01,
+      "levier": 4.0,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 30.0,
+        "note_apex_date": "2026-11-27",
+        "signaux": "Fiche APEX du 27/11/2026 (clôture hebdo 20/11, non recalculée) : note 30 / 250 ; RSI 0 ; MACD 0 ; Fibo 0 ; CCI 0 ; Fond +36 ; Sentiment Industrie (XLI) 31 : +10 ; H −16 ; historique court (24 semaines depuis l'IPO).",
+        "source": "capture Revolut 8/12 07:29"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut du 08/12/2026 à 07 h 29 (Europe/Paris) : achat au marché de 7 SPCX:CFD. Prix d'entrée 130,43 $, réel et définitif, non estimé. Exposition 912,52 $, marge initiale 228,13 $, frais 2,28 $, écart à l'ouverture 0,07 $, financement overnight 0,17 $, coût total estimé 230,41 $. saisie journal_ajouter.py.",
+        "Levier retenu ×4 : 912,52 / 228,13 = 4. La consigne indiquait ×5 d'après la marge ; le rapport de la capture est ×4, comme la clôture SPCX du 01/12 (levier ×4). Non écrit ×5.",
+        "Note APEX 30 / 250, fiches du 27/11/2026 (clôture hebdo 20/11), non recalculée. Signaux repris de cette fiche.",
+        "Stop, objectif et R prévu non renseignés : le titulaire doit les donner."
+      ],
+      "devise": "USD",
+      "id_ligne": "CFD-SPCX"
+    },
     {
       "id": "xtb-mau-ouvert",
       "date": "2026-11-24",

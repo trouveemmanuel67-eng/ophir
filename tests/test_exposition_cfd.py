@@ -36,9 +36,19 @@ def test_ligne_04_12_cours_actuels():
     assert any("25 %" in a and "XPD" in a for a in ligne["alertes"])
     # Pas de ligne de la veille : pas d'alerte de variation du net
     assert all("points de pourcentage" not in a for a in ligne["alertes"])
+    # La ligne 04/12 reste l'historique. Le livre courant est celui du 08/12 (ajout SPCX).
+    jour = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-08")
     rec = calculer()
-    assert rec["nominal_total_usd"] == ligne["nominal_total_usd"]
-    assert rec["plus_grosse_ligne"]["pct_nominal"] == 34.17
+    assert rec["nominal_total_usd"] == jour["nominal_total_usd"] == 22204.58
+    assert jour["nominal_long_usd"] == 11546.05
+    assert jour["nominal_short_usd"] == 10658.53
+    assert jour["net_usd"] == 887.52
+    assert jour["n_long"] == 4 and jour["n_short"] == 20
+    assert jour["plus_grosse_ligne"]["ticker"] == "XPD"
+    assert jour["plus_grosse_ligne"]["pct_nominal"] == 32.77
+    assert jour["marge_utilisee_usd"] == 2586.78
+    assert any("XPD" in a and "25 %" in a for a in jour["alertes"])
+    assert all("points de pourcentage" not in a for a in jour["alertes"])
 
 
 def test_alerte_variation_net():

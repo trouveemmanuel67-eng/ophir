@@ -37,9 +37,9 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 76
+    assert k["n_trades"] == len(trades) == 77
     assert k["n_clos"] == 26
-    assert k["n_ouverts"] == 46
+    assert k["n_ouverts"] == 47
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -165,7 +165,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "xtb-mau-ouvert"  # clôture 07/12 à 17 h 12
+    assert trades[0]["id"] == "cfd-spcx-2026-12-08"  # ouverture 08/12 à 7 h 29
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -212,7 +212,7 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 47  # 46 ouvertes + CHD en attente
+    assert len(invest) == 48  # 47 ouvertes + CHD en attente
 
 
 def test_vente_fuc_attente_04_12():
@@ -393,3 +393,25 @@ def test_cloture_xtb_mau_07_12():
     assert so["pnl_eur"] == 8.10 and so["pnl_usd"] == 8.87
     assert so["pnl_qualite"] == "reel"
     assert so["frais"] == 0.0
+
+
+def test_ouverture_spcx_cfd_08_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["cfd-spcx-2026-12-08"]
+    assert t["statut"] == "ouvert"
+    assert t["sens"] == "long" and t["support"] == "CFD"
+    assert t["compte"] == "CFD Revolut"
+    assert t["ticker"] == "SPCX" and t["tv"] == "NASDAQ:SPCX"
+    assert t["date"] == "2026-12-08" and t["heure"] == "07:29"
+    assert t["heure_libelle"] == "7 h 29"
+    assert t["quantite"] == 7
+    assert t["prix"] == 130.43  # réel, définitif
+    assert t["frais"] == 2.28
+    assert t["montant"] == 913.01  # 7 × 130,43
+    assert t["levier"] == 4  # 912,52 / 228,13 = 4
+    assert t["stop"] is None and t["objectif"] is None and t["r_prevu"] is None
+    assert t["raison_entree"]["source"] == "capture Revolut 8/12 07:29"
+    assert t["raison_entree"]["note_apex"] == 30
+    assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
+    assert t["raison_entree"]["signaux"]
+    assert t.get("sortie") in (None, {})

@@ -21,7 +21,7 @@ DATED = {
     "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
     "CFD-BRK.B", "CFD-PG", "CFD-GILD", "CFD-CHD",
-    "ER7", "PAAS", "EH1Y", "NVDA", "BKNG", "IB1T", "CFD-MSTR",
+    "ER7", "PAAS", "EH1Y", "NVDA", "BKNG", "IB1T", "CFD-MSTR", "CFD-SPCX",
 }
 UNDATED = {
     "NFLX", "RDDT", "VACD", "XHYG",
