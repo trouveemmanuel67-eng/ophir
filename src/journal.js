@@ -115,8 +115,8 @@
         tr('Gains / pertes', jPnl(t.gains_usd)+' / '+jPnl(t.pertes_usd)),
         tr('Overnight ('+t.n_lignes_overnight+' lignes)', jPnl(t.overnight_usd), jCls(t.overnight_usd)),
         tr('Frais de trading (relevé CFDs)', jPnl(t.frais_trading_usd), jCls(t.frais_trading_usd)),
-        tr('<b>Net</b>', '<b>'+jPnl(t.net_usd)+'</b>', jCls(t.net_usd)),
-        tr('Net selon le seul résumé P&amp;L (frais de trading 0 $)', jPnl(t.net_selon_resume_pnl_usd), jCls(t.net_selon_resume_pnl_usd)),
+        tr('Net (PnL brut + overnight + frais)', '<b>'+jPnl(t.net_usd)+'</b>', jCls(t.net_usd)),
+        tr('Net selon le seul résumé P&L (frais de trading 0 $)', jPnl(t.net_selon_resume_pnl_usd), jCls(t.net_selon_resume_pnl_usd)),
       ].join('');
       const cash=[
         tr('Valeur du compte au 01/11', jFmt(c.valeur_debut_usd,2,' $')),
@@ -142,7 +142,7 @@
       ].join('');
       const lsRow=(k,x,o)=>`<tr><td>${k}</td><td>${x.n_lots}</td><td class="${jCls(x.pnl_usd)}">${jPnl(x.pnl_usd)}</td><td>${jPnl(x.frais_trading_usd)}</td><td>${o}</td></tr>`;
       const lsRows=lsRow('Longs ('+(ls.long.actifs||[]).join(', ')+')',ls.long,'non ventilé')+lsRow('Shorts ('+(ls.short.actifs||[]).join(', ')+')',ls.short,'non ventilé')
-        +`<tr><td><b>Total</b></td><td>${(ls.long.n_lots||0)+(ls.short.n_lots||0)}</td><td class="${jCls(t.pnl_brut_usd)}">${jPnl(t.pnl_brut_usd)}</td><td>${jPnl(t.frais_trading_usd)}</td><td>${jPnl(ls.overnight_usd)}</td></tr>`;
+        +`<tr><td>Total</td><td>${(ls.long.n_lots||0)+(ls.short.n_lots||0)}</td><td class="${jCls(t.pnl_brut_usd)}">${jPnl(t.pnl_brut_usd)}</td><td>${jPnl(t.frais_trading_usd)}</td><td>${jPnl(ls.overnight_usd)}</td></tr>`;
       const ouv=(po.lignes||[]).map(r=>`<tr><td>${jEsc(r.ticker)}</td><td>${jSens(r.sens)}</td><td>${r.n_lots}</td><td>${jN(r.qte,r.qte%1?2:0)}</td><td>${jN(r.exposition_releve_usd)}</td><td>${jN(r.marge_releve_usd)}</td><td>×${r.levier}</td></tr>`).join('');
       return `<details class="jnl-bilan jnl-bilan-cfd" id="bilanCfd-${jEsc(b.cle)}"><summary>${jEsc(b.titre)}</summary>
         <p class="jnl-warn">${jEsc(b.compte)} · ${jEsc(b.periode)} · sources : relevés Revolut P&amp;L Statement et CFDs Statement générés le 08/12/2026.</p>
