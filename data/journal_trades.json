@@ -22,9 +22,9 @@
     "Clôtures CFD de novembre ajoutées depuis le relevé Revolut du 08/12 : P&L réels, un seul bloc par actif ; stop inconnu, R réalisé « non renseigné ». AMD +9,25 $ = lot de 0,4 u clos le 23/11, distinct de la clôture AMD 2,65 u du 01/12 (toujours sans P&L)."
   ],
   "kpis": {
-    "n_trades": 84,
+    "n_trades": 85,
     "n_clos": 33,
-    "n_ouverts": 47,
+    "n_ouverts": 48,
     "n_en_attente": 4,
     "n_avec_pnl": 24,
     "n_pnl_reel": 20,
@@ -57,7 +57,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 44,
+        "n": 45,
         "n_clos": 19,
         "n_avec_pnl": 11,
         "taux_reussite_pct": 70.0,
@@ -103,6 +103,15 @@
         "echantillon_suffisant": false
       },
       {
+        "cle": "idée APEX de la routine du 9/12",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "idée du titulaire",
         "n": 4,
         "n_clos": 2,
@@ -133,7 +142,7 @@
     "par_support": [
       {
         "cle": "CFD",
-        "n": 42,
+        "n": 43,
         "n_clos": 17,
         "n_avec_pnl": 13,
         "taux_reussite_pct": 66.7,
@@ -231,11 +240,64 @@
         "taux_reussite_pct": 52.2,
         "pnl_usd": -1984.39,
         "echantillon_suffisant": false
+      },
+      {
+        "cle": "non renseigné : « surachat et défensives » (routine du matin du 9/12) introuvable dans les données du site. Fiche APEX SHORT publiée (clôture hebdo 20/11, non recalculée) : RSI +0 · MACD +0 · CCI +10 · Fond +80 · Sentiment Consommation de base (XLP) 73 : +12 · H +0 · MM40 hebdo : écart +8,5 %, +6 pts · Valo +7 · SI +7  →  122 / 250",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
       }
     ],
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "cfd-mdlz-2026-12-09",
+      "date": "2026-12-09",
+      "heure": "22:25",
+      "heure_libelle": "22 h 25",
+      "zone": "Europe/Paris",
+      "actif": "Mondelez International CFD",
+      "ticker": "MDLZ",
+      "tv": "NASDAQ:MDLZ",
+      "sens": "short",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 7.5,
+      "prix": 66.34,
+      "frais": 1.25,
+      "montant": 497.55,
+      "levier": 5.0,
+      "stop": 69.5,
+      "objectif": 62.0,
+      "r_prevu": 1.37,
+      "risque_usd": 23.7,
+      "risque_pct_patrimoine": 0.067,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 122.0,
+        "note_apex_date": "2026-11-20",
+        "signaux": "non renseigné : « surachat et défensives » (routine du matin du 9/12) introuvable dans les données du site. Fiche APEX SHORT publiée (clôture hebdo 20/11, non recalculée) : RSI +0 · MACD +0 · CCI +10 · Fond +80 · Sentiment Consommation de base (XLP) 73 : +12 · H +0 · MM40 hebdo : écart +8,5 %, +6 pts · Valo +7 · SI +7  →  122 / 250",
+        "source": "idée APEX de la routine du 9/12"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Capture Revolut du 09/12/2026 à 22 h 25 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 7,5 MDLZ:CFD. Prix d'entrée 66,34 $, réel et définitif, non estimé. Exposition 498,04 $, marge initiale 99,61 $, frais 1,25 $, écart à l'ouverture 0,07 $, frais overnight 0,01 $, coût total estimé 100,86 $.",
+        "Levier ×5 : 498,04 / 99,61 = 5.",
+        "Note APEX SHORT 122 / 250 (grille Meilleurs SHORT, clôture hebdo 20/11), non recalculée.",
+        "Stop 69,5 $, objectif 62 $. Risque (69,5 − 66,34) × 7,5 = 23,70 $ ; gain (66,34 − 62) × 7,5 = 32,55 $ ; R prévu 32,55 / 23,70 = 1,37.",
+        "Règle du 2:1 non respectée (R prévu 1,37) : un stop vers 68,5 $ donnerait 2:1."
+      ],
+      "devise": "USD",
+      "id_ligne": "CFD-MDLZ"
+    },
     {
       "id": "cfd-spcx-2026-12-08",
       "date": "2026-12-08",

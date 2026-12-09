@@ -37,9 +37,9 @@ def test_trades_repris_sans_doublon():
     ids = [t["id"] for t in trades]
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
-    assert k["n_trades"] == len(trades) == 84
+    assert k["n_trades"] == len(trades) == 85
     assert k["n_clos"] == 33
-    assert k["n_ouverts"] == 47
+    assert k["n_ouverts"] == 48
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -55,8 +55,13 @@ def test_champs_et_statuts():
         assert "note_apex_date" in r
         # Stop / objectif / R prévu : non inventés. R réalisé peut être
         # « non calculable » sur les clôtures BTC du 06/12 (aucun stop défini).
-        assert t.get("stop") is None and t.get("objectif") is None
-        assert t.get("r_prevu") is None
+        if t.get("id") == "cfd-mdlz-2026-12-09":
+            # Stop et objectif donnés par le titulaire (consigne du 09/12).
+            assert t.get("stop") == 69.5 and t.get("objectif") == 62.0
+            assert t.get("r_prevu") == 1.37 and t.get("risque_usd") == 23.70
+        else:
+            assert t.get("stop") is None and t.get("objectif") is None
+            assert t.get("r_prevu") is None
         assert t.get("r_realise") in (None, "non calculable (aucun stop défini)")
 
 
@@ -165,7 +170,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "cfd-spcx-2026-12-08"  # ouverture 08/12 à 7 h 29
+    assert trades[0]["id"] == "cfd-mdlz-2026-12-09"  # short 09/12 à 22 h 25
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -213,7 +218,7 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 48  # 47 ouvertes + CHD en attente
+    assert len(invest) == 49  # 48 ouvertes + CHD en attente
 
 
 def test_vente_fuc_attente_04_12():
@@ -518,3 +523,20 @@ def test_bilan_cfd_novembre_positions_ouvertes_lecons_et_confidentialite():
 def test_bilan_cfd_rendu_dans_le_journal():
     assert "function jBilanCfd" in JS and "jBilanCfd(J.bilans_cfd)" in JS
     assert "jnl-sub" in TPL
+
+
+def test_ouverture_mdlz_cfd_short_09_12():
+    by = {t["id"]: t for t in JOURNAL["trades"]}
+    t = by["cfd-mdlz-2026-12-09"]
+    assert t["ticker"] == "MDLZ" and t["sens"] == "short" and t["statut"] == "ouvert"
+    assert t["quantite"] == 7.5 and t["prix"] == 66.34 and t["levier"] == 5
+    assert t["frais"] == 1.25 and t["montant"] == 497.55
+    r = t["raison_entree"]
+    assert r["source"] == "idée APEX de la routine du 9/12"
+    assert r["note_apex"] == 122 and r["note_apex_date"] == "2026-11-20"
+    assert t["stop"] == 69.5 and t["objectif"] == 62.0 and t["r_prevu"] == 1.37
+    assert t["risque_usd"] == 23.70
+    assert any("2:1 non respectée" in x and "68,5 $" in x for x in t["sources_donnees"])
+    p = {x["id"]: x for x in POS["positions"]}["CFD-MDLZ"]
+    assert p["sens"] == "short" and p["exposition_usd"] == 498.04 and p["marge_usd"] == 99.61
+    assert p["prix_moyen"] == 66.34 and p["a_confirmer"] is False

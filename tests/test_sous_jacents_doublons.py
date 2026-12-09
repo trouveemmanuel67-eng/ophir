@@ -88,8 +88,8 @@ def test_crypto_absente_du_portefeuille():
 def test_shorts_deja_detenus_toujours_exclus_liste_inchangee():
     liste = SHORT.get("liste") or []
     assert liste[:10] == [
-        "NYSE:SJM", "NASDAQ:MDLZ", "NYSE:MDT", "NASDAQ:REGN", "NYSE:CL",
-        "NYSE:TMO", "NYSE:MA", "NYSE:MRSH", "NYSE:RSG", "NYSE:EXR",
+        "NYSE:SJM", "NYSE:MDT", "NASDAQ:REGN", "NYSE:CL", "NYSE:TMO",
+        "NYSE:MA", "NYSE:MRSH", "NYSE:RSG", "NYSE:EXR", "NYSE:MSI",
     ]
     by = SHORT.get("by_tv") or {}
     assert by["NASDAQ:COST"]["held_position"] is True
