@@ -38,8 +38,8 @@ def test_trades_repris_sans_doublon():
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
     assert k["n_trades"] == len(trades) == 85
-    assert k["n_clos"] == 33
-    assert k["n_ouverts"] == 48
+    assert k["n_clos"] == 34
+    assert k["n_ouverts"] == 47
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -170,7 +170,7 @@ def test_long_mstr_cfd_03_12():
 
 def test_tri_recent_vers_ancien():
     trades = JOURNAL["trades"]
-    assert trades[0]["id"] == "cfd-mdlz-2026-12-09"  # short 09/12 à 22 h 25
+    assert trades[0]["id"] == "cfd-spcx-2026-12-08"  # clôture 10/12 à 13 h 12
     # Les dates inconnues sont en fin de liste
     last_ids = [t["id"] for t in trades if not t.get("date") and not (t.get("sortie") or {}).get("date")]
     assert last_ids
@@ -179,13 +179,14 @@ def test_tri_recent_vers_ancien():
 
 def test_kpis_coherence():
     k = JOURNAL["kpis"]
-    assert k["n_gains"] == 12 and k["n_pertes"] == 11 and k["n_nuls"] == 1
-    assert k["taux_reussite_pct"] == 52.2
+    assert k["n_gains"] == 13 and k["n_pertes"] == 11 and k["n_nuls"] == 1
+    assert k["taux_reussite_pct"] == 54.2
     # +7 clôtures CFD de novembre (relevé Revolut du 08/12) : -2 150,33 $ réels.
     assert k["pnl_realise_reel_usd"] == -2240.72
-    assert k["pnl_realise_estime_usd"] == 256.33
-    assert k["pnl_realise_total_usd"] == -1984.39
-    assert k["gain_moyen_usd"] == 56.72
+    # + clôture long SPCX 10/12 : ≈ +54,00 $ net des frais de clôture.
+    assert k["pnl_realise_estime_usd"] == 310.33
+    assert k["pnl_realise_total_usd"] == -1930.39
+    assert k["gain_moyen_usd"] == 56.51
     assert k["perte_moyenne_usd"] == -242.27
     assert k["seuil_echantillon"] == 30
     assert "trop petit pour conclure" in k["avertissement_echantillon"]
@@ -218,7 +219,7 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 49  # 48 ouvertes + CHD en attente
+    assert len(invest) == 48  # 47 ouvertes + CHD en attente
 
 
 def test_vente_fuc_attente_04_12():
@@ -404,7 +405,7 @@ def test_cloture_xtb_mau_07_12():
 def test_ouverture_spcx_cfd_08_12():
     by = {t["id"]: t for t in JOURNAL["trades"]}
     t = by["cfd-spcx-2026-12-08"]
-    assert t["statut"] == "ouvert"
+    assert t["statut"] == "cloture"  # clôturé le 10/12 à 13 h 12
     assert t["sens"] == "long" and t["support"] == "CFD"
     assert t["compte"] == "CFD Revolut"
     assert t["ticker"] == "SPCX" and t["tv"] == "NASDAQ:SPCX"
@@ -420,7 +421,13 @@ def test_ouverture_spcx_cfd_08_12():
     assert t["raison_entree"]["note_apex"] == 30
     assert t["raison_entree"]["note_apex_date"] == "2026-11-27"
     assert t["raison_entree"]["signaux"]
-    assert t.get("sortie") in (None, {})
+    so = t["sortie"]
+    assert so["date"] == "2026-12-10" and so["heure"] == "13:12" and so["prix"] == 138.49
+    assert so["pnl_brut_usd"] == 56.42 and so["pnl_usd"] == 54.0 and so["frais"] == 2.42
+    assert so["montant_credite_usd"] == 240.01 and so["marge_liberee_usd"] == 242.43
+    assert so["overnight_usd"] is None
+    assert t["r_realise"] == "non calculable (aucun stop défini)"
+    assert len(t["lecon"].split()) <= 25
 
 
 NOV = {

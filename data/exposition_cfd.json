@@ -133,6 +133,48 @@
       ],
       "libelle": "CFD 09/12 · long 11 546,05 $ · short 11 156,57 $ · net +389,48 $ · 64,2 % du patrimoine · XPD 32,0 % du nominal · marge 2 686,39 $ (hors XPD, SMR, non relue) · alerte : XPD : 32,05 % du nominal CFD, au-dessus du seuil de 25 %.",
       "note": "Cours : derniers cours au livre (TradingView 03/12/2026 18:59 Europe/Paris). Solde du compte CFD 4 996,26 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Ordres en attente exclus de l'exposition : CFD-CHD."
+    },
+    {
+      "date": "2026-12-10",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-10T13:14:01+01:00",
+      "n_lignes": 24,
+      "n_long": 3,
+      "n_short": 21,
+      "nominal_long_usd": 10633.53,
+      "nominal_short_usd": 11156.57,
+      "nominal_total_usd": 21790.1,
+      "net_usd": -523.04,
+      "patrimoine_usd": 35379.24,
+      "nominal_pct_patrimoine": 61.59,
+      "net_pct_patrimoine": -1.48,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 7275.91,
+        "pct_nominal": 33.39
+      },
+      "marge_utilisee_usd": 2458.26,
+      "marge_n_lignes": 22,
+      "marge_sans_relecture": [
+        "CFD-XPD",
+        "CFD-SMR"
+      ],
+      "ordres_en_attente_exclus": [
+        "CFD-CHD"
+      ],
+      "cours_maj": {
+        "at": "2026-12-03T18:59:00+01:00",
+        "source": "TradingView",
+        "label": "03/12/2026 18:59 Europe/Paris"
+      },
+      "cfd_compte_usd": 4996.26,
+      "alertes": [
+        "XPD : 33,39 % du nominal CFD, au-dessus du seuil de 25 %."
+      ],
+      "libelle": "CFD 10/12 · long 10 633,53 $ · short 11 156,57 $ · net −523,04 $ · 61,6 % du patrimoine · XPD 33,4 % du nominal · marge 2 458,26 $ (hors XPD, SMR, non relue) · alerte : XPD : 33,39 % du nominal CFD, au-dessus du seuil de 25 %.",
+      "note": "Cours : derniers cours au livre (TradingView 03/12/2026 18:59 Europe/Paris). Solde du compte CFD 4 996,26 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Ordres en attente exclus de l'exposition : CFD-CHD."
     }
   ]
 }
