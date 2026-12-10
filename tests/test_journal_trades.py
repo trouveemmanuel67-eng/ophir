@@ -38,8 +38,8 @@ def test_trades_repris_sans_doublon():
     assert len(ids) == len(set(ids))
     k = JOURNAL["kpis"]
     assert k["n_trades"] == len(trades) == 85
-    assert k["n_clos"] == 34
-    assert k["n_ouverts"] == 47
+    assert k["n_clos"] == 38
+    assert k["n_ouverts"] == 43
     assert k["n_en_attente"] == 4
     assert k["n_clos"] + k["n_ouverts"] + k["n_en_attente"] == k["n_trades"]
 
@@ -179,15 +179,15 @@ def test_tri_recent_vers_ancien():
 
 def test_kpis_coherence():
     k = JOURNAL["kpis"]
-    assert k["n_gains"] == 13 and k["n_pertes"] == 11 and k["n_nuls"] == 1
-    assert k["taux_reussite_pct"] == 54.2
+    assert k["n_gains"] == 16 and k["n_pertes"] == 12 and k["n_nuls"] == 1
+    assert k["taux_reussite_pct"] == 57.1
     # +7 clôtures CFD de novembre (relevé Revolut du 08/12) : -2 150,33 $ réels.
-    assert k["pnl_realise_reel_usd"] == -2240.72
+    assert k["pnl_realise_reel_usd"] == -2218.99
     # + clôture long SPCX 10/12 : ≈ +54,00 $ net des frais de clôture.
     assert k["pnl_realise_estime_usd"] == 310.33
-    assert k["pnl_realise_total_usd"] == -1930.39
-    assert k["gain_moyen_usd"] == 56.51
-    assert k["perte_moyenne_usd"] == -242.27
+    assert k["pnl_realise_total_usd"] == -1908.66
+    assert k["gain_moyen_usd"] == 47.28
+    assert k["perte_moyenne_usd"] == -222.09
     assert k["seuil_echantillon"] == 30
     assert "trop petit pour conclure" in k["avertissement_echantillon"]
     assert all(not row["echantillon_suffisant"] for row in JOURNAL["bilans"]["par_mois"])
@@ -219,7 +219,7 @@ def test_commande_ajouter_documentee():
         p for p in POS["positions"]
         if p.get("type") not in {"cash", "rsu"} and p.get("id") not in {"TSLA-RSU"}
     ]
-    assert len(invest) == 48  # 47 ouvertes + CHD en attente
+    assert len(invest) == 44  # 43 ouvertes + CHD en attente (− quatre métaux au comptant vendus le 10/12)
 
 
 def test_vente_fuc_attente_04_12():

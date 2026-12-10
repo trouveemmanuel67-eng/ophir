@@ -23,24 +23,24 @@
   ],
   "kpis": {
     "n_trades": 85,
-    "n_clos": 34,
-    "n_ouverts": 47,
+    "n_clos": 38,
+    "n_ouverts": 43,
     "n_en_attente": 4,
-    "n_avec_pnl": 25,
-    "n_pnl_reel": 20,
+    "n_avec_pnl": 29,
+    "n_pnl_reel": 24,
     "n_pnl_estime": 5,
     "n_pnl_approx_exclus": 1,
-    "n_gains": 13,
-    "n_pertes": 11,
+    "n_gains": 16,
+    "n_pertes": 12,
     "n_nuls": 1,
-    "taux_reussite": 0.5417,
-    "taux_reussite_pct": 54.2,
-    "pnl_realise_reel_usd": -2240.72,
+    "taux_reussite": 0.5714,
+    "taux_reussite_pct": 57.1,
+    "pnl_realise_reel_usd": -2218.99,
     "pnl_realise_estime_usd": 310.33,
-    "pnl_realise_total_usd": -1930.39,
-    "gain_moyen_usd": 56.51,
-    "perte_moyenne_usd": -242.27,
-    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (20 relus comme réels, 5 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
+    "pnl_realise_total_usd": -1908.66,
+    "gain_moyen_usd": 47.28,
+    "perte_moyenne_usd": -222.09,
+    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (24 relus comme réels, 5 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
     "seuil_echantillon": 30,
     "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
@@ -48,7 +48,7 @@
     "par_mois": [
       {
         "cle": "2026-11",
-        "n": 33,
+        "n": 29,
         "n_clos": 14,
         "n_avec_pnl": 13,
         "taux_reussite_pct": 38.5,
@@ -57,11 +57,11 @@
       },
       {
         "cle": "2026-12",
-        "n": 45,
-        "n_clos": 20,
-        "n_avec_pnl": 12,
-        "taux_reussite_pct": 72.7,
-        "pnl_usd": 239.22,
+        "n": 49,
+        "n_clos": 24,
+        "n_avec_pnl": 16,
+        "taux_reussite_pct": 73.3,
+        "pnl_usd": 260.95,
         "echantillon_suffisant": false
       },
       {
@@ -123,10 +123,10 @@
       {
         "cle": "non renseigné",
         "n": 68,
-        "n_clos": 20,
-        "n_avec_pnl": 15,
-        "taux_reussite_pct": 64.3,
-        "pnl_usd": 263.98,
+        "n_clos": 24,
+        "n_avec_pnl": 19,
+        "taux_reussite_pct": 66.7,
+        "pnl_usd": 285.71,
         "echantillon_suffisant": false
       },
       {
@@ -188,10 +188,10 @@
       {
         "cle": "métal",
         "n": 4,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
+        "n_clos": 4,
+        "n_avec_pnl": 4,
+        "taux_reussite_pct": 75.0,
+        "pnl_usd": 21.73,
         "echantillon_suffisant": false
       },
       {
@@ -235,10 +235,10 @@
       {
         "cle": "non renseigné",
         "n": 80,
-        "n_clos": 30,
-        "n_avec_pnl": 24,
-        "taux_reussite_pct": 52.2,
-        "pnl_usd": -1984.39,
+        "n_clos": 34,
+        "n_avec_pnl": 28,
+        "taux_reussite_pct": 55.6,
+        "pnl_usd": -1962.66,
         "echantillon_suffisant": false
       },
       {
@@ -3021,13 +3021,27 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-10",
+        "heure": "21:47",
+        "prix": 1202.43,
+        "pnl_usd": -0.15,
+        "pnl_qualite": "reel",
+        "frais": 2.44,
+        "heure_libelle": "21 h 47",
+        "devise": "EUR",
+        "pnl_eur": -0.14,
+        "valeur_negociee_eur": 498.4,
+        "net_credite_eur": 495.94,
+        "note": "Capture Revolut du 10/12/2026 à 21 h 47 (Europe/Paris) : « Vente de XPT », statut Exécuté, 0,414495 XPT à 1 202,43 €, valeur négociée 498,40 €, frais 2,44 €, net crédité +495,94 €. Prix réel et définitif. Prix d'entrée enregistré 1 196,88 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (1 202,43 − 1 196,88) × 0,414495 − 2,44 = −0,14 € brut +2,30 € ; contre-valeur −0,15 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini). Écart d'arrondi de la capture : valeur négociée − frais diffère du net crédité de 0,02 € ; le net crédité de la capture est retenu pour le cash."
+      },
+      "duree": "16 j",
+      "lecon": "Platine au comptant soldé quasi à l'équilibre : les frais de vente 2,44 € ont absorbé le gain brut de 2,30 €.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 10/12/2026 à 21 h 47 (Europe/Paris) : « Vente de XPT », statut Exécuté, 0,414495 XPT à 1 202,43 €, valeur négociée 498,40 €, frais 2,44 €, net crédité +495,94 €. Prix réel et définitif. Prix d'entrée enregistré 1 196,88 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (1 202,43 − 1 196,88) × 0,414495 − 2,44 = −0,14 € brut +2,30 € ; contre-valeur −0,15 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini). Écart d'arrondi de la capture : valeur négociée − frais diffère du net crédité de 0,02 € ; le net crédité de la capture est retenu pour le cash."
       ],
       "devise": "USD",
       "stop": null,
@@ -3035,7 +3049,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "xpd-2026-11-24",
@@ -3060,13 +3074,27 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-10",
+        "heure": "21:47",
+        "prix": 830.28,
+        "pnl_usd": 6.4,
+        "pnl_qualite": "reel",
+        "frais": 2.47,
+        "heure_libelle": "21 h 47",
+        "devise": "EUR",
+        "pnl_eur": 5.84,
+        "valeur_negociee_eur": 504.55,
+        "net_credite_eur": 502.06,
+        "note": "Capture Revolut du 10/12/2026 à 21 h 47 (Europe/Paris) : « Vente de XPD », statut Exécuté, 0,607692 XPD à 830,28 €, valeur négociée 504,55 €, frais 2,47 €, net crédité +502,06 €. Prix réel et définitif. Prix d'entrée enregistré 816,60 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (830,28 − 816,60) × 0,607692 − 2,47 = +5,84 € brut +8,31 € ; contre-valeur +6,40 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini). Écart d'arrondi de la capture : valeur négociée − frais diffère du net crédité de 0,02 € ; le net crédité de la capture est retenu pour le cash. Palladium au comptant uniquement : le CFD XPD long (7,6 u) est une position distincte, conservée."
+      },
+      "duree": "16 j",
+      "lecon": "Palladium au comptant soldé en gain, mais le CFD XPD long reste ouvert et en perte : l'exposition au palladium n'est pas soldée.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 10/12/2026 à 21 h 47 (Europe/Paris) : « Vente de XPD », statut Exécuté, 0,607692 XPD à 830,28 €, valeur négociée 504,55 €, frais 2,47 €, net crédité +502,06 €. Prix réel et définitif. Prix d'entrée enregistré 816,60 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (830,28 − 816,60) × 0,607692 − 2,47 = +5,84 € brut +8,31 € ; contre-valeur +6,40 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini). Écart d'arrondi de la capture : valeur négociée − frais diffère du net crédité de 0,02 € ; le net crédité de la capture est retenu pour le cash. Palladium au comptant uniquement : le CFD XPD long (7,6 u) est une position distincte, conservée."
       ],
       "devise": "USD",
       "stop": null,
@@ -3074,7 +3102,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "xau-2026-11-24",
@@ -3099,13 +3127,27 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-10",
+        "heure": "21:46",
+        "prix": 3387.8,
+        "pnl_usd": 2.67,
+        "pnl_qualite": "reel",
+        "frais": 2.45,
+        "heure_libelle": "21 h 46",
+        "devise": "EUR",
+        "pnl_eur": 2.44,
+        "valeur_negociee_eur": 500.94,
+        "net_credite_eur": 498.49,
+        "note": "Capture Revolut du 10/12/2026 à 21 h 46 (Europe/Paris) : « Vendre XAU », statut Exécuté, 0,147866 XAU à 3 387,8 €, valeur négociée 500,94 €, frais 2,45 €, net crédité +498,49 €. Prix réel et définitif. Prix d'entrée enregistré 3 354,73 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (3 387,8 − 3 354,73) × 0,147866 − 2,45 = +2,44 € brut +4,89 € ; contre-valeur +2,67 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini)."
+      },
+      "duree": "16 j",
+      "lecon": "Or au comptant soldé en léger gain après frais de vente, sans stop posé à l'entrée : le risque pris n'était pas borné.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 10/12/2026 à 21 h 46 (Europe/Paris) : « Vendre XAU », statut Exécuté, 0,147866 XAU à 3 387,8 €, valeur négociée 500,94 €, frais 2,45 €, net crédité +498,49 €. Prix réel et définitif. Prix d'entrée enregistré 3 354,73 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (3 387,8 − 3 354,73) × 0,147866 − 2,45 = +2,44 € brut +4,89 € ; contre-valeur +2,67 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini)."
       ],
       "devise": "USD",
       "stop": null,
@@ -3113,7 +3155,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "xag-2026-11-24",
@@ -3138,13 +3180,27 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-10",
+        "heure": "21:47",
+        "prix": 40.043,
+        "pnl_usd": 12.81,
+        "pnl_qualite": "reel",
+        "frais": 2.5,
+        "heure_libelle": "21 h 47",
+        "devise": "EUR",
+        "pnl_eur": 11.7,
+        "valeur_negociee_eur": 510.32,
+        "net_credite_eur": 507.76,
+        "note": "Capture Revolut du 10/12/2026 à 21 h 47 (Europe/Paris) : « Vente de XAG », statut Exécuté, 12,74407 XAG à 40,043 €, valeur négociée 510,32 €, frais 2,50 €, net crédité +507,76 €. Prix réel et définitif. Prix d'entrée enregistré 38,93 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (40,043 − 38,93) × 12,74407 − 2,50 = +11,70 € brut +14,20 € ; contre-valeur +12,81 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini). Écart d'arrondi de la capture : valeur négociée − frais diffère du net crédité de 0,06 € ; le net crédité de la capture est retenu pour le cash."
+      },
+      "duree": "16 j",
+      "lecon": "Argent au comptant soldé au meilleur gain des quatre métaux ; l'action minière PAAS reste la seule exposition à l'argent.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 10/12/2026 à 21 h 47 (Europe/Paris) : « Vente de XAG », statut Exécuté, 12,74407 XAG à 40,043 €, valeur négociée 510,32 €, frais 2,50 €, net crédité +507,76 €. Prix réel et définitif. Prix d'entrée enregistré 38,93 € (investi € / quantité ; prix moyen du livre en USD converti au taux Yahoo 1,094571). P&L = (40,043 − 38,93) × 12,74407 − 2,50 = +11,70 € brut +14,20 € ; contre-valeur +12,81 $. Frais d'achat du 24/11 non renseignés, non déduits. Stop absent : R réalisé non calculable (aucun stop défini). Écart d'arrondi de la capture : valeur négociée − frais diffère du net crédité de 0,06 € ; le net crédité de la capture est retenu pour le cash."
       ],
       "devise": "USD",
       "stop": null,
@@ -3152,7 +3208,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "mu-2026-11-24",

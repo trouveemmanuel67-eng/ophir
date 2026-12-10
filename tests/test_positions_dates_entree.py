@@ -15,7 +15,6 @@ RX = json.loads((ROOT / "data" / "positions_revolutx.json").read_text(encoding="
 
 DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
-    "XPD", "XAU", "XPT", "XAG",
     "CFD-BDX", "CFD-EG",
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-MTD",
@@ -77,6 +76,11 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     assert btc["id"] == "RX-BTC"
     assert btc["date_entree"] == "2026-12-03"
     assert btc["date_renfort"] == "2026-12-05T05:00:00+01:00"
+    # Quatre métaux au comptant vendus le 10/12/2026 : dates d'entrée conservées dans la clôture.
+    met = {l["id"]: l["position_retiree"] for l in POS["clotures_metaux_spot_2026_12_10"]["lignes"]}
+    assert set(met) == {"XAU", "XPD", "XAG", "XPT"}
+    for i in ("XAU", "XPD", "XAG", "XPT"):
+        assert met[i]["date_entree"] == "2026-11-24", i
 
 
 def test_dates_connues_coherentes():
@@ -84,7 +88,6 @@ def test_dates_connues_coherentes():
     assert rows["FUC"]["date_entree"] == "2026-11-19"
     assert rows["URNU"]["date_entree"] == "2026-11-19"  # premier lot, malgré le renfort
     assert rows["AVGO"]["date_entree"] == "2026-11-24"
-    assert rows["XAU"]["date_entree"] == "2026-11-24"
     assert rows["CFD-WAT"]["date_entree"] == "2026-11-27"
     assert rows["CFD-WAT"]["date_execution"] == "2026-11-27T17:05:00+01:00"
     assert rows["CFD-WAT"]["date_renfort"] == "2026-12-01T16:22:00+01:00"
