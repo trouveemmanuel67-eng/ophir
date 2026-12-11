@@ -23,24 +23,24 @@
   ],
   "kpis": {
     "n_trades": 85,
-    "n_clos": 38,
-    "n_ouverts": 43,
+    "n_clos": 39,
+    "n_ouverts": 42,
     "n_en_attente": 4,
-    "n_avec_pnl": 29,
+    "n_avec_pnl": 30,
     "n_pnl_reel": 24,
-    "n_pnl_estime": 5,
+    "n_pnl_estime": 6,
     "n_pnl_approx_exclus": 1,
-    "n_gains": 16,
+    "n_gains": 17,
     "n_pertes": 12,
     "n_nuls": 1,
-    "taux_reussite": 0.5714,
-    "taux_reussite_pct": 57.1,
+    "taux_reussite": 0.5862,
+    "taux_reussite_pct": 58.6,
     "pnl_realise_reel_usd": -2218.99,
-    "pnl_realise_estime_usd": 310.33,
-    "pnl_realise_total_usd": -1908.66,
-    "gain_moyen_usd": 47.28,
+    "pnl_realise_estime_usd": 355.68,
+    "pnl_realise_total_usd": -1863.31,
+    "gain_moyen_usd": 47.17,
     "perte_moyenne_usd": -222.09,
-    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (24 relus comme réels, 5 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
+    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (24 relus comme réels, 6 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
     "seuil_echantillon": 30,
     "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
@@ -48,7 +48,7 @@
     "par_mois": [
       {
         "cle": "2026-11",
-        "n": 29,
+        "n": 28,
         "n_clos": 14,
         "n_avec_pnl": 13,
         "taux_reussite_pct": 38.5,
@@ -57,11 +57,11 @@
       },
       {
         "cle": "2026-12",
-        "n": 49,
-        "n_clos": 24,
-        "n_avec_pnl": 16,
-        "taux_reussite_pct": 73.3,
-        "pnl_usd": 260.95,
+        "n": 50,
+        "n_clos": 25,
+        "n_avec_pnl": 17,
+        "taux_reussite_pct": 75.0,
+        "pnl_usd": 306.3,
         "echantillon_suffisant": false
       },
       {
@@ -123,10 +123,10 @@
       {
         "cle": "non renseigné",
         "n": 68,
-        "n_clos": 24,
-        "n_avec_pnl": 19,
-        "taux_reussite_pct": 66.7,
-        "pnl_usd": 285.71,
+        "n_clos": 25,
+        "n_avec_pnl": 20,
+        "taux_reussite_pct": 68.4,
+        "pnl_usd": 331.06,
         "echantillon_suffisant": false
       },
       {
@@ -143,10 +143,10 @@
       {
         "cle": "CFD",
         "n": 43,
-        "n_clos": 18,
-        "n_avec_pnl": 14,
-        "taux_reussite_pct": 69.2,
-        "pnl_usd": -1835.74,
+        "n_clos": 19,
+        "n_avec_pnl": 15,
+        "taux_reussite_pct": 71.4,
+        "pnl_usd": -1790.39,
         "echantillon_suffisant": false
       },
       {
@@ -235,10 +235,10 @@
       {
         "cle": "non renseigné",
         "n": 80,
-        "n_clos": 34,
-        "n_avec_pnl": 28,
-        "taux_reussite_pct": 55.6,
-        "pnl_usd": -1962.66,
+        "n_clos": 35,
+        "n_avec_pnl": 29,
+        "taux_reussite_pct": 57.1,
+        "pnl_usd": -1917.31,
         "echantillon_suffisant": false
       },
       {
@@ -2523,13 +2523,34 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-11",
+        "heure": "12:04",
+        "prix": 209.09,
+        "pnl_usd": 45.35,
+        "pnl_qualite": "estime",
+        "frais": 1.8,
+        "heure_libelle": "12 h 04",
+        "pnl_brut_usd": 47.15,
+        "pnl_eur": 41.43,
+        "pnl_brut_eur": 43.07,
+        "overnight_usd": null,
+        "marge_liberee_usd": 144.19,
+        "montant_credite_usd": 142.39,
+        "ecart_cloture_usd": 3.1,
+        "pnl_affiche_revolut_usd": 0.0,
+        "pnl_libelle": "≈ +45,35 $ net des frais de clôture 1,80 $ (brut +47,15 $) ; overnight non renseigné",
+        "quantite_fermee": 3.5,
+        "quantite_restante": 0,
+        "note": "Capture Revolut du 11/12/2026 à 12 h 04 (Europe/Paris) : fermeture de 3,5 BDX:CFD par achat au marché (clôture d'un short) à 209,09 $. Frais 1,80 $, marge libérée 144,19 $, montant affiché +142,39 $ (= marge libérée 144,19 − frais 1,80 ; ce n'est pas le gain), écart à la clôture 3,1 $, P&L affiché par Revolut 0 $ (indicatif, non utilisé). Clôture totale : 3,5 u détenues, 3,5 u fermées, 0 restante. P&L calculé depuis le prix d'entrée enregistré 222,56 $ : (222,56 − 209,09) × 3,5 = +47,15 $ brut ; ≈ +45,35 $ après frais de clôture 1,80 $. Frais d'ouverture du 25/11 (1,95 $) non déduits dans ce net. Overnight non renseigné. R réalisé : non calculable (aucun stop défini)."
+      },
+      "duree": "15 j 16 h",
+      "lecon": "Short BDX clôturé en gain, mais sans stop ni objectif posés à l'entrée : le risque pris n'était pas borné.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 11/12/2026 à 12 h 04 (Europe/Paris) : fermeture de 3,5 BDX:CFD par achat au marché (clôture d'un short) à 209,09 $. Frais 1,80 $, marge libérée 144,19 $, montant affiché +142,39 $ (= marge libérée 144,19 − frais 1,80 ; ce n'est pas le gain), écart à la clôture 3,1 $, P&L affiché par Revolut 0 $ (indicatif, non utilisé). Clôture totale : 3,5 u détenues, 3,5 u fermées, 0 restante. P&L calculé depuis le prix d'entrée enregistré 222,56 $ : (222,56 − 209,09) × 3,5 = +47,15 $ brut ; ≈ +45,35 $ après frais de clôture 1,80 $. Frais d'ouverture du 25/11 (1,95 $) non déduits dans ce net. Overnight non renseigné. R réalisé : non calculable (aucun stop défini)."
       ],
       "devise": "USD",
       "stop": null,
@@ -2537,7 +2558,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "spot-xutl-vente-2026-11-25",

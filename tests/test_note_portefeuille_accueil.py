@@ -134,7 +134,7 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     rows = _rows()
     den = sum(r["w"] for r in rows)
     avg = sum(r["w"] * r["note"] for r in rows) / den
-    assert len(rows) == 45  # + short CFD MDLZ 09/12, − long CFD SPCX clôturé le 10/12, − quatre métaux au comptant vendus le 10/12
+    assert len(rows) == 44  # + short CFD MDLZ 09/12, − long CFD SPCX clôturé le 10/12, − quatre métaux au comptant vendus le 10/12, − short CFD BDX clôturé le 11/12
     assert round(avg) == 122  # − quatre métaux au comptant vendus le 10/12/2026 (129 avant)
     by = {r["id"]: r for r in rows}
     assert by["PAAS"]["note"] == 229
@@ -151,7 +151,7 @@ def test_note_portefeuille_128_orange_etat_du_jour():
     assert by["NVDA"]["note"] == 180
     assert by["BKNG"]["note"] == 136
     ids = {p["id"] for p in POS["positions"] if p.get("statut") == "active"}
-    assert POS["n_actives"] == 48
+    assert POS["n_actives"] == 47
     assert "CASH-REV" in ids and "CASH-REV" not in by
     impacts = []
     for r in rows:

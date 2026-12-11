@@ -36,20 +36,22 @@ def test_ligne_04_12_cours_actuels():
     assert any("25 %" in a and "XPD" in a for a in ligne["alertes"])
     # Pas de ligne de la veille : pas d'alerte de variation du net
     assert all("points de pourcentage" not in a for a in ligne["alertes"])
-    # La ligne 04/12 reste l'historique. Le livre courant est celui du 10/12 (clôture long SPCX).
-    jour = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-10")
+    # La ligne 04/12 reste l'historique. Le livre courant est celui du 11/12 (clôture short BDX).
+    jour = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-11")
     rec = calculer()
-    assert rec["nominal_total_usd"] == jour["nominal_total_usd"] == 21790.10
+    assert rec["nominal_total_usd"] == jour["nominal_total_usd"] == 21042.99
     assert jour["nominal_long_usd"] == 10633.53
-    assert jour["nominal_short_usd"] == 11156.57
-    assert jour["net_usd"] == -523.04
-    assert jour["n_long"] == 3 and jour["n_short"] == 21
+    assert jour["nominal_short_usd"] == 10409.46
+    assert jour["net_usd"] == 224.07
+    assert jour["n_long"] == 3 and jour["n_short"] == 20
     assert jour["plus_grosse_ligne"]["ticker"] == "XPD"
-    assert jour["plus_grosse_ligne"]["pct_nominal"] == 33.39
-    assert jour["marge_utilisee_usd"] == 2458.26
+    assert jour["plus_grosse_ligne"]["pct_nominal"] == 34.58
+    assert jour["marge_utilisee_usd"] == 2302.47
     assert any("XPD" in a and "25 %" in a for a in jour["alertes"])
     assert all("points de pourcentage" not in a for a in jour["alertes"])
-    # Les lignes 08/12 (ajout SPCX) et 09/12 (ajout short MDLZ) restent l'historique.
+    # Les lignes 08/12 (ajout SPCX), 09/12 (ajout short MDLZ) et 10/12 (clôture long SPCX) restent l'historique.
+    v10 = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-10")
+    assert v10["nominal_total_usd"] == 21790.10 and v10["net_usd"] == -523.04
     veille = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-08")
     assert veille["nominal_total_usd"] == 22204.58 and veille["net_usd"] == 887.52
     v9 = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-09")

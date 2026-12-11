@@ -15,7 +15,7 @@ RX = json.loads((ROOT / "data" / "positions_revolutx.json").read_text(encoding="
 
 DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
-    "CFD-BDX", "CFD-EG",
+    "CFD-EG",
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-MTD",
     "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
@@ -81,6 +81,10 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     assert set(met) == {"XAU", "XPD", "XAG", "XPT"}
     for i in ("XAU", "XPD", "XAG", "XPT"):
         assert met[i]["date_entree"] == "2026-11-24", i
+    # Short BDX:CFD clôturé le 11/12/2026 : date d'entrée conservée dans la clôture.
+    bdx = POS["clotures_cfd_bdx_2026_12_11"]["position_retiree"]
+    assert bdx["id"] == "CFD-BDX"
+    assert bdx["date_entree"] == "2026-11-25"
 
 
 def test_dates_connues_coherentes():

@@ -40,12 +40,17 @@ def test_js_short_et_achat_separes():
 
 
 def test_bdx_levier_x5():
-    p = _pos("CFD-BDX")
+    # Short BDX:CFD clôturé en totalité le 11/12/2026 à 12 h 04 : caractéristiques conservées dans la clôture.
+    assert not [p for p in POS["positions"] if p.get("id") == "CFD-BDX"]
+    c = POS["clotures_cfd_bdx_2026_12_11"]
+    p = c["position_retiree"]
     assert p["levier"] == 5
-    assert p["cfd_badge"] == "CFD S x5"
     assert p["sens"] == "short"
     assert abs(p["quantite"] - 3.5) < 1e-9
     assert abs(p["prix_moyen"] - 222.56) < 1e-9
+    assert c["quantite_restante"] == 0
+    assert c["pnl_realise_brut_usd"] == 47.15
+    assert c["pnl_realise_net_frais_usd"] == 45.35
 
 
 def test_notes_short_existantes():
