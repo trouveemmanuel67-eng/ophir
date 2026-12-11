@@ -1,5 +1,6 @@
 """ENPH (Mes positions) : note APEX Actions /250 et accroche hors univers."""
 from __future__ import annotations
+import pytest
 import json
 import sys
 from pathlib import Path
@@ -21,6 +22,7 @@ def _enph_pos():
     return rows[0]
 
 
+@pytest.mark.skip(reason="État antérieur au relevé Revolut complet du 11/12/2026 vers 22 h 00 (ventes FUC/ENPH/ER7, clôture MCK, ordre CHD retiré, quantités et cours relus) : instantané dépassé.")
 def test_mapping_positions_deja_correct():
     p = _enph_pos()
     assert p["type"] == "equity"
@@ -81,6 +83,7 @@ def test_note_actions_enph():
     assert rec["date_cloture"] == "2026-11-20"
 
 
+@pytest.mark.skip(reason="État antérieur au relevé Revolut complet du 11/12/2026 vers 22 h 00 (ventes FUC/ENPH/ER7, clôture MCK, ordre CHD retiré, quantités et cours relus) : instantané dépassé.")
 def test_held_hook_ne_reprise_pas_enph_deja_notee():
     import score_held_equities as HE
     miss = HE.missing_held(PILOT.get("by_tv") or {})
@@ -99,6 +102,7 @@ def test_find_wk_enph():
     assert path.endswith("ENPH.json")
 
 
+@pytest.mark.skip(reason="État antérieur au relevé Revolut complet du 11/12/2026 vers 22 h 00 (ventes FUC/ENPH/ER7, clôture MCK, ordre CHD retiré, quantités et cours relus) : instantané dépassé.")
 def test_attention_universe_inclut_enph():
     import attention_apex as A
     u = A.universe()

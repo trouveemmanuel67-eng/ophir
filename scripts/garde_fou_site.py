@@ -787,7 +787,10 @@ def check_positions_root(root=ROOT):
         book = json.loads((root / 'positions.json').read_text(encoding='utf-8'))
         ticks = [(p.get('ticker') or '') for p in (book.get('positions') or [])]
         stale = [t for t in ('NKE', 'STLA', 'PKX', 'BTC', 'PPX', 'HMI', 'DASH', 'MC', 'XUTL') if t in ticks]
-        missing = [t for t in ('CAT', 'ENPH', 'MU', 'LRCX') if t not in ticks]
+        missing = [t for t in ('CAT', 'MU', 'LRCX') if t not in ticks]
+        # ENPH vendu (constat au relevé Revolut du 11/12/2026) : clôture tracée exigée.
+        if 'ENPH' not in ticks and not any((l or {}).get('ticker') == 'ENPH' for l in ((book.get('clotures_releve_2026_12_11') or {}).get('lignes') or [])):
+            missing.append('ENPH')
         # Or au comptant XAU vendu le 10/12/2026 à 21 h 46 : la ligne n'est plus exigée,
         # mais sa clôture doit être tracée.
         clot_met = book.get('clotures_metaux_spot_2026_12_10') or {}
@@ -799,7 +802,7 @@ def check_positions_root(root=ROOT):
                 f'(encore {stale or "—"} / manque {missing or "—"}).'
             )
             raise SystemExit(1)
-        _ok('positions.json : CAT, ENPH, MU, LRCX présents (XAU présent ou vendu le 10/12 avec clôture tracée) ; ventes du 25/11 (PPX, HMI, DASH, MC, XUTL) et NKE/STLA/PKX/BTC absents ; BKNG racheté le 03/12')
+        _ok('positions.json : CAT, MU, LRCX présents (ENPH présent ou vendu avec clôture tracée au 11/12) (XAU présent ou vendu le 10/12 avec clôture tracée) ; ventes du 25/11 (PPX, HMI, DASH, MC, XUTL) et NKE/STLA/PKX/BTC absents ; BKNG racheté le 03/12')
     except SystemExit:
         raise
     except Exception as e:

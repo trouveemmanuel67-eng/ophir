@@ -179,44 +179,39 @@
     {
       "date": "2026-12-11",
       "zone": "Europe/Paris",
-      "genere_le": "2026-12-11T19:13:51+01:00",
-      "n_lignes": 21,
+      "genere_le": "2026-12-11T22:34:20+01:00",
+      "n_lignes": 20,
       "n_long": 3,
-      "n_short": 18,
-      "nominal_long_usd": 10633.53,
-      "nominal_short_usd": 9449.87,
-      "nominal_total_usd": 20083.4,
-      "net_usd": 1183.66,
-      "patrimoine_usd": 35277.41,
-      "nominal_pct_patrimoine": 56.93,
-      "net_pct_patrimoine": 3.36,
+      "n_short": 17,
+      "nominal_long_usd": 11036.68,
+      "nominal_short_usd": 8716.86,
+      "nominal_total_usd": 19753.54,
+      "net_usd": 2319.82,
+      "patrimoine_usd": 33952.25,
+      "nominal_pct_patrimoine": 58.18,
+      "net_pct_patrimoine": 6.83,
       "plus_grosse_ligne": {
         "id": "CFD-XPD",
         "ticker": "XPD",
         "sens": "long",
-        "nominal_usd": 7275.91,
-        "pct_nominal": 36.23
+        "nominal_usd": 8550.58,
+        "pct_nominal": 43.29
       },
-      "marge_utilisee_usd": 2103.99,
-      "marge_n_lignes": 19,
-      "marge_sans_relecture": [
-        "CFD-XPD",
-        "CFD-SMR"
-      ],
-      "ordres_en_attente_exclus": [
-        "CFD-CHD"
-      ],
+      "marge_utilisee_usd": 3174.94,
+      "marge_n_lignes": 20,
+      "marge_sans_relecture": [],
+      "ordres_en_attente_exclus": [],
       "cours_maj": {
-        "at": "2026-12-03T18:59:00+01:00",
-        "source": "TradingView",
-        "label": "03/12/2026 18:59 Europe/Paris"
+        "at": "2026-12-11T22:00:00+01:00",
+        "source": "Revolut",
+        "label": "11/12/2026 22:00 Europe/Paris"
       },
-      "cfd_compte_usd": 4996.26,
+      "cfd_compte_usd": 3228.87,
       "alertes": [
-        "XPD : 36,23 % du nominal CFD, au-dessus du seuil de 25 %."
+        "XPD : 43,29 % du nominal CFD, au-dessus du seuil de 25 %."
       ],
-      "libelle": "CFD 11/12 · long 10 633,53 $ · short 9 449,87 $ · net +1 183,66 $ · 56,9 % du patrimoine · XPD 36,2 % du nominal · marge 2 103,99 $ (hors XPD, SMR, non relue) · alerte : XPD : 36,23 % du nominal CFD, au-dessus du seuil de 25 %.",
-      "note": "Cours : derniers cours au livre (TradingView 03/12/2026 18:59 Europe/Paris). Solde du compte CFD 4 996,26 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Ordres en attente exclus de l'exposition : CFD-CHD."
+      "libelle": "CFD 11/12 · long 11 036,68 $ · short 8 716,86 $ · net +2 319,82 $ · 58,2 % du patrimoine · XPD 43,3 % du nominal · marge 3 174,94 $ · alerte : XPD : 43,29 % du nominal CFD, au-dessus du seuil de 25 %.",
+      "note": "Cours : derniers cours au livre (Revolut 11/12/2026 22:00 Europe/Paris). Solde du compte CFD 3 228,87 $ relu le 11/12/2026 vers 22 h 00 (cash libre 53,80 $, marge utilisée 3 174,94 $). Le patrimoine retient ce solde, pas l'exposition."
     }
   ]
 }
