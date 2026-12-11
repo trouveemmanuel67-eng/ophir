@@ -55,11 +55,11 @@ def test_bandeau_recalcule_avec_le_panier():
     # Budget d'octobre uniquement : Grok Heavy (219,99 €, apparu le 4/11) sorti des charges,
     # Grok via Apple d'octobre (114,99 €) remis dans les abonnements, plus provision / 12 retirée.
     # Déficit 936.26 / 1205.55, panier 249.48, réduction 686.78 / 956.07.
-    assert DATA["capacite_actuelle"]["eur"] == -936.26
-    assert DATA["capacite_actuelle"]["avec_air_glow_eur"] == -1205.55
+    # Capacité d'épargne, revenus et objectif de réduction : retirés du site public (confidentialité).
+    assert "capacite_actuelle" not in DATA
+    assert "capacite_cible" not in DATA
+    assert "objectif_reduction_autres_postes" not in DATA
     assert DATA["panier_cible"]["total_economie_eur"] == 249.48
-    assert DATA["objectif_reduction_autres_postes"]["eur"] == 686.78
-    assert DATA["objectif_reduction_autres_postes"]["avec_air_glow_eur"] == 956.07
     ids = [p["id"] for p in DATA["panier_cible"]["lignes"]]
     assert "courses" in ids
     assert "ovn" in ids
@@ -71,5 +71,5 @@ def test_affichage_compact_et_detail_au_toucher():
     assert "bdg-courses-det" in JS
     assert "Objectif" in JS and "Économie visée" in JS
     assert ".bdg-obj-line" in TPL
-    assert "Il te manque" in JS
+    assert "Il te manque" not in JS  # alerte de déficit retirée (dépend des revenus)
     assert "Capacité cible personnelle (panier inchangé)" not in JS

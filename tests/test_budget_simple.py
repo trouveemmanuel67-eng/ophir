@@ -19,21 +19,20 @@ def _extract(fn: str) -> str:
 def test_bandeau_quatre_chiffres_euros():
     mens = _extract("bdgMensuelHtml")
     assert "bdg-kvs-simple" in mens
-    assert "bdgMoyKv('Revenus'" in mens
+    # revenus du foyer et capacité d'épargne retirés du site public (confidentialité)
+    assert "bdgMoyKv('Revenus'" not in mens
     assert "bdgMoyKv('Dépenses'" in mens
-    assert "bdgMoyKv('Manque / mois'" in mens
-    assert "réduire de ${bdgAmtEuro(red.eur)}/mois" in mens
-    assert "Base prudente, hors Air Glow." in mens
+    assert "bdgMoyKv('Manque / mois'" not in mens
+    assert "Base prudente" not in mens
     # dollars absents du bandeau visible (restent dans le détail)
     visible = mens.split("const kvDetail")[0]
-    assert "total_moyenne_usd" in visible  # passé à bdgMoyKv mais
+    assert "dep.moyenne_usd" in visible  # passé à bdgMoyKv mais
     assert "true)}" in visible  # euroOnly
     assert "Voir le détail" in mens
     assert 'data-bdg-fold-default="closed"' in mens
     assert "mensuel-plus" in mens
     # le texte long et Air Glow ne sont plus dans le bandeau visible
-    assert "Il te manque" in mens  # conservé dans le détail
-    assert visible.count("Il te manque") == 0 or "kvDetail" in mens
+    assert "Il te manque" not in mens  # alerte de déficit retirée (dépend des revenus)
     avant_detail = mens.split("kvDetail")[0]
     assert "Air Glow, frais de fonctionnement" not in avant_detail
     assert "Mois de sécurité" not in avant_detail
@@ -51,7 +50,8 @@ def test_comptes_trois_colonnes_sans_dollars():
     assert "function bdgHeadSimple" in JS
     # en-tête réduit
     header = cpt.split("bdg-table-simple")[0]
-    assert "Dépenses" in header and "Revenus" in header and "Reste" in header
+    assert "Dépenses" in header
+    assert "Revenus" not in header and "Reste" not in header  # revenus du foyer non publiés
     assert "Salaire Tesla" not in header
     assert "Charges fixes crédit" not in header
     assert "depenses_usd" not in header

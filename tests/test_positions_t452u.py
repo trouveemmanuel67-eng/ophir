@@ -263,8 +263,8 @@ def test_ordres_traites_comme_positions_actives_dans_le_js():
     assert cj["titre"] == "Compte joint famille, octobre 2026"
     assert cj["periode"]["mois"] == "2026-10"
     assert cj["totaux"]["depenses_eur"] == 4909.86
-    assert cj["totaux"]["revenus_eur"] == 0.0
-    assert cj["totaux"]["reste_eur"] == -4033.26
+    assert "revenus_eur" not in cj["totaux"]  # revenus du foyer non publiés
+    assert "reste_eur" not in cj["totaux"]
     assert cj["totaux"]["virements_internes_sortants_eur"] == 3773.46
     assert cj["totaux"]["air_glow_pub_eur"] == 607.75
     glow = next(c for c in cj["categories"] if c["id"] == "air_glow")
@@ -311,11 +311,9 @@ def test_ordres_traites_comme_positions_actives_dans_le_js():
     assert comptes["titre"] == "Comptes"
     assert comptes["periode"]["debut"] == "2026-10-01"
     assert comptes["periode"]["fin"] == "2026-10-31"
-    assert comptes["totaux"]["salaire_eur"] == 0.0
-    assert comptes["totaux"]["france_travail_eur"] == 0.0
-    assert comptes["totaux"]["revenus_eur"] == 0.0
+    for _k in ("salaire_eur", "france_travail_eur", "revenus_eur", "reste_eur"):
+        assert _k not in comptes["totaux"]  # revenus du foyer non publiés
     assert comptes["totaux"]["depenses_eur"] == 5736.05
-    assert comptes["totaux"]["reste_eur"] == -689.86
     assert comptes["totaux"]["investissement_eur"] == 2589.34
     assert comptes["totaux"]["investissement_xtb_apple_pay_eur"] == 0.0
     assert comptes["totaux"]["octobre"]["depenses_eur"] == 5736.05
@@ -377,7 +375,7 @@ def test_ordres_traites_comme_positions_actives_dans_le_js():
     assert "2026-11" not in (courses_c["sous_categories"][0].get("mois") or {})
     assert "2026-10" in (courses_c["sous_categories"][0].get("mois") or {})
     assert "function bdgComptesHtml" in BDG
-    assert "Il te manque" in BDG and "function bdgAmtEuro" in BDG
+    assert "Il te manque" not in BDG and "function bdgAmtEuro" in BDG
     assert "Grok Heavy est conservé" not in BDG
     assert "bdgMensuelHtml(b)+bdgComptesHtml(b)" in BDG
     assert "bdgMensuelHtml(b)+bdgCourtHtml(b)+bdgComptesHtml(b)" not in BDG

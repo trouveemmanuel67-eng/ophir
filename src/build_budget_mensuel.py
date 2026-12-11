@@ -425,14 +425,16 @@ def build():
     # Revenus observés d'octobre, pour comparaison seulement
     rev_observe_oct = r2(sal_oct + ft_oct + int_oct)
     rev_si_salaire_nov = r2(sal_nov + ft_oct + int_oct)
-    # Base prudente (consigne le titulaire) : [montant masqué] + prime [montant masqué] lissée, sans commissions.
+    # Base prudente de revenus : montants masqués (non publiés), fournis localement.
     # la co-titulaire n'a aucun revenu. France Travail n'entre pas dans la base (bonus temporaire).
-    BASE_SALAIRE_NET = 2800.0
-    PRIME_PARTICIPATION_AN = 4000.0
-    PRIME_MENSUELLE = r2(PRIME_PARTICIPATION_AN / 12)  # [montant masqué]
-    BASE_PRUDENTE = r2(BASE_SALAIRE_NET + PRIME_MENSUELLE)  # [montant masqué]
+    # Montants de revenus : jamais publiés dans le dépôt, à fournir localement (variables d'environnement).
+    import os as _os
+    BASE_SALAIRE_NET = float(_os.environ.get("APEX_BASE_SALAIRE_NET", "0") or 0)
+    PRIME_PARTICIPATION_AN = float(_os.environ.get("APEX_PRIME_AN", "0") or 0)
+    PRIME_MENSUELLE = r2(PRIME_PARTICIPATION_AN / 12)
+    BASE_PRUDENTE = r2(BASE_SALAIRE_NET + PRIME_MENSUELLE)
     FT_BONUS = ft_oct
-    NOTE_BASE_PRUDENTE = "Base prudente : [montant masqué] + prime [montant masqué], sans commissions, la co-titulaire sans revenu"
+    NOTE_BASE_PRUDENTE = "Base prudente de revenus (montants masqués)"
     rev_moy = BASE_PRUDENTE
     rev_conservateur = BASE_PRUDENTE
     rev_avec_ft = r2(BASE_PRUDENTE + FT_BONUS)
@@ -559,7 +561,7 @@ def build():
         prov("pot_naissance", "Pot de naissance (travail)", pot_tot,
              "Bastos 67, 20,93 € le 16/10. Ponctuel, confirmé par le titulaire."),
         prov("impot_solde", "Solde impôt sur les revenus 2025", ir_tot,
-             "288,00 € le 26/10 (DGFIP, facture 2667005282776). Le prélèvement à la source est déjà dans le salaire net Tesla."),
+             "288,00 € le 26/10 (DGFIP, facture 2667005282776)."),
         prov("tradingview", "TradingView Essential annuel", tv_an,
              f"Formule retenue pour le budget récurrent : Essential annuel 186,48 €/an, soit {tv_mois:.2f} €/mois (prélèvement le 6/12). "
              f"En octobre, le Premium mensuel de {tv_paid_oct:.2f} € a encore été prélevé ; il n'est pas reconduit."),
@@ -794,7 +796,7 @@ def build():
               "TradingView Essential annuel est dans les provisions. WordPress est sur la ligne Air Glow.",
               octobre_eur=abo_recurrent, novembre_eur=None, abonnements=rec_abos),
         poste("impots_recurrents", "Impôts récurrents", 0.0,
-              "Le solde IR 2025 (288 €) est en provisions. Aucun autre prélèvement d'impôt en octobre ; le PAS est déjà dans le salaire net Tesla.",
+              "Le solde IR 2025 (288 €) est en provisions. Aucun autre prélèvement d'impôt en octobre ",
               octobre_eur=0.0, novembre_eur=0.0),
         poste("energie", "Énergie", 0.0,
               "Aucune facture d'électricité ou de gaz en octobre 2026. Possible inclusion dans le loyer, facturation trimestrielle, ou paiement hors de ces comptes — trou à vérifier.",

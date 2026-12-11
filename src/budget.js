@@ -618,12 +618,8 @@ function bdgJointHtml(b){
     });
     return c.id==='courses'? (row+bdgLidlBlock(c)) : row;
   }).join('');
-  const resteNeg=Number(tot.reste_eur)<0;
   const depNote=tot.depenses_note||'Hors virements internes, épargne, investissement et Air Glow, frais de fonctionnement';
   const depRow=bdgRow({id:'bdg-joint-depenses',cls:['bdg-foot','bdg-tot-dep'],poste:'Total dépenses personnelles',detail:'Hors virements internes, épargne, investissement et Air Glow, frais de fonctionnement',obsUsd:bdgAmt(tot.depenses_usd,'USD'),obsEur:bdgAmt(tot.depenses_eur,'EUR'),projUsd:bdgAmt(tot.depenses_usd,'USD'),projEur:bdgAmt(tot.depenses_eur,'EUR'),objectif:'—'});
-  const revDet=bdgOpsDetails(j.revenus_operations||[], tot.revenus_detail||'Revenus d’octobre');
-  const revRow=bdgRow({id:'bdg-joint-revenus',cls:['bdg-foot','bdg-tot-rev'],poste:'Total revenus',detailsHtml:revDet,obsUsd:bdgAmt(tot.revenus_usd,'USD'),obsEur:bdgAmt(tot.revenus_eur,'EUR'),projUsd:bdgAmt(tot.revenus_usd,'USD'),projEur:bdgAmt(tot.revenus_eur,'EUR'),objectif:'—'});
-  const resteRow=bdgRow({id:'bdg-joint-reste',cls:['bdg-foot','bdg-tot-reste',resteNeg?'is-over':'is-ok'],poste:'Reste (revenus − dépenses)',detail:tot.reste_formule||'Revenus − dépenses',obsUsd:bdgAmt(tot.reste_usd,'USD'),obsEur:bdgAmt(tot.reste_eur,'EUR'),projUsd:bdgAmt(tot.reste_usd,'USD'),projEur:bdgAmt(tot.reste_eur,'EUR'),objectif:'—'});
   const remb=j.remboursements_operations||[];
   const rembRow=remb.length?bdgRow({id:'bdg-joint-remb',cls:['bdg-annexe'],poste:'Remboursements (à part)',detailsHtml:bdgOpsDetails(remb, tot.remboursements_note||'Remboursements, non inclus dans les revenus'),obsUsd:bdgAmt(tot.remboursements_usd,'USD'),obsEur:bdgAmt(tot.remboursements_eur,'EUR'),projUsd:'—',projEur:'—',objectif:'—'}):'';
   const vin=j.virements_internes_entrants||[];
@@ -649,8 +645,6 @@ function bdgJointHtml(b){
     </div>
     <div class="home-strip bdg-kvs">
       <div class="home-kv"><span class="l">Dépenses perso</span><b>${bdgAmt(tot.depenses_eur,'EUR')}</b><small>${bdgAmt(tot.depenses_usd,'USD')}</small></div>
-      <div class="home-kv"><span class="l">Revenus</span><b>${bdgAmt(tot.revenus_eur,'EUR')}</b><small>${bdgAmt(tot.revenus_usd,'USD')}</small></div>
-      <div class="home-kv ${resteNeg?'is-down':''}"><span class="l">Reste</span><b class="${resteNeg?'down':'up'}">${bdgAmt(tot.reste_eur,'EUR')}</b><small class="${resteNeg?'down':'up'}">${bdgAmt(tot.reste_usd,'USD')}</small></div>
       <div class="home-kv bdg-kv-pro"><span class="l">Air Glow, frais de fonctionnement</span><b>${bdgAmt((tot.air_glow_eur!=null?tot.air_glow_eur:tot.air_glow_pub_eur),'EUR')}</b><small>${bdgAmt((tot.air_glow_usd!=null?tot.air_glow_usd:tot.air_glow_pub_usd),'USD')}</small></div>
     </div>
     <div class="home-table-scroll">
@@ -658,8 +652,6 @@ function bdgJointHtml(b){
         ${bdgHead()}
         ${rows}
         ${depRow}
-        ${revRow}
-        ${resteRow}
         ${rembRow}
         ${vinRow}
         ${glowRow}
@@ -703,10 +695,7 @@ function bdgComptesHtml(b){
     });
     return isCourses? (row+bdgLidlBlock(c)) : row;
   }).join('');
-  const resteNeg=Number(tot.reste_eur)<0;
   const depRow=bdgRowSimple({id:'bdg-comptes-depenses',cls:['bdg-foot','bdg-tot-dep'],poste:'Dépenses',obsEur:bdgAmt(tot.depenses_eur,'EUR'),objectif:'—'});
-  const revRow=bdgRowSimple({id:'bdg-comptes-revenus',cls:['bdg-foot','bdg-tot-rev'],poste:'Revenus',detailsHtml:(j.revenus_operations||[]).length?bdgOpsDetailsSimple(j.revenus_operations, (j.revenus_operations.length+' encaissement'+(j.revenus_operations.length>1?'s':''))):'',obsEur:bdgAmt(tot.revenus_eur,'EUR'),objectif:'—'});
-  const resteRow=bdgRowSimple({id:'bdg-comptes-reste',cls:['bdg-foot','bdg-tot-reste',resteNeg?'is-over':'is-ok'],poste:'Reste',obsEur:bdgAmt(tot.reste_eur,'EUR'),objectif:'—'});
   const remb=j.remboursements_operations||[];
   const rembRow=remb.length?bdgRowSimple({id:'bdg-comptes-remb',cls:['bdg-annexe'],poste:'Remboursements',detailsHtml:bdgOpsDetailsSimple(remb, 'à part, hors revenus'),obsEur:bdgAmt(tot.remboursements_eur,'EUR'),objectif:'—'}):'';
   const glow=bdgAirGlowOf(cats);
@@ -721,16 +710,12 @@ function bdgComptesHtml(b){
     </div>
     <div class="home-strip bdg-kvs bdg-kvs-simple">
       <div class="home-kv"><span class="l">Dépenses</span><b>${bdgAmt(tot.depenses_eur,'EUR')}</b></div>
-      <div class="home-kv"><span class="l">Revenus</span><b>${bdgAmt(tot.revenus_eur,'EUR')}</b></div>
-      <div class="home-kv ${resteNeg?'is-down':''}"><span class="l">Reste</span><b class="${resteNeg?'down':'up'}">${bdgAmt(tot.reste_eur,'EUR')}</b></div>
     </div>
     <div class="home-table-scroll">
       <div class="home-table bdg-table bdg-table-simple" id="bdg-table-comptes">
         ${bdgHeadSimple()}
         ${rows}
         ${depRow}
-        ${revRow}
-        ${resteRow}
       </div>
     </div>
     <div class="bdg-annex">
@@ -798,10 +783,10 @@ function bdgMensuelHtml(b){
   const epar=m.epargne_realisee||{};
   const met=m.methode||{};
   const hyps=met.hypotheses||[];
-  const defic=!!(m.deficitaire||act.deficitaire||Number(act.eur)<0);
+  const defic=false;
   const actTone=defic?'down':'up';
   const cibTone=Number(cib.eur)<0?'down':'up';
-  const noteHaut=m.note_haut||rev.note_base||'Base prudente : [montant masqué] + prime [montant masqué], sans commissions, la co-titulaire sans revenu';
+  const noteHaut='';
   const refLib=m.mois_reference_libelle||(m.periode&&m.periode.libelle)||'Octobre 2026';
   const moisSec=res.mois_securite;
   const moisSecTxt=(moisSec==null||moisSec==='')?'—':(Number(moisSec).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0mois');
@@ -809,39 +794,17 @@ function bdgMensuelHtml(b){
   const ag=m.air_glow||{};
   const actAgTone=Number(act.avec_air_glow_eur)<0?'down':'up';
   const cibAgTone=Number(cib.avec_air_glow_eur)<0?'down':'up';
-  const alerte=`<p class="bdg-moy-phrase">Base prudente, hors Air Glow.</p>`;
+  const alerte='';
   const kv=`<div class="home-strip bdg-kvs bdg-moy-kvs bdg-kvs-simple">
-      ${bdgMoyKv('Revenus', rev.total_moyenne_eur, rev.total_moyenne_usd, [], '', true)}
       ${bdgMoyKv('Dépenses', dep.moyenne_eur, dep.moyenne_usd, [], '', true)}
-      ${bdgMoyKv('Manque / mois', act.eur, act.usd, [], actTone, true)}
-      <div class="home-kv is-down"><span class="l">Objectif</span><b class="down">réduire de ${bdgAmtEuro(red.eur)}/mois</b></div>
     </div>`;
   const kvDetail=`<div class="home-strip bdg-kvs bdg-moy-kvs">
       ${bdgMoyKv('Air Glow, frais de fonctionnement (moyenne d\'octobre)', ag.moyenne_octobre_eur, ag.moyenne_octobre_usd, ['bdg-kv-pro'])}
-      ${bdgMoyKv('Capacité y compris Air Glow', act.avec_air_glow_eur, act.avec_air_glow_usd, ['bdg-kv-pro'], actAgTone)}
-      ${bdgMoyKv('Capacité cible personnelle', cib.eur, cib.usd, ['bdg-kv-fixe'], cibTone)}
-      ${bdgMoyKv('Capacité cible y compris Air Glow', cib.avec_air_glow_eur, cib.avec_air_glow_usd, ['bdg-kv-pro'], cibAgTone)}
       <div class="home-kv${(moisSec!=null&&moisSec<3)?' is-down':''}"><span class="l">Mois de sécurité</span><b class="${(moisSec!=null&&moisSec<3)?'down':''}">${moisSecTxt}</b><small>${bdgAmt(res.epargne_disponible_eur,'EUR')} d'épargne dispo</small></div>
-      ${bdgMoyKv('Bonus France Travail (hors base)', bonus.octobre_eur, bonus.octobre_usd)}
-      ${bdgMoyKv('Revenus réels d\'octobre (comparaison)', obs.total_eur, obs.total_usd)}
     </div>`;
-  const alerteDetail=defic?('<div class="bdg-moy-alerte" role="status">Il te manque '+bdgAmtEuro(act.eur)+'/mois ('+bdgAmtEuro(act.avec_air_glow_eur)+' avec Air Glow). Objectif : réduire tes dépenses de '+bdgAmtEuro(red.eur)+'/mois ('+bdgAmtEuro(red.avec_air_glow_eur)+' avec Air Glow).</div>'):'';
+  const alerteDetail='';
   const hypHtml=hyps.length?(`<div class="bdg-moy-hyp"><h3 class="bdg-moy-h">Hypothèses de calcul</h3><ol>${hyps.map(h=>`<li>${bdgEsc(h)}</li>`).join('')}</ol></div>`):'';
-  const sal=rev.salaire_tesla||{};
-  const ft=rev.france_travail||{};
-  const revRows=[
-    {libelle:'Salaire net (base prudente)', moyenne_eur:base.salaire_net_eur, moyenne_usd:base.salaire_net_usd, detail:'[montant masqué] par mois, sans commissions. la co-titulaire n\'a aucun revenu.'},
-    {libelle:'Prime de participation (lissée)', moyenne_eur:base.prime_mensuelle_eur, moyenne_usd:base.prime_mensuelle_usd, detail:'4 000 € par an, soit [montant masqué] € / mois lissés sur 12 mois.'},
-    {libelle:'France Travail (bonus temporaire, hors base)', moyenne_eur:bonus.moyenne_eur, moyenne_usd:bonus.moyenne_usd, detail:bonus.note},
-    {libelle:'Salaire Tesla réellement perçu en octobre (comparaison)', moyenne_eur:sal.octobre_eur, moyenne_usd:sal.octobre_usd, detail:sal.note},
-    {libelle:'France Travail observé en octobre (comparaison)', moyenne_eur:ft.octobre_eur, moyenne_usd:usdSafe(ft.octobre_eur), detail:ft.note},
-    {libelle:'Dividendes et coupons nets d\'octobre (hors base)', moyenne_eur:(rev.dividendes_coupons_octobre||{}).net_eur, moyenne_usd:(rev.dividendes_coupons_octobre||{}).net_usd, detail:(rev.dividendes_coupons_octobre||{}).note}
-  ].map(p=>bdgMoyRow(p)).join('');
-  const revBlock=`<div class="bdg-moy-block" id="bdg-moy-revenus">
-      <h3 class="bdg-moy-h">Revenus mensuels</h3>
-      <div class="bdg-moy-table">${bdgMoyHead()}${revRows}${bdgMoyFoot('Total base prudente (retenue)', rev.total_moyenne_eur, rev.total_moyenne_usd)}</div>
-      <p class="bdg-moy-p">Comparaison : revenus réellement perçus en octobre ${bdgAmt(obs.total_eur,'EUR')} / ${bdgAmt(obs.total_usd,'USD')}. Avec le bonus France Travail en plus de la base prudente : ${bdgAmt(rev.variante_avec_france_travail_eur,'EUR')} / ${bdgAmt(rev.variante_avec_france_travail_usd,'USD')}. Les dividendes et coupons nets d'octobre (${bdgAmt((rev.dividendes_coupons_octobre||{}).net_eur,'EUR')}) sont affichés en face des frais de courtage, sans entrer dans la base prudente.</p>
-    </div>`;
+  const revBlock='';
   const groupes=(m.groupes||[]).map(g=>{
     const cls='bdg-moy-grp-'+g.id;
     const rows=(g.postes||[]).map(p=>bdgMoyRow(p,[cls])).join('');
@@ -903,29 +866,22 @@ const eparBlock=`<div class="bdg-moy-block" id="bdg-moy-epargne">
   const pistesHtml=`<div class="bdg-moy-block" id="bdg-moy-pistes">
       <h3 class="bdg-moy-h">Objectif courses et pistes de réduction</h3>
       <ul class="bdg-moy-list">${(m.pistes||[]).map(t=>{
-        const flag=t.decide?' · décidé le 26/11/2026':(t.dans_panier_cible?' · retenue dans la capacité cible':'');
+        const flag=t.decide?' · décidé le 26/11/2026':(t.dans_panier_cible?' · retenue dans le panier cible':'');
         return `<li><h3>${bdgEsc(t.libelle||'')} <span class="bdg-moy-eco">${bdgAmt(t.economie_eur_mois,'EUR')}/mois</span></h3><p>${bdgEsc((t.source||'')+' '+(t.note||'')+flag)}</p></li>`;
       }).join('')}</ul>
-      <p class="bdg-moy-p">${bdgEsc(pan.note||'')} Total du panier : ${bdgAmt(pan.total_economie_eur,'EUR')} / ${bdgAmt(pan.total_economie_usd,'USD')}. ${bdgEsc(red.libelle||"Objectif de réduction sur les autres postes pour atteindre l'équilibre")} : ${bdgAmt(red.eur,'EUR')} / ${bdgAmt(red.usd,'USD')} (déficit actuel − panier).</p>
+      <p class="bdg-moy-p">${bdgEsc(pan.note||'')} Total du panier : ${bdgAmt(pan.total_economie_eur,'EUR')} / ${bdgAmt(pan.total_economie_usd,'USD')}.</p>
     </div>`;
   const synt=`<div class="bdg-moy-block" id="bdg-moy-synthese">
       <h3 class="bdg-moy-h">Synthèse</h3>
       <div class="bdg-moy-table">${bdgMoyHead()}
-        ${bdgMoyRow({libelle:'Base prudente de revenus', moyenne_eur:rev.total_moyenne_eur, moyenne_usd:rev.total_moyenne_usd, detail:noteHaut})}
         ${bdgMoyRow({libelle:'Dépenses personnelles d\'octobre (hors Air Glow)', moyenne_eur:dep.moyenne_eur, moyenne_usd:dep.moyenne_usd, detail:dep.detail})}
         ${bdgMoyRow({libelle:'Air Glow, frais de fonctionnement (moyenne d\'octobre)', moyenne_eur:ag.moyenne_octobre_eur, moyenne_usd:ag.moyenne_octobre_usd, detail:ag.note||''})}
-        ${bdgMoyRow({libelle:"Capacité personnelle (hors Air Glow)", moyenne_eur:act.eur, moyenne_usd:act.usd, detail:(act.formule||'')+' '+(act.note||'')+(defic?' Budget personnel déficitaire sur cette base.':'')})}
-        ${bdgMoyRow({libelle:'Capacité y compris Air Glow', moyenne_eur:act.avec_air_glow_eur, moyenne_usd:act.avec_air_glow_usd, detail:act.avec_air_glow_formule||''})}
-        ${bdgMoyRow({libelle:'Capacité cible personnelle', moyenne_eur:cib.eur, moyenne_usd:cib.usd, detail:cib.formule})}
-        ${bdgMoyRow({libelle:'Capacité cible y compris Air Glow', moyenne_eur:cib.avec_air_glow_eur, moyenne_usd:cib.avec_air_glow_usd, detail:cib.avec_air_glow_formule||''})}
-        ${bdgMoyRow({libelle:(red.libelle||"Objectif de réduction personnel pour l'équilibre"), moyenne_eur:red.eur, moyenne_usd:red.usd, detail:(red.formule||'')+' '+(red.note||'')})}
         ${bdgMoyRow({libelle:"Objectif proposé", moyenne_eur:obj.propose_eur, moyenne_usd:obj.propose_usd, detail:obj.note})}
         ${bdgMoyRow({libelle:'Épargne disponible (25/11)', moyenne_eur:res.epargne_disponible_eur, moyenne_usd:res.epargne_disponible_usd, detail:res.epargne_disponible_note})}
         ${bdgMoyRow({libelle:'Mois de sécurité : '+moisSecTxt, moyenne_eur:null, moyenne_usd:null, detail:'Nombre de mois de charges fixes couverts par l\'épargne disponible. '+(res.note||'')})}
         ${bdgMoyRow({libelle:'Réserve 3 mois de charges fixes', moyenne_eur:res.mois_3_eur, moyenne_usd:res.mois_3_usd, detail:res.detail})}
         ${bdgMoyRow({libelle:'Réserve 6 mois de charges fixes', moyenne_eur:res.mois_6_eur, moyenne_usd:res.mois_6_usd, detail:res.note})}
       </div>
-      <p class="bdg-moy-p">Comparaison (capacité personnelle, hors Air Glow) : avec les revenus réellement perçus en octobre, ${bdgAmt(act.variante_octobre_observe_eur,'EUR')} (y compris Air Glow : ${bdgAmt(act.variante_octobre_observe_avec_air_glow_eur,'EUR')}). Avec le bonus France Travail en plus de la base prudente : ${bdgAmt(act.variante_avec_france_travail_eur,'EUR')} (y compris Air Glow : ${bdgAmt(act.variante_avec_france_travail_avec_air_glow_eur,'EUR')}). ${bdgEsc(cib.variante_grok_heavy_mensuel_note||'')}</p>
     </div>`;
   const floues=`<div class="bdg-moy-block" id="bdg-moy-flou">
       <h3 class="bdg-moy-h">Lignes encore floues</h3>
@@ -942,7 +898,6 @@ const eparBlock=`<div class="bdg-moy-block" id="bdg-moy-epargne">
     <div data-bdg-fold="mensuel-plus" data-bdg-fold-default="closed" id="bdg-mensuel-plus">
       <h3 class="bdg-moy-h">${bdgFoldTitle('mensuel-plus', 'Voir le détail', 'bdg-mensuel-body')}</h3>
       <div class="bdg-fold-body" id="bdg-mensuel-body">
-        <p class="bdg-moy-note">${bdgEsc(noteHaut)}</p>
         ${kvDetail}${alerteDetail}
         ${hypHtml}
         ${revBlock}

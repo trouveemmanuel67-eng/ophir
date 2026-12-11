@@ -755,10 +755,8 @@ function homeBdgDash(){
   const capV=cap.eur;
   const defic=!!(cap.deficitaire||bm.deficitaire);
   const mois=bm.mois_reference_libelle||bm.titre||'';
-  const tip=[defic?'Déficitaire sur la base prudente.':'',bm.note_haut||'',cap.formule||cap.note||'',mois?('Référence '+mois):''].filter(Boolean).join(' · ')||'Ouvrir le Budget';
+  const tip=[mois?('Référence '+mois):''].filter(Boolean).join(' · ')||'Ouvrir le Budget';
   return homeMoreCard('#budget','Budget',[
-    {l:'Capacité / mois',v:capV==null?'—':fmt(capV)},
-    {l:'Revenus',v:fmtAbs(rev.total_moyenne_eur)},
     {l:'Dépenses',v:fmtAbs(dep.moyenne_eur)}
   ],tip);
 }
