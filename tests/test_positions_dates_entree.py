@@ -15,10 +15,9 @@ RX = json.loads((ROOT / "data" / "positions_revolutx.json").read_text(encoding="
 
 DATED = {
     "CAT", "FUC", "URNU", "AVGO", "MU", "HWM", "GOOGL", "ENPH", "LRCX",
-    "CFD-EG",
     "CFD-MCK", "CFD-WAT", "CFD-LH", "CFD-CAH", "CFD-KR", "CFD-KO",
     "CFD-MTD",
-    "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX", "CFD-GEHC",
+    "CFD-WMT", "CFD-CRL", "CFD-VLTO", "CFD-BBY", "CFD-RVTY", "CFD-DGX",
     "CFD-BRK.B", "CFD-PG", "CFD-GILD", "CFD-CHD",
     "ER7", "PAAS", "EH1Y", "NVDA", "BKNG", "IB1T", "CFD-MSTR", "CFD-MDLZ",
 }
@@ -85,6 +84,11 @@ def test_pas_de_date_inventee_sur_lignes_historiques():
     bdx = POS["clotures_cfd_bdx_2026_12_11"]["position_retiree"]
     assert bdx["id"] == "CFD-BDX"
     assert bdx["date_entree"] == "2026-11-25"
+    # Shorts GEHC:CFD et EG:CFD clôturés le 11/12/2026 : dates d'entrée conservées dans les clôtures.
+    gehc = POS["clotures_cfd_gehc_2026_12_11"]["position_retiree"]
+    assert gehc["id"] == "CFD-GEHC" and gehc["date_entree"] == "2026-12-01"
+    eg = POS["clotures_cfd_eg_2026_12_11"]["position_retiree"]
+    assert eg["id"] == "CFD-EG" and eg["date_entree"] == "2026-11-25"
 
 
 def test_dates_connues_coherentes():

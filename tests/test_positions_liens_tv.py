@@ -90,7 +90,6 @@ process.stdout.write(JSON.stringify(out));
         "BBY-CFD": "NYSE:BBY",
         "RVTY-CFD": "NYSE:RVTY",
         "DGX-CFD": "NYSE:DGX",
-        "GEHC-CFD": "NASDAQ:GEHC",
         "ER7": "EURONEXT:ERA",
         "PAAS": "NYSE:PAAS",
         "EH1Y": "XETR:EH1Y",

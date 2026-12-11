@@ -88,8 +88,8 @@ def test_eh1y_position_spot_active_pru_hors_frais():
     assert r["date_entree"] == "2026-12-01"
     assert POS["n_en_attente"] == 1
     assert REV["n_en_attente"] == 1
-    assert POS["n_actives"] == 47
-    assert REV["n_actives"] == 44
+    assert POS["n_actives"] == 45
+    assert REV["n_actives"] == 42
 
 
 def test_patrimoine_officiel_inchange():
@@ -148,7 +148,7 @@ def test_eramet_vente_en_attente_ouverture_02_12():
     assert p["investi"] == 497.01
     assert "date_vente" not in p or not p.get("date_vente")
     assert p.get("prix_execution_vente") is None
-    assert POS["n_actives"] == 47
+    assert POS["n_actives"] == 45
     assert POS["n_en_attente"] == 1
     tvs = {x["tv"] for x in GI["liste"]}
     assert "EURONEXT:ERA" not in tvs
@@ -180,7 +180,7 @@ def test_enph_vente_en_attente_01_12():
     assert p["investi"] == 544.78
     assert p["valeur_usd"] == 598.17
     assert p.get("prix_execution_vente") is None
-    assert POS["n_actives"] == 47
+    assert POS["n_actives"] == 45
     assert POS["n_en_attente"] == 1
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NASDAQ:ENPH" not in tvs
@@ -192,7 +192,7 @@ def test_enph_vente_en_attente_01_12():
 def test_spcx_clos_et_enph_toujours_en_attente():
     assert sum(1 for p in POS["positions"] if p["id"] == "CFD-SPCX") == 0  # rouvert le 08/12, clôturé le 10/12
     assert POS["clotures_cfd_spcx_2026_12_01"]["pnl_realise_estime_usd"] == 82.08
-    assert POS["n_actives"] == 47
+    assert POS["n_actives"] == 45
     assert _by_id(POS)["ENPH"].get("vente_en_attente") is True
     tvs = {x["tv"] for x in GI["liste"]}
     assert "NASDAQ:ENPH" not in tvs
@@ -222,5 +222,5 @@ def test_fuc_vente_en_attente_04_12():
     assert p.get("prix_execution_vente") is None
     assert p["quantite"] == 22.59053425
     assert p["prix_moyen"] == 30.07
-    assert POS["n_actives"] == 47
+    assert POS["n_actives"] == 45
     assert POS["n_en_attente"] == 1  # CHD seulement ; FUC reste active

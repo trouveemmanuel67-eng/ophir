@@ -23,24 +23,24 @@
   ],
   "kpis": {
     "n_trades": 85,
-    "n_clos": 39,
-    "n_ouverts": 42,
+    "n_clos": 41,
+    "n_ouverts": 40,
     "n_en_attente": 4,
-    "n_avec_pnl": 30,
+    "n_avec_pnl": 32,
     "n_pnl_reel": 24,
-    "n_pnl_estime": 6,
+    "n_pnl_estime": 8,
     "n_pnl_approx_exclus": 1,
-    "n_gains": 17,
+    "n_gains": 19,
     "n_pertes": 12,
     "n_nuls": 1,
-    "taux_reussite": 0.5862,
-    "taux_reussite_pct": 58.6,
+    "taux_reussite": 0.6129,
+    "taux_reussite_pct": 61.3,
     "pnl_realise_reel_usd": -2218.99,
-    "pnl_realise_estime_usd": 355.68,
-    "pnl_realise_total_usd": -1863.31,
-    "gain_moyen_usd": 47.17,
+    "pnl_realise_estime_usd": 431.72,
+    "pnl_realise_total_usd": -1787.27,
+    "gain_moyen_usd": 46.2,
     "perte_moyenne_usd": -222.09,
-    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (24 relus comme réels, 6 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
+    "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (24 relus comme réels, 8 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
     "seuil_echantillon": 30,
     "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
@@ -48,7 +48,7 @@
     "par_mois": [
       {
         "cle": "2026-11",
-        "n": 28,
+        "n": 27,
         "n_clos": 14,
         "n_avec_pnl": 13,
         "taux_reussite_pct": 38.5,
@@ -57,11 +57,11 @@
       },
       {
         "cle": "2026-12",
-        "n": 50,
-        "n_clos": 25,
-        "n_avec_pnl": 17,
-        "taux_reussite_pct": 75.0,
-        "pnl_usd": 306.3,
+        "n": 51,
+        "n_clos": 27,
+        "n_avec_pnl": 19,
+        "taux_reussite_pct": 77.8,
+        "pnl_usd": 382.34,
         "echantillon_suffisant": false
       },
       {
@@ -123,10 +123,10 @@
       {
         "cle": "non renseigné",
         "n": 68,
-        "n_clos": 25,
-        "n_avec_pnl": 20,
-        "taux_reussite_pct": 68.4,
-        "pnl_usd": 331.06,
+        "n_clos": 27,
+        "n_avec_pnl": 22,
+        "taux_reussite_pct": 71.4,
+        "pnl_usd": 407.1,
         "echantillon_suffisant": false
       },
       {
@@ -143,10 +143,10 @@
       {
         "cle": "CFD",
         "n": 43,
-        "n_clos": 19,
-        "n_avec_pnl": 15,
-        "taux_reussite_pct": 71.4,
-        "pnl_usd": -1790.39,
+        "n_clos": 21,
+        "n_avec_pnl": 17,
+        "taux_reussite_pct": 75.0,
+        "pnl_usd": -1714.35,
         "echantillon_suffisant": false
       },
       {
@@ -235,11 +235,11 @@
       {
         "cle": "non renseigné",
         "n": 80,
-        "n_clos": 35,
-        "n_avec_pnl": 29,
-        "taux_reussite_pct": 57.1,
-        "pnl_usd": -1917.31,
-        "echantillon_suffisant": false
+        "n_clos": 37,
+        "n_avec_pnl": 31,
+        "taux_reussite_pct": 60.0,
+        "pnl_usd": -1841.27,
+        "echantillon_suffisant": true
       },
       {
         "cle": "non renseigné : « surachat et défensives » (routine du matin du 9/12) introuvable dans les données du site. Fiche APEX SHORT publiée (clôture hebdo 20/11, non recalculée) : RSI +0 · MACD +0 · CCI +10 · Fond +80 · Sentiment Consommation de base (XLP) 73 : +12 · H +0 · MM40 hebdo : écart +8,5 %, +6 pts · Valo +7 · SI +7  →  122 / 250",
@@ -2202,13 +2202,34 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-11",
+        "heure": "19:04",
+        "prix": 78.98,
+        "pnl_usd": 30.23,
+        "pnl_qualite": "estime",
+        "frais": 1.16,
+        "heure_libelle": "19 h 04",
+        "pnl_brut_usd": 31.39,
+        "pnl_eur": 27.62,
+        "pnl_brut_eur": 28.68,
+        "overnight_usd": null,
+        "marge_liberee_usd": 93.17,
+        "montant_credite_usd": 92.01,
+        "ecart_cloture_usd": 0.03,
+        "pnl_affiche_revolut_usd": 0.0,
+        "pnl_libelle": "≈ +30,23 $ net des frais de clôture 1,16 $ (brut +31,39 $) ; overnight non renseigné",
+        "quantite_fermee": 5.9,
+        "quantite_restante": 0,
+        "note": "Capture Revolut du 11/12/2026 à 19 h 04 (Europe/Paris) : achat au marché de 5,9 GEHC:CFD (clôture d'un short) à 78,98 $. Frais 1,16 $, marge libérée 93,17 $, montant affiché +92,01 $ (= marge libérée 93,17 − frais 1,16 ; ce n'est pas le gain), écart à la clôture 0,03 $, P&L indicatif 0 $ (non utilisé). Clôture totale : 5,9 u détenues, 5,9 u fermées, 0 restante. P&L calculé depuis le prix d'entrée enregistré 84,3 $ : (84,3 − 78,98) × 5,9 = +31,39 $ brut ; ≈ +30,23 $ après frais de clôture 1,16 $. Frais d'ouverture du 01/12 (1,24 $) non déduits dans ce net. Overnight non renseigné. R réalisé : non calculable (aucun stop défini)."
+      },
+      "duree": "10 j",
+      "lecon": "Short GEHC clôturé en gain, mais sans stop ni objectif posés à l'entrée : le risque pris n'était pas borné.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 11/12/2026 à 19 h 04 (Europe/Paris) : achat au marché de 5,9 GEHC:CFD (clôture d'un short) à 78,98 $. Frais 1,16 $, marge libérée 93,17 $, montant affiché +92,01 $ (= marge libérée 93,17 − frais 1,16 ; ce n'est pas le gain), écart à la clôture 0,03 $, P&L indicatif 0 $ (non utilisé). Clôture totale : 5,9 u détenues, 5,9 u fermées, 0 restante. P&L calculé depuis le prix d'entrée enregistré 84,3 $ : (84,3 − 78,98) × 5,9 = +31,39 $ brut ; ≈ +30,23 $ après frais de clôture 1,16 $. Frais d'ouverture du 01/12 (1,24 $) non déduits dans ce net. Overnight non renseigné. R réalisé : non calculable (aucun stop défini)."
       ],
       "devise": "USD",
       "stop": null,
@@ -2216,7 +2237,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "cfd-dgx-2026-12-01",
@@ -2877,13 +2898,34 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "sortie": {
+        "date": "2026-12-11",
+        "heure": "19:05",
+        "prix": 393.1,
+        "pnl_usd": 45.81,
+        "pnl_qualite": "estime",
+        "frais": 1.12,
+        "heure_libelle": "19 h 05",
+        "pnl_brut_usd": 46.93,
+        "pnl_eur": 41.86,
+        "pnl_brut_eur": 42.88,
+        "overnight_usd": null,
+        "marge_liberee_usd": 89.61,
+        "montant_credite_usd": 88.49,
+        "ecart_cloture_usd": 0.06,
+        "pnl_affiche_revolut_usd": 0.0,
+        "pnl_libelle": "≈ +45,81 $ net des frais de clôture 1,12 $ (brut +46,93 $) ; overnight non renseigné",
+        "quantite_fermee": 1.14,
+        "quantite_restante": 0,
+        "note": "Capture Revolut du 11/12/2026 à 19 h 05 (Europe/Paris) : achat au marché de 1,14 EG:CFD (clôture d'un short) à 393,10 $. Frais 1,12 $, marge libérée 89,61 $, montant affiché +88,49 $ (= marge libérée 89,61 − frais 1,12 ; ce n'est pas le gain), écart à la clôture 0,06 $, P&L indicatif 0 $ (non utilisé). Clôture totale : 1,14 u détenues, 1,14 u fermées, 0 restante. P&L calculé depuis le prix d'entrée enregistré 434,27 $ : (434,27 − 393,10) × 1,14 = +46,93 $ brut ; ≈ +45,81 $ après frais de clôture 1,12 $. Frais d'ouverture non communiqués, non déduits. Overnight non renseigné. R réalisé : non calculable (aucun stop défini)."
+      },
+      "duree": "16 j",
+      "lecon": "Short EG clôturé en gain, mais sans stop ni objectif posés à l'entrée : le risque pris n'était pas borné.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
-        "data/positions.json (livre courant)."
+        "data/positions.json (livre courant).",
+        "Capture Revolut du 11/12/2026 à 19 h 05 (Europe/Paris) : achat au marché de 1,14 EG:CFD (clôture d'un short) à 393,10 $. Frais 1,12 $, marge libérée 89,61 $, montant affiché +88,49 $ (= marge libérée 89,61 − frais 1,12 ; ce n'est pas le gain), écart à la clôture 0,06 $, P&L indicatif 0 $ (non utilisé). Clôture totale : 1,14 u détenues, 1,14 u fermées, 0 restante. P&L calculé depuis le prix d'entrée enregistré 434,27 $ : (434,27 − 393,10) × 1,14 = +46,93 $ brut ; ≈ +45,81 $ après frais de clôture 1,12 $. Frais d'ouverture non communiqués, non déduits. Overnight non renseigné. R réalisé : non calculable (aucun stop défini)."
       ],
       "devise": "USD",
       "stop": null,
@@ -2891,7 +2933,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": null
+      "r_realise": "non calculable (aucun stop défini)"
     },
     {
       "id": "cat-2026-11-24",

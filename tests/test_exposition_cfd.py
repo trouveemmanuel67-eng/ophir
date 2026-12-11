@@ -36,17 +36,17 @@ def test_ligne_04_12_cours_actuels():
     assert any("25 %" in a and "XPD" in a for a in ligne["alertes"])
     # Pas de ligne de la veille : pas d'alerte de variation du net
     assert all("points de pourcentage" not in a for a in ligne["alertes"])
-    # La ligne 04/12 reste l'historique. Le livre courant est celui du 11/12 (clôture short BDX).
+    # La ligne 04/12 reste l'historique. Le livre courant est celui du 11/12 (clôtures shorts BDX, GEHC et EG).
     jour = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-11")
     rec = calculer()
-    assert rec["nominal_total_usd"] == jour["nominal_total_usd"] == 21042.99
+    assert rec["nominal_total_usd"] == jour["nominal_total_usd"] == 20083.40
     assert jour["nominal_long_usd"] == 10633.53
-    assert jour["nominal_short_usd"] == 10409.46
-    assert jour["net_usd"] == 224.07
-    assert jour["n_long"] == 3 and jour["n_short"] == 20
+    assert jour["nominal_short_usd"] == 9449.87
+    assert jour["net_usd"] == 1183.66
+    assert jour["n_long"] == 3 and jour["n_short"] == 18
     assert jour["plus_grosse_ligne"]["ticker"] == "XPD"
-    assert jour["plus_grosse_ligne"]["pct_nominal"] == 34.58
-    assert jour["marge_utilisee_usd"] == 2302.47
+    assert jour["plus_grosse_ligne"]["pct_nominal"] == 36.23
+    assert jour["marge_utilisee_usd"] == 2103.99
     assert any("XPD" in a and "25 %" in a for a in jour["alertes"])
     assert all("points de pourcentage" not in a for a in jour["alertes"])
     # Les lignes 08/12 (ajout SPCX), 09/12 (ajout short MDLZ) et 10/12 (clôture long SPCX) restent l'historique.
