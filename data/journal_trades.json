@@ -23,10 +23,10 @@
     "Ventes FUC, ENPH, ER7 et clôture MCK:CFD constatées au relevé du 11/12 vers 22 h 00 : prix, dates et P&L d'exécution à relire dans l'historique Revolut, non inventés."
   ],
   "kpis": {
-    "n_trades": 81,
+    "n_trades": 83,
     "n_clos": 45,
     "n_ouverts": 36,
-    "n_en_attente": 0,
+    "n_en_attente": 2,
     "n_avec_pnl": 32,
     "n_pnl_reel": 24,
     "n_pnl_estime": 8,
@@ -58,7 +58,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 50,
+        "n": 52,
         "n_clos": 31,
         "n_avec_pnl": 19,
         "taux_reussite_pct": 77.8,
@@ -114,7 +114,7 @@
       },
       {
         "cle": "idée du titulaire",
-        "n": 4,
+        "n": 6,
         "n_clos": 2,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
@@ -170,7 +170,7 @@
       },
       {
         "cle": "action",
-        "n": 21,
+        "n": 23,
         "n_clos": 9,
         "n_avec_pnl": 6,
         "taux_reussite_pct": 33.3,
@@ -235,7 +235,7 @@
       },
       {
         "cle": "non renseigné",
-        "n": 76,
+        "n": 78,
         "n_clos": 41,
         "n_avec_pnl": 31,
         "taux_reussite_pct": 60.0,
@@ -255,6 +255,110 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "lrcx-achat-attente-2026-12-12",
+      "date": "2026-12-12",
+      "heure": "02:10",
+      "heure_libelle": "02 h 10",
+      "zone": "Europe/Paris",
+      "actif": "Lam Research Corporation",
+      "ticker": "LRCX",
+      "tv": "NASDAQ:LRCX",
+      "sens": "long",
+      "support": "action",
+      "compte": "courtage Revolut",
+      "quantite": 2.92727827,
+      "prix": null,
+      "frais": 1.09,
+      "montant": 535.69,
+      "levier": 1,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": null,
+        "signaux": null,
+        "source": "idée du titulaire",
+        "note_apex_date": null
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [
+        {
+          "type": "ordre_achat",
+          "date": "2026-12-12",
+          "heure": "02:10",
+          "prix_indicatif": 183.0,
+          "quantite_estimee": 2.92727827,
+          "valeur_negociee_usd": 535.69,
+          "frais_usd": 1.09,
+          "execution_prevue": "2026-12-14T15:30:00+01:00",
+          "note": "Achat au marché en attente, renforcement de la ligne LRCX (2,69325576 @ 202,15 $). Montant 500 €, valeur négociée 535,69 $, frais 1,09 $, prix indicatif 183 $, environ 2,92727827 actions. Exécution prévue à l'ouverture US du 14/12/2026 à 15 h 30 (Europe/Paris). Prix d'exécution définitif non relu, non inventé. Stop et objectif non renseignés : R prévu non calculable. Levier 1x (spot)."
+        }
+      ],
+      "sources_donnees": [
+        "Capture Revolut du titulaire du 12/12/2026 à 02 h 10 (Europe/Paris), ordre en attente.",
+        "data/positions.json (ligne en_attente)."
+      ],
+      "devise": "USD"
+    },
+    {
+      "id": "nvda-achat-attente-2026-12-12",
+      "date": "2026-12-12",
+      "heure": "02:08",
+      "heure_libelle": "02 h 08",
+      "zone": "Europe/Paris",
+      "actif": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "tv": "NASDAQ:NVDA",
+      "sens": "long",
+      "support": "action",
+      "compte": "courtage Revolut",
+      "quantite": 4.17594324,
+      "prix": null,
+      "frais": 1.07,
+      "montant": 536.76,
+      "levier": 1,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": null,
+        "signaux": null,
+        "source": "idée du titulaire",
+        "note_apex_date": null
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [
+        {
+          "type": "ordre_achat",
+          "date": "2026-12-12",
+          "heure": "02:08",
+          "prix_indicatif": 128.28,
+          "quantite_estimee": 4.17594324,
+          "valeur_negociee_usd": 535.69,
+          "frais_usd": 1.07,
+          "execution_prevue": "2026-12-14T15:30:00+01:00",
+          "note": "Achat au marché en attente, renforcement de la ligne NVDA (3,67341218 @ 146,27 $). Montant total 536,76 $, frais 1,07 $, valeur négociée 535,69 $, prix indicatif 128,28 $, environ 4,17594324 actions. Exécution prévue à l'ouverture US du 14/12/2026 à 15 h 30 (Europe/Paris). Prix d'exécution définitif non relu, non inventé. Stop et objectif non renseignés : R prévu non calculable. Levier 1x (spot)."
+        }
+      ],
+      "sources_donnees": [
+        "Capture Revolut du titulaire du 12/12/2026 à 02 h 08 (Europe/Paris), ordre en attente.",
+        "data/positions.json (ligne en_attente)."
+      ],
+      "devise": "USD"
+    },
     {
       "id": "cfd-eg-2026-11-25",
       "date": "2026-11-25",
