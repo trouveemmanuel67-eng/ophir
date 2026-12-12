@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 40,
+  "n": 25,
   "liste": [
     {
       "tv": "ETH",
@@ -73,34 +73,6 @@
       ]
     },
     {
-      "tv": "XETR:ELG",
-      "yahoo": "ELG.DE",
-      "nom": "Elmos Semiconductor SE",
-      "note": 197.0,
-      "display": "197",
-      "hex": "#00e5ff",
-      "flag": "cyan",
-      "bande": "cyan",
-      "av": -0.1,
-      "section": "Allemagne – Technologie",
-      "montant": 700,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 37,9",
-        "CCI D 11,4",
-        "Fibonacci 68,6 % (dernier mouvement)",
-        "MM40 -26,9 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "CRYPTO:SOLUSD",
       "yahoo": "SOL",
       "nom": "Solana",
@@ -142,60 +114,6 @@
         "CCI D 18,1",
         "Fibonacci 83,0 % (dernier mouvement)",
         "MM40 -38,4 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:CLS",
-      "yahoo": "CLS",
-      "nom": "Celestica Inc.",
-      "note": 184.0,
-      "display": "184",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 10.8,
-      "section": "Canada – Technologie",
-      "montant": 700,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 36,5",
-        "Fibonacci 68,3 % (dernier mouvement)",
-        "MM40 -36,4 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:AIXA",
-      "yahoo": "AIXA.DE",
-      "nom": "AIXTRON SE",
-      "note": 181.0,
-      "display": "181",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -5.0,
-      "section": "Allemagne – Technologie",
-      "montant": 700,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 11,6",
-        "Fibonacci 65,5 % (dernier mouvement)",
-        "MM40 -27,1 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -257,61 +175,6 @@
       ]
     },
     {
-      "tv": "SIX:VACN",
-      "yahoo": "VACN.SW",
-      "nom": "VAT Group AG",
-      "note": 169.0,
-      "display": "169",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -34.2,
-      "section": "Suisse – Industrie",
-      "montant": 600,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 35,1",
-        "CCI D 5,83",
-        "Fibonacci 52,9 % (dernier mouvement)",
-        "MM40 -20,5 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:IFX",
-      "yahoo": "IFX.DE",
-      "nom": "Infineon Technologies AG",
-      "note": 166.0,
-      "display": "166",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -17.9,
-      "section": "Allemagne – Technologie",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 6,51",
-        "Fibonacci 73,4 % (dernier mouvement)",
-        "MM40 -21,4 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "EURONEXT:SOI",
       "yahoo": "SOI.PA",
       "nom": "Soitec SA",
@@ -333,32 +196,6 @@
         "CCI D 11,4",
         "Fibonacci 46,1 % (dernier mouvement)",
         "MM40 -7,6 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:ENR",
-      "yahoo": "ENR.DE",
-      "nom": "Siemens Energy AG",
-      "note": 162.0,
-      "display": "162",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -29.5,
-      "section": "Allemagne – Industrie",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 56,0 % (dernier mouvement)",
-        "MM40 -17,7 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -444,32 +281,6 @@
       ]
     },
     {
-      "tv": "NASDAQ:NOVT",
-      "yahoo": "NOVT",
-      "nom": "Novanta Inc.",
-      "note": 159.0,
-      "display": "159",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 11.0,
-      "section": "Canada – Technologie",
-      "montant": 600,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 68,3 % (dernier mouvement)",
-        "MM40 -13,3 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "LSE:IPLT",
       "yahoo": "IPLT.L",
       "nom": "iShares Physical Platinum ETC",
@@ -492,61 +303,6 @@
         "CCI D 14,1",
         "Fibonacci 81,0 % (dernier mouvement)",
         "MM40 -27,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NASDAQ:SSRM",
-      "yahoo": "SSRM",
-      "nom": "SSR Mining Inc.",
-      "note": 157.0,
-      "display": "157",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -28.2,
-      "section": "Canada – Matériaux",
-      "montant": 600,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 14,5",
-        "Fibonacci 69,1 % (dernier mouvement)",
-        "MM40 -15,4 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:HOT",
-      "yahoo": "HOT.DE",
-      "nom": "HOCHTIEF Aktiengesellschaft",
-      "note": 153.0,
-      "display": "153",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -39.4,
-      "section": "Allemagne – Industrie",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 36,7",
-        "CCI D 15,2",
-        "Fibonacci 51,3 % (dernier mouvement)",
-        "MM40 -19,1 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -602,33 +358,6 @@
         "CCI D 19,5",
         "Fibonacci 83,3 % (dernier mouvement)",
         "MM40 -14,8 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:HBM",
-      "yahoo": "HBM",
-      "nom": "Hudbay Minerals Inc.",
-      "note": 151.0,
-      "display": "151",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 6.0,
-      "section": "Canada – Matériaux",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 16,9",
-        "Fibonacci 63,1 % (dernier mouvement)",
-        "MM40 -21,5 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -739,32 +468,6 @@
       ]
     },
     {
-      "tv": "NYSE:FSM",
-      "yahoo": "FSM",
-      "nom": "Fortuna Mining Corp.",
-      "note": 147.0,
-      "display": "147",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -9.8,
-      "section": "Canada – Matériaux",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 60,6 % (dernier mouvement)",
-        "MM40 -14,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "NYSE:ETN",
       "yahoo": "ETN",
       "nom": "Eaton Corporation plc",
@@ -793,32 +496,6 @@
       ]
     },
     {
-      "tv": "NYSE:AGI",
-      "yahoo": "AGI",
-      "nom": "Alamos Gold Inc.",
-      "note": 142.0,
-      "display": "142",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 11.5,
-      "section": "Canada – Matériaux",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 85,1 % (dernier mouvement)",
-        "MM40 -20,0 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "NASDAQ:DASH",
       "yahoo": "DASH",
       "nom": "DoorDash, Inc.",
@@ -839,32 +516,6 @@
       "signaux": [
         "CCI D 12,8",
         "Fibonacci 71,4 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "SIX:ABBN",
-      "yahoo": "ABBN.SW",
-      "nom": "ABB Ltd",
-      "note": 139.0,
-      "display": "139",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -38.1,
-      "section": "Suisse – Industrie",
-      "montant": 500,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 47,3 % (dernier mouvement)",
-        "MM40 -10,9 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -949,32 +600,6 @@
       ]
     },
     {
-      "tv": "XETR:JEN",
-      "yahoo": "JEN.DE",
-      "nom": "Jenoptik AG",
-      "note": 137.0,
-      "display": "137",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 22.7,
-      "section": "Allemagne – Technologie",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 15,2",
-        "MM40 -5,5 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "NASDAQ:RGLD",
       "yahoo": "RGLD",
       "nom": "Royal Gold, Inc.",
@@ -1020,33 +645,6 @@
       "tab": "obligations",
       "signaux": [
         "Fibonacci 48,3 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:RHM",
-      "yahoo": "RHM.DE",
-      "nom": "Rheinmetall AG",
-      "note": 133.0,
-      "display": "133",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -33.4,
-      "section": "Allemagne – Industrie",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 38,5",
-        "Fibonacci 92,8 % (dernier mouvement)",
-        "MM40 -27,5 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"

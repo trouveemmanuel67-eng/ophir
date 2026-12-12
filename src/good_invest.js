@@ -365,12 +365,12 @@ function giStockRecs(){
   return out.sort((a,b)=> (b.note-a.note) || String(a.tv).localeCompare(String(b.tv)));
 }
 function giCollect(){
-  const stocks=giStockRecs();
+  /* 12/12/2026 : la liste précalculée (data/good_invest.json, recalcul quotidien après la
+     clôture US) fait foi. Elle n'est plus remplacée par un recalcul côté navigateur depuis
+     PILOT.by_tv, qui pouvait dater d'une autre clôture et faire disparaître des titres. */
   const pre=giPrecomputed();
-  if(pre){
-    const rest=pre.filter(it=>!(typeof isApexV2Tv==='function'&&isApexV2Tv(it.tv)) && !(typeof pilotRec==='function'&&pilotRec(it.tv)) && !giEstActionHorsUnivers(it));
-    return stocks.concat(rest).sort((a,b)=> (b.note-a.note) || String(a.tv).localeCompare(String(b.tv)));
-  }
+  if(pre) return pre;
+  const stocks=giStockRecs();
   const out=new Map();
   const bars=(typeof APEX_BARS!=='undefined'&&APEX_BARS&&APEX_BARS.bars)?APEX_BARS.bars:{};
   const take=(tv, nom, section, rec, av, tab, yahoo, ticker)=>{

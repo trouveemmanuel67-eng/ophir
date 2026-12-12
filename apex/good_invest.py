@@ -1,12 +1,33 @@
 """Liste GOOD INVEST précalculée (seuil et exclusions lus dans config/regles.json)."""
 from __future__ import annotations
 import json
+import re
 from pathlib import Path
 
 from . import paths
 from .config import actif, regles
 from .score import montant_template, montant_template_metaux, fmt10, bande_couleur, metaux_band, metaux_cfg
 from .gi_timing import evaluate as _timing_evaluate, timing_entree_ok, is_crypto as _timing_is_crypto
+
+
+# t411u (24/11/2026) : Meilleures entrées sans actions hors USA et France.
+# Même règle que giEstActionHorsUnivers() dans src/good_invest.js : le précalcul
+# doit déjà l'appliquer, sinon le site affiche moins de titres que good_invest.json.
+GI_PAYS_ACTIONS = {'USA', 'France'}
+GI_PAYS_HORS = ('Allemagne', 'Canada', 'Suisse', 'Italie', 'Japon', 'Corée du Sud', 'Corée', 'Australie')
+_SEC_NON_ACTION = re.compile(r'Indice\s*/\s*ETF pays|Obligations|Métaux|Crypto|ENERGIE|Indices\s*&|Placements|Liquidités', re.I)
+
+
+def action_hors_univers(section, tab) -> bool:
+    if tab in ('metaux', 'crypto'):
+        return False
+    sec = str(section or '')
+    if _SEC_NON_ACTION.search(sec):
+        return False
+    pays = sec.split('–')[0].split(' - ')[0].strip()
+    if pays in GI_PAYS_ACTIONS:
+        return False
+    return any(pays == x or pays.startswith(x) for x in GI_PAYS_HORS)
 
 
 def _held():
@@ -262,6 +283,8 @@ def build() -> dict:
             bande = bande_couleur(note)
             hx = note_rec.get('hex')
             fl = note_rec.get('flag')
+        if action_hors_univers(section or meta.get('section'), tab):
+            return
         rows.append({
             'tv': tv,
             'yahoo': yahoo or meta.get('yahoo'),
