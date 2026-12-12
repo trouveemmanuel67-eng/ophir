@@ -23,10 +23,10 @@
     "Ventes FUC, ENPH, ER7 et clôture MCK:CFD constatées au relevé du 11/12 vers 22 h 00 : prix, dates et P&L d'exécution à relire dans l'historique Revolut, non inventés."
   ],
   "kpis": {
-    "n_trades": 84,
+    "n_trades": 85,
     "n_clos": 45,
     "n_ouverts": 36,
-    "n_en_attente": 3,
+    "n_en_attente": 4,
     "n_avec_pnl": 32,
     "n_pnl_reel": 24,
     "n_pnl_estime": 8,
@@ -58,7 +58,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 53,
+        "n": 54,
         "n_clos": 31,
         "n_avec_pnl": 19,
         "taux_reussite_pct": 77.8,
@@ -76,6 +76,15 @@
       }
     ],
     "par_source": [
+      {
+        "cle": "Meilleurs SHORT APEX (n° 1 au 11 déc. 2026) / capture Revolut du 12 déc. 2026",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
       {
         "cle": "capture Revolut",
         "n": 2,
@@ -152,7 +161,7 @@
     "par_support": [
       {
         "cle": "CFD",
-        "n": 43,
+        "n": 44,
         "n_clos": 22,
         "n_avec_pnl": 17,
         "taux_reussite_pct": 75.0,
@@ -252,6 +261,15 @@
         "echantillon_suffisant": false
       },
       {
+        "cle": "Meilleurs SHORT n°1 ; RSI 1W 73,8 (surachat), CCI_S 1W 96,1, MM40 +24,4 %, sommet provisoire vague (3) Elliott vers 133,90 $",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "non renseigné",
         "n": 78,
         "n_clos": 41,
@@ -273,6 +291,70 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "dis-short-attente-2026-12-12",
+      "date": "2026-12-12",
+      "heure": "11:53",
+      "heure_libelle": "11 h 53",
+      "zone": "Europe/Paris",
+      "actif": "The Walt Disney Company CFD",
+      "ticker": "DIS",
+      "tv": "NYSE:DIS",
+      "sens": "short",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 3.75,
+      "prix": 131.98,
+      "frais": 1.24,
+      "montant": 494.93,
+      "levier": 5,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 163,
+        "signaux": "Meilleurs SHORT n°1 ; RSI 1W 73,8 (surachat), CCI_S 1W 96,1, MM40 +24,4 %, sommet provisoire vague (3) Elliott vers 133,90 $",
+        "source": "Meilleurs SHORT APEX (n° 1 au 11 déc. 2026) / capture Revolut du 12 déc. 2026",
+        "note_apex_date": "2026-12-11"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [
+        {
+          "type": "ordre_vente_limite",
+          "date": "2026-12-12",
+          "heure": "11:53",
+          "prix_limite": 131.98,
+          "quantite": 3.75,
+          "exposition_usd": 494.93,
+          "marge_initiale_usd": 98.99,
+          "frais_usd": 1.24,
+          "cout_total_estime_usd": 100.23,
+          "financement_overnight_usd": 0.0,
+          "expiration": "2027-03-12",
+          "note": "Vente à cours limité (short CFD) en attente, « Votre ordre a été créé ». DIS:CFD, même sous-jacent que NYSE:DIS. 3,75 u, cours limite 131,98 $, exposition 494,93 $, marge initiale 98,99 $, levier ×5, frais 1,24 $, coût total estimé 100,23 $, frais de financement overnight : aucun, expiration 12/03/2027. Non exécuté : positions actives, exposition CFD active et patrimoine inchangés. Aucun stop-loss ni take-profit renseigné sur l'ordre Revolut (capture sans SL/TP). Stop de référence indicatif 135,00 $ (au-dessus du sommet provisoire de vague (3) vers 133,90 $), non placé sur Revolut ; objectif indicatif zone de vague (4) vers 118,00 $ (retracement 38,2 %). Risque indicatif (135,00 − 131,98) × 3,75 ≈ 11,33 $, ≈ 12,57 $ frais compris, soit ≈ 0,03 % du patrimoine (33 952,25 $), sous le plafond de 1 % (≈ 340 $). R prévu (131,98 − 118,00) / (135,00 − 131,98) = 13,98 / 3,02 ≈ 4,63, au-dessus du minimum 2:1."
+        }
+      ],
+      "sources_donnees": [
+        "Capture Revolut du titulaire du 12/12/2026 à 11 h 53 (Europe/Paris), ordre en attente « Votre ordre a été créé ».",
+        "Meilleurs SHORT APEX au 11/12/2026 : NYSE:DIS n°1, note 163/250, clôture 131,70 $.",
+        "data/positions.json (ligne en_attente DIS-SHORT-ATTENTE)."
+      ],
+      "devise": "USD",
+      "id_ligne": "DIS-SHORT-ATTENTE",
+      "sous_jacent": "DIS",
+      "prix_limite": 131.98,
+      "type_ordre": "limit",
+      "expiration": "2027-03-12",
+      "marge_initiale_usd": 98.99,
+      "cout_total_estime_usd": 100.23,
+      "financement_overnight_usd": 0.0
+    },
     {
       "id": "bipc-short-attente-2026-12-12",
       "date": "2026-12-12",
