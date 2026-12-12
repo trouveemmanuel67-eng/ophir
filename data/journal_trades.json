@@ -23,10 +23,10 @@
     "Ventes FUC, ENPH, ER7 et clôture MCK:CFD constatées au relevé du 11/12 vers 22 h 00 : prix, dates et P&L d'exécution à relire dans l'historique Revolut, non inventés."
   ],
   "kpis": {
-    "n_trades": 83,
+    "n_trades": 84,
     "n_clos": 45,
     "n_ouverts": 36,
-    "n_en_attente": 2,
+    "n_en_attente": 3,
     "n_avec_pnl": 32,
     "n_pnl_reel": 24,
     "n_pnl_estime": 8,
@@ -58,7 +58,7 @@
       },
       {
         "cle": "2026-12",
-        "n": 52,
+        "n": 53,
         "n_clos": 31,
         "n_avec_pnl": 19,
         "taux_reussite_pct": 77.8,
@@ -80,6 +80,15 @@
         "cle": "capture Revolut",
         "n": 2,
         "n_clos": 2,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
+        "cle": "capture Revolut / Meilleurs SHORT APEX (n°1 BIP 172/250)",
+        "n": 1,
+        "n_clos": 0,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
@@ -143,7 +152,7 @@
     "par_support": [
       {
         "cle": "CFD",
-        "n": 42,
+        "n": 43,
         "n_clos": 22,
         "n_avec_pnl": 17,
         "taux_reussite_pct": 75.0,
@@ -234,6 +243,15 @@
         "echantillon_suffisant": false
       },
       {
+        "cle": "Meilleurs SHORT n°1",
+        "n": 1,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
+        "echantillon_suffisant": false
+      },
+      {
         "cle": "non renseigné",
         "n": 78,
         "n_clos": 41,
@@ -255,6 +273,70 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "bipc-short-attente-2026-12-12",
+      "date": "2026-12-12",
+      "heure": "02:53",
+      "heure_libelle": "02 h 53",
+      "zone": "Europe/Paris",
+      "actif": "Brookfield Infrastructure Corporation CFD",
+      "ticker": "BIPC",
+      "tv": "NYSE:BIPC",
+      "sens": "short",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 10.3,
+      "prix": 48.34,
+      "frais": 1.24,
+      "montant": 497.9,
+      "levier": 5,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 172,
+        "signaux": "Meilleurs SHORT n°1",
+        "source": "capture Revolut / Meilleurs SHORT APEX (n°1 BIP 172/250)",
+        "note_apex_date": "2026-12-11"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [
+        {
+          "type": "ordre_vente_limite",
+          "date": "2026-12-12",
+          "heure": "02:53",
+          "prix_limite": 48.34,
+          "quantite": 10.3,
+          "exposition_usd": 497.9,
+          "marge_initiale_usd": 99.58,
+          "frais_usd": 1.24,
+          "cout_total_estime_usd": 100.82,
+          "financement_overnight_usd": 0.01,
+          "expiration": "2027-03-12",
+          "note": "Vente à cours limité (short CFD) en attente, « Votre ordre a été créé ». BIPC:CFD, même sous-jacent que NYSE:BIP. 10,3 u, cours limite 48,34 $, exposition 497,90 $, marge initiale 99,58 $, levier ×5, frais 1,24 $, coût total estimé 100,82 $, overnight 0,01 $, expiration 12/03/2027. Non exécuté : positions actives, exposition CFD active et patrimoine inchangés. Stop et objectif non renseignés : R prévu non calculable."
+        }
+      ],
+      "sources_donnees": [
+        "Capture Revolut du titulaire du 12/12/2026 à 02 h 53 (Europe/Paris), ordre en attente « Votre ordre a été créé ».",
+        "Meilleurs SHORT APEX au 11/12/2026 : NYSE:BIP n°1, note 172/250.",
+        "data/positions.json (ligne en_attente BIPC-SHORT-ATTENTE)."
+      ],
+      "devise": "USD",
+      "id_ligne": "BIPC-SHORT-ATTENTE",
+      "sous_jacent": "BIP",
+      "prix_limite": 48.34,
+      "type_ordre": "limit",
+      "expiration": "2027-03-12",
+      "marge_initiale_usd": 99.58,
+      "cout_total_estime_usd": 100.82,
+      "financement_overnight_usd": 0.01
+    },
     {
       "id": "lrcx-achat-attente-2026-12-12",
       "date": "2026-12-12",

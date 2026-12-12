@@ -28,7 +28,7 @@ ETC_EXCLUS = {
 def test_table_et_js_alignes():
     assert (ROOT / "config" / "sous_jacents.json").exists()
     ids = [g["id"] for g in CFG["groupes"]]
-    assert ids == ["or", "argent", "platine", "palladium", "btc", "eth", "sol"]
+    assert ids == ["or", "argent", "platine", "palladium", "btc", "eth", "sol", "brookfield_infrastructure"]
     for g in CFG["groupes"]:
         # le premier ticker du groupe est présent dans le JS
         assert f"'{g['tickers'][0]}'" in JS
