@@ -37,6 +37,10 @@
 :root{--card:#1a1a1a;--line:rgba(255,255,255,.25);--soft:rgba(255,255,255,.10);--mut:#bababa;--txt:#fff;--up:#7fd1a8;--down:#e88f8f;--acc:#a9cdf5;--acc2:#e6c27a;--scroll-thumb:#3d4a5c;--scroll-thumb-hover:#5b6b82;--scroll-thumb-active:#00e5ff}
 html{color-scheme:dark}
 #apex-maj{font-size:11px;color:var(--mut);letter-spacing:.02em;margin:2px 0 0;font-weight:500}
+/* Sous-barre « Mise à jour » : toujours sous la ligne logo + onglets + outils, jamais par-dessus le menu (13/12/2026). */
+#hh>#apex-maj{position:static;display:block;clear:both;width:100%;margin:6px 0 0;padding:4px 4px 0;border-top:1px solid rgba(255,255,255,.08);text-align:center;line-height:1.4;white-space:normal;overflow-wrap:anywhere;z-index:auto}
+@media(max-width:768px){#hh>#apex-maj{text-align:left;padding-left:0}}
+@media(max-width:600px){#hh>#apex-maj{text-align:left}}
 .fiche-maj{margin-top:4px;font-size:10.5px;color:var(--mut);letter-spacing:.02em;font-weight:500}
 body{color:var(--txt);font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;background:#000;min-height:100vh}
 /* Barres de défilement (t318u) : 8 px, piste du fond sombre, poignée arrondie, sans flèches */
@@ -2632,7 +2636,8 @@ function apexShowMaj(){
     if(!n){
       n=document.createElement('div');
       n.id='apex-maj';
-      var host=document.querySelector('#hh .hh-top')||document.getElementById('hh')||document.body;
+      /* Hors de .hh-top : le menu (.hh-nav) y est en position absolue et la mention le chevauchait. */
+      var host=document.getElementById('hh')||document.body;
       host.appendChild(n);
     }
     function apexDayFr(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
