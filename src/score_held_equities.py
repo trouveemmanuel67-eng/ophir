@@ -341,8 +341,22 @@ def score_asset_held(asset, fg=None):
 def score_missing(by_tv, fg=None):
     """Retourne {tv: rec} pour chaque action détenue encore absente de by_tv."""
     out = {}
+    # Si la série hebdo d'une action détenue est introuvable (cache short_cache absent, ex. copie neuve),
+    # on garde sa dernière note publiée au lieu d'écrire un échec sans note (sinon SMR perd son plafond
+    # et le garde-fou de non-régression annule tout le recalcul).
+    try:
+        import json as _json
+        _prev = _json.loads((ROOT / 'data' / 'apex_achat_v2_scores_full.json').read_text(encoding='utf-8')).get('by_tv') or {}
+    except Exception:
+        _prev = {}
     for a in missing_held(by_tv):
         rec = score_asset_held(a, fg=fg)
+        if not rec.get('ok') and rec.get('erreur') == 'série hebdomadaire introuvable':
+            old = _prev.get(a.get('tv'))
+            if isinstance(old, dict) and old.get('ok') and old.get('total') is not None:
+                print('held', a.get('tv'), 'série hebdomadaire introuvable : note publiée conservée', old.get('total'), flush=True)
+                rec = dict(old)
+                rec['tv'] = rec.get('tv') or a.get('tv')
         if rec.get('tv'):
             out[rec['tv']] = rec
             print('held', rec.get('tv'), rec.get('display') or rec.get('erreur'), flush=True)

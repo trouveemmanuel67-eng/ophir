@@ -93,6 +93,12 @@ def main(argv=None):
     maj = stamp_maj()
     gi = good_invest.build()
     ch = changements.build()
+    # t917u : pastilles des récits et scénarios = notes /250 fraîches et positions actuelles
+    try:
+        _run('sync_notes_recits.py')
+    except Exception as e:
+        print('sync_notes_recits.py', e)
+        raise
     # build.py est rapide et injecte data/maj.json dans index.html
     try:
         _run('build.py')
