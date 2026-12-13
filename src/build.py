@@ -271,6 +271,8 @@ t=t.replace('__BUILD__', _build)
 (_P(B)/'data'/'build-version.json').write_text('{"version":"%s"}\n'%_build, encoding='utf-8')
 print('build', _build)
 
+_chjs=_P(B+'src/chartiste.js')
+t=t.replace('/*__CHARTISTE_JS__*/', _chjs.read_text(encoding='utf-8') if _chjs.exists() else '')
 open(B+'index.html','w').write(t)
 print('ok',len(t))
 

@@ -603,6 +603,23 @@ body{display:flex;flex-direction:column;min-height:100vh}
 
 
 
+/* ===== Onglet Chartiste (13/12/2026) ===== */
+.ch-wrap h2{margin-bottom:6px}
+.ch-titre{margin:4px 0 10px;font-size:20px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.25}
+.ch-p{margin:0 0 12px;font-size:14px;line-height:1.55;color:#e8e8e8}
+.ch-fig{margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;background:#101010;padding:6px 4px}
+.ch-svg{display:block;width:100%;height:auto}
+.ch-svg .ch-wl{font-size:24px;font-weight:800}
+.ch-svg .ch-ws{font-size:15px;fill:#cfcfcf}
+.ch-svg .ch-lg{font-size:15px;font-weight:700}
+.ch-list{margin:0 0 14px;padding:0 0 0 20px}
+.ch-list li{margin:0 0 8px;font-size:14px;line-height:1.5;color:#e8e8e8}
+.ch-list li b{color:#e6c27a}
+.ch-ind li b{color:#00e5ff}
+.ch-sous{margin:16px 0 8px;font-size:15px;font-weight:700;color:#fff}
+.ch-avert{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--soft);font-size:12px;color:var(--mut);font-style:italic}
+@media (max-width:480px){.ch-wrap{padding:14px 12px}.ch-titre{font-size:18px}.ch-svg .ch-ws{font-size:17px}.ch-svg .ch-wl{font-size:26px}}
+
 /* ===== Onglet Scénarios ===== */
 .sc-intro{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mut)}
 .sc-mut{margin:6px 0 0;font-size:11px;line-height:1.4;color:var(--mut)}
@@ -2441,6 +2458,7 @@ const TABS=[
   {id:'pea',label:'PEA',enabled:true,render:renderPea},
   {id:'scenarios',label:'Scénarios',enabled:true,render:renderScenarios},
   {id:'marche-prive',label:'Marché privé',enabled:true,render:renderMarchePrive},
+  {id:'chartiste',label:'Chartiste',enabled:true,render:renderChartiste},
 ];
 
 function buildTabs(){
@@ -2614,6 +2632,7 @@ function chartTrends(){
 /*__IMMOJS__*/
 /*__PEAJS__*/
 /*__MARCHE_PRIVE_JS__*/
+/*__CHARTISTE_JS__*/
 /*__SCENARIOS_JS__*/
 /*__SEARCHJS__*/
 buildTabs();
