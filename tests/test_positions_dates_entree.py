@@ -133,7 +133,9 @@ def test_js_affiche_date_courte_et_trie():
     assert "function posFmtJJMMAA(s)" in JS
     assert "function posSortByEntry(list)" in JS
     assert "function posDateHTML(p)" in JS
-    assert "posSortByEntry(list).map(row)" in JS
+    # CASH / non liquide : tri par date d'entrée ; LONG / SHORT : tri par note croissante (égalités : date d'entrée)
+    assert "posSortByEntry(list)" in JS and "posSortByNote(list)" in JS
+    assert ".map(row).join('')" in JS
     assert "${go}${cp}${posDateHTML(p)}" in JS
     assert "class=\"pos-dt" in JS or "class=\"pos-dt${" in JS
     # Format court, pas de texte long dans la cellule

@@ -361,7 +361,8 @@ function posNoteHTML(p){
     const col=(typeof pilotHex==='function')?pilotHex(rec):(rec.hex||'#e6c27a');
     const mx=rec.total_max!=null?rec.total_max:250;
     const tip=((rec.kind==='short'?'Note SHORT ':'Note APEX ')+rec.total+'/'+mx+(rec.ligne?(' · '+rec.ligne):'')).replace(/"/g,'&quot;');
-    return `<span class="apex10 apex10-pilot" style="color:${col}" title="${tip}"><b>${rec.total}</b><small>/ ${mx}</small></span>`;
+    const tag=rec.kind==='short'?' <em class="pos-short-tag">SHORT</em>':'';
+    return `<span class="apex10 apex10-pilot" style="color:${col}" title="${tip}"><b>${rec.total}</b><small>/ ${mx}</small>${tag}</span>`;
   }
   if(p.apex_score==null) return '–';
   const lab=p.apex_label?` ${p.apex_label}`:'';
@@ -543,6 +544,10 @@ function posApexChip(p){
     const mx=rec.total_max!=null?rec.total_max:250;
     const lab=rec.kind==='short'?'Note SHORT':'Note APEX';
     const tip=(lab+' '+rec.total+'/'+mx+(rec.ligne?(' · '+rec.ligne):'')).replace(/"/g,'&quot;');
+    if(rec.kind==='short'){
+      /* Mention explicite « SHORT » sous la note (colonne étroite, lisible sur mobile). */
+      return `<span class="pos-chip pos-chip-short apex10 apex10-pilot" style="color:${col};border-color:${col}" title="${tip}"><span class="pos-chip-n">${rec.total}<small>/${mx}</small></span><em class="pos-short-tag">SHORT</em></span>`;
+    }
     return `<span class="pos-chip apex10 apex10-pilot" style="color:${col};border-color:${col}" title="${tip}">${rec.total}<small>/${mx}</small></span>`;
   }
   if(p.apex_score==null||p.apex_score==='') return '';
@@ -764,6 +769,26 @@ function posSortByEntry(list){
     return tb-ta;
   });
 }
+/* Mes positions : LONG par note d'achat /250 et SHORT par note SHORT /250, croissantes (la plus faible en haut
+   = prochaines sorties à examiner) ; sans note tout en haut ; égalités : entrée la plus récente d'abord. */
+function posNoteValue(p){
+  const r=posApexRec(p);
+  const v=r&&r.total!=null?Number(r.total):NaN;
+  return Number.isFinite(v)?v:NaN;
+}
+function posSortByNote(list){
+  const base=posSortByEntry(list);
+  const idx=new Map(base.map((p,i)=>[p,i]));
+  return base.slice().sort((a,b)=>{
+    const na=posNoteValue(a), nb=posNoteValue(b);
+    const aMiss=!Number.isFinite(na), bMiss=!Number.isFinite(nb);
+    if(aMiss&&bMiss) return idx.get(a)-idx.get(b);
+    if(aMiss) return -1;
+    if(bMiss) return 1;
+    if(na!==nb) return na-nb;
+    return idx.get(a)-idx.get(b);
+  });
+}
 function posDateHTML(p){
   const raw=posEntryRaw(p);
   const txt=raw?posFmtJJMMAA(raw):'';
@@ -817,7 +842,7 @@ function renderMesPositions(){
       <b class="pos-m">${mon}</b>
       <span class="pos-p">${poids}</span>
       <span class="pos-d">${posLinePerf(p,'debut')}</span>
-      ${posApexChip(p)||'<span class="pos-chip is-empty"></span>'}
+      ${posApexChip(p)||(posBlocOf(p)==='long'||posBlocOf(p)==='short'?'<span class="pos-chip pos-chip-nonote" title="Aucune note APEX disponible pour cette position">sans note</span>':'<span class="pos-chip is-empty"></span>')}
       ${posVenteFold(p)}
     </article>`;
   };
@@ -868,7 +893,7 @@ function renderMesPositions(){
         const sh=act.filter(p=>posBlocOf(p)==='short');
         const cash=act.filter(p=>posBlocOf(p)==='cash');
         const hors=act.filter(p=>posBlocOf(p)==='hors');
-        const bloc=(id,label,list)=>!list.length?'':(`<div class="pos-bloc" data-pos-bloc="${id}">${posBlocHead(label,list)}<div class="pos-list">${posSortByEntry(list).map(row).join('')}</div></div>`);
+        const bloc=(id,label,list)=>!list.length?'':(`<div class="pos-bloc" data-pos-bloc="${id}">${posBlocHead(label,list)}<div class="pos-list">${((id==='long'||id==='short')?posSortByNote(list):posSortByEntry(list)).map(row).join('')}</div></div>`);
         return bloc('long','LONG',long)+bloc('short','SHORT',sh)+bloc('cash','CASH',cash)+bloc('hors','Non liquide',hors)+posVentesHTML();
       })()}
     </div>

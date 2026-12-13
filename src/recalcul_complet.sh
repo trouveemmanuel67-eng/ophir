@@ -11,7 +11,7 @@
 #      PHAG, PHPT, IFRB… via config/retraits_site.json) ;
 #   4. applique H, sentiment de secteur et MM40 hebdo (scripts idempotents), puis les notes /10 ;
 #   5. Meilleurs SHORT (univers forcé à neuf, plus de cache périmé) et Meilleures entrées ;
-#   6. build du site, tests (confidentialité bloquante) et, avec --publier, commit + rebase + push.
+#   6. data/maj.json (bandeau « Mise à jour ») puis build du site, tests (confidentialité bloquante) et, avec --publier, commit + rebase + push.
 #
 # Usage : src/recalcul_complet.sh [--publier] [--sans-fetch] [--forcer-fetch]
 set -uo pipefail
@@ -108,12 +108,25 @@ step harmonise250.py
 step apply_attention.py
 step apply_sentiment.py
 step apply_mm40.py
+# apply_mm40 modifie les notes des membres sans recalculer les moyennes de segment (pays, secteurs, obligations…) :
+# second passage idempotent d'apply_sentiment pour les recalculer (sinon ex. France 59 au lieu de 57, garde-fou publication en échec).
+step apply_sentiment.py
 # 6. Meilleurs SHORT (à neuf) puis Meilleures entrées
 step_tolerant fetch_valo_short.py
 step build_univers_short.py --force
 step build_short250.py
 step build_good_invest.py
-# 7. Site + contrôles
+# 7. Bandeau « Mise à jour » = vraie date du recalcul (data/maj.json), puis site + contrôles
+python3 - <<'PY'
+import datetime as D, json, os
+from zoneinfo import ZoneInfo
+n = D.datetime.now(ZoneInfo('Europe/Paris')).replace(second=0, microsecond=0)
+doc = {'at': n.isoformat(), 'label': n.strftime('%d/%m/%Y %H:%M') + ' Europe/Paris',
+       'date': n.date().isoformat(), 'timezone': 'Europe/Paris'}
+p = os.path.join(os.environ['APEX_ROOT'], 'data', 'maj.json')
+open(p, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
+print('maj.json :', doc['label'])
+PY
 step build.py
 cd "$APEX_ROOT"
 python3 - <<'PY'

@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / "src" / "rotation.js").read_text(encoding="utf-8")
 TPL = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
 BUILD = (ROOT / "src" / "build.py").read_text(encoding="utf-8")
-REBUILD = (ROOT / "src" / "rebuild_apres_cloture.sh").read_text(encoding="utf-8")
+REBUILD = (ROOT / "src" / "recalcul_complet.sh").read_text(encoding="utf-8")  # rebuild_apres_cloture.sh délègue à recalcul_complet.sh
 DATA = json.loads((ROOT / "data" / "rotation_capitaux.json").read_text(encoding="utf-8"))
 
 

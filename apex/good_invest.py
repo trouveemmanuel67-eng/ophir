@@ -243,6 +243,10 @@ def build() -> dict:
             return
         if not _fonda_action_ok(tv, note_rec, classe, sec, meta, fonda_by_tv):
             return
+        if tv in seen:
+            # déjà retenu par un premier passage : ne pas réévaluer (une 2e évaluation avec moins de
+            # données, ex. XAGUSD / XPTUSD, écrasait timing_by_tv avec ok=False pour un titre déjà dans la liste)
+            return
         timing = None
         if not _timing_is_crypto(tv=tv, classe=classe, section=sec, note_rec=note_rec):
             timing = _timing_evaluate(note_rec, tv=tv, yahoo=yahoo or meta.get('yahoo'), classe=classe, section=sec)

@@ -1,6 +1,6 @@
 {
  "regle": "NYSE + NASDAQ (S&P 500, canadiennes NYSE, CFD Revolut actions), RSI hebdo ≥ 60 (santé saine acceptée, dégradation au tri) ; crypto (XRP…) exclue ; la liste Meilleurs short retient les notes ≥ 70 (orange, vert ou cyan), jusqu'à 10 titres, hors positions déjà ouvertes",
- "genere": "2026-12-12 02:41",
+ "genere": "2026-12-13 20:30",
  "zone": "Europe/Paris",
  "script": "src/build_univers_short.py",
  "sources": {
@@ -641,7 +641,7 @@
    "degradation": {
     "score": 1.0,
     "signes": [
-     "révision BPA an+1 -12 % sur 90 j"
+     "révision BPA an+1 -11 % sur 90 j"
     ]
    },
    "metrics": {
@@ -654,7 +654,7 @@
     "eps_0y": null,
     "eps_1y": null,
     "rev_0y": 3.02,
-    "rev_1y": 12.58
+    "rev_1y": 12.73
    },
    "cfd_revolut": "confirmé"
   },
@@ -827,9 +827,9 @@
     "roa": 6.095,
     "current": 1.003,
     "eps_0y": 19.09,
-    "eps_1y": 14.62,
+    "eps_1y": 14.43,
     "rev_0y": 12.85,
-    "rev_1y": 9.06
+    "rev_1y": 8.93
    },
    "cfd_revolut": "à vérifier"
   },
@@ -1748,10 +1748,10 @@
     "roe": 14.399,
     "roa": 2.284,
     "current": 1.03,
-    "eps_0y": 17.96,
-    "eps_1y": 8.87,
-    "rev_0y": 12.11,
-    "rev_1y": 5.26
+    "eps_0y": 17.88,
+    "eps_1y": 8.75,
+    "rev_0y": 12.08,
+    "rev_1y": 5.61
    },
    "cfd_revolut": "à vérifier"
   },
@@ -1971,7 +1971,7 @@
     "roa": 5.221,
     "current": 1.349,
     "eps_0y": 123.25,
-    "eps_1y": 26.06,
+    "eps_1y": 25.91,
     "rev_0y": 22.99,
     "rev_1y": 1.45
    },
@@ -2192,8 +2192,8 @@
     "roe": 7.705,
     "roa": 3.388,
     "current": 0.87,
-    "eps_0y": 1.31,
-    "eps_1y": 5.59,
+    "eps_0y": 1.35,
+    "eps_1y": 5.66,
     "rev_0y": 3.49,
     "rev_1y": 3.18
    },
@@ -2298,9 +2298,9 @@
     "roa": 20.229,
     "current": 1.101,
     "eps_0y": 11.89,
-    "eps_1y": 11.3,
-    "rev_0y": 5.88,
-    "rev_1y": 4.42
+    "eps_1y": 11.27,
+    "rev_0y": 5.87,
+    "rev_1y": 4.41
    },
    "cfd_revolut": "à vérifier"
   },
@@ -2542,10 +2542,10 @@
     "roe": 16.131,
     "roa": 1.519,
     "current": 1.019,
-    "eps_0y": 10.78,
-    "eps_1y": 6.72,
-    "rev_0y": 8.76,
-    "rev_1y": 5.28
+    "eps_0y": 10.84,
+    "eps_1y": 6.68,
+    "rev_0y": 8.84,
+    "rev_1y": 5.23
    },
    "cfd_revolut": "confirmé"
   },
@@ -2753,7 +2753,7 @@
     "roa": 3.723,
     "current": 0.885,
     "eps_0y": 18.61,
-    "eps_1y": 11.19,
+    "eps_1y": 11.2,
     "rev_0y": 4.61,
     "rev_1y": 6.05
    },

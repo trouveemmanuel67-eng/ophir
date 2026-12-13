@@ -1,37 +1,6 @@
 #!/bin/bash
-: "${APEX_ROOT:=$(cd "$(dirname "$0")/.." && pwd)}"
-# Recalcule toutes les notes AV / sentiment sur les vraies bougies hebdo closes, puis la note /10, puis le site.
-set -euo pipefail
-SRC=${APEX_ROOT}/src
-LOG=/tmp/rebuild_apex10.log
-cd "$SRC"
-exec > >(tee -a "$LOG") 2>&1
-echo "==== $(date -Iseconds) rebuild APEX /10 ===="
-for s in \
-  build_secteurs.py \
-  build_pays.py \
-  build_energie.py \
-  build_metaux.py \
-  build_obligations.py \
-  build_crypto_fiches.py \
-  build_fx_apex.py \
-  build_apex_bars.py \
-  build_indicateur.py \
-  build_sentiment_secteurs.py \
-  build_rotation.py \
-  build_rotation_capitaux.py \
-  build_achatvente.py \
-  build_data_tabs.py \
-  build_obpays.py \
-  build_apex10.py \
-  apply_sentiment.py \
-  fetch_valo_short.py \
-  build_univers_short.py \
-  build_short250.py \
-  build_good_invest.py \
-  build.py
-do
-  echo "---- $s $(date -Iseconds) ----"
-  python3 -u "$s"
-done
-echo "==== done $(date -Iseconds) ===="
+# Ancien point d'entrée, conservé pour compatibilité : l'ancienne chaîne n'avait ni build_apex_achat_v2_world
+# (notes Actions /250), ni build_long250, harmonise250, apply_attention, apply_mm40 : le 12/12/2026 les notes
+# long des actions n'avaient donc pas été régénérées (fichiers restés au 27/11, clôture du 20/11).
+# Tout passe désormais par recalcul_complet.sh (chaîne complète ordonnée + garde-fou de non-régression).
+exec "$(dirname "$0")/recalcul_complet.sh" "$@"
