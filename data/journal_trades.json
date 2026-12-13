@@ -4286,7 +4286,7 @@
       "prix": 1051.16,
       "frais": null,
       "montant": 9986.02,
-      "levier": 5,
+      "levier": 10,
       "raison_entree": {
         "note_apex": null,
         "signaux": null,
@@ -4852,7 +4852,7 @@
       "ecarts": [
         "NKE : le relevé compte 8 lots clôturés le 23/11 (total −1 424,70 $ confirmé), pas 9.",
         "Frais de trading : le résumé du P&L Statement affiche 0 $, mais le relevé CFDs liste 41 lignes « Trading fee » pour −65,92 $ (0,25 % du notionnel, CFD actions). Net retenu −2 283,91 $ ; −2 217,99 $ si l'on suit le seul résumé P&L.",
-        "XPD : Revolut indique un levier ×10 (1:10), alors que le site porte CFD-XPD à ×5. Non modifié.",
+        "XPD : Revolut indique un levier ×10 (1:10), alors que le site portait CFD-XPD à ×5. Corrigé le 13/12/2026 : CFD-XPD et la ligne ouverte cfd-xpd-ouvert passés à ×10 (métaux précieux en CFD sur Revolut : ×10, précision du 13/12/2026).",
         "AMD +9,25 $ : c'est le lot de 0,4 u clôturé le 23/11 (ouvert le 22/05). La clôture AMD de 2,65 u du 01/12 reste sans P&L relu.",
         "Solde CFD : valeur de compte 4 356,00 $ au 30/11 (relevé) contre 4 996,26 $ au 01/12 17 h 47 retenu au patrimoine : écart +640,26 $. Patrimoine non modifié.",
         "Portfolio breakdown : la colonne « Exposure » est le notionnel ÷ levier (voir positions ouvertes).",

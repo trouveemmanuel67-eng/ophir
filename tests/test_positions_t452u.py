@@ -64,7 +64,10 @@ def test_lignes_du_releve_et_ordres():
     assert set(cfds) == {"XPD-CFD", "COST-CFD", "MSTR-CFD", "SMR-CFD", "MPC-CFD", "AMD-CFD", "BDX-CFD", "EG-CFD", "ABBV-CFD", "SPCX-CFD", "TGT-CFD", "MCK-CFD", "DLTR-CFD", "ED-CFD", "WAT-CFD", "LH-CFD", "CAH-CFD", "KR-CFD", "KO-CFD", "BKNG-CFD", "MTD-CFD"}
     assert cfds["MSTR-CFD"]["cfd_badge"] == "CFD L x6"
     assert cfds["MSTR-CFD"]["levier"] == 6
-    assert cfds["XPD-CFD"]["cfd_badge"] == "CFD L x5"
+    # 13/12/2026 : précision reçue, les métaux précieux en CFD sur Revolut (XAU, XAG, XPT, XPD)
+    # sont en levier ×10 ; l'ancien badge « CFD L x5 » de CFD-XPD était erroné (marge 855,09 $ = exposition ÷ 10).
+    assert cfds["XPD-CFD"]["cfd_badge"] == "CFD L x10"
+    assert cfds["XPD-CFD"]["levier"] == 10
     assert cfds["SMR-CFD"]["cfd_badge"] == "CFD L x7"
     assert cfds["MPC-CFD"]["cfd_badge"] == "CFD S x2"
     assert cfds["AMD-CFD"]["cfd_badge"] == "CFD S x3"

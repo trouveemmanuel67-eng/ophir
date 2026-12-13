@@ -377,13 +377,13 @@
           {
             "ticker": "XPD",
             "sens": "Buy",
-            "levier": 5,
+            "levier": 10,
             "quantite": 7.6,
             "prix_actuel": 837.13,
             "valeur_affichee_usd": 637.48,
             "pl_usd": -2041.79,
             "devise": "USD",
-            "note": "Capture 25/11 vers 10 h 11–10 h 14 : Acheter ×5, 7,6 XPD à 837,13 $, valeur affichée 637,48 $, P&L −2 041,79 $. Exposition 7,6×837,13 = 6 362,19 $. Transaction du 24/11 à 22 h 41 : achat de 3,6 unités à 841,81 $ (−3 030,53 $), qui porte la quantité de 4 (relevé 24/11 20 h 31) à 7,6."
+            "note": "Capture 25/11 vers 10 h 11–10 h 14 : Acheter ×5, 7,6 XPD à 837,13 $, valeur affichée 637,48 $, P&L −2 041,79 $. Exposition 7,6×837,13 = 6 362,19 $. Transaction du 24/11 à 22 h 41 : achat de 3,6 unités à 841,81 $ (−3 030,53 $), qui porte la quantité de 4 (relevé 24/11 20 h 31) à 7,6. Correction du 13/12/2026 : les métaux précieux en CFD sur Revolut (XAU, XAG, XPT, XPD) sont en levier ×10, et non ×5. Levier du relevé source corrigé de 5 à 10 pour éviter qu'une régénération ne remette ×5."
           },
           {
             "ticker": "SMR",
