@@ -46,7 +46,11 @@ def test_fiches_et_panier_univers_courant():
     data = json.loads((ROOT / "data" / "crypto_fiches.json").read_text(encoding="utf-8"))
     keys = [a.get("key") for a in data.get("assets") or []]
     assert keys == ["btc", "eth", "sol", "mstr", "ib1t"]
-    assert data.get("apex10", {}).get("n_moy") == 4
+    # Cohérence (au lieu d'un n_moy figé) : la moyenne du panier porte sur toutes les fiches notées.
+    noted = [a for a in data.get("assets") or [] if (a.get("apex10") or {}).get("note") is not None]
+    panier = data.get("apex10") or {}
+    assert panier.get("n_moy") == len(noted)
+    assert abs(float(panier["note"]) - sum(float(a["apex10"]["note"]) for a in noted) / len(noted)) <= 1
     tabs = json.loads((ROOT / "data" / "tabs_data.json").read_text(encoding="utf-8"))
     tkeys = [a.get("key") for a in ((tabs.get("crypto") or {}).get("fiches") or {}).get("assets") or []]
     assert tkeys == ["btc", "eth", "sol", "mstr", "ib1t"]

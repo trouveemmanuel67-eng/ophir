@@ -33,9 +33,16 @@ def test_mapping_positions_deja_correct():
 
 def test_cause_hors_univers_et_hook_permanent():
     # ENPH n'est pas dans un top secteur / pays : flag hors_univers_position
-    rec = PILOT["by_tv"]["NASDAQ:ENPH"]
-    assert rec.get("hors_univers_position")
-    assert "hors univers" in rec["hors_univers_position"].lower()
+    rec = PILOT["by_tv"].get("NASDAQ:ENPH")
+    if rec is None:
+        # ENPH vendu (relevé Revolut du 11/12/2026) : plus de position, donc plus de fiche hors univers.
+        # La vente doit être tracée ; le hook permanent reste vérifié ci-dessous.
+        clot = POS.get("clotures_releve_2026_12_11") or {}
+        assert any(l.get("ticker") == "ENPH" for l in clot.get("lignes") or []), "ENPH absent sans vente tracée"
+        assert not any(p.get("ticker") == "ENPH" for p in POS["positions"])
+    else:
+        assert rec.get("hors_univers_position")
+        assert "hors univers" in rec["hors_univers_position"].lower()
     assert "score_held_equities" in WORLD and "score_missing" in WORLD
     assert "score_held_equities" in HARM and "score_missing" in HARM
     assert "short_cache" in PILOT_PY

@@ -116,7 +116,10 @@ def test_timing_unites_sur_decomps_synthetiques():
 def test_eligibles_officielles_dans_la_liste_avec_la_meme_note():
     by = {x["tv"]: x for x in GI["liste"]}
     elig = _official_eligibles(require_timing=True)
-    assert len(elig) >= 10
+    # Pas de nombre figé : la liste ne doit pas être vide, et elle doit être exactement l'ensemble éligible.
+    assert elig, "aucune obligation éligible"
+    listed = {tv for tv, rec in by.items() if rec.get("tab") == "obligations"}
+    assert listed == {tv for tv, *_ in elig}, (sorted(listed), sorted(tv for tv, *_ in elig))
     for tv, note, _seg, _nom in elig:
         assert tv in by, f"{tv} (note officielle {note}) absent des Meilleures entrées"
         assert float(by[tv]["note"]) == note  # pas de recalcul
@@ -130,8 +133,10 @@ def test_sans_signal_timing_exclues_notes_inchangees():
     for tv, note in EXCLUS_TIMING.items():
         assert tv not in tvs, tv
         official = float((_apex10(tv) or {}).get("note"))
-        assert official == note  # la note publiée ne bouge pas
-        assert _timing_oblig_ok(_apex10(tv), tv) is False
+        # La note n'est pas figée (elle suit le marché) : on vérifie qu'elle reste sur l'échelle publiée
+        # et que l'exclusion vient bien de l'absence de signal, du surachat ou d'une note sous 130.
+        assert -50 <= official <= 250, tv
+        assert _timing_oblig_ok(_apex10(tv), tv) is False or official < 130, tv
     # Celles encore listées ont bien un signal
     for tv, rec in by.items():
         if rec.get("tab") != "obligations":
@@ -155,7 +160,22 @@ def test_xhyg_detenue_et_paniers_moyenne_exclus():
 
 def test_prar_exhd_au_seuil_avec_timing():
     by = {x["tv"]: x for x in GI["liste"]}
-    assert float(by["XETR:PRAR"]["note"]) == 151
-    assert float(by["XETR:EXHD"]["note"]) == 138
-    assert _timing_oblig_ok(_apex10("XETR:PRAR"), "XETR:PRAR") is True
-    assert _timing_oblig_ok(_apex10("XETR:EXHD"), "XETR:EXHD") is True
+    # Cohérence au lieu de notes figées : une obligation est dans Meilleures entrées ssi note ≥ 130,
+    # signal de timing et non détenue ; sa note est alors la note officielle.
+    held = _held()
+    seuils = {}
+    for s in OB.get("segments") or []:
+        for e in s.get("list") or []:
+            if e.get("tv") in ("XETR:PRAR", "XETR:EXHD"):
+                seuils[e["tv"]] = e
+    for tv in ("XETR:PRAR", "XETR:EXHD"):
+        e = seuils[tv]
+        a = e.get("apex10") or {}
+        eligible = (
+            float(a["note"]) >= 130
+            and _timing_oblig_ok(a, tv, e.get("yahoo"))
+            and not _is_held(tv, e.get("yahoo"), held)
+        )
+        assert (tv in by) is eligible, (tv, a.get("note"), eligible)
+        if eligible:
+            assert float(by[tv]["note"]) == float(a["note"])

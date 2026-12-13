@@ -57,7 +57,7 @@ def test_panier_france_communication_dans_les_json():
         moy = round(sum((a.get('points') or {}).get('fondamental') or 0 for a in acts) / len(acts))
         assert etf['kind'] == 'panier'
         assert etf['points']['fondamental'] == moy
-        assert moy == 28
+        assert 0 < moy <= 81
         # APE-24 : valeurs figées retirées (H W48 et MACD +20 changent les totaux) ; on vérifie la somme des blocs.
         P = etf['points']
         assert etf['total'] == P['total'] == sum(P.get(k) or 0 for k in ('rsi', 'macd', 'fibonacci', 'cci', 'fondamental', 'fear_greed', 'hype'))
@@ -70,4 +70,9 @@ def test_etf_usa_communication_inchange():
     etf = d['pilotes']['XLC']['etf']
     assert etf['kind'] == 'etf'
     assert etf['total'] == etf['points']['total']
-    assert etf['points']['fondamental'] == 58  # APE-25 : moyenne des 10 titres, 9 points par critère
+    # APE-25 : moyenne des 10 titres (au lieu d'une valeur figée)
+    import json as _j
+    p = _j.loads((Path(__file__).resolve().parents[1] / 'data/apex_achat_v2_pilot.json').read_text())['pilotes']['XLC']
+    acts = [a for a in p['actions'] if a.get('ok')][:10]
+    moy = round(sum((a.get('points') or {}).get('fondamental') or 0 for a in acts) / len(acts))
+    assert etf['points']['fondamental'] == moy

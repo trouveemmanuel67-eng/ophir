@@ -69,10 +69,14 @@ def test_notes_lignes_metaux_json():
     # APE-25 : portail cyan retiré, ETC Hype 45 + Qualité 45
     # t507u : un seul ETC par métal → moyenne ETC retenu + comptant + minières
     # t710u : sentiment maison du métal (plus le CNN 17,7 → +30) ; or/argent +10 pts
-    assert got["Or"] == 158
-    assert got["Argent"] == 226
-    assert got["Platine"] == 205
-    assert got["Palladium"] == 221
+    # Cohérence au lieu de notes figées : chaque ligne métal = moyenne arrondie de ses instruments notés.
+    from apex.score import round_half
+    for r in mt["rows"]:
+        ml = r.get("mlist") or {}
+        ns = [float(it["apex10"]["note"]) for it in [ml.get("head")] + list(ml.get("items") or [])
+              if it and (it.get("apex10") or {}).get("note") is not None]
+        assert ns, r["nom"]
+        assert abs(float(r["apex10"]["note"]) - float(round_half(sum(ns) / len(ns)))) <= 1, (r["nom"], got[r["nom"]], ns)
     for r in mt["rows"]:
         a = r["apex10"]
         assert a["scale"] == 250

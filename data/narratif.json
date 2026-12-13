@@ -77,18 +77,27 @@
         "monter": [
           {
             "ticker": "CRWD",
-            "raison": "Cybersécurité recherchée après l’alerte de la NSA."
+            "raison": "Cybersécurité recherchée après l’alerte de la NSA.",
+            "note": 95,
+            "en_position": false,
+            "sens": null
           }
         ],
         "baisser": [
           {
             "ticker": "IB1T",
             "nom": "iShares Bitcoin ETP",
-            "raison": "Bitcoin directement visé par la peur ; en position."
+            "raison": "Bitcoin directement visé par la peur ; en position.",
+            "note": 220,
+            "en_position": true,
+            "sens": "long"
           },
           {
             "ticker": "MSTR",
-            "raison": "Société chargée en bitcoins ; en position."
+            "raison": "Société chargée en bitcoins ; en position.",
+            "note": 100,
+            "en_position": true,
+            "sens": "long"
           }
         ]
       }
@@ -186,25 +195,25 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Valeur refuge si le récit d’escalade prend."
           },
           {
             "ticker": "XAG",
             "nom": "Argent",
             "tv": "OANDA:XAGUSD",
-            "note": 226,
-            "en_position": true,
-            "sens": "long",
+            "note": 250,
+            "en_position": false,
+            "sens": null,
             "raison": "Même réflexe refuge que l’or, souvent plus volatil."
           },
           {
             "ticker": "URNU",
             "nom": "Global X Uranium",
             "tv": "XETR:URNU",
-            "note": 156,
+            "note": 144,
             "en_position": true,
             "sens": "long",
             "raison": "L’uranium est cité si la sécurité énergétique devient le récit."
@@ -213,16 +222,16 @@
             "ticker": "MAU",
             "nom": "Maurel et Prom",
             "tv": "EURONEXT:MAU",
-            "note": 172,
-            "en_position": true,
-            "sens": "long",
+            "note": 100,
+            "en_position": false,
+            "sens": null,
             "raison": "Producteur de pétrole : une peur sur l’offre le soutient."
           },
           {
             "ticker": "WTI",
             "nom": "Pétrole WTI",
             "tv": "NYMEX:CL1!",
-            "note": 35,
+            "note": 91,
             "en_position": false,
             "sens": null,
             "raison": "Premier prix visé si Ormuz entre dans le récit."
@@ -233,7 +242,7 @@
             "ticker": "GOOGL",
             "nom": "Alphabet",
             "tv": "NASDAQ:GOOGL",
-            "note": 137,
+            "note": 98,
             "en_position": true,
             "sens": "long",
             "raison": "Action de risque : un choc géopolitique pèse souvent sur la tech."
@@ -242,7 +251,7 @@
             "ticker": "AVGO",
             "nom": "Broadcom",
             "tv": "NASDAQ:AVGO",
-            "note": 165,
+            "note": 116,
             "en_position": true,
             "sens": "long",
             "raison": "Semi cyclique, sensible à un repli des marchés."
@@ -251,16 +260,16 @@
             "ticker": "AMD",
             "nom": "AMD",
             "tv": "NASDAQ:AMD",
-            "note": 110,
-            "en_position": true,
-            "sens": "short",
+            "note": 94,
+            "en_position": false,
+            "sens": null,
             "raison": "Semi de risque : un recul des marchés accompagnerait la peur."
           },
           {
             "ticker": "NFLX",
             "nom": "Netflix",
             "tv": "NASDAQ:NFLX",
-            "note": 165,
+            "note": 119,
             "en_position": true,
             "sens": "long",
             "raison": "Valeur de croissance, souvent vendue en premier en risque off."
@@ -354,16 +363,16 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si la peur d’une erreur de la Fed l’emporte."
           },
           {
             "ticker": "IUSU",
             "nom": "Treasuries US courts",
             "tv": "XETR:IUSU",
-            "note": 60,
+            "note": 104,
             "en_position": false,
             "sens": null,
             "raison": "Duration courte : souvent moins exposée qu’une action si la peur monte."
@@ -374,16 +383,16 @@
             "ticker": "NVDA",
             "nom": "NVIDIA",
             "tv": "NASDAQ:NVDA",
-            "note": 180,
-            "en_position": false,
-            "sens": null,
+            "note": 154,
+            "en_position": true,
+            "sens": "long",
             "raison": "Tête de la tech US, première visée par un récit de resserrement."
           },
           {
             "ticker": "GOOGL",
             "nom": "Alphabet",
             "tv": "NASDAQ:GOOGL",
-            "note": 137,
+            "note": 98,
             "en_position": true,
             "sens": "long",
             "raison": "Grande tech déjà en portefeuille, sensible aux taux et à la croissance."
@@ -392,7 +401,7 @@
             "ticker": "LRCX",
             "nom": "Lam Research",
             "tv": "NASDAQ:LRCX",
-            "note": 208,
+            "note": 183,
             "en_position": true,
             "sens": "long",
             "raison": "Semi cyclique, très lié au cycle d’investissement."
@@ -401,7 +410,7 @@
             "ticker": "XHYG",
             "nom": "HY euro",
             "tv": "XETR:XHYG",
-            "note": 152,
+            "note": 181,
             "en_position": true,
             "sens": "long",
             "raison": "Crédit spéculatif : une peur de récession élargit les spreads."
@@ -410,16 +419,16 @@
             "ticker": "AMD",
             "nom": "AMD",
             "tv": "NASDAQ:AMD",
-            "note": 110,
-            "en_position": true,
-            "sens": "short",
+            "note": 94,
+            "en_position": false,
+            "sens": null,
             "raison": "Semi de croissance : un récit de resserrement pèse sur le titre."
           },
           {
             "ticker": "CAT",
             "nom": "Caterpillar",
             "tv": "NYSE:CAT",
-            "note": 162,
+            "note": 141,
             "en_position": true,
             "sens": "long",
             "raison": "Cyclique industriel, sensible à un scénario de récession."
@@ -512,16 +521,16 @@
             "ticker": "NVDA",
             "nom": "NVIDIA",
             "tv": "NASDAQ:NVDA",
-            "note": 180,
-            "en_position": false,
-            "sens": null,
+            "note": 154,
+            "en_position": true,
+            "sens": "long",
             "raison": "Épicentre du récit « racheter le repli IA »."
           },
           {
             "ticker": "LRCX",
             "nom": "Lam Research",
             "tv": "NASDAQ:LRCX",
-            "note": 208,
+            "note": 183,
             "en_position": true,
             "sens": "long",
             "raison": "Équipementier semi, dans le sillage d’un rebond IA."
@@ -530,7 +539,7 @@
             "ticker": "AVGO",
             "nom": "Broadcom",
             "tv": "NASDAQ:AVGO",
-            "note": 165,
+            "note": 116,
             "en_position": true,
             "sens": "long",
             "raison": "Semi et IA déjà en portefeuille."
@@ -539,7 +548,7 @@
             "ticker": "MU",
             "nom": "Micron",
             "tv": "NASDAQ:MU",
-            "note": 158,
+            "note": 130,
             "en_position": true,
             "sens": "long",
             "raison": "Mémoires, souvent entraînées par le même flux."
@@ -548,7 +557,7 @@
             "ticker": "GOOGL",
             "nom": "Alphabet",
             "tv": "NASDAQ:GOOGL",
-            "note": 137,
+            "note": 98,
             "en_position": true,
             "sens": "long",
             "raison": "Hyperscaler : un retour d’appétit pour l’IA le soutient."
@@ -559,18 +568,18 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Si l’euphorie revient, une partie de l’argent quitte les refuges."
           },
           {
             "ticker": "AMD",
             "nom": "AMD",
             "tv": "NASDAQ:AMD",
-            "note": 110,
-            "en_position": true,
-            "sens": "short",
+            "note": 94,
+            "en_position": false,
+            "sens": null,
             "raison": "Un rebond des semis IA irait contre le short."
           }
         ]
@@ -651,22 +660,25 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si la tech recule de nouveau."
           }
         ],
         "baisser": [
           {
             "ticker": "NVDA",
-            "raison": "Directement visé par le retard du 10-Q ; en position."
+            "raison": "Directement visé par le retard du 10-Q ; en position.",
+            "note": 154,
+            "en_position": true,
+            "sens": "long"
           },
           {
             "ticker": "AVGO",
             "nom": "Broadcom Inc.",
             "tv": "NASDAQ:AVGO",
-            "note": 165,
+            "note": 116,
             "en_position": true,
             "sens": "long",
             "raison": "Même panier semi-conducteurs IA."
@@ -675,7 +687,7 @@
             "ticker": "LRCX",
             "nom": "Lam Research Corporation",
             "tv": "NASDAQ:LRCX",
-            "note": 208,
+            "note": 183,
             "en_position": true,
             "sens": "long",
             "raison": "Équipement de puces, sensible aux règles d’export vers la Chine."
@@ -684,7 +696,7 @@
             "ticker": "MU",
             "nom": "Micron Technology, Inc.",
             "tv": "NASDAQ:MU",
-            "note": 158,
+            "note": 130,
             "en_position": true,
             "sens": "long",
             "raison": "Mémoire pour l’IA, suit le panier."
@@ -693,10 +705,10 @@
             "ticker": "AMD",
             "nom": "Advanced Micro Devices, Inc.",
             "tv": "NASDAQ:AMD",
-            "note": 110,
-            "en_position": true,
-            "sens": "short",
-            "raison": "Short en position : une baisse lui profiterait."
+            "note": 94,
+            "en_position": false,
+            "sens": null,
+            "raison": "Short : une baisse lui profiterait."
           }
         ]
       },
@@ -787,16 +799,16 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si le crédit privé devient un récit de crise."
           },
           {
             "ticker": "IS04",
             "nom": "Treasuries US longs",
             "tv": "XETR:IS04",
-            "note": 60,
+            "note": 109,
             "en_position": false,
             "sens": null,
             "raison": "Fuite vers la qualité souveraine US, si les taux le permettent."
@@ -807,7 +819,7 @@
             "ticker": "XHYG",
             "nom": "HY euro",
             "tv": "XETR:XHYG",
-            "note": 152,
+            "note": 181,
             "en_position": true,
             "sens": "long",
             "raison": "Haut rendement euro : un élargissement des spreads le fait baisser."
@@ -816,7 +828,7 @@
             "ticker": "BNP",
             "nom": "BNP Paribas",
             "tv": "EURONEXT:BNP",
-            "note": 72,
+            "note": 76,
             "en_position": false,
             "sens": null,
             "raison": "Banque européenne exposée au crédit, visée par un récit de contagion."
@@ -825,7 +837,7 @@
             "ticker": "GLE",
             "nom": "Société Générale",
             "tv": "EURONEXT:GLE",
-            "note": 81,
+            "note": 83,
             "en_position": false,
             "sens": null,
             "raison": "Même logique banques françaises."
@@ -834,7 +846,7 @@
             "ticker": "ACA",
             "nom": "Crédit Agricole",
             "tv": "EURONEXT:ACA",
-            "note": 92,
+            "note": 78,
             "en_position": false,
             "sens": null,
             "raison": "Même logique banques françaises."
@@ -903,16 +915,16 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si l’effet richesse devient un récit de récession."
           },
           {
             "ticker": "IS04",
             "nom": "Treasuries US longs",
             "tv": "XETR:IS04",
-            "note": 60,
+            "note": 109,
             "en_position": false,
             "sens": null,
             "raison": "Duration longue recherchée si la croissance, plus que l’inflation, fait peur."
@@ -923,16 +935,16 @@
             "ticker": "NVDA",
             "nom": "NVIDIA",
             "tv": "NASDAQ:NVDA",
-            "note": 180,
-            "en_position": false,
-            "sens": null,
+            "note": 154,
+            "en_position": true,
+            "sens": "long",
             "raison": "Tête de l’IA : premier levier d’un récit d’effet richesse."
           },
           {
             "ticker": "GOOGL",
             "nom": "Alphabet",
             "tv": "NASDAQ:GOOGL",
-            "note": 137,
+            "note": 98,
             "en_position": true,
             "sens": "long",
             "raison": "Grande tech, sensible à un repli des marchés US."
@@ -941,7 +953,7 @@
             "ticker": "NFLX",
             "nom": "Netflix",
             "tv": "NASDAQ:NFLX",
-            "note": 165,
+            "note": 119,
             "en_position": true,
             "sens": "long",
             "raison": "Conso discrétionnaire : un effet richesse inverse la pèse."
@@ -950,7 +962,7 @@
             "ticker": "CAT",
             "nom": "Caterpillar",
             "tv": "NYSE:CAT",
-            "note": 162,
+            "note": 141,
             "en_position": true,
             "sens": "long",
             "raison": "Cyclique industriel, sensible à un scénario de récession."
@@ -959,7 +971,7 @@
             "ticker": "COST",
             "nom": "Costco",
             "tv": "NASDAQ:COST",
-            "note": 15,
+            "note": 131,
             "en_position": true,
             "sens": "short",
             "raison": "Distribution US : un récit d’effet richesse pèse sur la conso."
@@ -968,9 +980,9 @@
             "ticker": "AMD",
             "nom": "AMD",
             "tv": "NASDAQ:AMD",
-            "note": 110,
-            "en_position": true,
-            "sens": "short",
+            "note": 94,
+            "en_position": false,
+            "sens": null,
             "raison": "Semi de croissance, entraîné par un krach IA."
           }
         ]
@@ -1035,16 +1047,16 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si le refinancement des bureaux devient un récit de crise."
           },
           {
             "ticker": "IS04",
             "nom": "Treasuries US longs",
             "tv": "XETR:IS04",
-            "note": 60,
+            "note": 109,
             "en_position": false,
             "sens": null,
             "raison": "Qualité souveraine, si le crédit immobilier pro fait peur."
@@ -1055,7 +1067,7 @@
             "ticker": "GFC",
             "nom": "Gecina",
             "tv": "EURONEXT:GFC",
-            "note": 35,
+            "note": 30,
             "en_position": false,
             "sens": null,
             "raison": "Foncière de bureaux française, au cœur d’un mur de refinancement."
@@ -1064,7 +1076,7 @@
             "ticker": "URW",
             "nom": "Unibail-Rodamco-Westfield",
             "tv": "EURONEXT:URW",
-            "note": 70,
+            "note": 45,
             "en_position": false,
             "sens": null,
             "raison": "Foncière commerciale, souvent emportée par un récit « immo en crise »."
@@ -1073,7 +1085,7 @@
             "ticker": "BNP",
             "nom": "BNP Paribas",
             "tv": "EURONEXT:BNP",
-            "note": 72,
+            "note": 76,
             "en_position": false,
             "sens": null,
             "raison": "Banque prêteuse sur l’immobilier commercial."
@@ -1082,7 +1094,7 @@
             "ticker": "GLE",
             "nom": "Société Générale",
             "tv": "EURONEXT:GLE",
-            "note": 81,
+            "note": 83,
             "en_position": false,
             "sens": null,
             "raison": "Même exposition bancaire au crédit immobilier pro."
@@ -1161,9 +1173,9 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si la peur sur l’IA s’intensifie encore."
           }
         ],
@@ -1172,16 +1184,16 @@
             "ticker": "NVDA",
             "nom": "NVIDIA",
             "tv": "NASDAQ:NVDA",
-            "note": 180,
-            "en_position": false,
-            "sens": null,
+            "note": 154,
+            "en_position": true,
+            "sens": "long",
             "raison": "Cible principale du récit « l’IA ne rapporte pas »."
           },
           {
             "ticker": "LRCX",
             "nom": "Lam Research",
             "tv": "NASDAQ:LRCX",
-            "note": 208,
+            "note": 183,
             "en_position": true,
             "sens": "long",
             "raison": "Équipementier semi, entraîné si les capex IA sont remis en cause."
@@ -1190,7 +1202,7 @@
             "ticker": "AVGO",
             "nom": "Broadcom",
             "tv": "NASDAQ:AVGO",
-            "note": 165,
+            "note": 116,
             "en_position": true,
             "sens": "long",
             "raison": "Semi IA déjà en portefeuille."
@@ -1199,7 +1211,7 @@
             "ticker": "GOOGL",
             "nom": "Alphabet",
             "tv": "NASDAQ:GOOGL",
-            "note": 137,
+            "note": 98,
             "en_position": true,
             "sens": "long",
             "raison": "Hyperscaler dont les dépenses IA sont au cœur du doute."
@@ -1208,7 +1220,7 @@
             "ticker": "MU",
             "nom": "Micron",
             "tv": "NASDAQ:MU",
-            "note": 158,
+            "note": 130,
             "en_position": true,
             "sens": "long",
             "raison": "Mémoires liées au cycle d’investissement IA."
@@ -1217,9 +1229,9 @@
             "ticker": "AMD",
             "nom": "AMD",
             "tv": "NASDAQ:AMD",
-            "note": 110,
-            "en_position": true,
-            "sens": "short",
+            "note": 94,
+            "en_position": false,
+            "sens": null,
             "raison": "Concurrent semi IA : une nouvelle vague de peur pèse sur le titre."
           }
         ]
@@ -1310,7 +1322,7 @@
             "ticker": "IS0L",
             "nom": "Bund / dette allemande",
             "tv": "XETR:IS0L",
-            "note": 86,
+            "note": 125,
             "en_position": false,
             "sens": null,
             "raison": "Fuite vers l’Allemagne si le spread OAT–Bund s’écarte."
@@ -1319,9 +1331,9 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 158,
-            "en_position": true,
-            "sens": "long",
+            "note": 146,
+            "en_position": false,
+            "sens": null,
             "raison": "Refuge si la peur souverain euro revient en boucle."
           }
         ],
@@ -1330,7 +1342,7 @@
             "ticker": "EUNH",
             "nom": "Souverains zone euro",
             "tv": "XETR:EUNH",
-            "note": 104,
+            "note": 132,
             "en_position": false,
             "sens": null,
             "raison": "Panier d’États euro, dont la France : un écartement des spreads le pèse."
@@ -1339,7 +1351,7 @@
             "ticker": "CAC",
             "nom": "ETF CAC 40",
             "tv": "EURONEXT:CAC",
-            "note": 63,
+            "note": 46,
             "en_position": false,
             "sens": null,
             "raison": "Le marché actions France suit souvent un récit de dette."
@@ -1348,7 +1360,7 @@
             "ticker": "BNP",
             "nom": "BNP Paribas",
             "tv": "EURONEXT:BNP",
-            "note": 72,
+            "note": 76,
             "en_position": false,
             "sens": null,
             "raison": "Banque française, sensible au souverain et au spread."
@@ -1357,7 +1369,7 @@
             "ticker": "GLE",
             "nom": "Société Générale",
             "tv": "EURONEXT:GLE",
-            "note": 81,
+            "note": 83,
             "en_position": false,
             "sens": null,
             "raison": "Même exposition banques France."
@@ -1366,7 +1378,7 @@
             "ticker": "ACA",
             "nom": "Crédit Agricole",
             "tv": "EURONEXT:ACA",
-            "note": 92,
+            "note": 78,
             "en_position": false,
             "sens": null,
             "raison": "Même exposition banques France."
@@ -1375,7 +1387,7 @@
             "ticker": "XHYG",
             "nom": "HY euro",
             "tv": "XETR:XHYG",
-            "note": 152,
+            "note": 181,
             "en_position": true,
             "sens": "long",
             "raison": "Crédit d’entreprise euro, souvent entraîné par un stress souverain."

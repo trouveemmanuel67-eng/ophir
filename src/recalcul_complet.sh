@@ -116,6 +116,8 @@ step_tolerant fetch_valo_short.py
 step build_univers_short.py --force
 step build_short250.py
 step build_good_invest.py
+# t917u : pastilles des récits (narratif) et des scénarios = notes /250 fraîches et positions actuelles (comme Mes positions ; note SHORT pour les shorts)
+step sync_notes_recits.py
 # 7. Bandeau « Mise à jour » = vraie date du recalcul (data/maj.json), puis site + contrôles
 python3 - <<'PY'
 import datetime as D, json, os
