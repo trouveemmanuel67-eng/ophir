@@ -11,7 +11,7 @@
       "hex": "#00e5ff",
       "flag": "cyan",
       "bande": "cyan",
-      "av": 4.2,
+      "av": 4.1,
       "section": "Crypto",
       "montant": 1000,
       "brokers": {
@@ -25,12 +25,12 @@
       "tv": "ETH",
       "yahoo": "ETH",
       "nom": "Ether",
-      "note": 230.0,
-      "display": "230",
+      "note": 246.0,
+      "display": "246",
       "hex": "#00e5ff",
       "flag": "cyan",
       "bande": "cyan",
-      "av": -15.8,
+      "av": 7.9,
       "section": null,
       "montant": 900,
       "brokers": {},
@@ -41,14 +41,14 @@
       "tv": "LSE:ISLN",
       "yahoo": "ISLN.L",
       "nom": "iShares Physical Silver ETC",
-      "note": 199.0,
-      "display": "199",
+      "note": 209.0,
+      "display": "209",
       "hex": "#00e5ff",
       "flag": "cyan",
       "bande": "cyan",
       "av": 16.8,
       "section": "Métaux – Argent",
-      "montant": 700,
+      "montant": 800,
       "brokers": {
         "revolut": false,
         "xtb": true
@@ -69,11 +69,11 @@
       "tv": "LSE:IPLT",
       "yahoo": "IPLT.L",
       "nom": "iShares Physical Platinum ETC",
-      "note": 185.0,
-      "display": "185",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
+      "note": 195.0,
+      "display": "195",
+      "hex": "#00e5ff",
+      "flag": "cyan",
+      "bande": "cyan",
       "av": 17.9,
       "section": "Métaux – Platine",
       "montant": 700,
@@ -94,65 +94,11 @@
       ]
     },
     {
-      "tv": "NASDAQ:KLAC",
-      "yahoo": "KLAC",
-      "nom": "KLA Corporation",
-      "note": 180.0,
-      "display": "180",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -44.9,
-      "section": "USA – XLK",
-      "montant": 700,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 10,0",
-        "Fibonacci 68,2 % (dernier mouvement)",
-        "MM40 -22,1 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:AG",
-      "yahoo": "AG",
-      "nom": "First Majestic Silver Corp.",
-      "note": 171.0,
-      "display": "171",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -5.5,
-      "section": "Canada – Matériaux",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux",
-      "signaux": [
-        "RSI hebdo 37,2",
-        "Fibonacci 74,8 % (dernier mouvement)",
-        "MM40 -31,9 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "NYSE:FCX",
       "yahoo": "FCX",
       "nom": "Freeport-McMoRan Inc.",
-      "note": 165.0,
-      "display": "165",
+      "note": 175.0,
+      "display": "175",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
@@ -466,6 +412,59 @@
       ]
     },
     {
+      "tv": "NASDAQ:DASH",
+      "yahoo": "DASH",
+      "nom": "DoorDash, Inc.",
+      "note": 133.0,
+      "display": "133",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 38.4,
+      "section": "USA – XLY",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "CCI D 12,8",
+        "Fibonacci 71,4 % (dernier mouvement)"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NASDAQ:BKNG",
+      "yahoo": "BKNG",
+      "nom": "Booking Holdings Inc.",
+      "note": 132.0,
+      "display": "132",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 3.2,
+      "section": "USA – XLY",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "CCI D 7,74",
+        "Fibonacci 121,4 % (dernier mouvement)",
+        "MM40 -9,7 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
       "tv": "XETR:8PSG",
       "yahoo": "8PSG.DE",
       "nom": "Invesco Physical Gold ETC",
@@ -545,6 +544,67 @@
     }
   ],
   "timing_by_tv": {
+    "NASDAQ:DASH": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "CCI D 12,8",
+        "Fibonacci 71,4 % (dernier mouvement)"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 44.9,
+      "cci": 12.81,
+      "mm40_pct": -4.18,
+      "fib_mvt": 0.7141,
+      "fib_mvt_pct": 71.4,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -82.8
+    },
+    "NASDAQ:BKNG": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "CCI D 7,74",
+        "Fibonacci 121,4 % (dernier mouvement)",
+        "MM40 -9,7 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 43.0,
+      "cci": 7.74,
+      "mm40_pct": -9.67,
+      "fib_mvt": 1.2143,
+      "fib_mvt_pct": 121.4,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -62.0
+    },
+    "NASDAQ:ROST": {
+      "ok": false,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 35,5",
+        "CCI D 12,4",
+        "Fibonacci 59,8 % (dernier mouvement)",
+        "MM40 -16,1 %"
+      ],
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 35.5,
+      "cci": 12.39,
+      "mm40_pct": -16.05,
+      "fib_mvt": 0.5981,
+      "fib_mvt_pct": 59.8,
+      "histo_up": false,
+      "macd_x_signal": false,
+      "cci20": -281.4
+    },
     "NYSE:EOG": {
       "ok": false,
       "surachat": false,
@@ -744,27 +804,6 @@
       "histo_up": false,
       "macd_x_signal": false,
       "cci20": -149.9
-    },
-    "NASDAQ:KLAC": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 10,0",
-        "Fibonacci 68,2 % (dernier mouvement)",
-        "MM40 -22,1 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 42.5,
-      "cci": 10.02,
-      "mm40_pct": -22.08,
-      "fib_mvt": 0.6823,
-      "fib_mvt_pct": 68.2,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -96.7
     },
     "EURONEXT:MAU": {
       "ok": false,
@@ -1151,26 +1190,23 @@
       "macd_x_signal": false,
       "cci20": -75.0
     },
-    "NYSE:AG": {
-      "ok": true,
+    "NYSE:B": {
+      "ok": false,
       "surachat": false,
       "signaux": [
-        "RSI hebdo 37,2",
-        "Fibonacci 74,8 % (dernier mouvement)",
-        "MM40 -31,9 %"
+        "Fibonacci 47,7 % (dernier mouvement)",
+        "MM40 -12,1 %"
       ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 37.2,
-      "cci": 20.01,
-      "mm40_pct": -31.94,
-      "fib_mvt": 0.748,
-      "fib_mvt_pct": 74.8,
-      "histo_up": true,
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 43.7,
+      "cci": 29.52,
+      "mm40_pct": -12.11,
+      "fib_mvt": 0.4771,
+      "fib_mvt_pct": 47.7,
+      "histo_up": false,
       "macd_x_signal": false,
-      "cci20": -109.5
+      "cci20": -105.3
     },
     "NYSE:HBM": {
       "ok": true,
@@ -1192,6 +1228,24 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -107.4
+    },
+    "AMEX:EQX": {
+      "ok": false,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 71,2 % (dernier mouvement)",
+        "MM40 -18,6 %"
+      ],
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 43.0,
+      "cci": 50.16,
+      "mm40_pct": -18.65,
+      "fib_mvt": 0.7115,
+      "fib_mvt_pct": 71.2,
+      "histo_up": false,
+      "macd_x_signal": false,
+      "cci20": -88.5
     },
     "NYSE:CLS": {
       "ok": true,
@@ -1587,13 +1641,13 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -12,9 %"
+        "MM40 -13,2 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -12.93,
+      "mm40_pct": -13.15,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
@@ -1604,13 +1658,13 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -31,2 %"
+        "MM40 -32,1 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -31.16,
+      "mm40_pct": -32.08,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
@@ -1621,13 +1675,13 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -25,8 %"
+        "MM40 -25,9 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -25.75,
+      "mm40_pct": -25.86,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,

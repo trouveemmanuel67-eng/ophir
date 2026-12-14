@@ -163,12 +163,20 @@ def patch(rec, key, where):
     return before, rec.get('total', total)
 
 
+METAL_LIGNE = {'Or': 'metal:or', 'Argent': 'metal:argent', 'Platine': 'metal:platine', 'Palladium': 'metal:palladium'}
+
+
 def walk(obj, ctx, where, file):
     if isinstance(obj, dict):
         c = dict(ctx)
         tv = obj.get('tv')
         if isinstance(tv, str) and tv:
             c['tv'] = tv
+        # 14/12/2026 : sur le site Métaux, le métal de la ligne prime sur le premier rattachement TV
+        # (SBSW = mineur de platine ET de palladium : la copie de la ligne Palladium doit prendre le
+        # sentiment du palladium, pas celui du platine).
+        if file == 'metaux.json' and obj.get('nom') in METAL_LIGNE and isinstance(obj.get('mlist'), dict):
+            c['metal_cle'] = METAL_LIGNE[obj['nom']]
         if file == 'pays.json':
             if obj.get('cc'):
                 c['cc'] = obj['cc']; c['tv'] = None
@@ -181,6 +189,8 @@ def walk(obj, ctx, where, file):
                 key = 'liquidites'
             elif c.get('tv') and str(c['tv']).startswith('FX:'):
                 key = 'devises'
+            if c.get('metal_cle'):
+                key = c['metal_cle']
             if key is None and c.get('tv'):
                 key = S.key_for_tv(c['tv'])
             if key is None and c.get('pilote'):
