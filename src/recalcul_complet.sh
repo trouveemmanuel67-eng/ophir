@@ -87,6 +87,12 @@ else
   echo "cache hebdo déjà à jour : pas de retéléchargement"
 fi
 
+# 1b. Crypto BTC/ETH (15/12/2026) : bougies hebdo Binance, CoinMetrics, Fear & Greed crypto.
+#     Toujours tenté (même avec --sans-fetch) ; jamais bloquant : source en panne = avertissement et ancien cache gardé.
+#     Avertit si les bougies hebdo BTC/ETH ont plus de 8 jours.
+echo "---- fetch_crypto_refresh.py $(date +%H:%M:%S) ----"
+python3 -u fetch_crypto_refresh.py || echo "AVERTISSEMENT crypto : fetch_crypto_refresh.py rc=$? ; recalcul poursuivi"
+
 # 2. Onglets
 # build_fx_apex.py APRÈS build_data_tabs.py : build_data_tabs réécrit tabs_data.json et
 # effacerait liquidites.fx.assets, dont build_long250.py a besoin (KeyError 'assets').
