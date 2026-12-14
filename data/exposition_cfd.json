@@ -212,6 +212,46 @@
       ],
       "libelle": "CFD 11/12 · long 11 036,68 $ · short 8 716,86 $ · net +2 319,82 $ · 58,2 % du patrimoine · XPD 43,3 % du nominal · marge 3 174,94 $ · alerte : XPD : 43,29 % du nominal CFD, au-dessus du seuil de 25 %.",
       "note": "Cours : derniers cours au livre (Revolut 11/12/2026 22:00 Europe/Paris). Solde du compte CFD 3 228,87 $ relu le 11/12/2026 vers 22 h 00 (cash libre 53,80 $, marge utilisée 3 174,94 $). Le patrimoine retient ce solde, pas l'exposition."
+    },
+    {
+      "date": "2026-12-14",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-14T20:55:58+01:00",
+      "n_lignes": 20,
+      "n_long": 4,
+      "n_short": 16,
+      "nominal_long_usd": 11997.72,
+      "nominal_short_usd": 8306.26,
+      "nominal_total_usd": 20303.98,
+      "net_usd": 3691.46,
+      "patrimoine_usd": 33952.25,
+      "nominal_pct_patrimoine": 59.8,
+      "net_pct_patrimoine": 10.87,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8550.58,
+        "pct_nominal": 42.11
+      },
+      "marge_utilisee_usd": 3285.01,
+      "marge_n_lignes": 20,
+      "marge_sans_relecture": [],
+      "ordres_en_attente_exclus": [
+        "BIPC-SHORT-ATTENTE",
+        "DIS-SHORT-ATTENTE"
+      ],
+      "cours_maj": {
+        "at": "2026-12-11T22:00:00+01:00",
+        "source": "Revolut",
+        "label": "11/12/2026 22:00 Europe/Paris"
+      },
+      "cfd_compte_usd": 3228.87,
+      "alertes": [
+        "XPD : 42,11 % du nominal CFD, au-dessus du seuil de 25 %."
+      ],
+      "libelle": "CFD 14/12 · long 11 997,72 $ · short 8 306,26 $ · net +3 691,46 $ · 59,8 % du patrimoine · XPD 42,1 % du nominal · marge 3 285,01 $ · alerte : XPD : 42,11 % du nominal CFD, au-dessus du seuil de 25 %.",
+      "note": "Cours : derniers cours au livre (Revolut 11/12/2026 22:00 Europe/Paris). Solde du compte CFD 3 228,87 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Ordres en attente exclus de l'exposition : BIPC-SHORT-ATTENTE, DIS-SHORT-ATTENTE."
     }
   ]
 }

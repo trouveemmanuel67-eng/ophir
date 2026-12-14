@@ -2894,10 +2894,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:52",
+        "heure_libelle": "20 h 52",
+        "prix": 116.95,
+        "quantite_fermee": 4.2,
+        "quantite_restante": 0,
+        "frais": 1.23,
+        "marge_liberee_usd": 98.18,
+        "montant_credite_usd": 96.95,
+        "pnl_brut_usd": 4.7,
+        "pnl_usd": 3.47,
+        "pnl_eur": 3.22,
+        "pnl_pct": 0.7,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 52 (Europe/Paris) : « Votre position a été fermée », rachat au marché de 4,2 VLTO:CFD à 116,95 $, frais 1,23 $, marge libérée 98,18 $, crédit +96,95 $. P&L affiché 0 $ : non retenu. P&L réalisé (calcul APEX) depuis le prix d'entrée enregistré 118,07 $ : (118,07 − 116,95) × 4,2 = +4,70 $ brut ; +3,47 $ net des frais de clôture (+0,70 %). Frais d'ouverture non déduits. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Short VLTO clôturé en gain de 0,70 % net (calcul APEX) ; résultat noté pour affiner les sorties.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
@@ -2933,10 +2951,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:52",
+        "heure_libelle": "20 h 52",
+        "prix": 147.57,
+        "quantite_fermee": 3.2,
+        "quantite_restante": 0,
+        "frais": 1.18,
+        "marge_liberee_usd": 94.39,
+        "montant_credite_usd": 93.21,
+        "pnl_brut_usd": 22.98,
+        "pnl_usd": 21.8,
+        "pnl_eur": 20.21,
+        "pnl_pct": 4.4,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 52 (Europe/Paris) : « Votre position a été fermée », rachat au marché de 3,2 RVTY:CFD à 147,57 $, frais 1,18 $, marge libérée 94,39 $, crédit +93,21 $. P&L affiché 0 $ : non retenu. Capture reçue en double : une seule clôture. P&L réalisé (calcul APEX) depuis le prix d'entrée enregistré 154,75 $ : (154,75 − 147,57) × 3,2 = +22,98 $ brut ; +21,80 $ net des frais de clôture (+4,40 %). Frais d'ouverture non déduits. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Short RVTY clôturé en gain de 4,40 % net (calcul APEX) ; résultat noté pour affiner les sorties.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
@@ -3011,10 +3047,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:53",
+        "heure_libelle": "20 h 53",
+        "prix": 324.11,
+        "quantite_fermee": 1.41,
+        "quantite_restante": 0,
+        "frais": 1.14,
+        "marge_liberee_usd": 91.34,
+        "montant_credite_usd": 90.2,
+        "pnl_brut_usd": 39.47,
+        "pnl_usd": 38.33,
+        "pnl_eur": 35.53,
+        "pnl_pct": 7.72,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 53 (Europe/Paris) : « Votre position a été fermée », rachat au marché de 1,41 CRL:CFD à 324,11 $, frais 1,14 $, marge libérée 91,34 $, crédit +90,20 $. P&L affiché 0 $ : non retenu. P&L réalisé (calcul APEX) depuis le prix d'entrée enregistré 352,10 $ : (352,10 − 324,11) × 1,41 = +39,47 $ brut ; +38,33 $ net des frais de clôture (+7,72 %). Frais d'ouverture non déduits. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Short CRL clôturé en gain de 7,72 % net (calcul APEX) ; résultat noté pour affiner les sorties.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
@@ -4543,9 +4597,9 @@
       "statut": "ouvert",
       "evenements": [],
       "sources_donnees": [
-        "Capture Revolut du 14/12/2026 à 20 h 26 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 0,47 MCK:CFD. Prix d'entrée 1 056,80 $, réel et définitif, non estimé. Exposition affichée 497,07 $. Notionnel d'entrée 0,47 × 1 056,80 = 496,70 $. Écart à l'ouverture 0,37 $ ; P&L latent -0,37 $ (496,70 − 497,07). Marge initiale 99,41 $. Levier déduit de la marge : 497,07 / 99,41 = 5.00, donc ×5. Frais 1,24 $. Frais de financement overnight : aucun. Coût total estimé 100,65 $ = marge 99,41 + frais 1,24. Note APEX SHORT actuelle 152 / 250 (Meilleurs SHORT n°1 au 14/12/2026). Pas de stop loss (règle d'Emmanuel du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
+        "Capture Revolut du 14/12/2026 à 20 h 26 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 0,47 MCK:CFD. Prix d'entrée 1 056,80 $, réel et définitif, non estimé. Exposition affichée 497,07 $. Notionnel d'entrée 0,47 × 1 056,80 = 496,70 $. Écart à l'ouverture 0,37 $ ; P&L latent -0,37 $ (496,70 − 497,07). Marge initiale 99,41 $. Levier déduit de la marge : 497,07 / 99,41 = 5.00, donc ×5. Frais 1,24 $. Frais de financement overnight : aucun. Coût total estimé 100,65 $ = marge 99,41 + frais 1,24. Note APEX SHORT actuelle 152 / 250 (Meilleurs SHORT n°1 au 14/12/2026). Pas de stop loss (règle du titulaire du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
         "data/positions.json (ligne CFD-MCK).",
-        "Stop : aucun (règle d'Emmanuel du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
+        "Stop : aucun (règle du titulaire du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
       ],
       "devise": "USD",
       "id_ligne": "CFD-MCK",
@@ -4589,9 +4643,9 @@
       "statut": "ouvert",
       "evenements": [],
       "sources_donnees": [
-        "Capture Revolut du 14/12/2026 à 20 h 27 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 2,36 MRSH:CFD. Prix d'entrée 209,95 $, réel et définitif, non estimé. Exposition affichée 495,72 $. Notionnel d'entrée 2,36 × 209,95 = 495,48 $. Écart à l'ouverture 0,24 $ ; P&L latent -0,24 $ (495,48 − 495,72). Marge initiale 99,14 $. Levier déduit de la marge : 495,72 / 99,14 = 5.00, donc ×5. Frais 1,24 $. Frais de financement overnight : aucun. Coût total estimé 100,38 $ = marge 99,14 + frais 1,24. Note APEX SHORT actuelle 137 / 250 (Meilleurs SHORT n°2 au 14/12/2026). Pas de stop loss (règle d'Emmanuel du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
+        "Capture Revolut du 14/12/2026 à 20 h 27 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 2,36 MRSH:CFD. Prix d'entrée 209,95 $, réel et définitif, non estimé. Exposition affichée 495,72 $. Notionnel d'entrée 2,36 × 209,95 = 495,48 $. Écart à l'ouverture 0,24 $ ; P&L latent -0,24 $ (495,48 − 495,72). Marge initiale 99,14 $. Levier déduit de la marge : 495,72 / 99,14 = 5.00, donc ×5. Frais 1,24 $. Frais de financement overnight : aucun. Coût total estimé 100,38 $ = marge 99,14 + frais 1,24. Note APEX SHORT actuelle 137 / 250 (Meilleurs SHORT n°2 au 14/12/2026). Pas de stop loss (règle du titulaire du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
         "data/positions.json (ligne CFD-MRSH).",
-        "Stop : aucun (règle d'Emmanuel du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
+        "Stop : aucun (règle du titulaire du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
       ],
       "devise": "USD",
       "id_ligne": "CFD-MRSH",
@@ -4635,9 +4689,9 @@
       "statut": "ouvert",
       "evenements": [],
       "sources_donnees": [
-        "Capture Revolut du 14/12/2026 à 20 h 29 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 0,81 SPOT:CFD. Prix d'entrée 614,91 $, réel et définitif, non estimé. Exposition affichée 498,21 $. Notionnel d'entrée 0,81 × 614,91 = 498,08 $. Écart à l'ouverture 0,13 $ ; P&L latent -0,13 $ (498,08 − 498,21). Marge initiale 99,64 $. Levier déduit de la marge : 498,21 / 99,64 = 5.00, donc ×5. Frais 1,25 $. Frais de financement overnight : aucun. Coût total estimé 100,89 $ = marge 99,64 + frais 1,25. Note APEX SHORT actuelle 136 / 250 (Meilleurs SHORT n°3 au 14/12/2026). Pas de stop loss (règle d'Emmanuel du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
+        "Capture Revolut du 14/12/2026 à 20 h 29 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 0,81 SPOT:CFD. Prix d'entrée 614,91 $, réel et définitif, non estimé. Exposition affichée 498,21 $. Notionnel d'entrée 0,81 × 614,91 = 498,08 $. Écart à l'ouverture 0,13 $ ; P&L latent -0,13 $ (498,08 − 498,21). Marge initiale 99,64 $. Levier déduit de la marge : 498,21 / 99,64 = 5.00, donc ×5. Frais 1,25 $. Frais de financement overnight : aucun. Coût total estimé 100,89 $ = marge 99,64 + frais 1,25. Note APEX SHORT actuelle 136 / 250 (Meilleurs SHORT n°3 au 14/12/2026). Pas de stop loss (règle du titulaire du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
         "data/positions.json (ligne CFD-SPOT).",
-        "Stop : aucun (règle d'Emmanuel du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
+        "Stop : aucun (règle du titulaire du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
       ],
       "devise": "USD",
       "id_ligne": "CFD-SPOT",
@@ -4681,9 +4735,9 @@
       "statut": "ouvert",
       "evenements": [],
       "sources_donnees": [
-        "Capture Revolut du 14/12/2026 à 20 h 31 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 3,4 DLTR:CFD. Prix d'entrée 146,29 $, réel et définitif, non estimé. Exposition affichée 497,68 $. Notionnel d'entrée 3,4 × 146,29 = 497,39 $. Écart à l'ouverture 0,29 $ ; P&L latent -0,29 $ (497,39 − 497,68). Marge initiale 99,54 $. Levier déduit de la marge : 497,68 / 99,54 = 5.00, donc ×5. Frais 1,24 $. Frais de financement overnight : aucun. Coût total estimé 100,78 $ = marge 99,54 + frais 1,24. Note APEX SHORT actuelle 131 / 250 (Meilleurs SHORT n°4 au 14/12/2026). Pas de stop loss (règle d'Emmanuel du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
+        "Capture Revolut du 14/12/2026 à 20 h 31 (Europe/Paris), « Votre ordre a été exécuté » : vente au marché (short) de 3,4 DLTR:CFD. Prix d'entrée 146,29 $, réel et définitif, non estimé. Exposition affichée 497,68 $. Notionnel d'entrée 3,4 × 146,29 = 497,39 $. Écart à l'ouverture 0,29 $ ; P&L latent -0,29 $ (497,39 − 497,68). Marge initiale 99,54 $. Levier déduit de la marge : 497,68 / 99,54 = 5.00, donc ×5. Frais 1,24 $. Frais de financement overnight : aucun. Coût total estimé 100,78 $ = marge 99,54 + frais 1,24. Note APEX SHORT actuelle 131 / 250 (Meilleurs SHORT n°4 au 14/12/2026). Pas de stop loss (règle du titulaire du 14/12/2026) ; objectif non renseigné. Solde du compte CFD non relu depuis le relevé du 11/12/2026 vers 22 h 00 : non inventé. Le patrimoine affiché retient la valeur nette du compte CFD, pas l'exposition notionnelle.",
         "data/positions.json (ligne CFD-DLTR).",
-        "Stop : aucun (règle d'Emmanuel du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
+        "Stop : aucun (règle du titulaire du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
       ],
       "devise": "USD",
       "id_ligne": "CFD-DLTR",
@@ -4727,9 +4781,9 @@
       "statut": "ouvert",
       "evenements": [],
       "sources_donnees": [
-        "Capture Revolut du 14/12/2026 à 20 h 32 (Europe/Paris), « Votre ordre a été exécuté » : achat au marché (long) de 16 MSTR:CFD. Prix d'entrée 60,08 $, réel et définitif, non estimé. Exposition affichée 961,04 $. Notionnel d'entrée 16 × 60,08 = 961,28 $. P&L latent à l'ouverture -0,24 $ (961,04 − 961,28). Marge initiale 192,21 $. Levier ×5 (961,04 / 192,21 = 5.00). Frais 2,40 $. Frais overnight 0,21 $. Ligne séparée, datée du 14/12/2026 : l'ancienne ligne CFD-MSTR (15 u @ 71,12 $, ouverte le 03/12/2026, encore marquée active au relevé du 11/12/2026) n'est pas fusionnée, sa clôture n'ayant jamais été confirmée. Doublon possible à vérifier sur Revolut. Note APEX action actuelle 100 / 250 (NASDAQ:MSTR, plafonnée fonda, clôture hebdo 11/12/2026). Pas de stop loss (règle d'Emmanuel du 14/12/2026) ; objectif non renseigné. MSTR est un proxy imparfait du bitcoin : non inclus dans l'exposition Bitcoin cumulée. Solde du compte CFD non relu depuis le 11/12/2026 : non inventé.",
+        "Capture Revolut du 14/12/2026 à 20 h 32 (Europe/Paris), « Votre ordre a été exécuté » : achat au marché (long) de 16 MSTR:CFD. Prix d'entrée 60,08 $, réel et définitif, non estimé. Exposition affichée 961,04 $. Notionnel d'entrée 16 × 60,08 = 961,28 $. P&L latent à l'ouverture -0,24 $ (961,04 − 961,28). Marge initiale 192,21 $. Levier ×5 (961,04 / 192,21 = 5.00). Frais 2,40 $. Frais overnight 0,21 $. Ligne séparée, datée du 14/12/2026 : l'ancienne ligne CFD-MSTR (15 u @ 71,12 $, ouverte le 03/12/2026, encore marquée active au relevé du 11/12/2026) n'est pas fusionnée, sa clôture n'ayant jamais été confirmée. Doublon possible à vérifier sur Revolut. Note APEX action actuelle 100 / 250 (NASDAQ:MSTR, plafonnée fonda, clôture hebdo 11/12/2026). Pas de stop loss (règle du titulaire du 14/12/2026) ; objectif non renseigné. MSTR est un proxy imparfait du bitcoin : non inclus dans l'exposition Bitcoin cumulée. Solde du compte CFD non relu depuis le 11/12/2026 : non inventé.",
         "data/positions.json (ligne CFD-MSTR-20261214, séparée de CFD-MSTR 15 u @ 71,12 $ encore marquée active).",
-        "Stop : aucun (règle d'Emmanuel du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
+        "Stop : aucun (règle du titulaire du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable."
       ],
       "devise": "USD",
       "id_ligne": "CFD-MSTR-20261214",
