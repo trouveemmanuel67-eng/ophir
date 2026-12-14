@@ -1,6 +1,6 @@
 {
  "regle": "NYSE + NASDAQ (S&P 500, canadiennes NYSE, CFD Revolut actions), RSI hebdo ≥ 60 (santé saine acceptée, dégradation au tri) ; crypto (XRP…) exclue ; la liste Meilleurs short retient les notes ≥ 70 (orange, vert ou cyan), jusqu'à 10 titres, hors positions déjà ouvertes",
- "genere": "2026-12-13 20:30",
+ "genere": "2026-12-14 06:39",
  "zone": "Europe/Paris",
  "script": "src/build_univers_short.py",
  "sources": {
@@ -2775,7 +2775,7 @@
    "rsi_sem_sup70": 0,
    "palier": "RSI 60–65",
    "date_cloture": "2026-12-11",
-   "close": 29.480499267578125,
+   "close": 29.481000900268555,
    "degradation": {
     "score": 0.0,
     "signes": []

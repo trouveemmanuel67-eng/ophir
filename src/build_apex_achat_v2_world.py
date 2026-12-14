@@ -72,6 +72,10 @@ def compact_rec(rec):
         'total_min', 'display', 'band', 'hex', 'av_label', 'regles',
         'industry', 'is_bank', 'watchlist_tv', 'attention',
         'sentiment', 'hors_univers_position', 'fond_source',
+        # 14/12/2026 : points_brut (échelle d'origine) conservé, sinon apply_attention.py
+        # reprenait les points déjà compressés ×0,9 comme base et compressait une 2e fois
+        # (GOOGL 108 → 98, plafond fonda appliqué à tort à DVN, MAU, SOI…).
+        'points_brut',
     )
     out = {k: rec[k] for k in keep if k in rec}
     # éléments fondamentaux résumés (utiles au contrôle, peu volumineux)
@@ -83,6 +87,7 @@ def compact_rec(rec):
             'seuil': e.get('seuil'), 'ok': e.get('ok'), 'points': e.get('points'),
             'manquant': e.get('manquant'), 'moyenne_5': e.get('moyenne_5'),
             'n_bons': e.get('n_bons'), 'n_manquants': e.get('n_manquants'),
+            **({'points_brut': e['points_brut']} if e.get('points_brut') is not None else {}),
         })
     if elems or det.get('mode'):
         out['fond'] = {'points': det.get('points'), 'max': det.get('max') or 90,

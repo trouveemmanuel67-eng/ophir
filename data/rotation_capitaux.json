@@ -1,6 +1,6 @@
 {
   "titre": "Rotation de capitaux la plus probable",
-  "updated": "2026-12-13 20:26",
+  "updated": "2026-12-14 06:33",
   "updated_tz": "Europe/Paris",
   "ok": true,
   "affichage": {
@@ -8,7 +8,7 @@
     "from_label": "Immobilier",
     "to_label": "Crypto",
     "confiance": "moyenne",
-    "infobulle": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 57,6 / 100 ; essoufflement 100,0 ; RSI 54,5 ; perf. 21 j -0,26 % (-5,25 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 7,0 / 100 ; retournement 63,0 ; RSI 34,8 ; perf. 21 j -17,91 % (+5,13 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+    "infobulle": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 57,6 / 100 ; essoufflement 100,0 ; RSI 54,5 ; perf. 21 j -0,26 % (-5,25 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 6,0 / 100 ; retournement 63,0 ; RSI 34,8 ; perf. 21 j -17,91 % (+5,13 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
     "secteurs": {
       "ligne": "Immobilier → Énergie · confiance faible",
       "from_label": "Immobilier",
@@ -26,7 +26,7 @@
       "to_id": "crypto",
       "to_label": "Crypto",
       "affichage": "Immobilier → Crypto",
-      "score_combine": 72.6,
+      "score_combine": 72.8,
       "from": {
         "id": "immobilier",
         "label": "Immobilier",
@@ -43,9 +43,9 @@
       "to": {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 24.3,
-        "entree": 75.7,
-        "sentiment": 7.0,
+        "sortie": 23.9,
+        "entree": 76.1,
+        "sentiment": 6.0,
         "rsi": 34.8,
         "fade": 37.0,
         "turn": 63.0,
@@ -53,11 +53,11 @@
         "delta_ret21_pct": 5.13,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 57,6 / 100 ; essoufflement 100,0 ; RSI 54,5 ; perf. 21 j -0,26 % (-5,25 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 7,0 / 100 ; retournement 63,0 ; RSI 34,8 ; perf. 21 j -17,91 % (+5,13 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+      "pourquoi": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 57,6 / 100 ; essoufflement 100,0 ; RSI 54,5 ; perf. 21 j -0,26 % (-5,25 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 6,0 / 100 ; retournement 63,0 ; RSI 34,8 ; perf. 21 j -17,91 % (+5,13 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
       "confiance": "moyenne",
-      "confiance_detail": "Écart mini 5,7 pts entre le premier et le deuxième de chaque côté.",
+      "confiance_detail": "Écart mini 6,1 pts entre le premier et le deuxième de chaque côté.",
       "ecart_sortie_pts": 14.5,
-      "ecart_entree_pts": 5.7
+      "ecart_entree_pts": 6.1
     },
     "alternative": {
       "from_id": "immobilier",
@@ -128,14 +128,14 @@
       {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 24.3
+        "sortie": 23.9
       }
     ],
     "classement_entree": [
       {
         "id": "crypto",
         "label": "Crypto",
-        "entree": 75.7
+        "entree": 76.1
       },
       {
         "id": "metaux",
@@ -747,13 +747,13 @@
       {
         "id": "crypto",
         "label": "Crypto",
-        "sentiment": 7.0,
+        "sentiment": 6.0,
         "sentiment_detail": [
           {
             "id": "crypto",
-            "value": 7.0,
+            "value": 6.0,
             "label": "Peur extrême",
-            "date": "2026-12-13"
+            "date": "2026-12-14"
           }
         ],
         "sentiment_note": "Crypto Fear & Greed d'alternative.me (officiel). Momentum : moyenne Bitcoin et Ether.",
@@ -786,12 +786,12 @@
           }
         ],
         "date_prix": "2026-12-13",
-        "sortie": 24.3,
-        "entree": 75.7,
+        "sortie": 23.9,
+        "entree": 76.1,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 7.0,
+            "value": 6.0,
             "poids": 0.4
           },
           {
@@ -808,7 +808,7 @@
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 93.0,
+            "value": 94.0,
             "poids": 0.4
           },
           {

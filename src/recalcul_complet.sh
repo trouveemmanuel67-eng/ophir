@@ -130,6 +130,10 @@ open(p, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, indent=
 print('maj.json :', doc['label'])
 PY
 step build.py
+# 14/12/2026 : build.py vient d'écrire apex_achat_v2_site.json (notes publiées) ; resynchroniser les pastilles
+# des récits et scénarios sur ces notes, puis reconstruire index.html.
+step sync_notes_recits.py
+step build.py
 cd "$APEX_ROOT"
 python3 - <<'PY'
 import json
