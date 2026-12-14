@@ -1,11 +1,11 @@
 {
   "titre": "Narratif",
-  "maj": "2026-12-07T21:30:00+01:00",
-  "maj_label": "07/12/2026 à 21 h 30 (heure de Paris)",
+  "maj": "2026-12-14T21:30:00+01:00",
+  "maj_label": "14/12/2026 à 21 h 30 (heure de Paris)",
   "horizon": "2 à 6 semaines",
   "avertissement": "Lectures à contre-courant, pas des conseils ni des ordres. Aucun rendement n’est promis. Un récit peut se réaliser, s’essouffler ou arriver plus tard.",
   "methode": [
-    "Veille du 7 décembre 2026 : retard du 10-Q de Nvidia (SEC, FT, CNBC), peur de l’IA sur le chiffrement (FT, Reuters, Fortune), BRI (7/12), FOMC du 9/12 (ING), Cliffwater (Bloomberg), OAT (L’Agefi), pétrole (CNBC) et shorts déclarés de Michael Burry (Business Insider). Reuters et Les Échos RSS inaccessibles depuis la veille automatique, consultés par recherche web.",
+    "Veille du 14 décembre 2026 : hausse de la Fed (communiqué FOMC du 9/12), 10-Q de Nvidia (Stock Titan), BoJ du 18/12 (sondage Reuters via Stablecoin Insider, BFM), perspectives 2027 des banques (FT, BFM), BTC et faille Ledger (QUE.com), pétrole et Ormuz (Al-Monitor, Bloomberg, hormuz.now), BCRED (AdvisorHub) et OAT (Agefi). Les récits « Fed de décembre » et « 10-Q de Nvidia » sont clos après les événements du 9/12 et versés dans les récits voisins. Reuters et Les Échos RSS inaccessibles depuis la veille automatique.",
     "Le stade (naissant / en montée / déjà grand public) est une appréciation éditoriale selon le type de source, pas une mesure d’audience. La date d’arrivée dans les médias traditionnels est une estimation liée à un catalyseur connu, pas une prédiction.",
     "Un acteur n’est relié à un récit en cours que si une source le documente. En l’absence de position déclarée récente, c’est indiqué « non trouvé ». Aucun chiffre n’est inventé.",
     "Rafraîchissement prévu chaque semaine : relancer `python3 src/build_narratif.py --veille` pour collecter les titres récents, puis mettre à jour `data/narratif.json` à la main (jugement éditorial), valider avec `python3 src/build_narratif.py`, et reconstruire le site.",
@@ -17,7 +17,7 @@
       "titre": "L’IA casse le chiffrement (crypto)",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là (FT, Reuters, Fortune, 1er-7/12)",
+      "arrivee_estimee": "déjà là (FT, Reuters, Fortune ; relancé par la faille Ledger le 13/12)",
       "arrivee_debut": "2026-11-29",
       "secteurs": [
         "Cryptos",
@@ -29,13 +29,21 @@
         "MSTR",
         "CRWD"
       ],
-      "lecture": "La peur post-quantique a poussé le BTC vers un plus bas de près de 3 ans : risque = vraie faille démontrée.",
+      "lecture": "Le BTC rebondit vers 48 200 $ mais la faille Ledger relance la peur sur les clés : risque = vraie faille démontrée.",
       "risque": "Si une attaque pratique sur le chiffrement actuel était confirmée, la baisse des cryptos pourrait s’aggraver fortement. Ce n’est pas un conseil.",
       "contrarien": "Récit déjà grand public. Anthropic dit que ses travaux n’ont pas de conséquence pratique pour les systèmes actuels ; la peur est peut-être déjà dans les prix, sans en faire un signal d’achat.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-13",
+          "texte": "QUE.com (données CoinGecko via OneMoreMoney) : le bitcoin cote 48 219 $ le 13/12, +9,94 % sur 7 jours, en passe de stopper une série record de neuf semaines de baisse. Même semaine : Ledger confirme que les versions de son app Bitcoin antérieures à 2.6.0 pouvaient laisser fuiter des clés privées Taproot (CoinDesk).",
+          "source": {
+            "nom": "QUE.com",
+            "url": "https://que.com/bitcoin-is-up-10-this-week-its-keys-are-having-a-much-worse-one/"
+          }
+        },
         {
           "date": "2026-12-07",
           "texte": "FT : le bitcoin est tombé ce week-end à 41 185 $, plus bas de près de trois ans, sur la crainte que l’IA casse la cryptographie ; Coinbase, Binance et OKX accélèrent leur passage au post-quantique après l’alerte de la NSA.",
@@ -80,7 +88,9 @@
             "raison": "Cybersécurité recherchée après l’alerte de la NSA.",
             "note": 103,
             "en_position": false,
-            "sens": null
+            "sens": null,
+            "tv": "NASDAQ:CRWD",
+            "nom": "CrowdStrike Holdings, Inc."
           }
         ],
         "baisser": [
@@ -90,14 +100,17 @@
             "raison": "Bitcoin directement visé par la peur ; en position.",
             "note": 220,
             "en_position": true,
-            "sens": "long"
+            "sens": "long",
+            "tv": "XETR:IB1T"
           },
           {
             "ticker": "MSTR",
             "raison": "Société chargée en bitcoins ; en position.",
             "note": 100,
             "en_position": true,
-            "sens": "long"
+            "sens": "long",
+            "tv": "NASDAQ:MSTR",
+            "nom": "Strategy (ex-MicroStrategy)"
           }
         ]
       }
@@ -107,7 +120,7 @@
       "titre": "Pression maximale USA–Iran",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là (attaques de pétroliers relayées par CNBC le 7/12)",
+      "arrivee_estimee": "déjà là (attaques et mines à Ormuz relayées les 12-14/12)",
       "arrivee_debut": "2026-11-22",
       "secteurs": [
         "Énergie",
@@ -120,12 +133,28 @@
         "argent (XAG)",
         "URNU"
       ],
-      "lecture": "Les attaques de pétroliers font la une mais le Brent reste vers 90 $ : risque = vrai blocage des flux.",
+      "lecture": "Le Brent tombe vers 85 $ malgré les attaques, le marché croit au surplus : risque = vrai blocage des flux.",
       "risque": "Si les exportations du Golfe (environ 15 Mb/j) sont touchées, pétrole et refuges peuvent bondir vite. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-14",
+          "texte": "Al-Monitor : le Brent remonte à 85,43 $ (+0,79 %) après −6 % vendredi, plus bas de quatre mois ; les Gardiens de la révolution affirment que cinq pétroliers ont heurté des mines à Ormuz, le CENTCOM dit qu’aucun navire n’a été touché. Bloomberg : l’AIE maintient la prévision du deuxième plus gros surplus jamais vu l’an prochain, l’ADNOC baisse sa prime de janvier.",
+          "source": {
+            "nom": "Al-Monitor",
+            "url": "https://www.al-monitor.com/originals/2026/12/oil-rebounds-four-month-low-amid-hormuz-kuwait-attacks"
+          }
+        },
+        {
+          "date": "2026-12-12",
+          "texte": "hormuz.now : 10 traversées commerciales visibles en AIS à Ormuz le 12/12 (dont 4 pétroliers), moyenne sur 7 jours de 14,9 par jour contre 84,8 avant la crise.",
+          "source": {
+            "nom": "hormuz.now",
+            "url": "https://hormuz.now/traffic/2026-12-12"
+          }
+        },
         {
           "date": "2026-12-07",
           "texte": "CNBC/Reuters : six pétroliers attaqués au large des Émirats en environ 48 h (Marisks) et un projectile a touché un pétrolier à Ormuz (UKMTO). Le Brent recule pourtant à 90,47 $ (−1,3 %) : chargements du Moyen-Orient au-dessus de 80 % de l’avant-guerre en novembre (Vortexa), marché attendu en surplus ce trimestre. Ole Hansen (Saxo) : pétrole probablement dans un range jusqu’à fin décembre.",
@@ -279,82 +308,126 @@
       "contrarien": "Récit déjà grand public, mais le pétrole baisse : le marché parie sur la poursuite des exportations, pas sur l’escalade."
     },
     {
-      "id": "fed-recession-decembre",
-      "titre": "Fed de décembre et récession",
-      "type": "Peur",
+      "id": "bulle-2027-wall-street",
+      "titre": "Wall Street promet +20 % en 2027",
+      "type": "Bulle-euphorie",
       "stade": "en montée",
-      "arrivee_estimee": "8-9/12/2026 (FOMC)",
-      "arrivee_debut": "2026-12-08",
+      "arrivee_estimee": "fin décembre – début janvier (perspectives 2027 à la télé)",
+      "arrivee_debut": "2026-12-21",
       "secteurs": [
-        "Taux",
-        "actions US",
-        "tech"
+        "Actions US",
+        "tech",
+        "IA"
       ],
       "actifs": [
-        "Treasuries",
+        "S&P 500",
         "Nasdaq",
-        "S&P 500"
+        "NVDA"
       ],
-      "lecture": "Si la peur d’une erreur de la Fed envahit les plateaux autour du 9 décembre, les actifs déjà vendus sous cette angoisse méritent d’être regardés, sans en faire un signal d’achat.",
-      "risque": "L’inflation reste au-dessus de 2 % ; une Fed qui reste restrictive, ou une hausse plus forte que prévu, peut prolonger la baisse des actions et des obligations longues. Ce n’est pas un conseil.",
+      "lecture": "Neuf banques visent 8 500 pts sur le S&P : risque = euphorie collective, les stratégistes ratent presque toutes les années de baisse.",
+      "risque": "Taux qui montent encore et ralentissement de l’investissement IA peuvent démentir ces prévisions. Ce n’est pas un conseil.",
+      "contrarien": "Quand tout Wall Street est d’accord, la surprise vient souvent d’ailleurs ; BFM rappelle que depuis 2000 les stratégistes n’ont prévu aucune des 7 années de baisse.",
       "acteurs": [
-        "ackman-pershing",
-        "apollo-slok",
+        "banques-recherche",
         "medias-amplificateurs"
       ],
-      "signaux": [
-        {
-          "date": "2026-12-07",
-          "texte": "ING : une hausse de 25 pb est entièrement intégrée dans les prix pour le FOMC du 9/12, avec une hausse supplémentaire probable signalée pour 2027 (croissance de 4,3 % annualisée au T3, chômage à 4,1 %).",
-          "source": {
-            "nom": "ING THINK",
-            "url": "https://think.ing.com/articles/fed-returns-to-hiking-and-will-signal-more-for-2027/"
-          }
-        },
-        {
-          "date": "2026-11-30",
-          "texte": "Cotes du 9/12 : hausse de 25 pb à 94 % sur Kalshi et 96 % sur Polymarket (9 h 05 heure de New York). Pour janvier, la probabilité CME d’une nouvelle hausse recule à 58,4 % contre 70,4 % une semaine plus tôt (FXStreet) : une minorité commence à parier sur une pause liée à la Bourse ou à la récession.",
-          "source": {
-            "nom": "Tape and Odds (Kalshi, Polymarket)",
-            "url": "https://www.tapeandodds.com/fed-rate-cut-odds/"
-          }
-        },
-        {
-          "date": "2026-11-26",
-          "texte": "CME FedWatch : probabilité 99,4 % d’une hausse en décembre, vers la fourchette 4 %-4,25 %. PCE d’octobre à 3,8 % sur un an, PCE cœur à 3,3 %. PIB du T3 révisé à 4,3 % en rythme annualisé. Le Nasdaq 100 est brièvement entré en marché baissier le 25 novembre (environ −20 % sous le pic d’octobre) avant de se reprendre.",
-          "source": {
-            "nom": "Invezz (données CME FedWatch, Commerce Department)",
-            "url": "https://invezz.com/news/2026/11/26/fed-rate-hike-odds-rise-to-almost-100-can-ai-selloff-force-a-rethink/"
-          }
-        },
-        {
-          "date": "2026-11-24",
-          "texte": "Bill Ackman, fondateur de Pershing Square, prévient sur X et dans la presse qu’une nouvelle hausse le 9 décembre et l’objectif d’inflation à 2 % pourraient « mettre les États-Unis et le monde en récession ». Il juge 3 % plus réaliste. Position actuelle de Pershing Square sur ce récit : non trouvée dans les sources ouvertes de cette mise à jour.",
-          "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/11/24/bill-ackman-recession-inflation-federal-reserve-target/"
-          }
-        },
-        {
-          "date": "2026-11-26",
-          "texte": "Torsten Sløk, économiste en chef d’Apollo Global Management, au Financial Times : « S’ils regardent l’inflation, ils devraient monter les taux. Mais si l’on regarde les perspectives de l’IA, ils devraient peut-être les baisser. »",
-          "source": {
-            "nom": "Invezz citant le Financial Times",
-            "url": "https://invezz.com/news/2026/11/26/fed-rate-hike-odds-rise-to-almost-100-can-ai-selloff-force-a-rethink/"
-          }
-        }
-      ],
       "but_probable": {
-        "action": "faire vendre",
+        "action": "faire acheter",
         "secteurs": [
           "actions US",
           "tech"
         ],
-        "en_face": "Hypothèse, pas un fait : des voix très médiatisées avant le FOMC et des déjà shorts actions ; en face, ceux qui rachètent si la Fed déçoit la peur."
+        "en_face": "Hypothèse, pas un fait : les banques vendent conseil, produits actions et émissions ; en face, ceux qui ont vendu la baisse de l’automne et pourraient fournir les titres."
       },
       "manipulation": {
-        "qui": "Les mises en garde très relayées avant le FOMC (ex. Ackman) et les déjà shorts sur les actions US, qui ont intérêt à un récit d’« erreur de la Fed ».",
-        "inverse": "Si la Fed est moins restrictive que craint, tech et actions US rebondissent ; or et shorts actions souffrent."
+        "qui": "Les stratégistes des grandes banques (moyenne de neuf, dont Goldman Sachs, Morgan Stanley, JPMorgan), relayés par le FT et Yahoo Finance le 14/12.",
+        "inverse": "Si la Fed continue de monter ses taux ou si l’IA déçoit, la tech peut rechuter malgré le consensus haussier."
+      },
+      "si_le_recit_prend": {
+        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
+        "monter": [
+          {
+            "ticker": "NVDA",
+            "nom": "NVIDIA",
+            "tv": "NASDAQ:NVDA",
+            "raison": "Tête de la tech US, première portée par un récit de rebond.",
+            "note": 169,
+            "en_position": true,
+            "sens": "long"
+          },
+          {
+            "ticker": "SPX",
+            "nom": "S&P 500",
+            "tv": "SP:SPX",
+            "raison": "Cible directe des prévisions 2027.",
+            "en_position": false
+          }
+        ],
+        "baisser": [
+          {
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "TVC:GOLD",
+            "raison": "Refuge souvent délaissé quand l’euphorie revient.",
+            "note": 127,
+            "en_position": false
+          }
+        ]
+      },
+      "signaux": [
+        {
+          "date": "2026-12-14",
+          "texte": "FT (repris par Yahoo Finance) : la moyenne de neuf grandes banques place le S&P 500 à un peu plus de 8 500 points fin 2027, soit +20 %, la plus forte hausse annuelle depuis 2024 ; SG (Manish Kabra) : « le scénario va s’inverser en 2027 ».",
+          "source": {
+            "nom": "Yahoo Finance (FT)",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/us-stocks-shake-off-ai-050010628.html"
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "texte": "BFM Bourse, la Data Room : depuis 2000, les stratégistes de Wall Street ont prévu 0 des 7 années de baisse du marché.",
+          "source": {
+            "nom": "BFM Bourse",
+            "url": "https://www.bfmtv.com/economie/replay-emissions/bfm-bourse/la-data-room-0-sur-7-depuis-2000-les-strategistes-de-wall-street-ont-prevu-0-des-7-annees-de-baisse-du-marche-14-12_EN-202612140649.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boj-carry-trade",
+      "titre": "BoJ : fin du carry trade sur le yen",
+      "type": "Peur",
+      "stade": "en montée",
+      "arrivee_estimee": "18/12/2026 (décision de la Banque du Japon)",
+      "arrivee_debut": "2026-12-18",
+      "secteurs": [
+        "Devises",
+        "actions japonaises",
+        "cryptos"
+      ],
+      "actifs": [
+        "yen",
+        "Nikkei",
+        "BTC / IB1T"
+      ],
+      "lecture": "Hausse à 1,5 % déjà attendue par 70 économistes sur 70 : risque = ton plus dur qui débouclerait le carry trade.",
+      "risque": "Un yen qui remonte vite peut forcer des ventes sur les actifs financés en yen (actions, cryptos), comme en août 2024. Ce n’est pas un conseil.",
+      "contrarien": "Si la hausse est déjà dans les prix, la peur peut retomber vite après la réunion ; tout dépend du rythme annoncé.",
+      "acteurs": [
+        "medias-amplificateurs",
+        "banques-recherche"
+      ],
+      "but_probable": {
+        "action": "faire vendre",
+        "secteurs": [
+          "actions japonaises",
+          "cryptos"
+        ],
+        "en_face": "Hypothèse, pas un fait : les médias et desks qui dramatisent la réunion ; en face, ceux qui rachètent si la BoJ reste prudente."
+      },
+      "manipulation": {
+        "qui": "Les médias qui rappellent le krach du carry trade de 2024 avant la réunion du 18/12.",
+        "inverse": "Si la BoJ signale un rythme lent, le yen peut rester faible et la peur retomber."
       },
       "si_le_recit_prend": {
         "avertissement": "Si le récit prend. Estimation, pas un conseil.",
@@ -363,78 +436,46 @@
             "ticker": "XAU",
             "nom": "Or",
             "tv": "TVC:GOLD",
-            "note": 146,
-            "en_position": false,
-            "sens": null,
-            "raison": "Refuge si la peur d’une erreur de la Fed l’emporte."
-          },
-          {
-            "ticker": "IUSU",
-            "nom": "Treasuries US courts",
-            "tv": "XETR:IUSU",
-            "note": 104,
-            "en_position": false,
-            "sens": null,
-            "raison": "Duration courte : souvent moins exposée qu’une action si la peur monte."
+            "raison": "Refuge si le débouclage secoue les marchés.",
+            "note": 127,
+            "en_position": false
           }
         ],
         "baisser": [
           {
-            "ticker": "NVDA",
-            "nom": "NVIDIA",
-            "tv": "NASDAQ:NVDA",
-            "note": 169,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Tête de la tech US, première visée par un récit de resserrement."
+            "ticker": "NI225",
+            "nom": "Nikkei 225",
+            "tv": "TVC:NI225",
+            "raison": "Premier touché par un yen fort.",
+            "en_position": false
           },
           {
-            "ticker": "GOOGL",
-            "nom": "Alphabet",
-            "tv": "NASDAQ:GOOGL",
-            "note": 108,
-            "en_position": false,
-            "sens": null,
-            "raison": "Grande tech déjà en portefeuille, sensible aux taux et à la croissance."
-          },
-          {
-            "ticker": "LRCX",
-            "nom": "Lam Research",
-            "tv": "NASDAQ:LRCX",
-            "note": 198,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Semi cyclique, très lié au cycle d’investissement."
-          },
-          {
-            "ticker": "XHYG",
-            "nom": "HY euro",
-            "tv": "XETR:XHYG",
-            "note": 181,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Crédit spéculatif : une peur de récession élargit les spreads."
-          },
-          {
-            "ticker": "AMD",
-            "nom": "AMD",
-            "tv": "NASDAQ:AMD",
-            "note": 103,
-            "en_position": false,
-            "sens": null,
-            "raison": "Semi de croissance : un récit de resserrement pèse sur le titre."
-          },
-          {
-            "ticker": "CAT",
-            "nom": "Caterpillar",
-            "tv": "NYSE:CAT",
-            "note": 152,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Cyclique industriel, sensible à un scénario de récession."
+            "ticker": "BTC",
+            "nom": "Bitcoin",
+            "tv": "BITSTAMP:BTCUSD",
+            "raison": "Actif à risque souvent vendu lors des débouclages.",
+            "en_position": false
           }
         ]
-      }
+      },
+      "signaux": [
+        {
+          "date": "2026-12-14",
+          "texte": "Stablecoin Insider : les 70 économistes d’un sondage Reuters (1er-9/12) attendent une hausse de 25 pb à 1,5 % le 18/12, plus haut depuis environ 31 ans et 3e hausse de 2026 ; l’enjeu est le rythme des hausses suivantes, la Fed ayant monté ses taux le 9/12.",
+          "source": {
+            "nom": "Stablecoin Insider",
+            "url": "https://stablecoininsider.org/bank-of-japan-rate-hike/"
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "texte": "BFM : « La Banque du Japon devrait relever ses taux vendredi ».",
+          "source": {
+            "nom": "BFM économie",
+            "url": "https://www.bfmtv.com/economie/video-la-banque-du-japon-devrait-relever-ses-taux-vendredi_VN-202612140701.html"
+          }
+        }
+      ]
     },
     {
       "id": "achat-repli-ia",
@@ -586,135 +627,6 @@
       }
     },
     {
-      "id": "nvidia-10q-gouvernance",
-      "titre": "Nvidia : 10-Q en retard et gouvernance",
-      "type": "Peur",
-      "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là ; 10-Q attendu au plus tard le 9/12 (même jour que la Fed)",
-      "arrivee_debut": "2026-12-04",
-      "secteurs": [
-        "Tech",
-        "semi-conducteurs",
-        "IA"
-      ],
-      "actifs": [
-        "NVDA",
-        "panier IA",
-        "Nasdaq"
-      ],
-      "lecture": "Toute la presse parle du 10-Q en retard : risque = un rapport sans mauvaise surprise le 9/12 et un rebond rapide.",
-      "risque": "Si le 10-Q révèle des écarts avec le témoignage de Huang ou de nouveaux risques, la baisse peut continuer et toucher tout le panier IA. Ce n’est pas un conseil.",
-      "acteurs": [
-        "medias-amplificateurs"
-      ],
-      "signaux": [
-        {
-          "date": "2026-12-07",
-          "texte": "FT : l’action Nvidia recule de 7 % après le report de son rapport trimestriel. MarketWatch : baisse de plus de 5 % lundi matin ; les analystes attendent mercredi, fin du délai, de nouveaux facteurs de risque.",
-          "source": {
-            "nom": "Financial Times",
-            "url": "https://www.ft.com/content/54af2c26-88e7-4e4a-8371-a02648bab32a"
-          }
-        },
-        {
-          "date": "2026-12-04",
-          "texte": "Formulaire SEC 12b-25 : Nvidia notifie le dépôt tardif de son 10-Q (trimestre clos le 25/10) ; Axios rapporte que la société reconnaît des « faiblesses significatives » de contrôle interne, nouveau délai jusqu’au 9/12.",
-          "source": {
-            "nom": "SEC (formulaire 12b-25)",
-            "url": "https://www.sec.gov/Archives/edgar/data/1045810/[n° masqué]/q3fy27nt10-q.htm"
-          }
-        },
-        {
-          "date": "2026-12-05",
-          "texte": "CNBC : le retard s’ajoute aux auditions au Congrès de cette semaine, critiquées par les deux camps ; Jensen Huang a été réintégré après avoir démissionné à la suite d’articles sur une liaison avec une espionne chinoise présumée. Mike Khouw (Tidal) : « c’est la partie alarmante pour moi ».",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html"
-          }
-        },
-        {
-          "date": "2026-12-03",
-          "texte": "Commission bancaire du Sénat : audition publique de Jensen Huang le 3 décembre sur le contrôle des exportations d’IA.",
-          "source": {
-            "nom": "U.S. Senate Banking Committee",
-            "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
-          }
-        }
-      ],
-      "but_probable": {
-        "action": "faire vendre",
-        "secteurs": [
-          "IA",
-          "semi-conducteurs"
-        ],
-        "en_face": "Hypothèse, pas un fait : les déjà shorts sur l’IA profitent du feuilleton ; en face, des acheteurs patients récupèrent des titres avant le 10-Q."
-      },
-      "manipulation": {
-        "qui": "Les médias qui font du retard un feuilleton et les déjà positionnés à la baisse sur Nvidia et l’IA.",
-        "inverse": "Si le 10-Q arrive le 9/12 sans surprise, NVDA, AVGO, LRCX et MU peuvent reprendre ; un short IA (AMD) alors souffre."
-      },
-      "si_le_recit_prend": {
-        "avertissement": "Si le récit prend. Estimation, pas un conseil.",
-        "monter": [
-          {
-            "ticker": "XAU",
-            "nom": "Or",
-            "tv": "TVC:GOLD",
-            "note": 146,
-            "en_position": false,
-            "sens": null,
-            "raison": "Refuge si la tech recule de nouveau."
-          }
-        ],
-        "baisser": [
-          {
-            "ticker": "NVDA",
-            "raison": "Directement visé par le retard du 10-Q ; en position.",
-            "note": 169,
-            "en_position": true,
-            "sens": "long"
-          },
-          {
-            "ticker": "AVGO",
-            "nom": "Broadcom Inc.",
-            "tv": "NASDAQ:AVGO",
-            "note": 127,
-            "en_position": false,
-            "sens": null,
-            "raison": "Même panier semi-conducteurs IA."
-          },
-          {
-            "ticker": "LRCX",
-            "nom": "Lam Research Corporation",
-            "tv": "NASDAQ:LRCX",
-            "note": 198,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Équipement de puces, sensible aux règles d’export vers la Chine."
-          },
-          {
-            "ticker": "MU",
-            "nom": "Micron Technology, Inc.",
-            "tv": "NASDAQ:MU",
-            "note": 143,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Mémoire pour l’IA, suit le panier."
-          },
-          {
-            "ticker": "AMD",
-            "nom": "Advanced Micro Devices, Inc.",
-            "tv": "NASDAQ:AMD",
-            "note": 103,
-            "en_position": false,
-            "sens": null,
-            "raison": "Short : une baisse lui profiterait."
-          }
-        ]
-      },
-      "contrarien": "Récit déjà grand public (CNBC, FT, MarketWatch, Axios). La chute est peut-être déjà dans les prix ; la date butoir du 9/12 peut retourner le récit dans un sens comme dans l’autre, sans en faire un signal d’achat."
-    },
-    {
       "id": "credit-prive-banques",
       "titre": "Peur sur le crédit privé",
       "type": "Peur",
@@ -739,6 +651,14 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-10",
+          "texte": "Eccleston Law (d’après AdvisorHub) : Blackstone maintient pour le 3e trimestre d’affilée le plafond de rachat de 5 % de son fonds BCRED (74,5 Md$) ; demandes de retrait d’environ 3,7 Md$, soit 9 % des parts (10 % le trimestre précédent).",
+          "source": {
+            "nom": "Eccleston Law (AdvisorHub)",
+            "url": "https://www.ecclestonlaw.com/eccleston-law-blog/blackstone-limits-redemptions-at-5-withdrawal-cap-at-745-billion-private-credit-fund"
+          }
+        },
         {
           "date": "2026-12-03",
           "texte": "Bloomberg (repris par Investing.com) : Cliffwater limite les retraits de son fonds de 30 Md$ à 5 % pour le 4e trimestre consécutif, alors que les demandes atteignent environ 15 % des parts.",
@@ -859,7 +779,7 @@
       "titre": "Krach IA, effet richesse, récession",
       "type": "Peur",
       "stade": "en montée",
-      "arrivee_estimee": "mi-décembre à janvier",
+      "arrivee_estimee": "relancé par la hausse de la Fed (9/12) ; mi-décembre à janvier",
       "arrivee_debut": "2026-12-15",
       "secteurs": [
         "Actions US",
@@ -877,6 +797,14 @@
         "medias-amplificateurs"
       ],
       "signaux": [
+        {
+          "date": "2026-12-09",
+          "texte": "Fed (communiqué du FOMC) : hausse de 1/4 point, à 4 %-4,25 %, votée 12-0 ; « l’inflation reste élevée », l’activité « progresse à un rythme soutenu ».",
+          "source": {
+            "nom": "Federal Reserve (communiqué FOMC, via la Fed de New York)",
+            "url": "https://www.newyorkfed.org/medialibrary/media/markets/fomc-statement-20261209.pdf"
+          }
+        },
         {
           "date": "2026-11-23",
           "texte": "Fortune donne la parole à Paul Krugman, Matt Stoller et Dean Baker, qui jugent que la bulle IA a éclaté. Baker, sur la base d’un effet richesse d’environ 3 cents par dollar, calcule qu’une baisse de 30 % des actions effacerait environ 24 000 milliards de dollars de patrimoine boursier et 720 milliards de dépenses annuelles, « un peu plus de 2 % du PIB », assez selon lui, combiné à un recul de l’investissement IA, pour une récession.",
@@ -1107,7 +1035,7 @@
       "titre": "L’IA ne rapporte pas",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là ; relance attendue autour du 9/12 et des résultats de janvier",
+      "arrivee_estimee": "déjà là ; prochaine relance aux résultats de janvier",
       "arrivee_debut": "2026-12-09",
       "secteurs": [
         "Tech",
@@ -1128,6 +1056,14 @@
         "burry-13f"
       ],
       "signaux": [
+        {
+          "date": "2026-12-09",
+          "texte": "Stock Titan : Nvidia dépose son 10-Q le dernier jour du délai ; contrôles de communication jugés « non efficaces », mais les 74 lignes comparables collent au communiqué du 17/11 (CA trimestriel 115,8 Md$). L’action clôture à +2,3 %, à 132,82 $.",
+          "source": {
+            "nom": "Stock Titan",
+            "url": "https://www.stocktitan.net/articles/nvidia-files-delayed-10-q-december-2026"
+          }
+        },
         {
           "date": "2026-12-01",
           "texte": "Business Insider : Michael Burry annonce sur Substack des shorts sur Apple, Costco, Coca-Cola, JPMorgan, Morgan Stanley, GE Aerospace et Apollo, et dit vouloir shorter Palo Alto et CrowdStrike ; il maintient que l’IA est une bulle qui fera chuter le marché.",
@@ -1254,13 +1190,21 @@
         "spread OAT-Bund",
         "banques françaises"
       ],
-      "lecture": "La peur de la dette reflue (OAT 10 ans à 4,48 %) : risque = rechute si le budget 2027 échoue.",
+      "lecture": "La peur de la dette reflue (OAT 10 ans à 4,42 % le 14/12) : risque = censure surprise sur le budget 2027.",
       "risque": "Une hausse des taux de 1 point fait beaucoup baisser le prix d’une obligation longue. Le rendement n’est acquis que si on porte le titre jusqu’à l’échéance. Flat tax 30 %, hors PEA. Taux exact des OAT 10 ans au 26/11/2026 : non trouvé dans cette mise à jour (derniers chiffres publics cités en octobre).",
       "acteurs": [
         "medias-amplificateurs",
         "banques-recherche"
       ],
       "signaux": [
+        {
+          "date": "2026-12-14",
+          "texte": "ABC Bourse (Agefi-Dow Jones) : OAT 10 ans stable à 4,42 % ; 49.3 vendredi sur le budget de la Sécurité sociale 2027, motions de censure examinées lundi, que le RN dit ne pas voter. Capital (10/12) : échec de la CMP sur le budget de l’État.",
+          "source": {
+            "nom": "ABC Bourse (Agefi-Dow Jones)",
+            "url": "https://www.abcbourse.com/marches/les-taux-en-ordre-disperse-l-oat-impassible-face-aux-debats-budgetaires_707575"
+          }
+        },
         {
           "date": "2026-12-07",
           "texte": "L’Agefi : l’OAT 10 ans revient à 4,48 %, plus bas depuis le 23/09 (pic de plus de 5,1 % en octobre) ; écart avec l’Allemagne à 126 pb contre 173 pb le 22/10, aidé par la perspective d’un 49-3 sur le budget 2027 cette semaine.",
