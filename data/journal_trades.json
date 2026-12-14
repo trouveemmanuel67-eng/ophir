@@ -1758,10 +1758,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:35",
+        "heure_libelle": "20 h 35",
+        "prix": 152.99,
+        "quantite_vendue": 3.63671307,
+        "valeur_negociee_usd": 556.38,
+        "frais": 1.08,
+        "net_credite_usd": 555.3,
+        "reglement": "2026-12-15",
+        "pnl_brut_usd": 18.95,
+        "pnl_usd": 17.87,
+        "pnl_eur": 16.56,
+        "pnl_pct": 3.33,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 35 (Europe/Paris) : vente spot de 3,63671307 BKNG à 152,99 $, valeur négociée 556,38 $, frais 1,08 $, crédit 555,30 $, règlement le 15/12/2026. P&L réalisé (calcul APEX) = crédit 555,30 − investi du livre 537,43 = +17,87 $ (+3,33 %), brut +18,95 $. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Booking soldé avec un gain net d'environ 3 % ; résultat enregistré pour affiner les sorties.",
+      "statut": "cloture",
       "evenements": [
         {
           "type": "ajustement_releve",
@@ -1945,10 +1963,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:38",
+        "heure_libelle": "20 h 38",
+        "prix": 160.26,
+        "quantite_fermee": 3,
+        "quantite_restante": 0,
+        "frais": 1.2,
+        "marge_liberee_usd": 96.06,
+        "montant_credite_usd": 94.86,
+        "pnl_brut_usd": 41.91,
+        "pnl_usd": 40.71,
+        "pnl_eur": 37.73,
+        "pnl_pct": 7.79,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 38 (Europe/Paris) : « Votre position a été fermée », rachat au marché de GILD:CFD à 160,26 $, frais 1,20 $, marge libérée 96,06 $, crédit +94,86 $. P&L réalisé (calcul APEX) depuis le prix d'entrée enregistré 174,23 $ : (174,23 − 160,26) × 3 = +41,91 $ brut ; +40,71 $ net des frais de clôture (+7,79 %). Frais d'ouverture non déduits. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Short Gilead clôturé en gain d'environ 8 %, avant le signal de sortie hebdo ; résultat noté pour la suite.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
@@ -2023,10 +2059,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:37",
+        "heure_libelle": "20 h 37",
+        "prix": 562.61,
+        "quantite_fermee": 0.86,
+        "quantite_restante": 0,
+        "frais": 1.21,
+        "marge_liberee_usd": 96.76,
+        "montant_credite_usd": 95.55,
+        "pnl_brut_usd": 11.84,
+        "pnl_usd": 10.63,
+        "pnl_eur": 9.85,
+        "pnl_pct": 2.14,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 37 (Europe/Paris) : « Votre position a été fermée », rachat au marché de BRK.B:CFD à 562,61 $, frais 1,21 $, marge libérée 96,76 $, crédit +95,55 $. Revolut affiche « Profits et pertes 0 $ » : non retenu. P&L réalisé (calcul APEX) depuis le prix d'entrée enregistré 576,38 $ : (576,38 − 562,61) × 0,86 = +11,84 $ brut ; +10,63 $ net des frais de clôture (+2,14 %). Frais d'ouverture non déduits. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Short Berkshire clôturé en léger gain ; le 0 $ affiché par Revolut n'est pas le résultat réel.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
@@ -2753,6 +2807,18 @@
           "quantite": 105.90882078,
           "prix_moyen_revolut": 4.71,
           "note": "Relevé Revolut 11/12 : quantité 106.85224839 → 105.90882078, prix moyen affiché 4.71 (prix d'ordre enregistré 4.67 conservé)."
+        },
+        {
+          "type": "ordre_vente_en_attente",
+          "date": "2026-12-14",
+          "heure": "20:35",
+          "quantite": 105.90882078,
+          "prix_indicatif_eur": 4.67,
+          "valeur_eur": 494.59,
+          "frais_eur": 1.0,
+          "credit_estime_eur": 493.59,
+          "reglement": "2026-12-16",
+          "note": "Capture Revolut du 14/12/2026 à 20 h 35 (Europe/Paris), « Votre ordre a été créé » : vente au marché de 105,90882078 parts EH1Y, prix indicatif 4,67 €, valeur 494,59 €, frais 1 €, crédit estimé 493,59 €, règlement le 16/12/2026. Non exécuté : position conservée ouverte, vente en attente."
         }
       ],
       "sources_donnees": [
@@ -3482,10 +3548,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:34",
+        "heure_libelle": "20 h 34",
+        "prix": 353.42,
+        "quantite_vendue": 1.80116073,
+        "valeur_negociee_usd": 636.57,
+        "frais": 1.08,
+        "net_credite_usd": 635.49,
+        "reglement": "2026-12-15",
+        "pnl_brut_usd": 94.2,
+        "pnl_usd": 93.12,
+        "pnl_eur": 86.31,
+        "pnl_pct": 17.17,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 34 (Europe/Paris) : vente spot de 1,80116073 AVGO à 353,42 $, valeur négociée 636,57 $, frais 1,08 $, crédit 635,49 $, règlement le 15/12/2026. P&L réalisé (calcul APEX) = crédit 635,49 − investi du livre 542,37 = +93,12 $ (+17,17 %), brut +94,20 $. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Broadcom soldé avec un gain net d'environ 17 % ; résultat enregistré pour affiner les sorties.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
@@ -3686,10 +3770,28 @@
         "source": "non renseigné",
         "note_apex_date": null
       },
-      "sortie": null,
+      "sortie": {
+        "date": "2026-12-14",
+        "heure": "20:34",
+        "heure_libelle": "20 h 34",
+        "prix": 268.71,
+        "quantite_vendue": 1.95622823,
+        "valeur_negociee_usd": 525.66,
+        "frais": 1.08,
+        "net_credite_usd": 524.58,
+        "reglement": "2026-12-15",
+        "pnl_brut_usd": -19.13,
+        "pnl_usd": -20.21,
+        "pnl_eur": -18.73,
+        "pnl_pct": -3.71,
+        "pnl_qualite": "calcule_apex",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini)",
+        "note": "Capture Revolut du 14/12/2026 à 20 h 34 (Europe/Paris) : vente spot de 1,95622823 GOOGL à 268,71 $, valeur négociée 525,66 $, frais 1,08 $, crédit 524,58 $, règlement le 15/12/2026. P&L réalisé (calcul APEX) = crédit 524,58 − investi du livre 544,79 = −20,21 $ (−3,71 %), brut −19,13 $. R réalisé : non calculable (aucun stop défini)."
+      },
       "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
+      "lecon": "Alphabet soldé en perte modérée ; sortie décidée par le titulaire sans stop posé à l'entrée.",
+      "statut": "cloture",
       "evenements": [],
       "sources_donnees": [
         "data/positions.json (livre courant)."
