@@ -5006,6 +5006,63 @@
       "cout_total_estime_usd": 420.12,
       "financement_overnight_usd": 0.46,
       "ecart_ouverture_usd": 0.09
+    },
+    {
+      "id": "ib1t-achat-attente-2026-12-14",
+      "date": "2026-12-14",
+      "heure": "23:26",
+      "heure_libelle": "23 h 26",
+      "zone": "Europe/Paris",
+      "actif": "iShares Bitcoin ETP",
+      "ticker": "IB1T",
+      "tv": "XETR:IB1T",
+      "sens": "long",
+      "support": "ETP crypto",
+      "compte": "courtage Revolut",
+      "quantite": 113.68372093,
+      "prix": null,
+      "frais": 1.0,
+      "montant": 488.84,
+      "levier": 1,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 220,
+        "signaux": "Note APEX crypto 220/250 ; RSI +10 · MACD +30 · Fibo +30 · CCI +20 · Sentiment Crypto (alternative.me) +40 · MM40 hebdo −28,8 %, +90 pts",
+        "source": "Revolut capture",
+        "note_apex_date": "2026-12-14"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ordre_en_attente",
+      "evenements": [
+        {
+          "type": "ordre_achat",
+          "date": "2026-12-14",
+          "heure": "23:26",
+          "prix_indicatif": 4.3,
+          "prix_indicatif_devise": "EUR",
+          "prix_provisoire": true,
+          "quantite_estimee": 113.68372093,
+          "montant_eur": 489.84,
+          "valeur_negociee_eur": 488.84,
+          "frais_eur": 1.0,
+          "execution_prevue": "2026-12-15T09:00:00+01:00",
+          "note": "Achat au marché spot en attente, « Votre ordre a été créé », renforcement de la ligne IB1T (95,58190097 parts @ 4,88 €). Montant 489,84 €, environ 113,68372093 parts, prix indicatif 4,30 € (provisoire, à remplacer par le prix d'exécution réel), valeur négociée 488,84 €, frais 1 €. Exécution prévue à l'ouverture européenne du 15/12/2026 vers 9 h 00 (Europe/Paris). Prix d'exécution définitif non relu, non inventé. Pas de stop loss (règle du titulaire du 14/12/2026). Objectif non renseigné : R prévu non calculable. Levier 1x (spot)."
+        }
+      ],
+      "sources_donnees": [
+        "Capture Revolut du titulaire du 14/12/2026 à 23 h 26 (Europe/Paris), ordre en attente « Votre ordre a été créé ».",
+        "data/positions.json (ligne en_attente IB1T-ACHAT-ATTENTE).",
+        "Note APEX fiche crypto XETR:IB1T : 220/250 (clôture hebdo 11/12/2026)."
+      ],
+      "devise": "EUR",
+      "id_ligne": "IB1T-ACHAT-ATTENTE"
     }
   ],
   "bilans_cfd": [
