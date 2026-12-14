@@ -216,26 +216,26 @@
     {
       "date": "2026-12-14",
       "zone": "Europe/Paris",
-      "genere_le": "2026-12-14T20:55:58+01:00",
-      "n_lignes": 20,
-      "n_long": 4,
+      "genere_le": "2026-12-14T23:23:44+01:00",
+      "n_lignes": 21,
+      "n_long": 5,
       "n_short": 16,
-      "nominal_long_usd": 11997.72,
+      "nominal_long_usd": 14072.35,
       "nominal_short_usd": 8306.26,
-      "nominal_total_usd": 20303.98,
-      "net_usd": 3691.46,
+      "nominal_total_usd": 22378.61,
+      "net_usd": 5766.09,
       "patrimoine_usd": 33952.25,
-      "nominal_pct_patrimoine": 59.8,
-      "net_pct_patrimoine": 10.87,
+      "nominal_pct_patrimoine": 65.91,
+      "net_pct_patrimoine": 16.98,
       "plus_grosse_ligne": {
         "id": "CFD-XPD",
         "ticker": "XPD",
         "sens": "long",
         "nominal_usd": 8550.58,
-        "pct_nominal": 42.11
+        "pct_nominal": 38.21
       },
-      "marge_utilisee_usd": 3285.01,
-      "marge_n_lignes": 20,
+      "marge_utilisee_usd": 3699.94,
+      "marge_n_lignes": 21,
       "marge_sans_relecture": [],
       "ordres_en_attente_exclus": [
         "BIPC-SHORT-ATTENTE",
@@ -248,9 +248,10 @@
       },
       "cfd_compte_usd": 3228.87,
       "alertes": [
-        "XPD : 42,11 % du nominal CFD, au-dessus du seuil de 25 %."
+        "XPD : 38,21 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "Net : variation de +10,15 points de pourcentage du patrimoine par rapport à la veille (2026-12-11), au-dessus du seuil de 10 points."
       ],
-      "libelle": "CFD 14/12 · long 11 997,72 $ · short 8 306,26 $ · net +3 691,46 $ · 59,8 % du patrimoine · XPD 42,1 % du nominal · marge 3 285,01 $ · alerte : XPD : 42,11 % du nominal CFD, au-dessus du seuil de 25 %.",
+      "libelle": "CFD 14/12 · long 14 072,35 $ · short 8 306,26 $ · net +5 766,09 $ · 65,9 % du patrimoine · XPD 38,2 % du nominal · marge 3 699,94 $ · alerte : XPD : 38,21 % du nominal CFD, au-dessus du seuil de 25 %. Net : variation de +10,15 points de pourcentage du patrimoine par rapport à la veille (2026-12-11), au-dessus du seuil de 10 points.",
       "note": "Cours : derniers cours au livre (Revolut 11/12/2026 22:00 Europe/Paris). Solde du compte CFD 3 228,87 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Ordres en attente exclus de l'exposition : BIPC-SHORT-ATTENTE, DIS-SHORT-ATTENTE."
     }
   ]
