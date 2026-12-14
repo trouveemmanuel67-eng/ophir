@@ -360,7 +360,8 @@
             "nom": "S&P 500",
             "tv": "SP:SPX",
             "raison": "Cible directe des prévisions 2027.",
-            "en_position": false
+            "en_position": false,
+            "sens": null
           }
         ],
         "baisser": [
@@ -369,8 +370,9 @@
             "nom": "Or",
             "tv": "TVC:GOLD",
             "raison": "Refuge souvent délaissé quand l’euphorie revient.",
-            "note": 127,
-            "en_position": false
+            "note": 146,
+            "en_position": false,
+            "sens": null
           }
         ]
       },
@@ -437,8 +439,9 @@
             "nom": "Or",
             "tv": "TVC:GOLD",
             "raison": "Refuge si le débouclage secoue les marchés.",
-            "note": 127,
-            "en_position": false
+            "note": 146,
+            "en_position": false,
+            "sens": null
           }
         ],
         "baisser": [
@@ -447,14 +450,17 @@
             "nom": "Nikkei 225",
             "tv": "TVC:NI225",
             "raison": "Premier touché par un yen fort.",
-            "en_position": false
+            "en_position": false,
+            "sens": null
           },
           {
             "ticker": "BTC",
             "nom": "Bitcoin",
             "tv": "BITSTAMP:BTCUSD",
             "raison": "Actif à risque souvent vendu lors des débouclages.",
-            "en_position": false
+            "en_position": true,
+            "note": 197,
+            "sens": "long"
           }
         ]
       },
