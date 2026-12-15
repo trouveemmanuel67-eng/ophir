@@ -75,13 +75,25 @@ def test_etc_metaux_sortis_minieres_et_cryptos_restent():
     assert GI["n"] == len(GI["liste"])
 
 
-def test_crypto_absente_du_portefeuille():
+def test_crypto_detenue_exclue_et_sol_non_detenue():
     held = _held()
     # BTC spot Revolut X et ETP IB1T (courtage) : même sous-jacent, tous deux détenus
     assert _is_held("BTC", "BTC-USD", held)
     assert _is_held("XETR:IB1T", "IB1T.DE", held)
     assert SJ.underlying_id("IB1T") == "btc"
-    assert not _is_held("ETH", "ETH-USD", held)
+    # 15/12/2026 : ETH spot acheté (4 h 11) ; l'ancien constat « ETH non détenu » ne vaut plus.
+    assert _is_held("ETH", "ETH-USD", held)
+    gi = {x["tv"] for x in GI["liste"]}
+    short = set(SHORT.get("liste") or [])
+    eth_formes = ("ETH", "ETH-USD", "CRYPTO:ETHUSD", "BITSTAMP:ETHUSD", "NASDAQ:ETHA", "AMEX:ETHE", "XETR:CETH")
+    for tv in eth_formes:
+        assert tv not in gi, tv
+        assert tv not in short, tv
+    # BTC et actifs liés au bitcoin (IB1T détenu) exclus des deux listes
+    for tv in ("BTC", "BTC-USD", "CRYPTO:BTCUSD", "XETR:IB1T", "NASDAQ:IBIT"):
+        assert tv not in gi, tv
+        assert tv not in short, tv
+    # SOL : crypto réellement non détenue, contrôle conservé
     assert not _is_held("CRYPTO:SOLUSD", "SOL-USD", held)
 
 
