@@ -23,6 +23,7 @@ ZONE = "Europe/Paris"
 TZ = ZoneInfo(ZONE)
 SEUIL_LIGNE_PCT = 25.0
 SEUIL_NET_PP = 10.0
+SEUIL_MARGE_LIBRE_PCT = 10.0  # alerte MARGE : marge libre < 10 % de la valeur nette du compte CFD
 
 MODE_EMPLOI = (
     "Une ligne par jour de marché, calculée sur les CFD actifs du livre "
@@ -35,7 +36,10 @@ MODE_EMPLOI = (
     "(en points de pourcentage du patrimoine) varie de plus de 10 points "
     "par rapport à la veille. "
     "La marge utilisée est la somme des marges déjà saisies ; les lignes sans "
-    "marge relue restent hors total, sans invention."
+    "marge relue restent hors total, sans invention. "
+    "Depuis le 15/12/2026, alerte MARGE (distincte de l'alerte 25 %, qui reste une information) : "
+    "marge libre = valeur nette du compte CFD − marge réservée (cfd_alerte) ; l'alerte part "
+    "quand elle passe sous 10 % de la valeur nette du compte."
 )
 
 
@@ -99,7 +103,19 @@ def calculer(pos=None):
     ]
     cours = ((pos.get("totaux") or {}).get("officiels") or {}).get("cours_maj") or {}
     rv = ((pos.get("totaux") or {}).get("courtiers") or {}).get("revolut") or {}
+    ca = pos.get("cfd_alerte") or {}
+    val_cpt = ca.get("valeur_usd")
+    marge_off = ca.get("marge_reservee_usd")
+    libre = None
+    libre_pct = None
+    if val_cpt is not None and marge_off is not None:
+        libre = round(float(val_cpt) - float(marge_off), 2)
+        libre_pct = round(100.0 * libre / float(val_cpt), 2) if float(val_cpt) else None
     return {
+        "marge_reservee_compte_usd": marge_off,
+        "marge_libre_usd": libre,
+        "marge_libre_pct_compte": libre_pct,
+        "cfd_cash_usd": ca.get("liquidites_usd"),
         "n_lignes": len(actifs),
         "n_long": len(longs),
         "n_short": len(shorts),
@@ -129,6 +145,13 @@ def alertes(ligne, veille=None):
         out.append(
             f"{tick} : {str(pct).replace('.', ',')} % du nominal CFD, "
             f"au-dessus du seuil de {SEUIL_LIGNE_PCT:.0f} %."
+        )
+    lp = ligne.get("marge_libre_pct_compte")
+    if lp is not None and lp < SEUIL_MARGE_LIBRE_PCT:
+        out.append(
+            f"MARGE : marge libre ≈ {_fr(ligne.get('marge_libre_usd'))} $ "
+            f"({_fr(lp, 1)} % de la valeur nette du compte CFD, seuil {SEUIL_MARGE_LIBRE_PCT:.0f} %) : "
+            "risque d'appel de marge ou de fermeture forcée si les cours bougent."
         )
     if veille and ligne.get("net_pct_patrimoine") is not None and veille.get("net_pct_patrimoine") is not None:
         delta = round(float(ligne["net_pct_patrimoine"]) - float(veille["net_pct_patrimoine"]), 2)
@@ -164,6 +187,8 @@ def _libelle(ligne):
         bits.append(f"marge {_fr(ligne['marge_utilisee_usd'])} $")
         if ligne.get("marge_sans_relecture"):
             bits[-1] += " (hors " + ", ".join(_court(x) for x in ligne["marge_sans_relecture"]) + ", non relue)"
+    if ligne.get("marge_libre_usd") is not None:
+        bits.append(f"marge libre ≈ {_fr(ligne['marge_libre_usd'])} $")
     if ligne.get("alertes"):
         bits.append("alerte : " + " ".join(ligne["alertes"]))
     return " · ".join(bits)
@@ -189,13 +214,13 @@ def upsert(date, pos=None, path=OUT_PATH):
     now = datetime.now(TZ)
     doc = {"version": 1, "zone": ZONE, "module": "MODULE-APEX-RISQUE-v2026-12-04-a",
            "mode_emploi": MODE_EMPLOI, "seuils": {"ligne_pct_nominal": SEUIL_LIGNE_PCT,
-                                                  "variation_net_pp": SEUIL_NET_PP},
+                                                  "variation_net_pp": SEUIL_NET_PP, "marge_libre_pct_compte": SEUIL_MARGE_LIBRE_PCT},
            "lignes": []}
     if path.exists():
         doc = json.loads(path.read_text(encoding="utf-8"))
         doc.setdefault("lignes", [])
         doc["mode_emploi"] = MODE_EMPLOI
-        doc["seuils"] = {"ligne_pct_nominal": SEUIL_LIGNE_PCT, "variation_net_pp": SEUIL_NET_PP}
+        doc["seuils"] = {"ligne_pct_nominal": SEUIL_LIGNE_PCT, "variation_net_pp": SEUIL_NET_PP, "marge_libre_pct_compte": SEUIL_MARGE_LIBRE_PCT}
     lignes = [x for x in doc["lignes"] if x.get("date") != date]
     prev = None
     older = [x for x in lignes if (x.get("date") or "") < date]
