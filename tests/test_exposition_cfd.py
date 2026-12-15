@@ -73,3 +73,38 @@ def test_affichage_et_doc():
     assert "__EXPO_CFD__" in BUILD
     assert "30" in DOC and "25 %" in DOC and "journal_ajouter.py" in DOC
     assert "--stop" in DOC and "--objectif" in DOC
+
+
+def test_niveau_de_marge_remplace_marge_libre():
+    """15/12/2026 : niveau de marge = valeur nette du compte CFD ÷ marge réservée × 100 (plus de marge libre en $)."""
+    from exposition_cfd import _palier_franchi, _prochain_palier, _libelle
+    assert _palier_franchi(102.2) is None and _prochain_palier(102.2) == 90
+    assert _palier_franchi(100.0) is None
+    assert _palier_franchi(90.0) == 90 and _palier_franchi(85.0) == 90
+    assert _palier_franchi(80.0) == 80 and _palier_franchi(75.5) == 80
+    assert _palier_franchi(70.0) == 70 and _palier_franchi(65.0) == 70 and _palier_franchi(55.0) == 60
+    ligne = next(x for x in EXPO["lignes"] if x["date"] == "2026-12-15")
+    assert ligne["marge_reservee_source"] == "calcul" and ligne["niveau_marge_estime"] is True
+    assert ligne["marge_reservee_compte_usd"] == 2972.82 and ligne["niveau_marge_pct"] == 102.2
+    assert "marge_libre_usd" not in ligne and "marge_libre_pct_compte" not in ligne
+    assert "marge libre" not in ligne["libelle"].lower()
+    assert all("marge libre" not in a.lower() for a in ligne["alertes"])
+    assert "niveau de marge" in ligne["libelle"]
+    # 25 % de la plus grosse ligne et alerte du net inchangées
+    assert any("XPD" in a and "25 %" in a for a in ligne["alertes"])
+    assert any("points de pourcentage" in a for a in ligne["alertes"])
+    # alerte quand le niveau passe sous 90 %, avec les repères distincts Revolut / le titulaire
+    bas = dict(ligne, niveau_marge_pct=84.0, palier_marge_franchi_pct=90)
+    msg = [a for a in alertes(bas, None) if a.startswith("MARGE")][0]
+    assert "84,0 %" in msg and "palier d'alerte 90 %" in msg
+    assert "titulaire" in EXPO["mode_emploi"] and "50 %" in EXPO["mode_emploi"]
+    assert EXPO["seuils"]["repere_titulaire_liquidation_pct"] == 70
+    assert EXPO["seuils"]["reperes_revolut"]["fin_liquidation_pct"] == 70
+    # la valeur du compte n'est plus recopiée comme marge réservée
+    pos = json.loads((ROOT / "data" / "positions.json").read_text(encoding="utf-8"))
+    ca = pos["cfd_alerte"]
+    assert ca["marge_reservee_usd"] == 2972.82 and ca["marge_reservee_source"] == "calcul"
+    assert ca["marge_reservee_derniere_lecture"]["usd"] == 2672.80
+    assert "marge libre" not in ca["libelle"].lower()
+    rec = calculer(pos)
+    assert rec["niveau_marge_pct"] == 102.2

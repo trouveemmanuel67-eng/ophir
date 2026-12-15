@@ -23,7 +23,16 @@ ZONE = "Europe/Paris"
 TZ = ZoneInfo(ZONE)
 SEUIL_LIGNE_PCT = 25.0
 SEUIL_NET_PP = 10.0
-SEUIL_MARGE_LIBRE_PCT = 10.0  # alerte MARGE : marge libre < 10 % de la valeur nette du compte CFD
+# Niveau de marge Revolut (15/12/2026, demande du titulaire) = valeur nette du compte CFD / marge réservée × 100.
+# 100 % = marge libre à 0 $. Alertes tous les 10 points quand le niveau baisse : 90, 80, 70 %, puis en dessous.
+PALIERS_MARGE_PCT = (90, 80, 70, 60, 50)
+PAS_ALERTE_MARGE_PP = 10
+# Repères distincts (ne pas les confondre) :
+#  - aide Revolut : 1er appel de marge sous 80 %, 2e sous 60 %, liquidation forcée quand la valeur atteint 50 % de la
+#    marge réservée, et la liquidation s'arrête quand le ratio est revenu à 70 % ;
+#  - Le titulaire dit que « la liquidation de position commence à 70 % ».
+REPERES_REVOLUT = {"appel_1_sous_pct": 80, "appel_2_sous_pct": 60, "liquidation_forcee_pct": 50, "fin_liquidation_pct": 70}
+REPERE_TITULAIRE_LIQUIDATION_PCT = 70
 
 MODE_EMPLOI = (
     "Une ligne par jour de marché, calculée sur les CFD actifs du livre "
@@ -37,9 +46,15 @@ MODE_EMPLOI = (
     "par rapport à la veille. "
     "La marge utilisée est la somme des marges déjà saisies ; les lignes sans "
     "marge relue restent hors total, sans invention. "
-    "Depuis le 15/12/2026, alerte MARGE (distincte de l'alerte 25 %, qui reste une information) : "
-    "marge libre = valeur nette du compte CFD − marge réservée (cfd_alerte) ; l'alerte part "
-    "quand elle passe sous 10 % de la valeur nette du compte."
+    "Depuis le 15/12/2026, la marge se suit par le NIVEAU DE MARGE (et non par la marge libre en dollars) : "
+    "niveau = valeur nette du compte CFD ÷ marge réservée × 100 ; marge libre à 0 $ = 100 %, "
+    "le niveau baisse quand la valeur du compte baisse par rapport à la marge réservée. "
+    "Alertes tous les 10 points quand le niveau baisse : 90 %, 80 %, 70 % et en dessous. "
+    "Repères Revolut (aide Revolut) : 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée quand la valeur "
+    "atteint 50 % de la marge réservée, la liquidation s'arrête quand le ratio est revenu à 70 %. "
+    "Le titulaire retient 70 % comme niveau où la liquidation commence : c'est son repère, pas celui de l'aide Revolut. "
+    "La marge réservée n'est pas toujours relue sur Revolut : sinon elle est calculée (somme exposition ÷ levier "
+    "des lignes actives) et le niveau est marqué estimé ; il n'est jamais présenté comme un pourcentage affiché par Revolut."
 )
 
 
@@ -59,6 +74,36 @@ def _marge(p):
         if p.get(k) is not None:
             return float(p[k])
     return None
+
+
+def _marge_reservee(ca, actifs):
+    """(marge réservée du compte CFD, source). Relue sur Revolut seulement si cfd_alerte le dit
+    (marge_reservee_source == "relevé") ; sinon calcul : somme exposition ÷ levier des lignes actives."""
+    if ca.get("marge_reservee_source") == "relevé" and ca.get("marge_reservee_usd") is not None:
+        return float(ca["marge_reservee_usd"]), "relevé"
+    tot = 0.0
+    for p in actifs:
+        lev = p.get("levier")
+        if lev:
+            tot += _expo(p) / float(lev)
+        elif _marge(p) is not None:
+            tot += _marge(p)
+    return (round(tot, 2) if tot else None), "calcul"
+
+
+def _palier_franchi(niveau):
+    """Palier d'alerte (90, 80, 70…) le plus bas franchi par le niveau ; None tant que le niveau est > 90 %."""
+    if niveau is None:
+        return None
+    bas = [t for t in PALIERS_MARGE_PCT if niveau <= t]
+    return min(bas) if bas else None
+
+
+def _prochain_palier(niveau):
+    if niveau is None:
+        return None
+    haut = [t for t in PALIERS_MARGE_PCT if niveau > t]
+    return max(haut) if haut else None
 
 
 def calculer(pos=None):
@@ -105,16 +150,18 @@ def calculer(pos=None):
     rv = ((pos.get("totaux") or {}).get("courtiers") or {}).get("revolut") or {}
     ca = pos.get("cfd_alerte") or {}
     val_cpt = ca.get("valeur_usd")
-    marge_off = ca.get("marge_reservee_usd")
-    libre = None
-    libre_pct = None
-    if val_cpt is not None and marge_off is not None:
-        libre = round(float(val_cpt) - float(marge_off), 2)
-        libre_pct = round(100.0 * libre / float(val_cpt), 2) if float(val_cpt) else None
+    marge_off, marge_src = _marge_reservee(ca, actifs)
+    niveau = None
+    if val_cpt is not None and marge_off:
+        niveau = round(100.0 * float(val_cpt) / float(marge_off), 1)
+    franchi = _palier_franchi(niveau)
     return {
         "marge_reservee_compte_usd": marge_off,
-        "marge_libre_usd": libre,
-        "marge_libre_pct_compte": libre_pct,
+        "marge_reservee_source": marge_src,
+        "niveau_marge_pct": niveau,
+        "niveau_marge_estime": marge_src != "relevé",
+        "palier_marge_franchi_pct": franchi,
+        "prochain_palier_marge_pct": _prochain_palier(niveau),
         "cfd_cash_usd": ca.get("liquidites_usd"),
         "n_lignes": len(actifs),
         "n_long": len(longs),
@@ -146,12 +193,14 @@ def alertes(ligne, veille=None):
             f"{tick} : {str(pct).replace('.', ',')} % du nominal CFD, "
             f"au-dessus du seuil de {SEUIL_LIGNE_PCT:.0f} %."
         )
-    lp = ligne.get("marge_libre_pct_compte")
-    if lp is not None and lp < SEUIL_MARGE_LIBRE_PCT:
+    niv = ligne.get("niveau_marge_pct")
+    pal = ligne.get("palier_marge_franchi_pct")
+    if niv is not None and pal is not None:
+        etat = "estimé" if ligne.get("niveau_marge_estime") else "relevé"
         out.append(
-            f"MARGE : marge libre ≈ {_fr(ligne.get('marge_libre_usd'))} $ "
-            f"({_fr(lp, 1)} % de la valeur nette du compte CFD, seuil {SEUIL_MARGE_LIBRE_PCT:.0f} %) : "
-            "risque d'appel de marge ou de fermeture forcée si les cours bougent."
+            f"MARGE : niveau de marge {_fr(niv, 1)} % ({etat}), palier d'alerte {pal} % franchi "
+            f"(alertes tous les {PAS_ALERTE_MARGE_PP} points ; repères Revolut : appel de marge sous 80 %, "
+            "fermeture forcée à 50 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent."
         )
     if veille and ligne.get("net_pct_patrimoine") is not None and veille.get("net_pct_patrimoine") is not None:
         delta = round(float(ligne["net_pct_patrimoine"]) - float(veille["net_pct_patrimoine"]), 2)
@@ -183,15 +232,27 @@ def _libelle(ligne):
         bits.append(f"{_fr(ligne['nominal_pct_patrimoine'], 1)} % du patrimoine")
     if g:
         bits.append(f"{g.get('ticker')} {_fr(g.get('pct_nominal'), 1)} % du nominal")
-    if ligne.get("marge_utilisee_usd") is not None:
+    if ligne.get("marge_utilisee_usd") is not None and ligne.get("niveau_marge_pct") is None:
         bits.append(f"marge {_fr(ligne['marge_utilisee_usd'])} $")
         if ligne.get("marge_sans_relecture"):
             bits[-1] += " (hors " + ", ".join(_court(x) for x in ligne["marge_sans_relecture"]) + ", non relue)"
-    if ligne.get("marge_libre_usd") is not None:
-        bits.append(f"marge libre ≈ {_fr(ligne['marge_libre_usd'])} $")
+    if ligne.get("niveau_marge_pct") is not None:
+        txt = f"niveau de marge {'≈ ' if ligne.get('niveau_marge_estime') else ''}{_fr(ligne['niveau_marge_pct'], 1)} %"
+        det = ["estimé" if ligne.get("niveau_marge_estime") else "relevé"]
+        if ligne.get("cfd_compte_usd") is not None and ligne.get("marge_reservee_compte_usd") is not None:
+            det[0] += (f" : valeur {_fr(ligne['cfd_compte_usd'])} $ ÷ marge réservée "
+                       f"{'calculée ' if ligne.get('marge_reservee_source') != 'relevé' else ''}{_fr(ligne['marge_reservee_compte_usd'])} $")
+        if ligne.get("palier_marge_franchi_pct") is None and ligne.get("prochain_palier_marge_pct") is not None:
+            det.append(f"prochain palier d'alerte {ligne['prochain_palier_marge_pct']} %")
+        bits.append(txt + " (" + ", ".join(det) + ")")
     if ligne.get("alertes"):
         bits.append("alerte : " + " ".join(ligne["alertes"]))
     return " · ".join(bits)
+
+
+def _date_fr(iso):
+    iso = str(iso or "")
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if len(iso) >= 10 else iso
 
 
 def _fr(n, d=2, signe=False):
@@ -214,13 +275,13 @@ def upsert(date, pos=None, path=OUT_PATH):
     now = datetime.now(TZ)
     doc = {"version": 1, "zone": ZONE, "module": "MODULE-APEX-RISQUE-v2026-12-04-a",
            "mode_emploi": MODE_EMPLOI, "seuils": {"ligne_pct_nominal": SEUIL_LIGNE_PCT,
-                                                  "variation_net_pp": SEUIL_NET_PP, "marge_libre_pct_compte": SEUIL_MARGE_LIBRE_PCT},
+                                                  "variation_net_pp": SEUIL_NET_PP, "marge_paliers_pct": list(PALIERS_MARGE_PCT), "marge_pas_alerte_pp": PAS_ALERTE_MARGE_PP, "repere_titulaire_liquidation_pct": REPERE_TITULAIRE_LIQUIDATION_PCT, "reperes_revolut": REPERES_REVOLUT},
            "lignes": []}
     if path.exists():
         doc = json.loads(path.read_text(encoding="utf-8"))
         doc.setdefault("lignes", [])
         doc["mode_emploi"] = MODE_EMPLOI
-        doc["seuils"] = {"ligne_pct_nominal": SEUIL_LIGNE_PCT, "variation_net_pp": SEUIL_NET_PP, "marge_libre_pct_compte": SEUIL_MARGE_LIBRE_PCT}
+        doc["seuils"] = {"ligne_pct_nominal": SEUIL_LIGNE_PCT, "variation_net_pp": SEUIL_NET_PP, "marge_paliers_pct": list(PALIERS_MARGE_PCT), "marge_pas_alerte_pp": PAS_ALERTE_MARGE_PP, "repere_titulaire_liquidation_pct": REPERE_TITULAIRE_LIQUIDATION_PCT, "reperes_revolut": REPERES_REVOLUT}
     lignes = [x for x in doc["lignes"] if x.get("date") != date]
     prev = None
     older = [x for x in lignes if (x.get("date") or "") < date]
@@ -248,6 +309,21 @@ def upsert(date, pos=None, path=OUT_PATH):
         note.append(
             f"Solde du compte CFD { _fr(ligne['cfd_compte_usd']) } $, à relire, non inventé. "
             "Le patrimoine retient ce solde, pas l'exposition."
+        )
+    if ligne.get("marge_reservee_compte_usd") is not None:
+        src = ligne.get("marge_reservee_source")
+        base = (
+            "relevée sur Revolut" if src == "relevé"
+            else "calcul APEX, somme exposition ÷ levier des lignes actives, non relue sur Revolut"
+        )
+        dl = (pos.get("cfd_alerte") or {}).get("marge_reservee_derniere_lecture") or {}
+        fin = ""
+        if src != "relevé" and dl.get("usd") is not None:
+            fin = f" Dernière marge réservée réellement lue : {_fr(dl['usd'])} $ le {_date_fr(dl.get('le'))} (niveau {dl.get('niveau_pct')} % affiché alors)."
+        note.append(
+            f"Niveau de marge = valeur nette du compte CFD ÷ marge réservée ({_fr(ligne['marge_reservee_compte_usd'])} $, {base}) × 100.{fin} "
+            "Repères : Revolut 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée à 50 %, fin de liquidation à 70 % ; "
+            "Le titulaire retient 70 % comme début de liquidation."
         )
     if ligne.get("ordres_en_attente_exclus"):
         note.append(
