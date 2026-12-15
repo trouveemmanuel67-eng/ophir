@@ -1,14 +1,14 @@
 {
   "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
-  "maj": "2026-12-14T06:00:00+01:00",
-  "maj_label": "14 décembre 2026, 6 h (heure de Paris)",
-  "horizon": "90 jours (jusqu'au 14 mars 2027)",
+  "maj": "2026-12-15T06:10:00+01:00",
+  "maj_label": "15 décembre 2026, 6 h (heure de Paris)",
+  "horizon": "90 jours (jusqu'au 15 mars 2027)",
   "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
   "methode": [
-    "Veille du 14 décembre 2026 : lectures publiques X (comptages sur 7 jours, du 7 décembre 6 h 05 au 14 décembre 5 h 59, heure de Paris), recherche web (dont Reddit), Fixed Income News Australia (d'après Reuters, North Haven), Reuters (séance du 11 décembre), ministère taïwanais de la Défense, Windward, Yahoo Taiwan (rapport INSS), USDA APHIS, Texas Animal Health Commission, South Texas News (rapport TDEM du 11 décembre), Bloomberg Law et FRED (spread high yield, VIX, taux à 10 ans). Les rumeurs sociales ne sont pas des preuves.",
+    "Veille du 15 décembre 2026 : lectures publiques X (comptages sur 7 jours, (8 décembre 6 h 02 au 15 décembre 6 h 02, heure de Paris)), recherche web, Fixed Income News Australia, AltsWire, CrowdfundedWealth (calendrier des rachats), FRED, ministère taïwanais de la Défense, Taiwan News, USDA APHIS relayé par USA Today et KLTV, Stovall Report (TAHC).",
     "Classement de surveillance (pas classement des probabilités) : intensité du signal /25 + corroboration indépendante /25 + sous-exposition médiatique estimée /25 + impact potentiel /25. Les quatre composantes sont des appréciations éditoriales, non des mesures statistiques. Les scores ne modifient pas les notes APEX des actifs.",
     "Probabilités subjectives sur 90 jours : non calibrées, sans modèle prédictif ni backtest ; ce ne sont pas des fréquences observées ou des probabilités de marché. La confiance porte sur le scénario, pas seulement sur l'existence des faits. Les événements sont indépendants : leurs pourcentages ne doivent pas totaliser 100 %.",
-    "Médiatisation : échantillon exploratoire de requêtes X (7 décembre 6 h 05 au 14 décembre 5 h 59, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (47 381 posts, dont 16 914 le 9 décembre et 11 961 le 10, UTC) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
+    "Médiatisation : échantillon exploratoire de requêtes X (8 décembre 6 h 02 au 15 décembre 6 h 02, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (44 635 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale.",
     "Trois fenêtres de surveillance par scénario, reliées à des échéances connues ou à un précédent daté. Il n'existe pas de base vérifiable pour désigner les trois dates de déclenchement les plus probables. Une échéance est un point de contrôle, pas une prédiction ; aucune probabilité n'est attribuée aux dates."
   ],
   "evenements": [
@@ -32,11 +32,13 @@
       ],
       "mediatisation": {
         "niveau": "angle spécialisé, couverture partielle",
-        "mesure": "238 posts X en 7 jours (7 décembre 6 h 05 au 14 décembre 5 h 59, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 11 le 7 décembre (partiel), 28 le 8, 40 le 9, 75 le 10, 51 le 11, puis 9 le 12 et 13 le 13 décembre (UTC), contre 47 381 pour « Fed hike ».",
+        "mesure": "244 posts X en 7 jours (8 décembre 6 h 02 au 15 décembre 6 h 02, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 26 le 8 décembre (partiel), 40 le 9, 75 le 10, 51 le 11, 9 le 12, 13 le 13, 27 le 14 et 3 le 15 jusqu'à 6 h (UTC), contre 44 635 pour « Fed hike ».",
         "pourquoi": "Le crédit privé est déjà médiatisé (Reuters, FT, WSJ, Bloomberg). L'angle retenu est le calendrier précis des offres de rachat et le rationnement des sorties ; le pic de 75 posts le 10 décembre est retombé à une dizaine par jour le week-end, surtout de petits comptes, ce qui ne prouve pas à lui seul une faible couverture générale.",
         "requete_x": "(private credit) (redemptions OR gated OR prorated)"
       },
       "signaux": [
+        "CrowdfundedWealth (calendrier mis à jour le 7 décembre 2026) : 16 offres de rachat de fonds non cotés closent le 15 décembre (dont Antares Private Credit Fund, Antares Strategic Credit Fund, Hamilton Lane Credit Income Fund, StepStone Private Credit Income Fund) et 14 le 18 ; Apollo Debt Solutions (28,4 M de parts) a clos le 14. Aucun résultat des offres HLEND, Oaktree ni Apollo n'est publié au 15 décembre 6 h dans les sources consultées.",
+        "FRED (CSV lu le 15 décembre 2026) : spread high yield BAMLH0A0HYM2 à 3,80 % le 11 décembre (3,76 % le 10, 3,60 % le 8) ; la séance du 14 n'est pas encore publiée. Légère tension du crédit coté, sans stress généralisé.",
         "Fixed Income News Australia (14 décembre 2026, d'après Reuters du 10 décembre) : les demandes de rachat du North Haven Private Income Fund (Morgan Stanley) reculent à 9,1 % des parts au 4e trimestre, contre 11,4 % au 3e, pour un plafond inchangé de 5 % : environ 55 % de chaque demande servie ; plus des deux tiers des demandes viennent de porteurs déjà rationnés. Contre-signal partiel : la vague de sorties ralentit.",
         "FRED (CSV lu le 14 décembre 2026) : spread high yield BAMLH0A0HYM2 à 3,76 % le 10 décembre (3,65 % le 9, 3,48 % le 3), VIX 26,23 et taux à 10 ans 4,93 % le 10 ; la séance du 11 n'est pas encore publiée (VIX 23,25 à la clôture du 11 selon Kabutan). Tension modérée du crédit coté, sans stress généralisé.",
         "Reuters (11 décembre 2026) : l'indice bancaire du S&P 500 perd 0,8 % et finit 20,6 % sous son record de mi-août, ce qui confirme un marché baissier des banques ; le S&P 500 reprend 0,28 % à 7 066,17 après −2,91 % la veille.",
@@ -46,23 +48,7 @@
         "Réserve fédérale (9 décembre 2026) : hausse de 25 points de base à 4-4,25 %, votée à 12 contre 0 ; selon Reuters, les projections prévoient au moins 0,5 point de hausse en 2027 et CME donne environ 70 % de chances d'une nouvelle hausse en janvier. Des taux variables plus élevés augmentent le revenu des fonds mais aussi la charge des entreprises emprunteuses.",
         "AltsWire (8 décembre 2026) : calendrier des offres du 4e trimestre, chacune d'environ 5 % des parts : HLEND close le 9 décembre, Oaktree Strategic Credit le 11, Apollo Debt Solutions le 14, Ares Strategic Income le 18, Goldman Sachs Private Credit Corp. le 22, les deux fonds Blue Owl le 31. Au 3e trimestre, Stanger estime les demandes à 11,5 % de l'actif et 8,2 Md$ non servis.",
         "Contre-signal (FRED, CSV lu le 10 décembre) : spread high yield BAMLH0A0HYM2 à 3,60 % le 8 décembre (3,63 % le 7), VIX 21,83, taux à 10 ans 5,01 % : pas de stress généralisé du crédit coté.",
-        "AltsWire (7 décembre 2026, d'après l'Alternative Investments Outlook 2027 de J.P. Morgan AM) : le stress des BDC non cotées « montre des signes d'apaisement », mais au 3e trimestre les demandes restaient de 2 à près de 8 fois le plafond de 5 % chez les six grands fonds rationnés ; offre HLEND close le 9 décembre, résultat non publié.",
-        "Contre-signal partiel : le spread high yield américain (FRED BAMLH0A0HYM2) remonte de 3,48 % (2 et 3 décembre) à 3,55 % le 4 puis 3,63 % le 7 décembre, sans stress généralisé du crédit coté.",
-        "Lettre BCRED aux investisseurs du 4 décembre 2026 (dépôt SEC, pièce (a)(1)(vii)) : demandes de rachat du 4e trimestre estimées à 3,7 Md$ (environ 9 % des parts), 2,0 Md$ servis, soit environ 55 % ; 3e trimestre de rationnement de suite au plafond de 5 % ; contre-signal : demandes en baisse pour le 2e trimestre consécutif (−13 % sur le 3e trimestre).",
-        "Contre-signal (Private Wealth Daily d'après AltsWire, 7 décembre 2026) : Fidelity Private Credit Fund reçoit des demandes de rachat de seulement 1,9 % des parts au 4e trimestre, sous le plafond de 5 % : pas de rationnement, demande en baisse sur le 3e trimestre. Le spread high yield (FRED BAMLH0A0HYM2) remonte légèrement à 3,55 % le 4 décembre, après 3,48 % les 2 et 3 décembre.",
-        "Contre-signal marché : le spread high yield américain (FRED BAMLH0A0HYM2) se resserre de 3,77 % le 25 novembre à 3,48 % les 2 et 3 décembre 2026 ; aucun stress généralisé du crédit coté.",
-        "Bloomberg (via Investing.com, 3 décembre 2026) : Cliffwater Corporate Lending Fund (environ 30 Md$) plafonne ses rachats du 4e trimestre à 5 % alors que les demandes atteignent environ 15 % des parts (16 % au 3e trimestre) ; 4e trimestre de rationnement de suite, environ un tiers des montants demandés payé. Le sujet gagne en visibilité (Bloomberg).",
-        "Au 2 décembre (17 h 45, heure de New York), AltsHarbor recense 36 offres de rachat valorisées au 4e trimestre : une seule a publié son résultat (KREST, payée en entier) ; BCRED (jusqu'à 87,46 millions de parts, close le 1er décembre) reste « sans résultat publié ». Bain Capital Private Credit (environ 5 % des parts, 2 227 873 parts) a clos son offre le 2 décembre à 23 h 59 (New York), avec rachat au prorata si la demande dépasse (dépôt SEC du 2 novembre).",
-        "CrowdfundedWealth (10-Q lus au 28 novembre) : 70 des 87 BDC non cotées affichent une valeur liquidative par part en baisse depuis fin 2025 (médiane −1,97 %) ; BCRED −5,16 % (24,79 $ à 23,51 $), Onex Direct Lending −18,12 %.",
-        "Sorties nettes de 4,1 Md$ au 3e trimestre (3e trimestre de suite) ; 8,2 Md$ de demandes de rachat non satisfaites (Stanger, 6 novembre 2026).",
-        "Glitch in the Credit (vérifié le 26 novembre, d'après les dépôts SEC) : au 3e trimestre, les 8 plus grands fonds non cotés ont reçu 13,6 Md$ de demandes de rachat et n'ont payé que 5,4 Md$ ; 6 sur 8 ont rationné (Blue Owl Credit Income 29,8 %, Blue Owl Technology Income 12,8 %, Ares Strategic Income 38,2 %). Ventes de parts nouvelles : 1,1 Md$, contre 10,9 Md$ un an plus tôt.",
-        "Au 3e trimestre, BCRED n'a accepté que 49,9 % des parts présentées, HLEND 43,7 % et Apollo Debt Solutions 33,9 % ; l'offre BCRED du 4e trimestre porte sur 87,46 millions de parts (environ 5 %) et expire le 1er décembre (CrowdfundedWealth, d'après les dépôts SEC).",
-        "Cedarpool (24 novembre 2026, 162 BDC) : la part de la dette des BDC valorisée sous 90 cents passe de 7,23 % à 7,40 % (4e trimestre de hausse de suite) ; les encours stagnent à 460,0 Md$ pour le 3e trimestre consécutif.",
-        "KBRA a révisé la perspective de Goldman Sachs BDC à négative le 23 novembre ; les prêts non productifs atteignent 7,3 % du coût au 30 septembre, contre 2,8 % fin 2025.",
-        "Spread high yield ICE BofA (FRED BAMLH0A0HYM2, CSV lu le 4 décembre) : 3,77 % les 25 et 26 novembre, 3,68 % le 27, 3,60 % le 30, 3,51 % le 1er décembre puis 3,48 % le 2 décembre : détente du crédit coté, pas de contagion visible.",
-        "Nouvelles offres déposées le 24 novembre : Goldman Sachs Private Credit Corp. (environ 9,6 Md$ d'actif net, jusqu'à 19,26 millions de parts, soit environ 5 %) et Fortress Private Lending Fund, toutes deux jusqu'au 22 décembre (Schedule TO-I, via CrowdfundedWealth). En Australie, le prêteur CVS Lane (2,1 Md$) a déprécié 27,6 M$ de prêts immobiliers (−4,9 % de VNI) et prolongé le gel des rachats jusqu'à l'an prochain (AFR, 25 novembre) : fonds trop petit pour le seuil de 5 Md$, mais signe de contagion des gels. Le 25 novembre, de nouvelles offres ont été déposées par Blue Owl Technology Income, Blue Owl Credit Income et Crescent Private Credit Income (jusqu'à 1,13 million de parts, environ 5 %, expiration le 24 décembre, valorisation au 30 novembre, dépôt SEC).",
-        "Wells Fargo Securities (via Investing.com, 25 novembre 2026) : les données de rachat du 4e trimestre des cinq plus grands fonds (BCRED, Blue Owl Credit Income, Apollo Debt Solutions, HLEND, Ares Strategic Income), attendues début décembre, pourraient peser sur le sentiment envers les gérants alternatifs. AltsHarbor (29 novembre) : 32 des 33 offres valorisées au 4e trimestre n'ont encore publié aucun résultat, dont BCRED.",
-        "Coût du financement : la hausse de 25 points de base de la Fed au 9 décembre est jugée quasi certaine (99,4 % selon CME FedWatch le 26 novembre, via Invezz), après un PCE d'octobre à 3,8 % sur un an ; le Nasdaq 100 a brièvement touché le marché baissier le 25 novembre (vente des valeurs IA)."
+        "AltsWire (7 décembre 2026, d'après l'Alternative Investments Outlook 2027 de J.P. Morgan AM) : le stress des BDC non cotées « montre des signes d'apaisement », mais au 3e trimestre les demandes restaient de 2 à près de 8 fois le plafond de 5 % chez les six grands fonds rationnés ; offre HLEND close le 9 décembre, résultat non publié."
       ],
       "sources": [
         {
@@ -88,12 +74,11 @@
       ],
       "dates": [
         {
-          "fenetre": "11 – 14 déc. 2026",
-          "debut": "2026-12-11",
-          "fin": "2026-12-14",
-          "fait": "Clôture de l'offre de rachat d'Apollo Debt Solutions BDC le 14 décembre (environ 5 % des parts ; 33,9 % des demandes servies au 3e trimestre) ; celles d'HLEND (9 décembre) et d'Oaktree Strategic Credit (11 décembre) ont clos, résultats non publiés au 14 décembre 6 h.",
-          "source": "https://altswire.com/nontraded-bdc-redemptions-jp-morgan-outlook/",
-          "label": "rachats Oaktree / Apollo"
+          "fenetre": "14 – 15 déc. 2026",
+          "debut": "2026-12-14",
+          "fin": "2026-12-15",
+          "fait": "Clôture de l'offre d'Apollo Debt Solutions BDC le 14 décembre (28,4 M de parts) et de 16 offres le 15 décembre (Antares, Hamilton Lane, StepStone notamment) ; résultats d'HLEND, d'Oaktree et d'Apollo non publiés au 15 décembre 6 h. Point de contrôle, pas une prédiction.",
+          "source": "https://www.crowdfundedwealth.com/articles/tender-offer-repurchase-deadlines-december-2026-non-traded-bdc-interval-fund-calendar"
         },
         {
           "fenetre": "18 – 22 déc. 2026",
@@ -160,11 +145,12 @@
       ],
       "mediatisation": {
         "niveau": "partielle / non établie",
-        "mesure": "37 posts X en 7 jours (7 décembre 6 h 05 au 14 décembre 5 h 59, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 0 à 2 par jour, sauf 24 le 12 décembre (UTC), presque tous des reprises d'un post de Dan Nystedt sur le rapport INSS, contre 47 381 pour « Fed hike ».",
+        "mesure": "35 posts X en 7 jours (8 décembre 6 h 02 au 15 décembre 6 h 02, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 0 à 2 par jour, sauf 24 le 12 décembre (UTC) et 5 le 13 ; 1 le 14, contre 44 635 pour « Fed hike ».",
         "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
         "requete_x": "Taiwan (blockade OR quarantine) coast guard"
       },
       "signaux": [
+        "Contre-signal (ministère taïwanais de la Défense, 14 décembre 2026) : 3 sorties d'avions de l'APL, 6 navires de l'APL et 1 navire officiel détectés du 13 au 14 décembre (6 h, Taipei) ; Taiwan News compte 69 avions et 111 navires depuis le 1er décembre. Activité basse, aucun exercice annoncé dans les sources consultées.",
         "INSS (institut rattaché au renseignement sud-coréen), rapport stratégique n° 429 du 11 décembre 2026 (Yahoo Taiwan / Storm, repris par Dan Nystedt sur X le 12) : une « quarantaine maritime limitée » menée par les garde-côtes chinois sur 1 ou 2 grands ports (Kaohsiung) épuiserait le gaz naturel et les produits chimiques des semi-conducteurs en 2 à 4 semaines et arrêterait largement TSMC. Scénario d'analyse, pas un renseignement sur une opération prévue.",
         "Windward (10 décembre 2026) : le garde-côte chinois 3101 a tourné 32 h autour de Pratas à 17-25 milles nautiques après son entrée du 6 décembre, et repartait vers l'île le 9 ; 37 patrouilles chinoises dans les eaux restreintes de 24 milles autour de Pratas en 2025-2026, aucune sous 12 milles.",
         "Contre-signal (ministère taïwanais de la Défense, 13 décembre 2026) : aucun avion de l'APL détecté du 12 au 13 décembre (6 h, Taipei), 7 navires de l'APL et 1 navire officiel ; 75 sorties aériennes et 98 navires du 1er au 14 décembre (Institut de science politique de l'université Sun Yat-sen), 2 630 sorties depuis janvier contre 5 448 en 2025.",
@@ -175,19 +161,7 @@
         "Contre-signal : sur 24 h au 8 décembre (6 h, Taipei), seulement 3 sorties aériennes, 7 navires de l'APL et 3 navires officiels (ministère taïwanais de la Défense, via Taiwan Defence) ; activité courante, pas de schéma d'exercice.",
         "Le 6 décembre 2026, le navire 3101 des garde-côtes chinois coupe son AIS et entre dans les eaux restreintes de Pratas (Dongsha) ; face-à-face à 1 mille nautique avec le Tainan taïwanais ; 14e expulsion de l'année à Pratas (garde-côtes taïwanais, Taiwan Defence).",
         "Contre-signal (Taiwan Strait Watch d'après le ministère taïwanais de la Défense, rapport du 8 décembre 2026) : 3 sorties aériennes et 7 navires de l'APL, mais 3 navires officiels chinois (contre 1 par jour en début de mois) ; le pic du mois reste le 5 décembre (23 sorties). Taiwan News (7 décembre) confirme le face-à-face à Pratas avec le navire 3101, AIS coupé.",
-        "Le 4 décembre 2026, « patrouille de préparation au combat conjointe » : 19 avions de l'APL dont 15 franchissent la ligne médiane (ministère taïwanais de la Défense), le même matin 4 navires des garde-côtes chinois entrent dans les eaux restreintes de Kinmen ; 2e patrouille de ce type en une semaine (27 novembre : 30 sorties).",
-        "Contre-signal : du 6 au 7 décembre (6 h, heure de Taipei), seulement 3 sorties aériennes, 6 navires de l'APL et 2 navires officiels autour de Taïwan (ministère taïwanais de la Défense) ; l'ISW du 4 décembre centre la pression militaire chinoise sur le Japon.",
-        "Le 2 décembre, le département d'État américain se dit préoccupé par l'envoi de garde-côtes chinois dans les eaux à l'est de Taïwan (« coercition délibérée ») ; le 3 décembre, le ministère taïwanais des Affaires étrangères (communiqué n° 612) dénonce des intrusions répétées à l'est de l'île et autour de Taiping, avec gêne pour des navires marchands.",
-        "Record historique de 165 navires gouvernementaux chinois autour de Taïwan en octobre 2026 ; 713 entre le 1er juin et le 12 novembre, contre 571 sur les deux années précédentes (CSIS, d'après le ministère taïwanais de la Défense).",
-        "L'ISW juge « très probable » un grand exercice non annoncé simulant l'isolement de Taïwan (mise à jour du 13 novembre 2026).",
-        "Le 12 novembre, le navire 2503 des garde-côtes chinois s'est présenté à 40 milles nautiques au sud-est de l'île des Orchidées en se disant « en patrouille de police » ; le Taiwan Security Monitor (université George Mason) compte 69 incursions des garde-côtes chinois en 2026 au 11 novembre (TCN, 18 novembre 2026).",
-        "Ingérence électorale : un candidat du TPP à Taoyuan a été inculpé le 20 novembre pour financement par le PCC ; le vice-ministre du MAC parle le 23 novembre de menace pour la sécurité nationale (ISW, 24 novembre 2026).",
-        "Du 23 au 25 novembre, les garde-côtes taïwanais ont mené une opération pré-électorale autour de Kinmen, Matsu et Penghu (23 patrouilleurs, 538 agents) et chassé 8 navires chinois ; 377 navires chinois expulsés de ces eaux depuis le début de l'année, 8 saisis (garde-côtes taïwanais, 26 novembre 2026).",
-        "Élections locales du 28 novembre (résultats officieux, Focus Taiwan) : KMT 11 villes et comtés (dont Taipei et New Taipei), DPP 10 (bascule de Taichung), 1 indépendant ; recomptages possibles à Hualien et Yunlin. Le 29 novembre, le Bureau des affaires de Taïwan déclare que la « réunification » ne peut être arrêtée (Reuters, SCMP), sans annonce d'exercice.",
-        "Taiwan Security Monitor (24 novembre) : du 16 au 22 novembre, 55 sorties aériennes de l'APL (−8,3 %), 45 entrées en ADIZ (+21,6 %), 54 navires de l'APL et une patrouille de préparation au combat conjointe le 21 novembre.",
-        "Le 30 novembre, les garde-côtes chinois annoncent que le groupe mené par le Zhujiajian (2503) mène des « patrouilles régulières d'application de la loi » à l'est de Taïwan et « renforce le contrôle » de ces eaux depuis début novembre (Xinhua, 30 novembre 2026). Les garde-côtes taïwanais répondent que le Zhujiajian est rentré en Chine le 27 novembre et suivent deux autres navires chinois, le Hushi et le Sanmen, à l'est de l'île Verte et de l'île des Orchidées (Taiwan News, Liberty Times, 30 novembre). Précédents d'annonces similaires le 29 septembre et le 31 octobre (Taiwan Defence).",
-        "Contre-signal important : le CSIS juge qu'il n'y a pas de preuve solide d'un exercice unique coordonné et sans précédent ; Xi Jinping, Donald Trump et Vladimir Poutine ont publié une « déclaration de paix » commune après leur rencontre du 19 novembre (ISW, 24 novembre 2026). Le ministère taïwanais de la Défense ne relève aucun avion et 9 navires de l'APL (plus 4 navires officiels) du 28 au 29 novembre, puis 3 sorties aériennes, 7 navires et 3 navires officiels du 29 au 30 novembre (6 h, heure de Taïwan) : pas de montée en puissance après le scrutin.",
-        "Le 1er décembre, un responsable du renseignement du ministère taïwanais de la Défense (Pan Chun-kuang) dit n'avoir détecté aucun signe inhabituel de préparation d'exercices de grande ampleur de l'APL, tout en surveillant un exercice amphibie chinois avec navires civils à Dacheng Bay (Fujian) ce mois-ci (Focus Taiwan, 1er décembre 2026). Taipei dénonce la patrouille du 30 novembre comme contraire au droit international ; au moins sept patrouilles publicisées depuis juin (Taipei Times / Reuters, 1er décembre). Contre-signal supplémentaire : pas d'escalade militaire visible."
+        "Le 4 décembre 2026, « patrouille de préparation au combat conjointe » : 19 avions de l'APL dont 15 franchissent la ligne médiane (ministère taïwanais de la Défense), le même matin 4 navires des garde-côtes chinois entrent dans les eaux restreintes de Kinmen ; 2e patrouille de ce type en une semaine (27 novembre : 30 sorties)."
       ],
       "sources": [
         {
@@ -206,9 +180,9 @@
           "date": "2026-12-11"
         },
         {
-          "nom": "Ministère taïwanais de la Défense : PLA activities around Taiwan, 13 décembre 2026",
-          "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59460",
-          "date": "2026-12-13"
+          "nom": "Ministère taïwanais de la Défense : PLA activities around Taiwan, 14 décembre 2026",
+          "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59462",
+          "date": "2026-12-14"
         }
       ],
       "dates": [
@@ -279,11 +253,12 @@
       ],
       "mediatisation": {
         "niveau": "couvert par Reuters, NPR et la presse agricole",
-        "mesure": "255 posts X en 7 jours (7 décembre 6 h 05 au 14 décembre 5 h 59, heure de Paris) sur « screwworm » (25 à 50 par jour, UTC), contre 47 381 pour « Fed hike » (requêtes de portée différente).",
+        "mesure": "333 posts X en 7 jours (8 décembre 6 h 02 au 15 décembre 6 h 02, heure de Paris) sur « screwworm » (28 à 88 par jour, UTC ; 88 le 14 décembre), contre 44 635 pour « Fed hike » (requêtes de portée différente).",
         "pourquoi": "Reuters, Bloomberg (réouverture de Del Rio, 12 décembre), NPR et les médias locaux texans suivent les cas : ce n'est pas un événement caché. L'attention X est stable (25 à 50 posts par jour). Le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
         "requete_x": "screwworm"
       },
       "signaux": [
+        "USA Today (14 décembre 2026, d'après l'USDA) : 248 cas détectés chez des animaux depuis le 3 juin (Texas, Nouveau-Mexique, Arizona) ; 35 en octobre, 111 en novembre, 49 déjà en décembre ; 103 élus du Texas demandent à la Maison-Blanche une approche « Operation Warp Speed » pour l'usine de mouches stériles (opérationnelle en novembre 2027). Le Stovall Report relaie 55 comtés texans sous ordre de restriction (TAHC) au 14 décembre.",
         "Texas Animal Health Commission (page lue le 14 décembre 2026) : trois ordres du 12 décembre (Atascosa, Bexar et Medina ; Duval, Jim Wells, Kleberg et Nueces ; Medina et Uvalde) et ordre corrigé du 11 (Karnes) ; 53 comtés sous restriction de mouvement, dont Medina et Bandera à l'ouest de San Antonio.",
         "South Texas News (12 décembre 2026, d'après le rapport TDEM du 11 décembre) : 181 cas confirmés au Texas, 108 568 animaux inspectés dans les zones infestées ; nouveaux cas le 10 décembre à La Salle, Kleberg, Starr et Hidalgo, et un porc touché dans le comté de Wilson.",
         "Contre-signal (Bloomberg, 12 décembre 2026) : l'USDA rouvrira le port de Del Rio (Texas) aux bovins vivants du Mexique le 25 janvier, malgré la hausse des cas, pour soulager la pénurie de bœuf ; la politique va vers plus d'ouverture, pas vers une nouvelle suspension.",
@@ -294,19 +269,7 @@
         "TAHC (page consultée le 9 décembre 2026) : nouveaux ordres de restriction le 8 décembre pour Brewster et Presidio (ouest du Texas) puis Jim Hogg et Zapata ; la zone infestée couvre désormais 52 comtés texans ; le tableau USDA ajoute le 8 décembre un chien (Brewster) et un cheval (Zapata).",
         "The Texas Dispatch (7 décembre 2026, d'après le tableau de bord USDA) : 37 cas confirmés au Texas la semaine close le 4 décembre, un record depuis juin (13, puis 24, puis 37 sur trois semaines) ; 218 cas au total, dont 163 au Texas ; les 61 cas des deux dernières semaines sont tous au Texas ; 50 comtés texans en zone de restriction. Contre-signal : cas actifs en baisse à 86 (97 le 28 novembre).",
         "Texas Public Radio (4 décembre 2026, d'après l'USDA) : 218 infestations animales confirmées depuis juin (+27 depuis le 29 novembre, +14 % en cinq jours), 86 actives ; 9 détections de mouches sauvages dans des pièges, dont 2 le 4 décembre (comtés de Jeff Davis et La Salle).",
-        "Contre-signal : l'USDA poursuit la réouverture progressive des ports du sud aux bovins mexicains malgré les nouvelles détections (Wyoming Livestock Roundup, 4 décembre 2026) ; quatre ports ouverts depuis le 30 novembre (TSLN, 4 décembre).",
-        "DTN (3 décembre 2026) : 212 cas confirmés aux États-Unis (210 animaux domestiques, 2 faune sauvage) au Texas, au Nouveau-Mexique et en Arizona, 7 mouches capturées dans des pièges au Texas et au Nouveau-Mexique ; contre-signal : l'USDA et le Mexique créent un programme conjoint d'éradication (production de mouches stériles, surveillance), et Nogales reste ouvert.",
-        "USDA (via Cattle Range, 2 décembre 2026) : 207 détections confirmées au total aux États-Unis pour la semaine close le 1er décembre, contre 170 une semaine plus tôt ; la plupart chez des bovins. KRGV (2 décembre) : 5 nouveaux cas dans le comté de Hidalgo (un chien, un mouton, trois bovins), 19 infestations actives dans la vallée du Rio Grande et 18 cas juste de l'autre côté du fleuve au Mexique, surtout à Camargo ; la TAHC classe tout le comté de Hidalgo en zone infestée (MyRGV, 2 décembre).",
-        "Marché (Successful Farming, 2 décembre 2026) : les futures bovins d'engraissement de janvier clôturent en baisse de 8,50 $ (limite) à 325,40 $ le quintal, le bétail vivant de décembre perd 4,65 $ à 220,05 $, après la réouverture de Nogales et des liquidations de positions ; la veille, la hausse des cas avait soutenu les prix.",
-        "USDA via Texas Public Radio (29 novembre 2026) : 191 infestations animales confirmées aux États-Unis depuis juin, dont 104 en novembre (36 en octobre) ; 97 actives. Au Texas, 104 sites dans 30 comtés, restrictions de mouvement dans des parties de 45 comtés (TAHC).",
-        "TAHC (page consultée le 1er décembre) : 115 exploitations avec au moins une détection dans 30 comtés du Texas, contre 104 le 27 novembre ; nouveaux ordres de restriction les 28 et 30 novembre (Webb, Jim Hogg, Zapata, Atascosa, La Salle, Live Oak, McMullen, Brooks, Duval, Jim Wells, Starr). Le vétérinaire d'État juge que les cas de Nouveau-Mexique et d'Arizona détournent des mouches stériles du Texas (Spectrum News, 30 novembre).",
-        "DTN (27 novembre 2026) : la question d'un seuil de cas qui ferait suspendre les réouvertures est posée ; plus de 53 000 cas au Mexique depuis novembre 2024, dont 1 707 actifs, plusieurs près de la frontière. KJZZ (27 novembre) : la Sonora compte plus de 70 cas actifs.",
-        "Texas Public Radio (29 novembre) : les deux usines (Panama, Mexique) produisent environ 200 millions de mouches stériles par semaine, insuffisant ; l'USDA a déplacé des lâchers vers l'Arizona et le Nouveau-Mexique ; l'usine d'Edinburg (Texas) doit ouvrir en avril 2027. La Fed de Dallas estime qu'une épidémie étendue pourrait coûter des milliards et pousser encore le prix du bœuf.",
-        "Extension vers le nord-ouest du Texas : après un cas chez un chien dans le comté de Midland le 20 novembre, la TAHC a créé la zone infestée 42 (comtés d'Andrews, Martin et Midland) avec restrictions de mouvement des animaux (ordre du 21 novembre 2026).",
-        "TAHC (page consultée le 27 novembre) : 104 exploitations avec au moins un cas confirmé dans 30 comtés du Texas (95 dans 29 comtés le 25 novembre selon The County Road) ; le 25 novembre, cas chez un bovin dans le comté de Duval et chez un cerf de Virginie dans le comté de McMullen, d'où les zones infestées 47 et 48 (Duval, Jim Wells, Atascosa, La Salle, Live Oak, McMullen). Zone infestée étendue à 45 comtés.",
-        "Premier cas confirmé dans le comté de Cameron le 24 novembre ; 11 cas actifs dans la vallée du Rio Grande (7 à Starr, 3 à Hidalgo) (KRGV, 24 novembre 2026). L'Arizona compte 9 cas dans 4 comtés (Reuters).",
-        "Pénurie de mouches stériles ; l'usine du sud du Texas n'ouvrira que l'an prochain, et l'hiver ne devrait pas être assez froid pour tuer le parasite au Texas, au Nouveau-Mexique et en Arizona (Reuters). La fermeture de 2025 avait porté les prix du bœuf à des records (Reuters).",
-        "Contre-signal : Nogales a bien rouvert le 30 novembre (premier envoi de 308 bovins de Hermosillo, environ 300 têtes par jour au début contre 700 prévues, jusqu'à 1 400 ensuite ; La Jornada, 30 novembre). L'USDA (sous-secrétaire Dudley Hoskins) affirme qu'aucun cas en Arizona n'est lié aux bovins importés et que les protocoles fonctionnent, tout en précisant que les ports refermeront si ce n'est plus le cas (KOLD, 30 novembre). La saison d'exportation sonorense doit se terminer vers le 23 décembre (La Jornada)."
+        "Contre-signal : l'USDA poursuit la réouverture progressive des ports du sud aux bovins mexicains malgré les nouvelles détections (Wyoming Livestock Roundup, 4 décembre 2026) ; quatre ports ouverts depuis le 30 novembre (TSLN, 4 décembre)."
       ],
       "sources": [
         {
@@ -315,9 +278,9 @@
           "date": "2026-12-11"
         },
         {
-          "nom": "South Texas News : McMullen County screwworm cases climb to five (181 cas au Texas)",
-          "url": "https://www.southtexasnews.com/the_progress/mcmullen-county-screwworm-cases-climb-to-five/article_1d82ef9c-4ace-468e-aae9-fe9ba09c553e.html",
-          "date": "2026-12-12"
+          "nom": "USA Today : Texas lawmakers press Trump to fast-track screwworm fly facility (248 cas)",
+          "url": "https://www.usatoday.com/story/news/state/texas/2026/12/14/texas-lawmakers-seek-faster-new-world-screwworm-response-from-trump/93212575007/",
+          "date": "2026-12-14"
         },
         {
           "nom": "Bloomberg Law : US to open Texas port for Mexican cattle despite screwworm cases",
@@ -445,6 +408,6 @@
     "La probabilité d'un choc de marché de grande ampleur n'est pas quantifiée ici ; le pourcentage porte uniquement sur l'événement défini.",
     "Les conséquences pour les actifs sont des canaux de risque plausibles, non une prévision de cours ni une recommandation.",
     "La mise à jour est manuelle / par routine agent ; aucun flux temps réel ni routine quotidienne n'est activé par ce module.",
-    "14 décembre : pas de changement de Top 3 et probabilités inchangées (crédit privé 31 %, Taïwan 30 %, lucilie 45 %) : signaux dans les deux sens (North Haven en léger mieux mais spread high yield à 3,76 % ; rapport INSS mais activité militaire basse ; 53 comtés texans mais réouverture de Del Rio annoncée). Résultats HLEND et Oaktree non publiés ; série FRED du 11 décembre pas encore disponible ; Bloomberg lu via son résumé public ; lien SEC BCRED rétabli (numéro de dépôt masqué par erreur le 11 décembre)."
+    "15 décembre : pas de changement de Top 3 et probabilités inchangées (crédit privé 31 %, Taïwan 30 %, lucilie 45 %). Crédit : spread HY 3,80 % le 11 mais résultats d'HLEND, Oaktree et Apollo non publiés ; Taïwan : activité militaire basse ; lucilie : 248 cas (49 en 14 jours de décembre contre 111 en novembre) et réouverture de Del Rio toujours prévue le 25 janvier. Série FRED du 14 non publiée. Le comptage de lucilie bondit à 88 posts le 14 décembre (lettre des élus texans)."
   ]
 }
