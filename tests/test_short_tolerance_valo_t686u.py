@@ -50,5 +50,6 @@ def test_liste_verte_pas_toute():
     notes = [SHORT["by_tv"][tv]["note"] for tv in SHORT["liste"]]
     assert notes and min(notes) >= 70
     assert any(n < 130 for n in notes)  # pas toute verte
-    assert SHORT["by_tv"]["NYSE:MTD"].get("held_position") is True
-    assert "NYSE:MTD" not in SHORT["liste"]
+    # 15/12/2026 : MTD (short racheté) n'est plus détenu : il peut réapparaître dans la liste.
+    for tv in SHORT["liste"]:
+        assert SHORT["by_tv"][tv].get("held_position") is not True
