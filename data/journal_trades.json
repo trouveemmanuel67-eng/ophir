@@ -25,24 +25,24 @@
     "Clôtures CFD du 15/12/2026 (KR, WMT, PG, KO, MDLZ, COST, CAH) : prix de sortie relus sur l'onglet Transactions ; frais de clôture affichés « – » (non déduits), frais d'ouverture et overnight non déduits. R réalisé calculé seulement pour les deux sorties au niveau posé à 23 h 10 qui ont donné une perte (1 R = perte)."
   ],
   "kpis": {
-    "n_trades": 97,
-    "n_clos": 61,
-    "n_ouverts": 32,
+    "n_trades": 85,
+    "n_clos": 45,
+    "n_ouverts": 36,
     "n_en_attente": 4,
-    "n_avec_pnl": 48,
+    "n_avec_pnl": 32,
     "n_pnl_reel": 24,
     "n_pnl_estime": 8,
     "n_pnl_approx_exclus": 1,
-    "n_gains": 31,
-    "n_pertes": 16,
+    "n_gains": 19,
+    "n_pertes": 12,
     "n_nuls": 1,
-    "taux_reussite": 0.6596,
-    "taux_reussite_pct": 66.0,
+    "taux_reussite": 0.6129,
+    "taux_reussite_pct": 61.3,
     "pnl_realise_reel_usd": -2218.92,
     "pnl_realise_estime_usd": 431.72,
     "pnl_realise_total_usd": -1787.2,
-    "gain_moyen_usd": 38.71,
-    "perte_moyenne_usd": -170.73,
+    "gain_moyen_usd": 46.21,
+    "perte_moyenne_usd": -222.09,
     "note_pnl": "P&L réalisé total = somme des P&L déjà au site, en USD (24 relus comme réels, 8 estimés déjà au livre : MSTR, SPCX, DLTR, TGT). Les 4 clôtures CFD ABBV, ED, MPC et AMD n'ont pas de P&L relu : non inventé, exclues du total et du taux. L'aller-retour BTC/USD du 24/11 (P&L ≈ 0) est exclu du taux et du total. Les nuls (P&L exact 0) sont exclus du taux de réussite.",
     "seuil_echantillon": 30,
     "avertissement_echantillon": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
@@ -51,7 +51,7 @@
     "par_mois": [
       {
         "cle": "2026-11",
-        "n": 21,
+        "n": 24,
         "n_clos": 14,
         "n_avec_pnl": 13,
         "taux_reussite_pct": 38.5,
@@ -60,16 +60,16 @@
       },
       {
         "cle": "2026-12",
-        "n": 70,
-        "n_clos": 47,
-        "n_avec_pnl": 35,
-        "taux_reussite_pct": 76.5,
-        "pnl_usd": 637.95,
-        "echantillon_suffisant": true
+        "n": 54,
+        "n_clos": 31,
+        "n_avec_pnl": 19,
+        "taux_reussite_pct": 77.8,
+        "pnl_usd": 382.41,
+        "echantillon_suffisant": false
       },
       {
         "cle": "non renseigné",
-        "n": 6,
+        "n": 7,
         "n_clos": 0,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
@@ -81,15 +81,6 @@
       {
         "cle": "Meilleurs SHORT APEX (n° 1 au 11 déc. 2026) / capture Revolut du 12 déc. 2026",
         "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Revolut capture",
-        "n": 12,
         "n_clos": 0,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
@@ -135,10 +126,10 @@
       {
         "cle": "idée APEX de la routine du 9/12",
         "n": 1,
-        "n_clos": 1,
-        "n_avec_pnl": 1,
-        "taux_reussite_pct": 100.0,
-        "pnl_usd": 24.9,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
         "echantillon_suffisant": false
       },
       {
@@ -153,11 +144,11 @@
       {
         "cle": "non renseigné",
         "n": 64,
-        "n_clos": 46,
-        "n_avec_pnl": 37,
-        "taux_reussite_pct": 72.2,
-        "pnl_usd": 637.81,
-        "echantillon_suffisant": true
+        "n_clos": 31,
+        "n_avec_pnl": 22,
+        "taux_reussite_pct": 71.4,
+        "pnl_usd": 407.17,
+        "echantillon_suffisant": false
       },
       {
         "cle": "relevé Revolut P&L Statement novembre 2026",
@@ -172,11 +163,11 @@
     "par_support": [
       {
         "cle": "CFD",
-        "n": 51,
-        "n_clos": 34,
-        "n_avec_pnl": 29,
-        "taux_reussite_pct": 78.6,
-        "pnl_usd": -1539.91,
+        "n": 44,
+        "n_clos": 22,
+        "n_avec_pnl": 17,
+        "taux_reussite_pct": 75.0,
+        "pnl_usd": -1714.35,
         "echantillon_suffisant": false
       },
       {
@@ -199,16 +190,16 @@
       },
       {
         "cle": "action",
-        "n": 26,
-        "n_clos": 12,
-        "n_avec_pnl": 9,
-        "taux_reussite_pct": 44.4,
-        "pnl_usd": 78.44,
+        "n": 23,
+        "n_clos": 9,
+        "n_avec_pnl": 6,
+        "taux_reussite_pct": 33.3,
+        "pnl_usd": -12.34,
         "echantillon_suffisant": false
       },
       {
         "cle": "crypto spot",
-        "n": 11,
+        "n": 9,
         "n_clos": 9,
         "n_avec_pnl": 4,
         "taux_reussite_pct": 25.0,
@@ -227,10 +218,10 @@
       {
         "cle": "obligation",
         "n": 3,
-        "n_clos": 2,
-        "n_avec_pnl": 2,
-        "taux_reussite_pct": 50.0,
-        "pnl_usd": -7.75,
+        "n_clos": 1,
+        "n_avec_pnl": 1,
+        "taux_reussite_pct": 100.0,
+        "pnl_usd": 1.93,
         "echantillon_suffisant": false
       }
     ],
@@ -272,88 +263,7 @@
         "echantillon_suffisant": false
       },
       {
-        "cle": "Meilleurs SHORT n°1 (152/250) ; RSI hebdo 70,5 ; MACD hebdo +25 pts (22 barres bleues) ; CCI D 82,6 ; MM40 hebdo +20,8 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
         "cle": "Meilleurs SHORT n°1 ; RSI 1W 73,8 (surachat), CCI_S 1W 96,1, MM40 +24,4 %, sommet provisoire vague (3) Elliott vers 133,90 $",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Meilleurs SHORT n°2 (137/250) ; RSI hebdo 64,2 ; MACD hebdo +25 pts (8 barres bleues) ; CCI D 94,0 ; MM40 hebdo +16,0 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Meilleurs SHORT n°3 (136/250) ; RSI hebdo 64,7 ; MACD hebdo +25 pts (30 barres bleues) ; CCI D 86,5 ; MM40 hebdo +22,6 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Meilleurs SHORT n°4 (131/250) ; RSI hebdo 64,9 ; MACD hebdo +25 pts (7 barres bleues) ; CCI D 97,0 ; MM40 hebdo +23,9 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Note APEX 171/250 ; RSI +9 · MACD +27 · Fibo +18 · CCI 0 · Fond +63 · Sentiment Argent (SI) 10 : +30 · H – · MM40 hebdo −31,9 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Note APEX action 100/250 (plafonnée fonda, clôture hebdo 11/12/2026) ; RSI +9 · MACD +27 · Fibo +27 · CCI +18 · Fond +27 · Sentiment Immobilier (XLRE) 52 : 0 · H +14 · MM40 hebdo −26,8 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Note APEX action 180/250 ; RSI 0 · MACD +27 · Fibo +9 · CCI +18 · Fond +81 · Sentiment Technologie (XLK) 22 : +20 · H +8 · MM40 hebdo −22,1 %",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Note APEX crypto 242/250 ; RSI +10 · MACD +30 · Fibo +10 · CCI +20 · Liq. — · Sentiment Crypto (alternative.me) +40 · Hype +29 · MM40 hebdo : écart −32,8 %, +103 pts",
-        "n": 1,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
-      },
-      {
-        "cle": "Note APEX crypto 246/250 ; RSI +10 · MACD +30 · Fibo +20 · CCI +20 · Liq. — · Sentiment Crypto (alternative.me) +40 · Hype +33 · MM40 hebdo : écart −29,7 %, +93 pts",
         "n": 1,
         "n_clos": 0,
         "n_avec_pnl": 0,
@@ -364,28 +274,19 @@
       {
         "cle": "non renseigné",
         "n": 78,
-        "n_clos": 56,
-        "n_avec_pnl": 46,
-        "taux_reussite_pct": 64.4,
-        "pnl_usd": -1610.56,
+        "n_clos": 41,
+        "n_avec_pnl": 31,
+        "taux_reussite_pct": 60.0,
+        "pnl_usd": -1841.2,
         "echantillon_suffisant": true
-      },
-      {
-        "cle": "non renseigné : note APEX action 100/250 (plafonnée fonda) ; RSI +9 · MACD +27 · Fibo +27 · CCI 0 · Fond +9 · MM40 hebdo −52,3 %",
-        "n": 3,
-        "n_clos": 0,
-        "n_avec_pnl": 0,
-        "taux_reussite_pct": null,
-        "pnl_usd": null,
-        "echantillon_suffisant": false
       },
       {
         "cle": "non renseigné : « surachat et défensives » (routine du matin du 9/12) introuvable dans les données du site. Fiche APEX SHORT publiée (clôture hebdo 20/11, non recalculée) : RSI +0 · MACD +0 · CCI +10 · Fond +80 · Sentiment Consommation de base (XLP) 73 : +12 · H +0 · MM40 hebdo : écart +8,5 %, +6 pts · Valo +7 · SI +7  →  122 / 250",
         "n": 1,
-        "n_clos": 1,
-        "n_avec_pnl": 1,
-        "taux_reussite_pct": 100.0,
-        "pnl_usd": 24.9,
+        "n_clos": 0,
+        "n_avec_pnl": 0,
+        "taux_reussite_pct": null,
+        "pnl_usd": null,
         "echantillon_suffisant": false
       }
     ],
@@ -563,8 +464,8 @@
         "pnl_eur": -30.75,
         "pnl_pct": -6.14,
         "pnl_qualite": "calcule_apex",
-        "r_realise": -1.0,
-        "r_realise_note": "−1 R par construction : sortie au niveau TP/SL posé à 23 h 10, au-dessus du prix d'entrée du short (perte = risque pris)",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini à l'entrée) ; sortie au niveau TP/SL posé le 14/12 à 23 h 10, au-dessus du prix d'entrée du short : perte, ≈ −1 R par rapport à ce niveau posé après coup",
         "note": "Transactions Revolut du 15/12/2026 à 4 h 29 : rachat de 8 KR:CFD @ 71.2 $ (ordre TP/SL posé le 14/12 à 23 h 10) ; P&L brut calcul APEX (67.08 − 71.2) × 8 = -32.96 $ ; frais de clôture non affichés, non déduits."
       },
       "duree": "14 j 2 h",
@@ -580,7 +481,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": -1.0
+      "r_realise": null
     },
     {
       "id": "cfd-wmt-2026-12-01",
@@ -677,8 +578,8 @@
         "pnl_eur": -3.51,
         "pnl_pct": -0.76,
         "pnl_qualite": "calcule_apex",
-        "r_realise": -1.0,
-        "r_realise_note": "−1 R par construction : sortie au niveau TP/SL posé à 23 h 10, au-dessus du prix d'entrée du short (perte = risque pris)",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini à l'entrée) ; sortie au niveau TP/SL posé le 14/12 à 23 h 10, au-dessus du prix d'entrée du short : perte, ≈ −1 R par rapport à ce niveau posé après coup",
         "note": "Transactions Revolut du 15/12/2026 à 4 h 29 : rachat de 2.85 PG:CFD @ 175.01 $ (ordre TP/SL posé le 14/12 à 23 h 10) ; P&L brut calcul APEX (173.69 − 175.01) × 2.85 = -3.76 $ ; frais de clôture non affichés, non déduits."
       },
       "duree": "12 j 3 h",
@@ -694,7 +595,7 @@
       "r_prevu": null,
       "risque_usd": null,
       "risque_pct_patrimoine": null,
-      "r_realise": -1.0
+      "r_realise": null
     },
     {
       "id": "cfd-ko-2026-12-01",

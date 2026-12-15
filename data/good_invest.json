@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 20,
+  "n": 18,
   "liste": [
     {
       "tv": "CRYPTO:SOLUSD",
@@ -11,7 +11,7 @@
       "hex": "#00e5ff",
       "flag": "cyan",
       "bande": "cyan",
-      "av": 4.1,
+      "av": 4.2,
       "section": "Crypto",
       "montant": 1000,
       "brokers": {
@@ -396,59 +396,6 @@
       ]
     },
     {
-      "tv": "NASDAQ:DASH",
-      "yahoo": "DASH",
-      "nom": "DoorDash, Inc.",
-      "note": 133.0,
-      "display": "133",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 38.4,
-      "section": "USA – XLY",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 12,8",
-        "Fibonacci 71,4 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NASDAQ:BKNG",
-      "yahoo": "BKNG",
-      "nom": "Booking Holdings Inc.",
-      "note": 132.0,
-      "display": "132",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 3.2,
-      "section": "USA – XLY",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 7,74",
-        "Fibonacci 121,4 % (dernier mouvement)",
-        "MM40 -9,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "XETR:8PSG",
       "yahoo": "8PSG.DE",
       "nom": "Invesco Physical Gold ETC",
@@ -528,67 +475,6 @@
     }
   ],
   "timing_by_tv": {
-    "NASDAQ:DASH": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 12,8",
-        "Fibonacci 71,4 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 44.9,
-      "cci": 12.81,
-      "mm40_pct": -4.18,
-      "fib_mvt": 0.7141,
-      "fib_mvt_pct": 71.4,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -82.8
-    },
-    "NASDAQ:BKNG": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 7,74",
-        "Fibonacci 121,4 % (dernier mouvement)",
-        "MM40 -9,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 43.0,
-      "cci": 7.74,
-      "mm40_pct": -9.67,
-      "fib_mvt": 1.2143,
-      "fib_mvt_pct": 121.4,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -62.0
-    },
-    "NASDAQ:ROST": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 35,5",
-        "CCI D 12,4",
-        "Fibonacci 59,8 % (dernier mouvement)",
-        "MM40 -16,1 %"
-      ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": 35.5,
-      "cci": 12.39,
-      "mm40_pct": -16.05,
-      "fib_mvt": 0.5981,
-      "fib_mvt_pct": 59.8,
-      "histo_up": false,
-      "macd_x_signal": false,
-      "cci20": -281.4
-    },
     "NYSE:EOG": {
       "ok": false,
       "surachat": false,

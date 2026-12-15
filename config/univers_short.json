@@ -1,6 +1,6 @@
 {
  "regle": "NYSE + NASDAQ (S&P 500, canadiennes NYSE, CFD Revolut actions), RSI hebdo ≥ 60 (santé saine acceptée, dégradation au tri) ; crypto (XRP…) exclue ; la liste Meilleurs short retient les notes ≥ 70 (orange, vert ou cyan), jusqu'à 10 titres, hors positions déjà ouvertes",
- "genere": "2026-12-15 00:25",
+ "genere": "2026-12-15 04:47",
  "zone": "Europe/Paris",
  "script": "src/build_univers_short.py",
  "sources": {
@@ -400,43 +400,6 @@
    "cfd_revolut": "à vérifier"
   },
   {
-   "tv": "NYSE:ABBV",
-   "ticker": "ABBV",
-   "yahoo": "ABBV",
-   "nom": "AbbVie Inc.",
-   "origine": "S&P 500",
-   "country": "United States",
-   "canada": false,
-   "sector": "Healthcare",
-   "industry": "Drug Manufacturers - General",
-   "is_bank": false,
-   "market_cap": 506563428352,
-   "rsi": 69.8,
-   "rsi_sem_sup70": 0,
-   "palier": "RSI 65–70",
-   "date_cloture": "2026-12-11",
-   "close": 290.7799987792969,
-   "degradation": {
-    "score": 1.0,
-    "signes": [
-     "dette +18 % sur 1 an"
-    ]
-   },
-   "metrics": {
-    "nd_ebitda": 2.215,
-    "op_margin": 36.635,
-    "fcf_margin": 26.802,
-    "roe": null,
-    "roa": 10.736,
-    "current": 0.87,
-    "eps_0y": 39.86,
-    "eps_1y": 16.07,
-    "rev_0y": 10.85,
-    "rev_1y": 9.25
-   },
-   "cfd_revolut": "confirmé"
-  },
-  {
    "tv": "NYSE:MSI",
    "ticker": "MSI",
    "yahoo": "MSI",
@@ -620,6 +583,43 @@
     "rev_1y": 12.58
    },
    "cfd_revolut": "à vérifier"
+  },
+  {
+   "tv": "NYSE:ABBV",
+   "ticker": "ABBV",
+   "yahoo": "ABBV",
+   "nom": "AbbVie Inc.",
+   "origine": "S&P 500",
+   "country": "United States",
+   "canada": false,
+   "sector": "Healthcare",
+   "industry": "Drug Manufacturers - General",
+   "is_bank": false,
+   "market_cap": 506563428352,
+   "rsi": 66.1,
+   "rsi_sem_sup70": 0,
+   "palier": "RSI 65–70",
+   "date_cloture": "2026-12-11",
+   "close": 286.5799865722656,
+   "degradation": {
+    "score": 1.0,
+    "signes": [
+     "dette +18 % sur 1 an"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 2.215,
+    "op_margin": 36.635,
+    "fcf_margin": 26.802,
+    "roe": null,
+    "roa": 10.736,
+    "current": 0.87,
+    "eps_0y": 39.86,
+    "eps_1y": 16.07,
+    "rev_0y": 10.85,
+    "rev_1y": 9.25
+   },
+   "cfd_revolut": "confirmé"
   },
   {
    "tv": "NYSE:RBLX",
