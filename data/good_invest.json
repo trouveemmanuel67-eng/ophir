@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 18,
+  "n": 16,
   "liste": [
     {
       "tv": "CRYPTO:SOLUSD",
@@ -20,34 +20,6 @@
       },
       "scale": 250,
       "tab": "crypto"
-    },
-    {
-      "tv": "LSE:ISLN",
-      "yahoo": "ISLN.L",
-      "nom": "iShares Physical Silver ETC",
-      "note": 209.0,
-      "display": "209",
-      "hex": "#00e5ff",
-      "flag": "cyan",
-      "bande": "cyan",
-      "av": 16.8,
-      "section": "Métaux – Argent",
-      "montant": 800,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux",
-      "signaux": [
-        "RSI hebdo 34,0",
-        "CCI D 18,1",
-        "Fibonacci 83,0 % (dernier mouvement)",
-        "MM40 -32,1 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
     },
     {
       "tv": "LSE:IPLT",
@@ -72,34 +44,6 @@
         "CCI D 14,1",
         "Fibonacci 81,0 % (dernier mouvement)",
         "MM40 -25,5 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:FCX",
-      "yahoo": "FCX",
-      "nom": "Freeport-McMoRan Inc.",
-      "note": 175.0,
-      "display": "175",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -35.2,
-      "section": "USA – XLB",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 38,4",
-        "CCI D 14,0",
-        "Fibonacci 64,1 % (dernier mouvement)",
-        "MM40 -19,7 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -633,28 +577,6 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -121.9
-    },
-    "NYSE:FCX": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 38,4",
-        "CCI D 14,0",
-        "Fibonacci 64,1 % (dernier mouvement)",
-        "MM40 -19,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 38.4,
-      "cci": 14.02,
-      "mm40_pct": -19.73,
-      "fib_mvt": 0.6414,
-      "fib_mvt_pct": 64.1,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -130.1
     },
     "NASDAQ:STLD": {
       "ok": false,
@@ -1199,28 +1121,6 @@
       "macd_x_signal": false,
       "cci20": -86.6
     },
-    "LSE:ISLN": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 34,0",
-        "CCI D 18,1",
-        "Fibonacci 83,0 % (dernier mouvement)",
-        "MM40 -32,1 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 34.0,
-      "cci": 18.08,
-      "mm40_pct": -32.11,
-      "fib_mvt": 0.8305,
-      "fib_mvt_pct": 83.0,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -116.8
-    },
     "LSE:IPLT": {
       "ok": true,
       "surachat": false,
@@ -1518,23 +1418,6 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": -13.15,
-      "fib_mvt": null,
-      "fib_mvt_pct": null,
-      "histo_up": null,
-      "macd_x_signal": null,
-      "cci20": null
-    },
-    "OANDA:XAGUSD": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [
-        "MM40 -32,1 %"
-      ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": null,
-      "cci": null,
-      "mm40_pct": -32.08,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
