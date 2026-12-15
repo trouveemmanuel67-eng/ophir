@@ -1,0 +1,1009 @@
+{
+  "generated": "2026-12-15",
+  "zone": "Europe/Paris",
+  "titre": "ETF d'indices à rendement · Revolut",
+  "intro": "ETF distribuants sur les grands indices (S&P 500, Nasdaq-100, Dow Jones, MSCI World), notés comme les autres lignes du site. Courtier : Revolut, compte-titres. Ces ETF ne sont pas éligibles au PEA.",
+  "note_legende": "Note APEX −50 à 250 : violet < 10, rouge 10–69, orange 70–129, vert 130–189, cyan ≥ 190. Grille des ETF à rendement : technique 110 (RSI, MACD, Fibo, CCI) + sentiment ±50 (par pays, à contre-courant) + fondamental 90 + MM40 30. Critère manquant = 0 ; note impossible à calculer = n.c.",
+  "avertissement": "Disponibilité Revolut : « oui » = vu au comptant dans l'app le 17/11/2026 ; « à vérifier » = non confirmé, chercher l'ISIN dans l'app avant d'acheter. Rendements de distribution faibles (moins de 1 %) : ces indices versent peu de dividendes.",
+  "sources": [
+    {
+      "nom": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
+      "url": "https://www.justetf.com/fr/",
+      "date": "2026-12-15"
+    },
+    {
+      "nom": "Cours : Yahoo Finance, clôtures hebdomadaires confirmées (vendredi)",
+      "url": "https://finance.yahoo.com/",
+      "date": "2026-12-15"
+    }
+  ],
+  "etfs": [
+    {
+      "id": "VUSA",
+      "tv": "XETR:VUSA",
+      "isin": "IE00B3XXRP09",
+      "nom": "Vanguard S&P 500 UCITS ETF (USD) Distributing",
+      "indice": "S&P 500",
+      "frequence": "trimestrielle",
+      "rendement_actuel_pct": 0.87,
+      "ter_pct": 0.07,
+      "encours_meur": 45403,
+      "lancement": "2012-05-22",
+      "revolut": "a_verifier",
+      "politique": "distribution",
+      "distributions_eur_2022_2025": [
+        0.99,
+        1.03,
+        1.07,
+        1.08
+      ],
+      "courtier": "Revolut",
+      "compte": "Compte-titres Revolut (hors PEA)",
+      "revolut_source": "Revolut ne publie pas de liste d'ETF ; aucun relevé APEX ni source publique fiable ne confirme cet ETF chez Revolut au 15/12/2026. À vérifier dans l'app (recherche par ISIN) avant tout achat.",
+      "source": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
+      "apex10": {
+        "note": 80,
+        "display": "80",
+        "hex": "#ff8c1a",
+        "flag": "orange",
+        "band": "orange",
+        "scale": 250,
+        "total": 80,
+        "total_min": -50,
+        "total_max": 250,
+        "v2": true,
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 50 · MM40 hebdo : écart +2,4 %, 0 pts  →  80 / 250",
+        "brut": 80,
+        "technique": 0,
+        "yahoo": "VUSA.DE",
+        "n_semaines": 477,
+        "dernier_vendredi": "2026-12-11",
+        "decomp": {
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 50 · MM40 hebdo : écart +2,4 %, 0 pts  →  80 / 250",
+          "points": {
+            "rsi": 0,
+            "macd": 0,
+            "fibonacci": 0,
+            "cci": 0,
+            "sentiment": 30,
+            "fondamental": 50,
+            "mm40": 0,
+            "total": 80
+          },
+          "rsi": {
+            "valeur": 50.6,
+            "points": 0,
+            "conditions": [
+              {
+                "id": "rsi_sous_40",
+                "ok": false,
+                "points": 0,
+                "valeur": 50.6
+              },
+              {
+                "id": "divergence_rsi_haussiere_hebdo",
+                "ok": false,
+                "points": 0,
+                "texte": null
+              }
+            ]
+          },
+          "macd": {
+            "points": 0,
+            "conditions": [
+              {
+                "id": "macd_sous_0",
+                "ok": false,
+                "points": 0,
+                "valeur": 1.7137
+              },
+              {
+                "id": "histo_4_barres_rouges_sous_0",
+                "ok": false,
+                "points": 0,
+                "streak": 7,
+                "streak_rouge_pente": 1,
+                "macd_sous_0": false
+              }
+            ]
+          },
+          "fibonacci": {
+            "ok": true,
+            "r": 0.0745,
+            "r_pct": 7.4,
+            "points": 0,
+            "palier": null
+          },
+          "cci": {
+            "ok": false,
+            "valeur": 28.24,
+            "points": 0
+          },
+          "sentiment": {
+            "valeur": 15.2,
+            "points": 30,
+            "source": "sentiment maison par pays, pas le CNN",
+            "detail": [
+              {
+                "cle": "pays:US",
+                "poids_pct": 100.0,
+                "valeur": 15.2,
+                "label": "Peur extrême",
+                "date": "2026-12-14"
+              }
+            ],
+            "erreur": null
+          },
+          "fondamental": {
+            "points": 50,
+            "max": 90,
+            "criteres": [
+              {
+                "id": "rendement",
+                "label": "Rendement de distribution",
+                "max": 20,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.87
+              },
+              {
+                "id": "ter",
+                "label": "Frais TER",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur": 0.07
+              },
+              {
+                "id": "encours",
+                "label": "Encours",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur": 45403
+              },
+              {
+                "id": "anciennete",
+                "label": "Ancienneté",
+                "max": 15,
+                "points": 10,
+                "etat": "ok",
+                "valeur_ans": 14.57
+              },
+              {
+                "id": "dividende",
+                "label": "Stabilité du dividende",
+                "max": 15,
+                "points": 10,
+                "etat": "ok",
+                "valeur": [
+                  0.99,
+                  1.03,
+                  1.07,
+                  1.08
+                ],
+                "raison": "Distributions en EUR en hausse sur 2023, 2024 et 2025 (justETF)."
+              },
+              {
+                "id": "valorisation",
+                "label": "Valorisation (PER)",
+                "max": 10,
+                "points": 0,
+                "etat": "n.c.",
+                "raison": "Pas de PER d'émetteur vérifié au 15/12/2026."
+              }
+            ]
+          },
+          "mm40": {
+            "max": 30,
+            "periode": "40 semaines",
+            "sens": "long",
+            "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
+            "etat": "applique",
+            "points": 0,
+            "ecart": 0.023762,
+            "ecart_pct": 2.38,
+            "cours": 125.23999786376953,
+            "mm40": 122.333148,
+            "texte": "MM40 hebdo : écart +2,4 %, 0 pts"
+          },
+          "echelle": 250
+        }
+      }
+    },
+    {
+      "id": "IUSA",
+      "tv": "XETR:IUSA",
+      "isin": "IE0031442068",
+      "nom": "iShares Core S&P 500 UCITS ETF USD (Dist)",
+      "indice": "S&P 500",
+      "frequence": "trimestrielle",
+      "rendement_actuel_pct": 0.66,
+      "ter_pct": 0.07,
+      "encours_meur": 19643,
+      "lancement": "2002-03-15",
+      "revolut": "a_verifier",
+      "politique": "distribution",
+      "distributions_eur_2022_2025": [
+        0.52,
+        0.54,
+        0.56,
+        0.55
+      ],
+      "courtier": "Revolut",
+      "compte": "Compte-titres Revolut (hors PEA)",
+      "revolut_source": "Revolut ne publie pas de liste d'ETF ; aucun relevé APEX ni source publique fiable ne confirme cet ETF chez Revolut au 15/12/2026. À vérifier dans l'app (recherche par ISIN) avant tout achat.",
+      "source": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
+      "apex10": {
+        "note": 75,
+        "display": "75",
+        "hex": "#ff8c1a",
+        "flag": "orange",
+        "band": "orange",
+        "scale": 250,
+        "total": 75,
+        "total_min": -50,
+        "total_max": 250,
+        "v2": true,
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 45 · MM40 hebdo : écart +2,4 %, 0 pts  →  75 / 250",
+        "brut": 75,
+        "technique": 0,
+        "yahoo": "IUSA.DE",
+        "n_semaines": 522,
+        "dernier_vendredi": "2026-12-11",
+        "decomp": {
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 45 · MM40 hebdo : écart +2,4 %, 0 pts  →  75 / 250",
+          "points": {
+            "rsi": 0,
+            "macd": 0,
+            "fibonacci": 0,
+            "cci": 0,
+            "sentiment": 30,
+            "fondamental": 45,
+            "mm40": 0,
+            "total": 75
+          },
+          "rsi": {
+            "valeur": 50.6,
+            "points": 0,
+            "conditions": [
+              {
+                "id": "rsi_sous_40",
+                "ok": false,
+                "points": 0,
+                "valeur": 50.6
+              },
+              {
+                "id": "divergence_rsi_haussiere_hebdo",
+                "ok": false,
+                "points": 0,
+                "texte": null
+              }
+            ]
+          },
+          "macd": {
+            "points": 0,
+            "conditions": [
+              {
+                "id": "macd_sous_0",
+                "ok": false,
+                "points": 0,
+                "valeur": 0.9036
+              },
+              {
+                "id": "histo_4_barres_rouges_sous_0",
+                "ok": false,
+                "points": 0,
+                "streak": 7,
+                "streak_rouge_pente": 1,
+                "macd_sous_0": false
+              }
+            ]
+          },
+          "fibonacci": {
+            "ok": true,
+            "r": 0.0726,
+            "r_pct": 7.3,
+            "points": 0,
+            "palier": null
+          },
+          "cci": {
+            "ok": false,
+            "valeur": 28.41,
+            "points": 0
+          },
+          "sentiment": {
+            "valeur": 15.2,
+            "points": 30,
+            "source": "sentiment maison par pays, pas le CNN",
+            "detail": [
+              {
+                "cle": "pays:US",
+                "poids_pct": 100.0,
+                "valeur": 15.2,
+                "label": "Peur extrême",
+                "date": "2026-12-14"
+              }
+            ],
+            "erreur": null
+          },
+          "fondamental": {
+            "points": 45,
+            "max": 90,
+            "criteres": [
+              {
+                "id": "rendement",
+                "label": "Rendement de distribution",
+                "max": 20,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.66
+              },
+              {
+                "id": "ter",
+                "label": "Frais TER",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur": 0.07
+              },
+              {
+                "id": "encours",
+                "label": "Encours",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur": 19643
+              },
+              {
+                "id": "anciennete",
+                "label": "Ancienneté",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur_ans": 24.75
+              },
+              {
+                "id": "dividende",
+                "label": "Stabilité du dividende",
+                "max": 15,
+                "points": 0,
+                "etat": "ok",
+                "valeur": [
+                  0.52,
+                  0.54,
+                  0.56,
+                  0.55
+                ],
+                "raison": "Distributions en EUR non strictement croissantes sur 2023–2025 (justETF)."
+              },
+              {
+                "id": "valorisation",
+                "label": "Valorisation (PER)",
+                "max": 10,
+                "points": 0,
+                "etat": "n.c.",
+                "raison": "Pas de PER d'émetteur vérifié au 15/12/2026."
+              }
+            ]
+          },
+          "mm40": {
+            "max": 30,
+            "periode": "40 semaines",
+            "sens": "long",
+            "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
+            "etat": "applique",
+            "points": 0,
+            "ecart": 0.024065,
+            "ecart_pct": 2.41,
+            "cours": 65.84400177001953,
+            "mm40": 64.296689,
+            "texte": "MM40 hebdo : écart +2,4 %, 0 pts"
+          },
+          "echelle": 250
+        }
+      }
+    },
+    {
+      "id": "EXXT",
+      "tv": "XETR:EXXT",
+      "isin": "DE000A0F5UF5",
+      "nom": "iShares NASDAQ-100 UCITS ETF (DE)",
+      "indice": "Nasdaq-100",
+      "frequence": "annuelle",
+      "rendement_actuel_pct": 0.15,
+      "ter_pct": 0.3,
+      "encours_meur": 5191,
+      "lancement": "2006-03-27",
+      "revolut": "oui",
+      "politique": "distribution",
+      "distributions_eur_2022_2025": [
+        0.35,
+        0.47,
+        0.51,
+        0.41
+      ],
+      "courtier": "Revolut",
+      "compte": "Compte-titres Revolut (hors PEA)",
+      "revolut_source": "Vu au comptant dans Revolut Invest France le 17/11/2026 (config/dispo_etf_etc_2026-11-24.csv, data/disponibilites.json).",
+      "source": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
+      "apex10": {
+        "note": 71,
+        "display": "71",
+        "hex": "#ff8c1a",
+        "flag": "orange",
+        "band": "orange",
+        "scale": 250,
+        "total": 71,
+        "total_min": -50,
+        "total_max": 250,
+        "v2": true,
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 40 · MM40 hebdo : écart −0,7 %, +1 pts  →  71 / 250",
+        "brut": 71,
+        "technique": 0,
+        "yahoo": "EXXT.DE",
+        "n_semaines": 522,
+        "dernier_vendredi": "2026-12-11",
+        "decomp": {
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 40 · MM40 hebdo : écart −0,7 %, +1 pts  →  71 / 250",
+          "points": {
+            "rsi": 0,
+            "macd": 0,
+            "fibonacci": 0,
+            "cci": 0,
+            "sentiment": 30,
+            "fondamental": 40,
+            "mm40": 1,
+            "total": 71
+          },
+          "rsi": {
+            "valeur": 47.6,
+            "points": 0,
+            "conditions": [
+              {
+                "id": "rsi_sous_40",
+                "ok": false,
+                "points": 0,
+                "valeur": 47.6
+              },
+              {
+                "id": "divergence_rsi_haussiere_hebdo",
+                "ok": false,
+                "points": 0,
+                "texte": null
+              }
+            ]
+          },
+          "macd": {
+            "points": 0,
+            "conditions": [
+              {
+                "id": "macd_sous_0",
+                "ok": false,
+                "points": 0,
+                "valeur": 0.3854
+              },
+              {
+                "id": "histo_4_barres_rouges_sous_0",
+                "ok": false,
+                "points": 0,
+                "streak": 8,
+                "streak_rouge_pente": 0,
+                "macd_sous_0": false
+              }
+            ]
+          },
+          "fibonacci": {
+            "ok": true,
+            "r": 0.1195,
+            "r_pct": 11.9,
+            "points": 0,
+            "palier": null
+          },
+          "cci": {
+            "ok": false,
+            "valeur": 22.25,
+            "points": 0
+          },
+          "sentiment": {
+            "valeur": 15.2,
+            "points": 30,
+            "source": "sentiment maison par pays, pas le CNN",
+            "detail": [
+              {
+                "cle": "pays:US",
+                "poids_pct": 100.0,
+                "valeur": 15.2,
+                "label": "Peur extrême",
+                "date": "2026-12-14"
+              }
+            ],
+            "erreur": null
+          },
+          "fondamental": {
+            "points": 40,
+            "max": 90,
+            "criteres": [
+              {
+                "id": "rendement",
+                "label": "Rendement de distribution",
+                "max": 20,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.15
+              },
+              {
+                "id": "ter",
+                "label": "Frais TER",
+                "max": 15,
+                "points": 10,
+                "etat": "ok",
+                "valeur": 0.3
+              },
+              {
+                "id": "encours",
+                "label": "Encours",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur": 5191
+              },
+              {
+                "id": "anciennete",
+                "label": "Ancienneté",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur_ans": 20.72
+              },
+              {
+                "id": "dividende",
+                "label": "Stabilité du dividende",
+                "max": 15,
+                "points": 0,
+                "etat": "ok",
+                "valeur": [
+                  0.35,
+                  0.47,
+                  0.51,
+                  0.41
+                ],
+                "raison": "Distributions en EUR non strictement croissantes sur 2023–2025 (justETF)."
+              },
+              {
+                "id": "valorisation",
+                "label": "Valorisation (PER)",
+                "max": 10,
+                "points": 0,
+                "etat": "n.c.",
+                "raison": "Pas de PER d'émetteur vérifié au 15/12/2026."
+              }
+            ]
+          },
+          "mm40": {
+            "max": 30,
+            "periode": "40 semaines",
+            "sens": "long",
+            "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
+            "etat": "applique",
+            "points": 1,
+            "ecart": -0.007348,
+            "ecart_pct": -0.73,
+            "cours": 238.64999389648438,
+            "mm40": 240.416624,
+            "texte": "MM40 hebdo : écart −0,7 %, +1 pts"
+          },
+          "echelle": 250
+        }
+      }
+    },
+    {
+      "id": "IQQW",
+      "tv": "XETR:IQQW",
+      "isin": "IE00B0M62Q58",
+      "nom": "iShares MSCI World UCITS ETF (Dist)",
+      "indice": "MSCI World",
+      "frequence": "",
+      "rendement_actuel_pct": 0.69,
+      "ter_pct": 0.5,
+      "encours_meur": 8204,
+      "lancement": "2005-10-28",
+      "sent_date": "2026-10-30",
+      "revolut": "a_verifier",
+      "politique": "distribution",
+      "distributions_eur_2022_2025": [
+        0.77,
+        0.81,
+        0.8,
+        0.77
+      ],
+      "courtier": "Revolut",
+      "compte": "Compte-titres Revolut (hors PEA)",
+      "revolut_source": "Revolut ne publie pas de liste d'ETF ; aucun relevé APEX ni source publique fiable ne confirme cet ETF chez Revolut au 15/12/2026. À vérifier dans l'app (recherche par ISIN) avant tout achat.",
+      "source": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
+      "apex10": {
+        "note": 60,
+        "display": "60",
+        "hex": "#ff2d2d",
+        "flag": "red",
+        "band": "rouge",
+        "scale": 250,
+        "total": 60,
+        "total_min": -50,
+        "total_max": 250,
+        "v2": true,
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 30 · MM40 hebdo : écart +2,3 %, 0 pts  →  60 / 250",
+        "brut": 60,
+        "technique": 0,
+        "yahoo": "IQQW.DE",
+        "n_semaines": 522,
+        "dernier_vendredi": "2026-12-11",
+        "decomp": {
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 30 · MM40 hebdo : écart +2,3 %, 0 pts  →  60 / 250",
+          "points": {
+            "rsi": 0,
+            "macd": 0,
+            "fibonacci": 0,
+            "cci": 0,
+            "sentiment": 30,
+            "fondamental": 30,
+            "mm40": 0,
+            "total": 60
+          },
+          "rsi": {
+            "valeur": 50.9,
+            "points": 0,
+            "conditions": [
+              {
+                "id": "rsi_sous_40",
+                "ok": false,
+                "points": 0,
+                "valeur": 50.9
+              },
+              {
+                "id": "divergence_rsi_haussiere_hebdo",
+                "ok": false,
+                "points": 0,
+                "texte": null
+              }
+            ]
+          },
+          "macd": {
+            "points": 0,
+            "conditions": [
+              {
+                "id": "macd_sous_0",
+                "ok": false,
+                "points": 0,
+                "valeur": 1.1222
+              },
+              {
+                "id": "histo_4_barres_rouges_sous_0",
+                "ok": false,
+                "points": 0,
+                "streak": 15,
+                "streak_rouge_pente": 1,
+                "macd_sous_0": false
+              }
+            ]
+          },
+          "fibonacci": {
+            "ok": true,
+            "r": 0.0624,
+            "r_pct": 6.2,
+            "points": 0,
+            "palier": null
+          },
+          "cci": {
+            "ok": false,
+            "valeur": 32.52,
+            "points": 0
+          },
+          "sentiment": {
+            "valeur": 18.0,
+            "points": 30,
+            "source": "sentiment maison par pays, pas le CNN",
+            "detail": [
+              {
+                "cle": "pays:US",
+                "poids_pct": 70.54,
+                "valeur": 15.2,
+                "label": "Peur extrême",
+                "date": "2026-12-14"
+              },
+              {
+                "cle": "pays:JP",
+                "poids_pct": 5.69,
+                "valeur": 11.9,
+                "label": "Peur extrême",
+                "date": "2026-12-11"
+              },
+              {
+                "cle": "pays:CA",
+                "poids_pct": 3.4,
+                "valeur": 17.2,
+                "label": "Peur extrême",
+                "date": "2026-12-14"
+              },
+              {
+                "cle": "pays:EU",
+                "poids_pct": 20.37,
+                "valeur": 29.3,
+                "label": "Peur",
+                "date": "2026-12-14"
+              }
+            ],
+            "erreur": null
+          },
+          "fondamental": {
+            "points": 30,
+            "max": 90,
+            "criteres": [
+              {
+                "id": "rendement",
+                "label": "Rendement de distribution",
+                "max": 20,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.69
+              },
+              {
+                "id": "ter",
+                "label": "Frais TER",
+                "max": 15,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.5
+              },
+              {
+                "id": "encours",
+                "label": "Encours",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur": 8204
+              },
+              {
+                "id": "anciennete",
+                "label": "Ancienneté",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur_ans": 21.13
+              },
+              {
+                "id": "dividende",
+                "label": "Stabilité du dividende",
+                "max": 15,
+                "points": 0,
+                "etat": "ok",
+                "valeur": [
+                  0.77,
+                  0.81,
+                  0.8,
+                  0.77
+                ],
+                "raison": "Distributions en EUR non strictement croissantes sur 2023–2025 (justETF)."
+              },
+              {
+                "id": "valorisation",
+                "label": "Valorisation (PER)",
+                "max": 10,
+                "points": 0,
+                "etat": "n.c.",
+                "raison": "Pas de PER d'émetteur vérifié au 15/12/2026."
+              }
+            ]
+          },
+          "mm40": {
+            "max": 30,
+            "periode": "40 semaines",
+            "sens": "long",
+            "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
+            "etat": "applique",
+            "points": 0,
+            "ecart": 0.022818,
+            "ecart_pct": 2.28,
+            "cours": 90.7020034790039,
+            "mm40": 88.67855,
+            "texte": "MM40 hebdo : écart +2,3 %, 0 pts"
+          },
+          "echelle": 250
+        }
+      }
+    },
+    {
+      "id": "EXI3",
+      "tv": "XETR:EXI3",
+      "isin": "DE0006289390",
+      "nom": "iShares Dow Jones Industrial Average UCITS ETF (DE)",
+      "indice": "Dow Jones Industrial Average",
+      "frequence": "trimestrielle",
+      "rendement_actuel_pct": 0.57,
+      "ter_pct": 0.51,
+      "encours_meur": 315,
+      "lancement": "2001-09-19",
+      "revolut": "oui",
+      "politique": "distribution",
+      "distributions_eur_2022_2025": [
+        2.88,
+        3.1,
+        3.04,
+        2.58
+      ],
+      "courtier": "Revolut",
+      "compte": "Compte-titres Revolut (hors PEA)",
+      "revolut_source": "Vu au comptant dans Revolut Invest France le 17/11/2026 (config/dispo_etf_etc_2026-11-24.csv, data/disponibilites.json).",
+      "source": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
+      "apex10": {
+        "note": 50,
+        "display": "50",
+        "hex": "#ff2d2d",
+        "flag": "red",
+        "band": "rouge",
+        "scale": 250,
+        "total": 50,
+        "total_min": -50,
+        "total_max": 250,
+        "v2": true,
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 20 · MM40 hebdo : écart +3,1 %, 0 pts  →  50 / 250",
+        "brut": 50,
+        "technique": 0,
+        "yahoo": "EXI3.DE",
+        "n_semaines": 522,
+        "dernier_vendredi": "2026-12-11",
+        "decomp": {
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 20 · MM40 hebdo : écart +3,1 %, 0 pts  →  50 / 250",
+          "points": {
+            "rsi": 0,
+            "macd": 0,
+            "fibonacci": 0,
+            "cci": 0,
+            "sentiment": 30,
+            "fondamental": 20,
+            "mm40": 0,
+            "total": 50
+          },
+          "rsi": {
+            "valeur": 52.5,
+            "points": 0,
+            "conditions": [
+              {
+                "id": "rsi_sous_40",
+                "ok": false,
+                "points": 0,
+                "valeur": 52.5
+              },
+              {
+                "id": "divergence_rsi_haussiere_hebdo",
+                "ok": false,
+                "points": 0,
+                "texte": null
+              }
+            ]
+          },
+          "macd": {
+            "points": 0,
+            "conditions": [
+              {
+                "id": "macd_sous_0",
+                "ok": false,
+                "points": 0,
+                "valeur": 6.3725
+              },
+              {
+                "id": "histo_4_barres_rouges_sous_0",
+                "ok": false,
+                "points": 0,
+                "streak": 15,
+                "streak_rouge_pente": 1,
+                "macd_sous_0": false
+              }
+            ]
+          },
+          "fibonacci": {
+            "ok": true,
+            "r": 0.0319,
+            "r_pct": 3.2,
+            "points": 0,
+            "palier": null
+          },
+          "cci": {
+            "ok": false,
+            "valeur": 41.63,
+            "points": 0
+          },
+          "sentiment": {
+            "valeur": 15.2,
+            "points": 30,
+            "source": "sentiment maison par pays, pas le CNN",
+            "detail": [
+              {
+                "cle": "pays:US",
+                "poids_pct": 100.0,
+                "valeur": 15.2,
+                "label": "Peur extrême",
+                "date": "2026-12-14"
+              }
+            ],
+            "erreur": null
+          },
+          "fondamental": {
+            "points": 20,
+            "max": 90,
+            "criteres": [
+              {
+                "id": "rendement",
+                "label": "Rendement de distribution",
+                "max": 20,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.57
+              },
+              {
+                "id": "ter",
+                "label": "Frais TER",
+                "max": 15,
+                "points": 0,
+                "etat": "ok",
+                "valeur": 0.51
+              },
+              {
+                "id": "encours",
+                "label": "Encours",
+                "max": 15,
+                "points": 5,
+                "etat": "ok",
+                "valeur": 315
+              },
+              {
+                "id": "anciennete",
+                "label": "Ancienneté",
+                "max": 15,
+                "points": 15,
+                "etat": "ok",
+                "valeur_ans": 25.24
+              },
+              {
+                "id": "dividende",
+                "label": "Stabilité du dividende",
+                "max": 15,
+                "points": 0,
+                "etat": "ok",
+                "valeur": [
+                  2.88,
+                  3.1,
+                  3.04,
+                  2.58
+                ],
+                "raison": "Distributions en EUR non strictement croissantes sur 2023–2025 (justETF)."
+              },
+              {
+                "id": "valorisation",
+                "label": "Valorisation (PER)",
+                "max": 10,
+                "points": 0,
+                "etat": "n.c.",
+                "raison": "Pas de PER d'émetteur vérifié au 15/12/2026."
+              }
+            ]
+          },
+          "mm40": {
+            "max": 30,
+            "periode": "40 semaines",
+            "sens": "long",
+            "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
+            "etat": "applique",
+            "points": 0,
+            "ecart": 0.031276,
+            "ecart_pct": 3.13,
+            "cours": 456.5,
+            "mm40": 442.655496,
+            "texte": "MM40 hebdo : écart +3,1 %, 0 pts"
+          },
+          "echelle": 250
+        }
+      }
+    }
+  ]
+}

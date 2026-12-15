@@ -95,6 +95,7 @@ function renderActions(el){
   lineChart('cT10',t.labels.map(mfr),[{label:'US 10 ans',data:t.data[0],borderColor:'#a9cdf5'},{label:'OAT 10 ans',data:t.data[1],borderColor:'#e6c27a'}],{unit:' %',ticks:8,y:{ticks:{callback:v=>v+' %'}}});
   if(typeof renderSecteurs==='function') renderSecteurs(el);
   if(typeof renderPays==='function') renderPays(el);
+  if(typeof renderEtfIndices==='function') renderEtfIndices(el);
 }
 
 /* ================= CRYPTO · fiches APEX BTC / ETH / SOL / MSTR ================= */

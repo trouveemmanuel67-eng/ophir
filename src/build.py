@@ -98,6 +98,11 @@ pea=_pea.read_text() if _pea.exists() else ''
 t=t.replace('__DATA_PEA__', esc(pea) if pea else 'null')
 _peajs=_P(B+'src/pea.js')
 t=t.replace('/*__PEAJS__*/', _peajs.read_text() if _peajs.exists() else '')
+# 15/12/2026 (t961u) : ETF d'indices à rendement de l'onglet Actions (Revolut, hors PEA)
+_eidx=_P(B+'data/etf_indices.json')
+t=t.replace('__DATA_ETFIDX__', esc(_eidx.read_text()) if _eidx.exists() else 'null')
+_eidxjs=_P(B+'src/etf_indices.js')
+t=t.replace('/*__ETFIDXJS__*/', _eidxjs.read_text() if _eidxjs.exists() else '')
 
 _immo=_P(B+'data/immobilier_previsionnel.json')
 immo=_immo.read_text() if _immo.exists() else ''
