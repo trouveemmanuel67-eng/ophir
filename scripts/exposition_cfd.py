@@ -54,7 +54,8 @@ MODE_EMPLOI = (
     "atteint 50 % de la marge réservée, la liquidation s'arrête quand le ratio est revenu à 70 %. "
     "Le titulaire retient 70 % comme niveau où la liquidation commence : c'est son repère, pas celui de l'aide Revolut. "
     "La marge réservée n'est pas toujours relue sur Revolut : sinon elle est calculée (somme exposition ÷ levier "
-    "des lignes actives) et le niveau est marqué estimé ; il n'est jamais présenté comme un pourcentage affiché par Revolut."
+    "des lignes actives) et le niveau est marqué estimé ; il n'est jamais présenté comme un pourcentage affiché par Revolut. "
+    "Quand la marge réservée est relue (marge_reservee_source = relevé), le niveau est celui que Revolut affiche (« Maintenance margin »)."
 )
 
 
@@ -150,6 +151,8 @@ def calculer(pos=None):
     rv = ((pos.get("totaux") or {}).get("courtiers") or {}).get("revolut") or {}
     ca = pos.get("cfd_alerte") or {}
     val_cpt = ca.get("valeur_usd")
+    if ca.get("marge_reservee_source") == "relevé" and ca.get("valeur_marge_usd") is not None:
+        val_cpt = ca["valeur_marge_usd"]  # valeur du compte lue en même temps que la marge réservée
     marge_off, marge_src = _marge_reservee(ca, actifs)
     niveau = None
     if val_cpt is not None and marge_off:
@@ -158,7 +161,11 @@ def calculer(pos=None):
     return {
         "marge_reservee_compte_usd": marge_off,
         "marge_reservee_source": marge_src,
+        "valeur_compte_marge_usd": val_cpt,
         "niveau_marge_pct": niveau,
+        "niveau_marge_affiche_pct": ca.get("marge_maintenance_pct") if marge_src == "relevé" else None,
+        "marge_releve_le": ca.get("marge_reservee_releve_le") if marge_src == "relevé" else None,
+        "seuil_fermeture_usd": ca.get("seuil_fermeture_usd") if marge_src == "relevé" else None,
         "niveau_marge_estime": marge_src != "relevé",
         "palier_marge_franchi_pct": franchi,
         "prochain_palier_marge_pct": _prochain_palier(niveau),
@@ -198,7 +205,7 @@ def alertes(ligne, veille=None):
     if niv is not None and pal is not None:
         etat = "estimé" if ligne.get("niveau_marge_estime") else "relevé"
         out.append(
-            f"MARGE : niveau de marge {_fr(niv, 1)} % ({etat}), palier d'alerte {pal} % franchi "
+            f"MARGE : niveau de marge {_niv_txt(ligne)} ({etat}), palier d'alerte {pal} % franchi "
             f"(alertes tous les {PAS_ALERTE_MARGE_PP} points ; repères Revolut : appel de marge sous 80 %, "
             "fermeture forcée à 50 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent."
         )
@@ -237,10 +244,12 @@ def _libelle(ligne):
         if ligne.get("marge_sans_relecture"):
             bits[-1] += " (hors " + ", ".join(_court(x) for x in ligne["marge_sans_relecture"]) + ", non relue)"
     if ligne.get("niveau_marge_pct") is not None:
-        txt = f"niveau de marge {'≈ ' if ligne.get('niveau_marge_estime') else ''}{_fr(ligne['niveau_marge_pct'], 1)} %"
+        txt = f"niveau de marge {'≈ ' if ligne.get('niveau_marge_estime') else ''}{_niv_txt(ligne)}"
         det = ["estimé" if ligne.get("niveau_marge_estime") else "relevé"]
-        if ligne.get("cfd_compte_usd") is not None and ligne.get("marge_reservee_compte_usd") is not None:
-            det[0] += (f" : valeur {_fr(ligne['cfd_compte_usd'])} $ ÷ marge réservée "
+        if not ligne.get("niveau_marge_estime") and ligne.get("marge_releve_le"):
+            det[0] += f" {_heure_fr(ligne['marge_releve_le'])}"
+        if ligne.get("valeur_compte_marge_usd") is not None and ligne.get("marge_reservee_compte_usd") is not None:
+            det[0] += (f" : valeur {_fr(ligne['valeur_compte_marge_usd'])} $ ÷ marge réservée "
                        f"{'calculée ' if ligne.get('marge_reservee_source') != 'relevé' else ''}{_fr(ligne['marge_reservee_compte_usd'])} $")
         if ligne.get("palier_marge_franchi_pct") is None and ligne.get("prochain_palier_marge_pct") is not None:
             det.append(f"prochain palier d'alerte {ligne['prochain_palier_marge_pct']} %")
@@ -253,6 +262,19 @@ def _libelle(ligne):
 def _date_fr(iso):
     iso = str(iso or "")
     return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if len(iso) >= 10 else iso
+
+
+def _niv_txt(ligne):
+    """98 % si Revolut l'affiche (relevé) ; sinon 102,2 % (estimé)."""
+    aff = ligne.get("niveau_marge_affiche_pct")
+    if aff is not None and not ligne.get("niveau_marge_estime"):
+        return f"{aff} %"
+    return f"{_fr(ligne.get('niveau_marge_pct'), 1)} %"
+
+
+def _heure_fr(iso):
+    iso = str(iso or "")
+    return f"{iso[11:13]} h {iso[14:16]}" if len(iso) >= 16 else ""
 
 
 def _fr(n, d=2, signe=False):
@@ -321,9 +343,11 @@ def upsert(date, pos=None, path=OUT_PATH):
         if src != "relevé" and dl.get("usd") is not None:
             fin = f" Dernière marge réservée réellement lue : {_fr(dl['usd'])} $ le {_date_fr(dl.get('le'))} (niveau {dl.get('niveau_pct')} % affiché alors)."
         note.append(
-            f"Niveau de marge = valeur nette du compte CFD ÷ marge réservée ({_fr(ligne['marge_reservee_compte_usd'])} $, {base}) × 100.{fin} "
+            f"Niveau de marge = valeur du compte CFD ({_fr(ligne.get('valeur_compte_marge_usd'))} $) ÷ marge réservée ({_fr(ligne['marge_reservee_compte_usd'])} $, {base}) × 100"
+            + (f" = {_fr(ligne['niveau_marge_pct'], 2)} %, affiché {ligne['niveau_marge_affiche_pct']} % par Revolut (« Maintenance margin »)." if src == "relevé" and ligne.get("niveau_marge_affiche_pct") is not None else ".")
+            + (f" Revolut ferme les positions sous {_fr(ligne['seuil_fermeture_usd'])} $ de valeur de compte (50 % de la marge réservée)." if ligne.get("seuil_fermeture_usd") else "") + f"{fin} "
             "Repères : Revolut 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée à 50 %, fin de liquidation à 70 % ; "
-            "Le titulaire retient 70 % comme début de liquidation."
+            "le titulaire retient 70 % comme début de liquidation."
         )
     if ligne.get("ordres_en_attente_exclus"):
         note.append(
