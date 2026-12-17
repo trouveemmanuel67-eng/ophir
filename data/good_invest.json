@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 18,
+  "n": 17,
   "liste": [
     {
       "tv": "CRYPTO:SOLUSD",
@@ -129,34 +129,6 @@
       ]
     },
     {
-      "tv": "EURONEXT:SU",
-      "yahoo": "SU.PA",
-      "nom": "Schneider Electric S.E.",
-      "note": 149.0,
-      "display": "149",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -27.7,
-      "section": "France – Industrie",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 39,4",
-        "CCI D 19,5",
-        "Fibonacci 83,3 % (dernier mouvement)",
-        "MM40 -14,8 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "XETR:XEMB",
       "yahoo": "XEMB.DE",
       "nom": "Xtrackers II J.P. Morgan USD Emerging Markets Bond UCITS ETF 1C - EUR Hedged",
@@ -182,27 +154,28 @@
       ]
     },
     {
-      "tv": "EURONEXT:SOI",
-      "yahoo": "SOI.PA",
-      "nom": "Soitec SA",
-      "note": 146.0,
-      "display": "146",
+      "tv": "EURONEXT:SU",
+      "yahoo": "SU.PA",
+      "nom": "Schneider Electric S.E.",
+      "note": 139.0,
+      "display": "139",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -13.4,
-      "section": "France – Technologie",
+      "av": -27.7,
+      "section": "France – Industrie",
       "montant": 500,
       "brokers": {
-        "revolut": false,
+        "revolut": true,
         "xtb": true
       },
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "CCI D 11,4",
-        "Fibonacci 46,1 % (dernier mouvement)",
-        "MM40 -7,6 %"
+        "RSI hebdo 39,4",
+        "CCI D 19,5",
+        "Fibonacci 83,3 % (dernier mouvement)",
+        "MM40 -14,8 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -533,24 +506,6 @@
       "macd_x_signal": false,
       "cci20": -281.4
     },
-    "NYSE:EOG": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [
-        "CCI D 18,0",
-        "Fibonacci 40,2 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": 46.7,
-      "cci": 17.99,
-      "mm40_pct": -1.8,
-      "fib_mvt": 0.4015,
-      "fib_mvt_pct": 40.2,
-      "histo_up": false,
-      "macd_x_signal": false,
-      "cci20": -62.6
-    },
     "NYSE:OXY": {
       "ok": false,
       "surachat": false,
@@ -771,27 +726,6 @@
       "macd_x_signal": false,
       "cci20": -92.2
     },
-    "EURONEXT:SOI": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 11,4",
-        "Fibonacci 46,1 % (dernier mouvement)",
-        "MM40 -7,6 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 48.2,
-      "cci": 11.43,
-      "mm40_pct": -7.63,
-      "fib_mvt": 0.4608,
-      "fib_mvt_pct": 46.1,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -62.4
-    },
     "XETR:CBK": {
       "ok": false,
       "surachat": false,
@@ -938,45 +872,6 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -98.4
-    },
-    "XETR:JEN": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 15,2",
-        "MM40 -5,5 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 47.7,
-      "cci": 15.25,
-      "mm40_pct": -5.5,
-      "fib_mvt": 0.3697,
-      "fib_mvt_pct": 37.0,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -72.7
-    },
-    "AMEX:IMO": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [
-        "CCI D 13,0",
-        "Fibonacci 44,6 % (dernier mouvement)",
-        "MM40 -9,3 %"
-      ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": 42.7,
-      "cci": 12.99,
-      "mm40_pct": -9.3,
-      "fib_mvt": 0.4465,
-      "fib_mvt_pct": 44.6,
-      "histo_up": false,
-      "macd_x_signal": false,
-      "cci20": -151.2
     },
     "NYSE:SU": {
       "ok": false,
