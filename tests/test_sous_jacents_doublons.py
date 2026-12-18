@@ -93,8 +93,11 @@ def test_crypto_detenue_exclue_et_sol_non_detenue():
     for tv in ("BTC", "BTC-USD", "CRYPTO:BTCUSD", "XETR:IB1T", "NASDAQ:IBIT"):
         assert tv not in gi, tv
         assert tv not in short, tv
-    # SOL : crypto réellement non détenue, contrôle conservé
-    assert not _is_held("CRYPTO:SOLUSD", "SOL-USD", held)
+    # 16/12/2026 : SOL spot acheté sur Revolut X (6 h 58) ; il doit être vu comme détenu et exclu des deux listes.
+    assert _is_held("CRYPTO:SOLUSD", "SOL-USD", held)
+    for tv in ("SOL", "SOL-USD", "CRYPTO:SOLUSD"):
+        assert tv not in gi, tv
+        assert tv not in short, tv
 
 
 def test_shorts_deja_detenus_toujours_exclus_liste_inchangee():
