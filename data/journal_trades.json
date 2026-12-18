@@ -5904,6 +5904,50 @@
       "risque_usd": null,
       "risque_pct_patrimoine": null,
       "r_realise": null
+    },
+    {
+      "id": "cfd-msi-ouvert",
+      "date": null,
+      "heure": null,
+      "heure_libelle": null,
+      "zone": "Europe/Paris",
+      "actif": "Motorola Solutions CFD",
+      "ticker": "MSI",
+      "tv": "NYSE:MSI",
+      "sens": "short",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 0.85,
+      "prix": 547.55,
+      "frais": null,
+      "montant": 465.42,
+      "levier": null,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": null,
+        "note_apex_date": null,
+        "signaux": null,
+        "source": "non renseigné"
+      },
+      "sortie": null,
+      "duree": "non renseigné",
+      "lecon": "non renseigné",
+      "statut": "ouvert",
+      "evenements": [],
+      "sources_donnees": [
+        "Relevé Revolut web du 18/12/2026 à 07 h 19 (Europe/Paris), lecture seule : short MSI:CFD ouvert, 0,85 u, prix moyen affiché 547,55 $ (réel, définitif), P&L latent −10,32 $. Ligne absente du livre APEX avant le 18/12/2026.",
+        "Date d'ouverture non relue. Heure, frais, levier, note APEX à l'entrée et signaux : non renseigné.",
+        "Stop : aucun (règle du titulaire du 14/12/2026, pas de stop loss). Objectif non renseigné : R prévu non calculable.",
+        "data/positions.json (ligne CFD-MSI)."
+      ],
+      "devise": "USD",
+      "id_ligne": "CFD-MSI",
+      "date_note": "date d'ouverture non relue"
     }
   ],
   "bilans_cfd": [

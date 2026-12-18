@@ -297,6 +297,60 @@
       ],
       "libelle": "CFD 15/12 · long 17 598,11 $ · short 2 931,06 $ · net +14 667,05 $ · 61,7 % du patrimoine · XPD 41,4 % du nominal · marge 3 147,14 $ · marge libre ≈ 0,00 $ · alerte : XPD : 41,39 % du nominal CFD, au-dessus du seuil de 25 %. MARGE : marge libre ≈ 0,00 $ (0,0 % de la valeur nette du compte CFD, seuil 10 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent. Net : variation de +27,07 points de pourcentage du patrimoine par rapport à la veille (2026-12-14), au-dessus du seuil de 10 points.",
       "note": "Cours : derniers cours au livre (Revolut 15/12/2026 16:07 Europe/Paris). Solde du compte CFD 3 039,38 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition."
+    },
+    {
+      "date": "2026-12-18",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-18T07:24:32+01:00",
+      "marge_reservee_compte_usd": 3206.14,
+      "cfd_cash_usd": 0.0,
+      "n_lignes": 17,
+      "n_long": 10,
+      "n_short": 7,
+      "nominal_long_usd": 17866.54,
+      "nominal_short_usd": 3345.07,
+      "nominal_total_usd": 21211.61,
+      "net_usd": 14521.47,
+      "patrimoine_usd": 33293.53,
+      "nominal_pct_patrimoine": 63.71,
+      "net_pct_patrimoine": 43.62,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8675.4,
+        "pct_nominal": 40.9
+      },
+      "marge_utilisee_usd": 3118.91,
+      "marge_n_lignes": 16,
+      "marge_sans_relecture": [
+        "CFD-MSI"
+      ],
+      "ordres_en_attente_exclus": [],
+      "cours_maj": {
+        "at": "2026-12-17",
+        "source": "Yahoo",
+        "label": "clôture du 17/12/2026 (Yahoo) ; SMR et SPOT : dernière barre 5 min du 17/12, clôture journalière absente"
+      },
+      "cfd_compte_usd": 2841.18,
+      "alertes": [
+        "NIVEAU DE MARGE : 88,6 % (valeur du compte 2 841,18 $ ÷ marge réservée 3 206,14 $ ; Revolut affiche 89 %), palier de 90 % franchi à la baisse (alerte tous les 10 points) ; prochain palier 80 %. Fermeture forcée annoncée par Revolut sous 1 603,07 $ (50 %).",
+        "XPD : 40,9 % du nominal CFD, au-dessus du seuil de 25 % (information)."
+      ],
+      "libelle": "CFD 18/12 · long 17 866,54 $ · short 3 345,07 $ · net +14 521,47 $ · 63,7 % du patrimoine · XPD 40,9 % du nominal (information) · niveau de marge 88,6 % (Revolut affiche 89 % ; valeur 2 841,18 $ ÷ marge réservée 3 206,14 $) · alerte : palier de 90 % franchi, prochain palier 80 %.",
+      "note": "Relevé Revolut web 18/12/2026 07:19 Europe/Paris (lecture seule). Niveau de marge = valeur du compte CFD (2 841,18 $) ÷ marge réservée (3 206,14 $, relevée) × 100 = 88,62 %, affiché 89 % par Revolut. Marge libre 0 $. Fermeture forcée annoncée par Revolut sous 1 603,07 $ (50 % de la marge réservée), soit environ 1 238,11 $ de baisse de la valeur du compte. P&L latent −3 232,12 $. Repères : alertes tous les 10 points (90, 80, 70 %) ; le titulaire retient 70 % comme début de liquidation, l'aide Revolut indique la fermeture forcée à 50 %. Nominaux = quantité × cours de clôture du 17/12/2026 (Yahoo ; pour SMR et SPOT, dernière barre 5 min du 17/12, la clôture journalière étant absente). Short MSI:CFD 0,85 @ 547,55 $ ajouté (présent chez Revolut, absent du livre ; date d'ouverture non relue ; marge non relue). Net : 43,62 % du patrimoine contre 44,05 % au 15/12, variation −0,43 point, sous le seuil de 10 points. Patrimoine 33 293,53 $ conservé (valeur du compte CFD du 15/12/2026 ; courtage et autres comptes non relus le 18/12).",
+      "valeur_compte_marge_usd": 2841.18,
+      "marge_reservee_source": "relevé",
+      "niveau_marge_pct": 88.6,
+      "niveau_marge_affiche_pct": 89,
+      "niveau_marge_estime": false,
+      "marge_releve_le": "2026-12-18T07:19:00+01:00",
+      "marge_releve_source": "Revolut web 18/12/2026 07:19 Europe/Paris",
+      "seuil_fermeture_usd": 1603.07,
+      "marge_avant_fermeture_usd": 1238.11,
+      "pnl_latent_usd": -3232.12,
+      "palier_marge_franchi_pct": 90,
+      "prochain_palier_marge_pct": 80
     }
   ]
 }
