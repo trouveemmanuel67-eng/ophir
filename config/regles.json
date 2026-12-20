@@ -2291,6 +2291,66 @@
       }
     ]
   },
+  "apex_etf_oblig": {
+    "section_titre": "Obligations (ETF)",
+    "date": "2026-12-20",
+    "echelle": "0 à 250",
+    "intro": "Depuis le 20/12/2026 (demande du titulaire), les ETF obligataires ne sont plus notés comme des actions. Note sur 250 = Fondamental 100 + Fibonacci 100 + MACD hebdo 50. Plus de RSI, de CCI, de MM40 ni de sentiment F&G, et aucun critère propre aux actions (résultats, PER, croissance, valorisation). Les notes de segment sont la moyenne des ETF affichés. La note mesure une situation de marché : elle ne promet aucun rendement, et un ETF obligataire (surtout high yield) peut perdre de la valeur.",
+    "blocs": [
+      {
+        "id": "fondamental",
+        "titre": "Fondamental",
+        "points": 100,
+        "cartes": [
+          {
+            "id": "rendement",
+            "label": "Rendement à maturité",
+            "points": "0 à 35",
+            "regle": "Rendement effectif de l'indice de référence du segment (ICE BofA pour le high yield et la dette émergente, TIPS pour les indexées inflation, Treasury ou Bund pour les États), placé dans son propre historique : percentile × 35. Rendement haut = favorable (même coupon payé moins cher). Séries ICE BofA : historique FRED limité à 3 ans (depuis nov. 2023)."
+          },
+          {
+            "id": "spread",
+            "label": "Spread de crédit",
+            "points": "0 à 35",
+            "regle": "Spread OAS du segment (ICE BofA) dans son historique : percentile × 35, spread large = favorable. États sans risque de crédit : prime de terme (pente 10 ans − 2 ans) à la place. Investment grade euro : spread introuvable sur FRED, critère neutre (17-18 points), signalé."
+          },
+          {
+            "id": "tendance_taux",
+            "label": "Tendance des taux",
+            "points": "0 à 30",
+            "regle": "Variation du taux de référence sur 13 semaines (10 ans, ou 2 ans / taux BCE pour un ETF court) : baisse de 0,50 pt ou plus = 30, hausse de 0,50 pt ou plus = 0, linéaire entre les deux. Taux en baisse = favorable au prix."
+          }
+        ]
+      },
+      {
+        "id": "fibonacci",
+        "titre": "Fibonacci",
+        "points": 100,
+        "cartes": [
+          {
+            "id": "fibonacci",
+            "label": "Position sur le retracement",
+            "points": "0 à 100",
+            "regle": "Retracement base → plus haut des corps de bougies hebdomadaires clôturées (même moteur que le reste du site). Note −100…+100 ramenée à 0…100 : près du plus haut (0 %) = environ 22 points, 38,2 % = 50, 61,8 % = 90, 78,6 % = 100. Plus le cours est bas dans le retracement, plus la note monte."
+          }
+        ]
+      },
+      {
+        "id": "macd",
+        "titre": "MACD hebdo",
+        "points": 50,
+        "cartes": [
+          {
+            "id": "macd",
+            "label": "Histogramme MACD 12/26/9 hebdo (CM_Ult_MacD_MTF)",
+            "points": "0 à 50",
+            "regle": "Règle du titulaire : entrée à partir de 3 à 4 barres rouges (histogramme < 0), sortie après 3 barres bleues (histogramme > 0). 4 barres rouges ou plus = 50 ; 3 = 42 ; 2 = 20 ; 1 = 10 ; 3 barres bleues ou plus = 0 (zone de sortie, pas d'entrée) ; sinon 5. Dans Meilleures entrées, un ETF obligataire n'entre qu'avec au moins 3 barres rouges."
+          }
+        ]
+      }
+    ],
+    "limites": "Données manquantes : rendement ou spread introuvable = neutre (moitié du maximum), signalé. Le rendement à maturité propre au fonds n'est pas publié partout : l'indice du segment est utilisé, et le chiffre du fonds est affiché à titre d'information quand il existe (CBU1 : celui de l'ETF iShares USHY, même indice). FRED bloque le téléchargement CSV des séries ICE BofA : les dernières valeurs sont lues sur les pages FRED."
+  },
   "apex_liquidites": {
     "section_titre": "Liquidités",
     "echelle": "−50 à 250",

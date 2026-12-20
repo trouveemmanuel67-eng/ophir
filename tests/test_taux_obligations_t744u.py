@@ -82,6 +82,8 @@ def test_echelle_autres_criteres():
 
 
 def test_notes_recalculees_prar_et_references():
+    """20/12/2026 : les ETF obligataires suivent la grille etf_oblig (fondamental 100 + Fibonacci 100 + MACD 50).
+    Le critère « niveau des taux » /75 (t744u) n'y figure plus : la tendance des taux (13 semaines) est dans le fondamental."""
     prar = None
     for s in OB["segments"]:
         for e in s.get("list") or []:
@@ -89,26 +91,19 @@ def test_notes_recalculees_prar_et_references():
                 prar = e
     assert prar and prar.get("apex10")
     a = prar["apex10"]
-    tx = (a.get("decomp") or {}).get("taux") or a.get("taux")
-    assert tx, "détail du critère taux manquant sur PRAR"
-    assert tx["nom"] == "Bund 10 ans"
-    assert tx["etat"] == "ok"
-    assert tx["points"] == a["decomp"]["points"]["Taux"]
-    assert 0 <= tx["points"] <= 75
-    assert tx["min_10y"] < tx["max_10y"]
-    assert a["decomp"]["fondamental"]["max"] == 63
-    # Technique plafonnée au nouveau barème
+    assert a.get("grille") == "etf_oblig"
+    f = a["decomp"]["fondamental"]
+    assert f["max"] == 100
+    ids = [x["id"] for x in f["elements"]]
+    assert ids == ["rendement", "spread", "tendance_taux"]
+    tt = next(x for x in f["elements"] if x["id"] == "tendance_taux")
+    assert 0 <= tt["points"] <= 30
     pts = a["decomp"]["points"]
-    assert pts["MACD"] <= 21 and pts["Fibo"] <= 21 and pts["RSI"] <= 21 and pts["CCI"] <= 14
-    # PEML : neutre (devises locales)
-    peml = next(e for s in OB["segments"] if s["key"] == "em" for e in (s.get("list") or []) if e.get("tv") == "XETR:PEML")
-    t2 = (peml["apex10"].get("decomp") or {}).get("taux") or peml["apex10"].get("taux")
-    assert t2["etat"] == "neutre" and t2["points"] == OBLIG_NEUTRE
-    # Court US : Treasury 2 ans
+    assert pts["Fibo"] <= 100 and pts["MACD"] <= 50
+    assert "RSI" not in pts and "CCI" not in pts and "MM40 hebdo" not in pts
+    # Les têtes de segment portent la même grille
     iusu = next(s for s in OB["segments"] if s["key"] == "tcourt")
-    t3 = (iusu["apex10_panier"].get("decomp") or {}).get("taux") or iusu["apex10_panier"].get("taux")
-    assert t3["nom"] == "Treasury 2 ans US"
-    assert t3.get("adaptation")
+    assert iusu["apex10_panier"].get("grille") == "etf_oblig"
 
 
 def test_affichage_compact_et_regles():

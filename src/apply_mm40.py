@@ -167,6 +167,10 @@ def compute_mm40(rec, ctx):
 def patch_rec(rec, ctx):
     if not is_note(rec) or is_moyenne(rec) or is_epargne_or_immo(rec, ctx):
         return False
+    # 20/12/2026 : grille ETF obligataires (fondamental + Fibonacci + MACD) sans MM40 ni sentiment.
+    if rec.get('grille') == 'etf_oblig':
+        STATS['etf_oblig_saute'] += 1
+        return False
     tv = rec.get('tv') or ctx.get('tv') or ''
     if str(tv).startswith('APEX:PANIER') or rec.get('kind') == 'panier' or ctx.get('kind') == 'panier':
         STATS['paniers_saute'] += 1

@@ -28,9 +28,12 @@ ETC_EXCLUS = {
 def test_table_et_js_alignes():
     assert (ROOT / "config" / "sous_jacents.json").exists()
     ids = [g["id"] for g in CFG["groupes"]]
-    assert ids == ["or", "argent", "platine", "palladium", "btc", "eth", "sol", "brookfield_infrastructure"]
+    assert ids == ["or", "argent", "platine", "palladium", "btc", "eth", "sol", "brookfield_infrastructure", "hy_eur"]
     for g in CFG["groupes"]:
-        # le premier ticker du groupe est présent dans le JS
+        # le premier ticker du groupe est présent dans le JS (sauf le groupe des ETF obligataires euro high yield,
+        # appliqué côté Python dans Meilleures entrées : 20/12/2026)
+        if g["id"] == "hy_eur":
+            continue
         assert f"'{g['tickers'][0]}'" in JS
     assert "RGLD" in CFG["non_doublons"]
     assert "MSTR" in CFG["non_doublons"]

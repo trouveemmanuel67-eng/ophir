@@ -1036,7 +1036,18 @@ function rgCibleSectionBody(cfg, boardId){
   const board=rgCible250Board(cfg,{boardId:boardId});
   return intro+board+rgCibleFoot(cfg);
 }
-function rgObligationsGrid(){ return rgCibleSectionBody((RG&&RG.apex_obligations)||{}, 'rg-table-obligations'); }
+/* 20/12/2026 : grille ETF obligataires (fondamental 100 + Fibonacci 100 + MACD hebdo 50), voir config/regles.json apex_etf_oblig. */
+function rgEtfObligGrid(cfg){
+  const blocs=(cfg.blocs||[]).map(b=>'<section class="rg-block" data-group="'+rgEsc(b.id)+'"><header class="rg-block-h"><div class="rg-block-title">'+rgEsc(b.titre)+'</div><span class="rg-block-pts">'+rgNum(b.points)+'</span></header><div class="rg-cards rg-cards-span">'+(b.cartes||[]).map(c=>rgCard(c.id,c.label,rgEsc(c.regle||''),c.points||'')).join('')+'</div></section>').join('');
+  return '<p class="rg-p rg-app">'+rgEsc(cfg.intro||'')+'</p><div class="rg-board" id="rg-table-obligations">'+blocs+'</div>'
+    +(cfg.limites?'<p class="rg-p rg-app">'+rgEsc(cfg.limites)+'</p>':'')
+    +'<p class="rg-p rg-app">Fondamental 100 + Fibonacci 100 + MACD hebdo 50 = 250, points entiers, sans Elliott, sans stop loss.</p>';
+}
+function rgObligationsGrid(){
+  const e=RG&&RG.apex_etf_oblig;
+  if(e&&e.blocs) return rgEtfObligGrid(e);
+  return rgCibleSectionBody((RG&&RG.apex_obligations)||{}, 'rg-table-obligations');
+}
 function rgPlacementsGrid(){ return rgCibleSectionBody((RG&&RG.apex_placements)||{}, 'rg-table-placements'); }
 function rgImmobilierGrid(){ return rgCibleSectionBody((RG&&RG.apex_immobilier)||{}, 'rg-table-immobilier'); }
 function rgEnergieGrid(){ return rgCibleSectionBody((RG&&RG.apex_energie)||{}, 'rg-table-energie'); }

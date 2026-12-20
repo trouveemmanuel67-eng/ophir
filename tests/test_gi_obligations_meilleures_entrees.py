@@ -145,10 +145,14 @@ def test_sans_signal_timing_exclues_notes_inchangees():
 
 
 def test_ibc5_note_officielle_pas_l_ancienne_barre():
-    rec = next(x for x in GI["liste"] if x["tv"] == "XETR:IBC5")
+    # 20/12/2026 : IBC5 (TIPS $) suit la grille ETF obligataires ; il n'est dans la liste que s'il a 3 barres rouges et une note >= 130.
     official = float(_apex10("XETR:IBC5")["note"])
-    assert official == 161
-    assert float(rec["note"]) == official
+    assert _apex10("XETR:IBC5").get("grille") == "etf_oblig"
+    rec = next((x for x in GI["liste"] if x["tv"] == "XETR:IBC5"), None)
+    if rec is not None:
+        assert float(rec["note"]) == official
+    else:
+        assert official < 130 or _timing_oblig_ok(_apex10("XETR:IBC5"), "XETR:IBC5") is False
 
 
 def test_xhyg_detenue_et_paniers_moyenne_exclus():

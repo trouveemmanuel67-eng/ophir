@@ -196,10 +196,20 @@ function obFondTag(r){
   const pts=f&&f.points!=null?Number(f.points):null;
   if(pts==null) return '<span class="fl-sc" style="color:#888;font-size:12px">fondamental n.c.</span>';
   const mx=f.max!=null?f.max:63;
+  if(r&&r.apex10&&r.apex10.grille==='etf_oblig') return `<span class="fl-sc" title="Fondamental ETF obligataire : rendement 35 + spread de crédit 35 + tendance des taux 30 (note sur 250 : + Fibonacci 100 + MACD hebdo 50)"><i>Fond.</i>${pts}<small> / ${mx}</small></span>`;
   return `<span class="fl-sc" title="Fondamental obligataire de la note APEX (−50 à 250)"><i>Fond. oblig.</i>${pts}<small> / ${mx} pts</small></span>`;
 }
+/* 20/12/2026 : grille ETF obligataires (fondamental 100 + Fibonacci 100 + MACD hebdo 50) : pastilles Fibonacci et MACD. */
+function obGrilleTags(r){
+  const a=r&&r.apex10; if(!a||a.grille!=='etf_oblig') return '';
+  const d=a.decomp||{}; const f=d.fibonacci||{}; const m=d.macd||{};
+  const fp=f.nc?'–':String(f.points); const mp=m.nc?'–':String(m.points);
+  const ft='Fibonacci : '+(f.r_pct==null?'n.c.':String(f.r_pct).replace('.',',')+' % du retracement base → plus haut')+(f.cours!=null?' · cours '+String(f.cours).replace('.',','):'');
+  const mt='MACD hebdo : '+(m.barres_rouges!=null?m.barres_rouges+' barres rouges, '+m.barres_bleues+' bleues':'n.c.')+' · '+(m.zone||'')+' (règle : entrée dès 3-4 barres rouges, sortie après 3 barres bleues)';
+  return '<span class="fl-sc" title="'+obEsc(ft)+'"><i>Fibo</i>'+fp+'<small> / '+(f.max||100)+'</small></span><span class="fl-sc" title="'+obEsc(mt)+'"><i>MACD</i>'+mp+'<small> / '+(m.max||50)+'</small></span>';
+}
 function obList(s){
-  const rows=apexSortByNote(s.list).map((r,k)=>`<li${r.tv?` data-pos-tv="${r.tv}"`:''}><div class="fl-h"><b>${k+1}. ${r.name}</b>${obTauxTag(r)}${obFondTag(r)}</div>
+  const rows=apexSortByNote(s.list).map((r,k)=>`<li${r.tv?` data-pos-tv="${r.tv}"`:''}><div class="fl-h"><b>${k+1}. ${r.name}</b>${obTauxTag(r)}${obFondTag(r)}${obGrilleTags(r)}</div>
     ${tvTag(r.tv)}${typeof dispoBadge==='function'?dispoBadge(r.tv):''}${listApexBar(r)}<div class="fl-m"><span><i>Frais</i> ${r.ter==null?'n.d.':fmt(r.ter,2)+' %'}</span><span><i>Liquidité</i> ${r.liq==null?'n.d.':eurAmt(r.liq,r.ccy)+'/j'}</span><span><i>Cotation Yahoo depuis</i> ${r.years==null?'n.d.':(r.years<1?'moins d’1 an':fmt(r.years,0)+' ans')}</span>
     <span><i>Rdt distribué 12 m</i> ${r.yield==null?'n.d. (capitalisant ?)':fmt(r.yield,2)+' %'}</span>${r.rating_a!=null?`<span><i>Noté ≥ A</i> ${r.rating_a} %</span>`:''}</div>
     <div class="fl-t">${r.fx==='couvert'?'<b class="fl-ok">change couvert</b>':r.fx==='USD'?'<b class="fl-warn">exposé au dollar</b>':r.fx==='local'?'<b class="fl-warn">devises émergentes</b>':r.fx==='EUR'?'<b class="fl-ok">en euro</b>':''}<span>${r.isin?'ISIN '+r.isin+' · ':''}cotation en ${r.ccy}</span></div>${r.note_revolut?`<div class="fl-sub">${r.note_revolut}</div>`:''}</li>`).join('');

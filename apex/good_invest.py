@@ -123,7 +123,32 @@ def _timing_oblig_ok(note_rec, tv=None, yahoo=None):
 
     Le Fibonacci historique de la note n'est plus un signal. Voir gi_timing.
     """
+    if isinstance(note_rec, dict) and note_rec.get('grille') == 'etf_oblig':
+        return bool(_timing_etf_oblig(note_rec).get('ok'))
     return timing_entree_ok(note_rec, tv=tv, yahoo=yahoo, classe='obligations')
+
+
+def _timing_etf_oblig(note_rec):
+    """ETF obligataires (grille du 20/12/2026) : plus de RSI / CCI / MM40. Seule règle d'entrée, celle du titulaire :
+    au moins 3 barres rouges sur l'histogramme MACD hebdo (CM_Ult_MacD_MTF). Le Fibonacci et le fondamental sont dans la note."""
+    dec = note_rec.get('decomp') or {}
+    macd = dec.get('macd') or {}
+    fib = dec.get('fibonacci') or {}
+    rouges = macd.get('barres_rouges')
+    # Règle du titulaire (>= 3 barres rouges) + premier signe de retournement exigé de toute la liste (histogramme qui remonte).
+    ok = bool(macd.get('entree_ok')) and macd.get('pente') == 'remonte'
+    signaux = []
+    if rouges:
+        signaux.append('MACD hebdo : %d barres rouges' % rouges)
+    if fib.get('r_pct') is not None:
+        signaux.append('Fibonacci %s %% (base → plus haut)' % str(fib['r_pct']).replace('.', ','))
+    rev = []
+    if ok:
+        rev.append('Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)')
+    r = fib.get('r')
+    return {'ok': ok, 'surachat': False, 'signaux': signaux if ok else [], 'signaux_retournement': rev, 'retournement_ok': ok,
+            'rsi': None, 'cci': None, 'mm40_pct': None, 'fib_mvt': r, 'fib_mvt_pct': fib.get('r_pct'),
+            'histo_up': None if macd.get('pente') is None else macd.get('pente') == 'remonte', 'macd_x_signal': None, 'cci20': None}
 
 
 def _fonda_action_ok(tv, note_rec, classe, section, meta, by_tv):
@@ -249,7 +274,10 @@ def build() -> dict:
             return
         timing = None
         if not _timing_is_crypto(tv=tv, classe=classe, section=sec, note_rec=note_rec):
-            timing = _timing_evaluate(note_rec, tv=tv, yahoo=yahoo or meta.get('yahoo'), classe=classe, section=sec)
+            if note_rec.get('grille') == 'etf_oblig':
+                timing = _timing_etf_oblig(note_rec)
+            else:
+                timing = _timing_evaluate(note_rec, tv=tv, yahoo=yahoo or meta.get('yahoo'), classe=classe, section=sec)
             timing_by_tv[tv] = {
                 'ok': bool(timing.get('ok')),
                 'surachat': bool(timing.get('surachat')),

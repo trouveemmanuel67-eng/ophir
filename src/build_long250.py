@@ -11,6 +11,7 @@ ROOT = Path(os.environ.get('APEX_ROOT') or Path(__file__).resolve().parent.paren
 sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
 D = ROOT / 'data'
 import apex.long250 as L  # noqa: E402
+import apex.etf_oblig as EO  # noqa: E402
 from apex.metaux_points import score_instrument  # noqa: E402
 from apex.score import metaux_band, fmt10, round_half  # noqa: E402
 
@@ -287,34 +288,11 @@ def obligations():
     for s in O['segments']:
         head_isin = next((k for k, v in L.HEADS.items() if v == s.get('tv')), None)
         def one(tv, yahoo, isin, nom, rating_a=None, hedged=None):
-            t, used = L.tech_of(tv, yahoo, None)
-            t = L.scale_tech_oblig(t)
-            fpts, fnc, fel = L.oblig_fond(s['key'], tv, isin, nom, rating_a, hedged, yahoo=yahoo)
-            tpts, tdet = L.oblig_taux(s['key'], nom, tv=tv)
-            g = L.house(tv=tv, classe='oblig:'+s['key'])
-            fgp, flab, fmeta = L.sent_pack(g)
-            fgp, flab, fmeta = L.scale_sent_oblig(fgp, flab, fmeta)
-            sent_pl = dict(g['payload']) if g.get('payload') else None
-            if sent_pl and sent_pl.get('points') is not None:
-                sent_pl['points'] = L.scale_oblig_int(sent_pl['points'])
-            blocks = [('RSI', t and t['rsi']), ('MACD', t and t['macd']), ('Fibo', t and t['fibonacci']), ('CCI', t and t['cci']),
-                      ('Taux', tpts), ('Fond. oblig.', fpts)]
-            rec = L.assemble(blocks, fgp, flab, {
-                'fondamental': {'points': fpts, 'max': L.OBLIG_FOND_MAX, 'elements': fel, 'nc': fnc},
-                'taux': tdet,
-                'technique': {'symbole': used, 'date_cloture': t and t['date_cloture'], 'detail': t and t['detail']} if t else {'erreur': 'série hebdomadaire introuvable'},
-                'fear_greed': fmeta, 'sentiment': sent_pl or g.get('payload')},
-                mm40=L.mm40_of(tv, yahoo, None))
-            if sent_pl:
-                rec['sentiment'] = sent_pl
-            rec['fond'] = fpts
-            rec['taux'] = tdet
-            if not t:
-                rec['cap'] = 'sans_technique'
-                fnc = (fnc or []) + ['technique (série hebdomadaire introuvable)']
-            if tdet and tdet.get('etat') == 'neutre':
-                fnc = (fnc or []) + ['taux neutre : ' + (tdet.get('raison') or 'donnée manquante')]
-            return rec, fnc
+            # 20/12/2026 : les ETF obligataires ne sont plus notés comme des actions (RSI, CCI, MM40, sentiment F&G…).
+            # Nouvelle grille sur 250 : fondamental 100 (rendement, spread de crédit, tendance des taux) + Fibonacci 100
+            # + MACD hebdo 50 (règle du titulaire : entrée à 3-4 barres rouges, sortie après 3 barres bleues). Voir apex/etf_oblig.py.
+            rec, nc = EO.note_etf(s['key'], tv, yahoo, isin, nom)
+            return rec, nc
         # t697u : nom du segment + symbole, pour lire l'échéance (« 1-3 ans ») de l'ETF de tête (ex. IUSU).
         hrec, hnc = one(s.get('tv'), s.get('sym'), head_isin, f"{s.get('nom') or ''} {s.get('pname') or ''}".strip())
         log('obligations', s.get('tv'), note(s.get('apex10_panier')), hrec['note'], hnc)
@@ -329,7 +307,7 @@ def obligations():
             s['apex10'] = avg_rec(notes, 'Moyenne des notes −50 à 250 des ETF UCITS affichés du segment.', 'ETF')
         else:
             s['apex10'] = dict(hrec, detail="Note de l'ETF de référence (aucune alternative UCITS dans la liste).")
-    O['apex250'] = {'grille': 'Niveau des taux 75 (30 %) + Technique 77 (21+21+21+14) + Fondamental obligataire 63 (9 × 7) + sentiment ±35 ; MM40 hebdo 0 à +30, total borné à 250', 'genere': L.TODAY.isoformat(), 'tache': 't744u'}
+    O['apex250'] = {'grille': 'ETF obligataires (depuis le 20/12/2026) : Fondamental 100 (rendement 35 + spread de crédit 35 + tendance des taux 30) + Fibonacci 100 + MACD hebdo 50 (entrée dès 3-4 barres rouges, sortie après 3 barres bleues) = 250 ; ni RSI, ni CCI, ni MM40, ni sentiment', 'genere': L.TODAY.isoformat(), 'tache': 'APE-196'}
     save('obligations.json', O)
 
 
