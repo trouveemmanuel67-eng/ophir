@@ -2,11 +2,25 @@
   "version": 1,
   "zone": "Europe/Paris",
   "module": "MODULE-APEX-RISQUE-v2026-12-04-a",
-  "mode_emploi": "Une ligne par jour de marché, calculée sur les CFD actifs du livre (statut active ; les ordres en attente sont exclus). Nominal = quantité × cours (exposition_usd). Net = nominal long − nominal short. Le pourcentage du patrimoine porte sur le nominal total, avec le patrimoine officiel affiché (non inventé). Alerte si une ligne dépasse 25 % du nominal CFD, ou si le net (en points de pourcentage du patrimoine) varie de plus de 10 points par rapport à la veille. La marge utilisée est la somme des marges déjà saisies ; les lignes sans marge relue restent hors total, sans invention. Depuis le 15/12/2026, alerte MARGE (distincte de l'alerte 25 %, qui reste une information) : marge libre = valeur nette du compte CFD − marge réservée (cfd_alerte) ; l'alerte part quand elle passe sous 10 % de la valeur nette du compte.",
+  "mode_emploi": "Une ligne par jour de marché, calculée sur les CFD actifs du livre (statut active ; les ordres en attente sont exclus). Nominal = quantité × cours (exposition_usd). Net = nominal long − nominal short. Le pourcentage du patrimoine porte sur le nominal total, avec le patrimoine officiel affiché (non inventé). Alerte si une ligne dépasse 25 % du nominal CFD, ou si le net (en points de pourcentage du patrimoine) varie de plus de 10 points par rapport à la veille. La marge utilisée est la somme des marges déjà saisies ; les lignes sans marge relue restent hors total, sans invention. Depuis le 15/12/2026, la marge se suit par le NIVEAU DE MARGE (et non par la marge libre en dollars) : niveau = valeur nette du compte CFD ÷ marge réservée × 100 ; marge libre à 0 $ = 100 %, le niveau baisse quand la valeur du compte baisse par rapport à la marge réservée. Alertes tous les 10 points quand le niveau baisse : 90 %, 80 %, 70 % et en dessous. Repères Revolut (aide Revolut) : 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée quand la valeur atteint 50 % de la marge réservée, la liquidation s'arrête quand le ratio est revenu à 70 %. Le titulaire retient 70 % comme niveau où la liquidation commence : c'est son repère, pas celui de l'aide Revolut. La marge réservée n'est pas toujours relue sur Revolut : sinon elle est calculée (somme exposition ÷ levier des lignes actives) et le niveau est marqué estimé ; il n'est jamais présenté comme un pourcentage affiché par Revolut. Quand la marge réservée est relue (marge_reservee_source = relevé), le niveau est celui que Revolut affiche (« Maintenance margin »).",
   "seuils": {
     "ligne_pct_nominal": 25.0,
     "variation_net_pp": 10.0,
-    "marge_libre_pct_compte": 10.0
+    "marge_paliers_pct": [
+      90,
+      80,
+      70,
+      60,
+      50
+    ],
+    "marge_pas_alerte_pp": 10,
+    "repere_titulaire_liquidation_pct": 70,
+    "reperes_revolut": {
+      "appel_1_sous_pct": 80,
+      "appel_2_sous_pct": 60,
+      "liquidation_forcee_pct": 50,
+      "fin_liquidation_pct": 70
+    }
   },
   "lignes": [
     {
@@ -351,6 +365,57 @@
       "pnl_latent_usd": -3232.12,
       "palier_marge_franchi_pct": 90,
       "prochain_palier_marge_pct": 80
+    },
+    {
+      "date": "2026-12-20",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-20T13:57:36+01:00",
+      "marge_reservee_compte_usd": 3206.14,
+      "marge_reservee_source": "relevé",
+      "valeur_compte_marge_usd": 2841.18,
+      "niveau_marge_pct": 88.6,
+      "niveau_marge_affiche_pct": 89,
+      "marge_releve_le": null,
+      "seuil_fermeture_usd": 1603.07,
+      "niveau_marge_estime": false,
+      "palier_marge_franchi_pct": 90,
+      "prochain_palier_marge_pct": 80,
+      "cfd_cash_usd": 0.0,
+      "n_lignes": 17,
+      "n_long": 10,
+      "n_short": 7,
+      "nominal_long_usd": 17866.54,
+      "nominal_short_usd": 3345.07,
+      "nominal_total_usd": 21211.61,
+      "net_usd": 14521.47,
+      "patrimoine_usd": 33293.53,
+      "nominal_pct_patrimoine": 63.71,
+      "net_pct_patrimoine": 43.62,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8675.4,
+        "pct_nominal": 40.9
+      },
+      "marge_utilisee_usd": 3118.91,
+      "marge_n_lignes": 16,
+      "marge_sans_relecture": [
+        "CFD-MSI"
+      ],
+      "ordres_en_attente_exclus": [],
+      "cours_maj": {
+        "at": "2026-12-15T16:07:00+01:00",
+        "source": "Revolut",
+        "label": "15/12/2026 16:07 Europe/Paris"
+      },
+      "cfd_compte_usd": 3039.38,
+      "alertes": [
+        "XPD : 40,9 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "MARGE : niveau de marge 89 % (relevé), palier d'alerte 90 % franchi (alertes tous les 10 points ; repères Revolut : appel de marge sous 80 %, fermeture forcée à 50 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent."
+      ],
+      "libelle": "CFD 20/12 · long 17 866,54 $ · short 3 345,07 $ · net +14 521,47 $ · 63,7 % du patrimoine · XPD 40,9 % du nominal · niveau de marge 89 % (relevé : valeur 2 841,18 $ ÷ marge réservée 3 206,14 $) · alerte : XPD : 40,9 % du nominal CFD, au-dessus du seuil de 25 %. MARGE : niveau de marge 89 % (relevé), palier d'alerte 90 % franchi (alertes tous les 10 points ; repères Revolut : appel de marge sous 80 %, fermeture forcée à 50 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent.",
+      "note": "Cours : derniers cours au livre (Revolut 15/12/2026 16:07 Europe/Paris). Solde du compte CFD 3 039,38 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Niveau de marge = valeur du compte CFD (2 841,18 $) ÷ marge réservée (3 206,14 $, relevée sur Revolut) × 100 = 88,60 %, affiché 89 % par Revolut (« Maintenance margin »). Revolut ferme les positions sous 1 603,07 $ de valeur de compte (50 % de la marge réservée). Repères : Revolut 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée à 50 %, fin de liquidation à 70 % ; le titulaire retient 70 % comme début de liquidation."
     }
   ]
 }

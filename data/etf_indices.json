@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-20",
   "zone": "Europe/Paris",
   "titre": "ETF d'indices à rendement · Revolut",
   "intro": "ETF distribuants sur les grands indices (S&P 500, Nasdaq-100, Dow Jones, MSCI World), notés comme les autres lignes du site. Courtier : Revolut, compte-titres. Ces ETF ne sont pas éligibles au PEA.",
@@ -14,7 +14,7 @@
     {
       "nom": "Cours : Yahoo Finance, clôtures hebdomadaires confirmées (vendredi)",
       "url": "https://finance.yahoo.com/",
-      "date": "2026-12-15"
+      "date": "2026-12-20"
     }
   ],
   "etfs": [
@@ -52,14 +52,14 @@
         "total_min": -50,
         "total_max": 250,
         "v2": true,
-        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 50 · MM40 hebdo : écart +2,4 %, 0 pts  →  80 / 250",
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 50 · MM40 hebdo : écart +5,6 %, 0 pts  →  80 / 250",
         "brut": 80,
         "technique": 0,
         "yahoo": "VUSA.DE",
-        "n_semaines": 477,
-        "dernier_vendredi": "2026-12-11",
+        "n_semaines": 478,
+        "dernier_vendredi": "2026-12-18",
         "decomp": {
-          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 50 · MM40 hebdo : écart +2,4 %, 0 pts  →  80 / 250",
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 50 · MM40 hebdo : écart +5,6 %, 0 pts  →  80 / 250",
           "points": {
             "rsi": 0,
             "macd": 0,
@@ -71,14 +71,14 @@
             "total": 80
           },
           "rsi": {
-            "valeur": 50.6,
+            "valeur": 57.1,
             "points": 0,
             "conditions": [
               {
                 "id": "rsi_sous_40",
                 "ok": false,
                 "points": 0,
-                "valeur": 50.6
+                "valeur": 57.1
               },
               {
                 "id": "divergence_rsi_haussiere_hebdo",
@@ -95,28 +95,28 @@
                 "id": "macd_sous_0",
                 "ok": false,
                 "points": 0,
-                "valeur": 1.7137
+                "valeur": 1.8154
               },
               {
                 "id": "histo_4_barres_rouges_sous_0",
                 "ok": false,
                 "points": 0,
-                "streak": 7,
-                "streak_rouge_pente": 1,
+                "streak": 8,
+                "streak_rouge_pente": 0,
                 "macd_sous_0": false
               }
             ]
           },
           "fibonacci": {
             "ok": true,
-            "r": 0.0745,
-            "r_pct": 7.4,
+            "r": 0.0317,
+            "r_pct": 3.2,
             "points": 0,
             "palier": null
           },
           "cci": {
             "ok": false,
-            "valeur": 28.24,
+            "valeur": 38.89,
             "points": 0
           },
           "sentiment": {
@@ -168,7 +168,7 @@
                 "max": 15,
                 "points": 10,
                 "etat": "ok",
-                "valeur_ans": 14.57
+                "valeur_ans": 14.58
               },
               {
                 "id": "dividende",
@@ -201,11 +201,11 @@
             "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
             "etat": "applique",
             "points": 0,
-            "ecart": 0.023762,
-            "ecart_pct": 2.38,
-            "cours": 125.23999786376953,
-            "mm40": 122.333148,
-            "texte": "MM40 hebdo : écart +2,4 %, 0 pts"
+            "ecart": 0.055973,
+            "ecart_pct": 5.6,
+            "cours": 129.3699951171875,
+            "mm40": 122.512641,
+            "texte": "MM40 hebdo : écart +5,6 %, 0 pts"
           },
           "echelle": 250
         }
@@ -245,14 +245,14 @@
         "total_min": -50,
         "total_max": 250,
         "v2": true,
-        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 45 · MM40 hebdo : écart +2,4 %, 0 pts  →  75 / 250",
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 45 · MM40 hebdo : écart +5,6 %, 0 pts  →  75 / 250",
         "brut": 75,
         "technique": 0,
         "yahoo": "IUSA.DE",
         "n_semaines": 522,
-        "dernier_vendredi": "2026-12-11",
+        "dernier_vendredi": "2026-12-18",
         "decomp": {
-          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 45 · MM40 hebdo : écart +2,4 %, 0 pts  →  75 / 250",
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 45 · MM40 hebdo : écart +5,6 %, 0 pts  →  75 / 250",
           "points": {
             "rsi": 0,
             "macd": 0,
@@ -264,14 +264,14 @@
             "total": 75
           },
           "rsi": {
-            "valeur": 50.6,
+            "valeur": 57.1,
             "points": 0,
             "conditions": [
               {
                 "id": "rsi_sous_40",
                 "ok": false,
                 "points": 0,
-                "valeur": 50.6
+                "valeur": 57.1
               },
               {
                 "id": "divergence_rsi_haussiere_hebdo",
@@ -288,28 +288,28 @@
                 "id": "macd_sous_0",
                 "ok": false,
                 "points": 0,
-                "valeur": 0.9036
+                "valeur": 0.9551
               },
               {
                 "id": "histo_4_barres_rouges_sous_0",
                 "ok": false,
                 "points": 0,
-                "streak": 7,
-                "streak_rouge_pente": 1,
+                "streak": 8,
+                "streak_rouge_pente": 0,
                 "macd_sous_0": false
               }
             ]
           },
           "fibonacci": {
             "ok": true,
-            "r": 0.0726,
-            "r_pct": 7.3,
+            "r": 0.0311,
+            "r_pct": 3.1,
             "points": 0,
             "palier": null
           },
           "cci": {
             "ok": false,
-            "valeur": 28.41,
+            "valeur": 39.02,
             "points": 0
           },
           "sentiment": {
@@ -361,7 +361,7 @@
                 "max": 15,
                 "points": 15,
                 "etat": "ok",
-                "valeur_ans": 24.75
+                "valeur_ans": 24.77
               },
               {
                 "id": "dividende",
@@ -394,11 +394,11 @@
             "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
             "etat": "applique",
             "points": 0,
-            "ecart": 0.024065,
-            "ecart_pct": 2.41,
-            "cours": 65.84400177001953,
-            "mm40": 64.296689,
-            "texte": "MM40 hebdo : écart +2,4 %, 0 pts"
+            "ecart": 0.055691,
+            "ecart_pct": 5.57,
+            "cours": 67.97599792480469,
+            "mm40": 64.390063,
+            "texte": "MM40 hebdo : écart +5,6 %, 0 pts"
           },
           "echelle": 250
         }
@@ -428,24 +428,24 @@
       "revolut_source": "Vu au comptant dans Revolut Invest France le 17/11/2026 (config/dispo_etf_etc_2026-11-24.csv, data/disponibilites.json).",
       "source": "justETF, fiche de l'ETF (politique de distribution, rendement actuel, TER, encours, lancement, distributions annuelles en EUR), lue le 15/12/2026",
       "apex10": {
-        "note": 71,
-        "display": "71",
+        "note": 70,
+        "display": "70",
         "hex": "#ff8c1a",
         "flag": "orange",
         "band": "orange",
         "scale": 250,
-        "total": 71,
+        "total": 70,
         "total_min": -50,
         "total_max": 250,
         "v2": true,
-        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 40 · MM40 hebdo : écart −0,7 %, +1 pts  →  71 / 250",
-        "brut": 71,
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 40 · MM40 hebdo : écart +4,4 %, 0 pts  →  70 / 250",
+        "brut": 70,
         "technique": 0,
         "yahoo": "EXXT.DE",
         "n_semaines": 522,
-        "dernier_vendredi": "2026-12-11",
+        "dernier_vendredi": "2026-12-18",
         "decomp": {
-          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 40 · MM40 hebdo : écart −0,7 %, +1 pts  →  71 / 250",
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 40 · MM40 hebdo : écart +4,4 %, 0 pts  →  70 / 250",
           "points": {
             "rsi": 0,
             "macd": 0,
@@ -453,18 +453,18 @@
             "cci": 0,
             "sentiment": 30,
             "fondamental": 40,
-            "mm40": 1,
-            "total": 71
+            "mm40": 0,
+            "total": 70
           },
           "rsi": {
-            "valeur": 47.6,
+            "valeur": 54.8,
             "points": 0,
             "conditions": [
               {
                 "id": "rsi_sous_40",
                 "ok": false,
                 "points": 0,
-                "valeur": 47.6
+                "valeur": 54.8
               },
               {
                 "id": "divergence_rsi_haussiere_hebdo",
@@ -481,13 +481,13 @@
                 "id": "macd_sous_0",
                 "ok": false,
                 "points": 0,
-                "valeur": 0.3854
+                "valeur": 1.0513
               },
               {
                 "id": "histo_4_barres_rouges_sous_0",
                 "ok": false,
                 "points": 0,
-                "streak": 8,
+                "streak": 9,
                 "streak_rouge_pente": 0,
                 "macd_sous_0": false
               }
@@ -495,14 +495,14 @@
           },
           "fibonacci": {
             "ok": true,
-            "r": 0.1195,
-            "r_pct": 11.9,
+            "r": 0.0681,
+            "r_pct": 6.8,
             "points": 0,
             "palier": null
           },
           "cci": {
             "ok": false,
-            "valeur": 22.25,
+            "valeur": 34.19,
             "points": 0
           },
           "sentiment": {
@@ -554,7 +554,7 @@
                 "max": 15,
                 "points": 15,
                 "etat": "ok",
-                "valeur_ans": 20.72
+                "valeur_ans": 20.73
               },
               {
                 "id": "dividende",
@@ -586,12 +586,12 @@
             "sens": "long",
             "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
             "etat": "applique",
-            "points": 1,
-            "ecart": -0.007348,
-            "ecart_pct": -0.73,
-            "cours": 238.64999389648438,
-            "mm40": 240.416624,
-            "texte": "MM40 hebdo : écart −0,7 %, +1 pts"
+            "points": 0,
+            "ecart": 0.043763,
+            "ecart_pct": 4.38,
+            "cours": 252.10000610351562,
+            "mm40": 241.530011,
+            "texte": "MM40 hebdo : écart +4,4 %, 0 pts"
           },
           "echelle": 250
         }
@@ -632,14 +632,14 @@
         "total_min": -50,
         "total_max": 250,
         "v2": true,
-        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 30 · MM40 hebdo : écart +2,3 %, 0 pts  →  60 / 250",
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 30 · MM40 hebdo : écart +4,7 %, 0 pts  →  60 / 250",
         "brut": 60,
         "technique": 0,
         "yahoo": "IQQW.DE",
         "n_semaines": 522,
-        "dernier_vendredi": "2026-12-11",
+        "dernier_vendredi": "2026-12-18",
         "decomp": {
-          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 30 · MM40 hebdo : écart +2,3 %, 0 pts  →  60 / 250",
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 30 · MM40 hebdo : écart +4,7 %, 0 pts  →  60 / 250",
           "points": {
             "rsi": 0,
             "macd": 0,
@@ -651,14 +651,14 @@
             "total": 60
           },
           "rsi": {
-            "valeur": 50.9,
+            "valeur": 56.4,
             "points": 0,
             "conditions": [
               {
                 "id": "rsi_sous_40",
                 "ok": false,
                 "points": 0,
-                "valeur": 50.9
+                "valeur": 56.4
               },
               {
                 "id": "divergence_rsi_haussiere_hebdo",
@@ -675,28 +675,28 @@
                 "id": "macd_sous_0",
                 "ok": false,
                 "points": 0,
-                "valeur": 1.1222
+                "valeur": 1.1645
               },
               {
                 "id": "histo_4_barres_rouges_sous_0",
                 "ok": false,
                 "points": 0,
-                "streak": 15,
-                "streak_rouge_pente": 1,
+                "streak": 16,
+                "streak_rouge_pente": 0,
                 "macd_sous_0": false
               }
             ]
           },
           "fibonacci": {
             "ok": true,
-            "r": 0.0624,
-            "r_pct": 6.2,
+            "r": 0.027,
+            "r_pct": 2.7,
             "points": 0,
             "palier": null
           },
           "cci": {
             "ok": false,
-            "valeur": 32.52,
+            "valeur": 42.92,
             "points": 0
           },
           "sentiment": {
@@ -769,7 +769,7 @@
                 "max": 15,
                 "points": 15,
                 "etat": "ok",
-                "valeur_ans": 21.13
+                "valeur_ans": 21.14
               },
               {
                 "id": "dividende",
@@ -802,11 +802,11 @@
             "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
             "etat": "applique",
             "points": 0,
-            "ecart": 0.022818,
-            "ecart_pct": 2.28,
-            "cours": 90.7020034790039,
-            "mm40": 88.67855,
-            "texte": "MM40 hebdo : écart +2,3 %, 0 pts"
+            "ecart": 0.046893,
+            "ecart_pct": 4.69,
+            "cours": 92.96600341796875,
+            "mm40": 88.80181,
+            "texte": "MM40 hebdo : écart +4,7 %, 0 pts"
           },
           "echelle": 250
         }
@@ -846,14 +846,14 @@
         "total_min": -50,
         "total_max": 250,
         "v2": true,
-        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 20 · MM40 hebdo : écart +3,1 %, 0 pts  →  50 / 250",
+        "ligne": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 20 · MM40 hebdo : écart +4,3 %, 0 pts  →  50 / 250",
         "brut": 50,
         "technique": 0,
         "yahoo": "EXI3.DE",
         "n_semaines": 522,
-        "dernier_vendredi": "2026-12-11",
+        "dernier_vendredi": "2026-12-18",
         "decomp": {
-          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 20 · MM40 hebdo : écart +3,1 %, 0 pts  →  50 / 250",
+          "texte": "RSI 0 · MACD 0 · Fibo 0 · CCI 0 · Sentiment 30 · Fond. 20 · MM40 hebdo : écart +4,3 %, 0 pts  →  50 / 250",
           "points": {
             "rsi": 0,
             "macd": 0,
@@ -865,14 +865,14 @@
             "total": 50
           },
           "rsi": {
-            "valeur": 52.5,
+            "valeur": 55.5,
             "points": 0,
             "conditions": [
               {
                 "id": "rsi_sous_40",
                 "ok": false,
                 "points": 0,
-                "valeur": 52.5
+                "valeur": 55.5
               },
               {
                 "id": "divergence_rsi_haussiere_hebdo",
@@ -889,28 +889,28 @@
                 "id": "macd_sous_0",
                 "ok": false,
                 "points": 0,
-                "valeur": 6.3725
+                "valeur": 6.2677
               },
               {
                 "id": "histo_4_barres_rouges_sous_0",
                 "ok": false,
                 "points": 0,
-                "streak": 15,
-                "streak_rouge_pente": 1,
+                "streak": 16,
+                "streak_rouge_pente": 0,
                 "macd_sous_0": false
               }
             ]
           },
           "fibonacci": {
             "ok": true,
-            "r": 0.0319,
-            "r_pct": 3.2,
+            "r": 0.0173,
+            "r_pct": 1.7,
             "points": 0,
             "palier": null
           },
           "cci": {
             "ok": false,
-            "valeur": 41.63,
+            "valeur": 47.17,
             "points": 0
           },
           "sentiment": {
@@ -962,7 +962,7 @@
                 "max": 15,
                 "points": 15,
                 "etat": "ok",
-                "valeur_ans": 25.24
+                "valeur_ans": 25.25
               },
               {
                 "id": "dividende",
@@ -995,11 +995,11 @@
             "regle": "MM40 hebdo, à contre-courant, sur les clôtures hebdomadaires confirmées (équivalent de la MM200 jours). 0 point si le cours est au-dessus de la MM40 ; montée linéaire de 0 à +30 entre 0 % et −40 % ; plafonné à +30 au-delà. Les points s’ajoutent au total, borné à −50…250.",
             "etat": "applique",
             "points": 0,
-            "ecart": 0.031276,
-            "ecart_pct": 3.13,
-            "cours": 456.5,
-            "mm40": 442.655496,
-            "texte": "MM40 hebdo : écart +3,1 %, 0 pts"
+            "ecart": 0.043133,
+            "ecart_pct": 4.31,
+            "cours": 462.6000061035156,
+            "mm40": 443.471758,
+            "texte": "MM40 hebdo : écart +4,3 %, 0 pts"
           },
           "echelle": 250
         }
