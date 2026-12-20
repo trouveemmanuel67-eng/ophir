@@ -1,34 +1,12 @@
 {
   "titre": "INDICE ROTATION",
   "sources_statut": {
-    "wti_daily": {
-      "ok": true,
-      "from_fallback": true,
-      "date": "2026-12-15",
-      "date_fr": "15/12",
-      "value": 77.73,
-      "path": "/workspace/invest/wt-publish/data/rotation/fred_DCOILWTICO.csv",
-      "warning": "AVERTISSEMENT FRED (WTI) indisponible (The read operation timed out) : repli sur WTI au 15/12 (/workspace/invest/wt-publish/data/rotation/fred_DCOILWTICO.csv)"
-    },
-    "wti_monthly": {
-      "ok": true,
-      "from_fallback": true,
-      "date": "2026-11-01",
-      "date_fr": "01/11",
-      "value": 89.38,
-      "path": "/workspace/invest/wt-publish/data/rotation/fred_WTISPLC.csv",
-      "warning": "AVERTISSEMENT FRED (WTI mensuel) indisponible (The read operation timed out) : repli sur WTI mensuel au 01/11 (/workspace/invest/wt-publish/data/rotation/fred_WTISPLC.csv)"
-    },
-    "spx_last": "2026-12-18",
     "spx_label": "^GSPC au 18/12",
     "wti_label": "WTI au 15/12",
-    "avertissements": [
-      "AVERTISSEMENT FRED (WTI) indisponible (The read operation timed out) : repli sur WTI au 15/12 (/workspace/invest/wt-publish/data/rotation/fred_DCOILWTICO.csv)",
-      "AVERTISSEMENT FRED (WTI mensuel) indisponible (The read operation timed out) : repli sur WTI mensuel au 01/11 (/workspace/invest/wt-publish/data/rotation/fred_WTISPLC.csv)"
-    ]
+    "avertissements": []
   },
   "cadre": "Charles Gave · ratio S&P 500 / WTI",
-  "updated": "2026-12-20 22:43",
+  "updated": "2026-12-20 22:56",
   "updated_tz": "Europe/Paris",
   "ma_mois": 84,
   "officiel": {
