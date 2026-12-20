@@ -2,13 +2,13 @@
  "stats": {
   "atr": 2963,
   "bonus_calcule": 2921,
-  "modifiees": 474,
-  "bonus_positif": 570,
+  "modifiees": 475,
+  "bonus_positif": 571,
   "hors_perimetre": 402,
   "sans_serie": 29,
   "etf_oblig_saute": 158
  },
- "titres_modifies": 93,
+ "titres_modifies": 94,
  "changes": [
   {
    "tv": "NYSE:RDDT",
@@ -4545,6 +4545,18 @@
    "barres_rouges": 4,
    "volume_rel": 1.68,
    "baisse_atr": 3.07
+  },
+  {
+   "tv": "NASDAQ:ILPT",
+   "nom": "Industrial Logistics Properties Trust",
+   "fichier": "apex_achat_v2_site.json",
+   "avant": 92,
+   "apres": 97,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 20,
+   "volume_rel": 1.22,
+   "baisse_atr": 2.61
   },
   {
    "tv": "XETR:URNU",
