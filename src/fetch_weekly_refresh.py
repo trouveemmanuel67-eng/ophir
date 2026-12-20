@@ -4,6 +4,8 @@ import os as _os
 _APEX_ROOT = _os.path.abspath(_os.environ.get('APEX_ROOT') or _os.path.join(_os.path.dirname(__file__), '..'))
 import os, sys, json, glob, time, urllib.parse, urllib.request, datetime as D
 from collections import defaultdict
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sources_secours as SS
 
 ROOTS = [
     _APEX_ROOT + '/data/fibo_max/*.json',
@@ -72,22 +74,16 @@ P2 = int(time.time())
 def fetch(sym):
     url = (f'https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}'
            f'?period1={P1}&period2={P2}&interval=1wk&events=history')
-    last = None
-    for k in range(4):
-        try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40)
-            data = r.read()
-            js = json.loads(data)
-            if not (js.get('chart') or {}).get('result'):
-                raise ValueError('empty chart')
-            return data
-        except Exception as e:
-            last = e
-            time.sleep(1.5 * (k + 1))
-    raise last
+    return SS.fetch_with_retry(
+        url, headers=UA, retries=2, delays=(2.0, 5.0), timeout=40,
+        validator=SS._validate_yahoo_chart
+    )
 
 def main():
     by = collect()
+    for _g in (_APEX_ROOT + '/data/secteurs/yahoo_1wk_%5EGSPC.json', _APEX_ROOT + '/data/secteurs/yahoo_1wk_^GSPC.json'):
+        if '^GSPC' in by and _g not in by['^GSPC']:
+            by['^GSPC'].append(_g)
     print('symboles', len(by), 'fichiers', sum(len(v) for v in by.values()), flush=True)
     ok = fail = 0
     failed = []
@@ -105,8 +101,14 @@ def main():
             except Exception as e:
                 fail += 1
                 failed.append(sym)
-                log.write(f'{sym}\t{e}\n'); log.flush()
-                print('ERR', sym, e, flush=True)
+                best_d = None
+                for p in by[sym]:
+                    d = SS.last_date_from_yahoo_file(p)
+                    if d and (best_d is None or d > best_d):
+                        best_d = d
+                d_fr = SS.format_date_fr(best_d)
+                log.write(f'{sym}\t{e}\trepli={best_d}\n'); log.flush()
+                print(f'AVERTISSEMENT {sym} ({e}) : repli sur {sym} au {d_fr}', flush=True)
             time.sleep(0.28)
     print('done ok', ok, 'fail', fail)
     if failed:

@@ -23,12 +23,18 @@ Pour rafraîchir les sources :
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
+import os
+import sys
 import datetime as D
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from collections import defaultdict
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sources_secours as SS
 
 PARIS = ZoneInfo("Europe/Paris")
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +54,8 @@ def _f(x):
 
 
 def read_fred_csv(path: Path, col: str):
+    if not path.is_file():
+        return []
     rows = []
     with path.open(newline="") as f:
         r = csv.DictReader(f)
@@ -62,6 +70,8 @@ def read_fred_csv(path: Path, col: str):
 
 
 def read_spx_csv(path: Path):
+    if not path.is_file():
+        return []
     rows = []
     with path.open(newline="") as f:
         r = csv.DictReader(f)
@@ -118,7 +128,86 @@ def regime(above):
     return None
 
 
-def main():
+
+def refresh_sources(raw_dir: Path = RAW, log_fn=print, opener=None, sleep_fn=None) -> dict:
+    """Rafraîchit WTI (FRED) et ^GSPC quotidien (Yahoo) avec 2 nouvelles tentatives espacées + repli cache."""
+    kw = {}
+    if opener is not None:
+        kw["opener"] = opener
+    if sleep_fn is not None:
+        kw["sleep_fn"] = sleep_fn
+    warns = []
+
+    wti_d_res = SS.fetch_fred_or_fallback(
+        "DCOILWTICO", raw_dir / "fred_DCOILWTICO.csv", label="WTI", col="DCOILWTICO",
+        retries=2, delays=(2.0, 5.0), timeout=10, log_fn=log_fn, **kw
+    )
+    if wti_d_res.get("warning"):
+        warns.append(wti_d_res["warning"])
+
+    wti_m_res = SS.fetch_fred_or_fallback(
+        "WTISPLC", raw_dir / "fred_WTISPLC.csv", label="WTI mensuel", col="WTISPLC",
+        retries=2, delays=(2.0, 5.0), timeout=10, log_fn=log_fn, **kw
+    )
+    if wti_m_res.get("warning"):
+        warns.append(wti_m_res["warning"])
+
+    # ^GSPC quotidien : récupère les 90 derniers jours et fusionne dans spx_daily.csv
+    spx_csv = raw_dir / "spx_daily.csv"
+    existing = dict(read_spx_csv(spx_csv))
+    p1 = int((D.datetime.now(D.timezone.utc) - D.timedelta(days=120)).timestamp())
+    spx_cache_json = raw_dir / "yahoo_1d_%5EGSPC.json"
+    spx_res = SS.fetch_yahoo_or_fallback(
+        "^GSPC", [spx_cache_json], interval="1d", period1=p1,
+        retries=2, delays=(2.0, 5.0), timeout=10, log_fn=log_fn, **kw
+    )
+    if spx_res.get("ok") and not spx_res.get("from_fallback") and spx_res.get("bytes"):
+        try:
+            js = json.loads(spx_res["bytes"].decode("utf-8"))
+            r0 = js["chart"]["result"][0]
+            ts = r0.get("timestamp") or []
+            closes = (r0.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
+            added = 0
+            for t, c in zip(ts, closes):
+                if c is None:
+                    continue
+                dt = D.datetime.fromtimestamp(int(t), D.timezone.utc).date()
+                if dt not in existing or abs(existing[dt] - float(c)) > 1e-6:
+                    existing[dt] = round(float(c), 2)
+                    added += 1
+            if added and existing:
+                tmp = spx_csv.with_suffix(".csv.tmp")
+                with tmp.open("w", newline="", encoding="utf-8") as f:
+                    w = csv.writer(f)
+                    w.writerow(["date", "close"])
+                    for dt in sorted(existing):
+                        w.writerow([dt.isoformat(), f"{existing[dt]:.2f}"])
+                os.replace(tmp, spx_csv)
+        except Exception as exc:
+            msg = f"AVERTISSEMENT fusion ^GSPC dans spx_daily.csv échouée ({exc}) : cache conservé"
+            log_fn(msg)
+            warns.append(msg)
+    elif spx_res.get("warning"):
+        warns.append(spx_res["warning"])
+
+    spx_last = max(existing).isoformat() if existing else spx_res.get("date")
+    return {
+        "wti_daily": wti_d_res,
+        "wti_monthly": wti_m_res,
+        "spx_last": spx_last,
+        "spx_label": f"^GSPC au {SS.format_date_fr(spx_last)}",
+        "wti_label": f"WTI au {wti_d_res.get('date_fr', 'date inconnue')}",
+        "avertissements": warns,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--refresh", action="store_true")
+    args, _ = ap.parse_known_args(argv)
+    src_statut = None
+    if args.refresh or os.environ.get("APEX_REFRESH_ROTATION") == "1":
+        src_statut = refresh_sources()
     now = D.datetime.now(PARIS)
     today = now.date()
     spx = read_spx_csv(RAW / "spx_daily.csv")
@@ -245,6 +334,7 @@ def main():
 
     payload = {
         "titre": "INDICE ROTATION",
+        "sources_statut": src_statut or {"spx_label": f"^GSPC au {SS.format_date_fr(spx[-1][0].isoformat())}", "wti_label": f"WTI au {SS.format_date_fr(wti_d[-1][0].isoformat() if wti_d else None)}", "avertissements": []},
         "cadre": "Charles Gave · ratio S&P 500 / WTI",
         "updated": now.strftime("%Y-%m-%d %H:%M"),
         "updated_tz": "Europe/Paris",

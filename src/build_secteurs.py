@@ -6,7 +6,7 @@ import os as _os
 _APEX_ROOT = _os.path.abspath(_os.environ.get('APEX_ROOT') or _os.path.join(_os.path.dirname(__file__), '..'))
 import json, os, math, datetime as D, statistics as st, urllib.parse
 from zoneinfo import ZoneInfo
-import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import elliott as E, ind_core as K, fibo as FB, charte as CH, revolut_rules as RV
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import elliott as E, ind_core as K, fibo as FB, charte as CH, revolut_rules as RV, sources_secours as SS
 B=_APEX_ROOT + '/data/'
 NOW=D.datetime.now(ZoneInfo('Europe/Paris'))
 clip=lambda x:max(-100.0,min(100.0,x))
@@ -26,8 +26,17 @@ def rsi(v,n=14):
         else: g=(g*(n-1)+up)/n;l=(l*(n-1)+dn)/n;o[i]=100-100/(1+g/l) if l else 100
     return o
 def sma(v,n): return [sum(v[i-n+1:i+1])/n if i>=n-1 else None for i in range(len(v))]
+_SRC_WARNS=[]
+def _resolve_secteur_path(f):
+    p, warn = SS.resolve_yahoo_weekly_path(B, 'secteurs', f)
+    if warn:
+        _SRC_WARNS.append(warn)
+    return p
 def yahoo_weekly(f):
-    return K.yweekly(B+'secteurs/'+f)
+    p = _resolve_secteur_path(f)
+    if p is None:
+        return [], {}
+    return K.yweekly(str(p))
 def r_macd(m,s,h,hp,hist=None,i=None): return K.r_macd(m,s,h,hp,hist,i)
 def r_dd(dd):   # même règle que l'onglet Actions : pas d'entrée au plus haut
     if dd>=-2: return -60.0
@@ -44,14 +53,30 @@ SECT=[('XLC','Communication','Communication Services'),('XLY','Consommation disc
 spx,_=yahoo_weekly('yahoo_1wk_%5EGSPC.json'); spx={d:v for d,v,c in spx if c}
 W_S=[('RSI 14 hebdo (valeur brute 0-100)',1/6),('Écart à la moyenne mobile 40 semaines (rang 5 ans)',1/6),('Momentum 26 semaines (rang 5 ans)',1/6),
      ('Force relative vs S&P 500 sur 13 semaines (rang 5 ans)',1/6),('Distance au plus haut 52 semaines (rang 5 ans)',1/6),('Volatilité réalisée 13 semaines, inversée (rang 5 ans)',1/6)]
-out={'generated':NOW.strftime('%Y-%m-%d %H:%M'),'sectors':[]}
+out={'generated':NOW.strftime('%Y-%m-%d %H:%M'),'sectors':[],'sources_avertissements':_SRC_WARNS}
+_prev_sectors={}
+try:
+    _prev_doc=json.load(open(B+'secteurs.json'))
+    _prev_sectors={s.get('sym'): s for s in (_prev_doc.get('sectors') or []) if s.get('sym')}
+except Exception:
+    pass
 for sym,fr,gics in SECT:
     UC=RV.rep('AMEX:'+sym)   # 17/11/2026 : ETF SPDR US non vendu chez Revolut -> équivalent UCITS coté sur Xetra
-    f=f"yahoo_1wk_{UC['yahoo']}.json"; w,meta=yahoo_weekly(f)
+    f=f"yahoo_1wk_{UC['yahoo']}.json"; _fp=_resolve_secteur_path(f)
+    if _fp is None:
+        if sym in _prev_sectors:
+            out['sectors'].append(_prev_sectors[sym])
+            _SRC_WARNS.append(f"AVERTISSEMENT secteur {sym} : fichier {f} indisponible, dernière fiche conservée ({_prev_sectors[sym].get('date','?')})")
+        continue
+    w,meta=K.yweekly(str(_fp))
     live=[x for x in w if not x[2]]; wc=[x for x in w if x[2]]
     ds=[x[0] for x in wc]; c=[x[1] for x in wc]; n=len(c)
-    OPN=K.yopens(B+'secteurs/'+f); op=[OPN.get(d) for d in ds]; ELL={}
-    HLW=K.yhl(B+'secteurs/'+f); CHC={}
+    if n == 0:
+        if sym in _prev_sectors:
+            out['sectors'].append(_prev_sectors[sym])
+        continue
+    OPN=K.yopens(str(_fp)); op=[OPN.get(d) for d in ds]; ELL={}
+    HLW=K.yhl(str(_fp)); CHC={}
     def cha(i,ds=ds,c=c,op=op,HLW=HLW,CHC=CHC,sym=sym,n=n):
         if i not in CHC: CHC[i]=CH.analyse(c[:i+1],ds[:i+1],op[:i+1],HLW,syms=[UC['tv'],UC['yahoo']],manual=(i==n-1))
         return CHC[i]
