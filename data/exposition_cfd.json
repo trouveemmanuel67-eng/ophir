@@ -272,10 +272,17 @@
     {
       "date": "2026-12-15",
       "zone": "Europe/Paris",
-      "genere_le": "2026-12-15T16:14:39+01:00",
-      "marge_reservee_compte_usd": 3039.38,
-      "marge_libre_usd": 0.0,
-      "marge_libre_pct_compte": 0.0,
+      "genere_le": "2026-12-15T16:42:14+01:00",
+      "marge_reservee_compte_usd": 3087.4,
+      "marge_reservee_source": "relevé",
+      "valeur_compte_marge_usd": 3023.01,
+      "niveau_marge_pct": 97.9,
+      "niveau_marge_affiche_pct": 98,
+      "marge_releve_le": "2026-12-15T16:40:00+01:00",
+      "seuil_fermeture_usd": 1543.7,
+      "niveau_marge_estime": false,
+      "palier_marge_franchi_pct": null,
+      "prochain_palier_marge_pct": 90,
       "cfd_cash_usd": 0.0,
       "n_lignes": 16,
       "n_long": 10,
@@ -306,11 +313,10 @@
       "cfd_compte_usd": 3039.38,
       "alertes": [
         "XPD : 41,39 % du nominal CFD, au-dessus du seuil de 25 %.",
-        "MARGE : marge libre ≈ 0,00 $ (0,0 % de la valeur nette du compte CFD, seuil 10 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent.",
         "Net : variation de +27,07 points de pourcentage du patrimoine par rapport à la veille (2026-12-14), au-dessus du seuil de 10 points."
       ],
-      "libelle": "CFD 15/12 · long 17 598,11 $ · short 2 931,06 $ · net +14 667,05 $ · 61,7 % du patrimoine · XPD 41,4 % du nominal · marge 3 147,14 $ · marge libre ≈ 0,00 $ · alerte : XPD : 41,39 % du nominal CFD, au-dessus du seuil de 25 %. MARGE : marge libre ≈ 0,00 $ (0,0 % de la valeur nette du compte CFD, seuil 10 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent. Net : variation de +27,07 points de pourcentage du patrimoine par rapport à la veille (2026-12-14), au-dessus du seuil de 10 points.",
-      "note": "Cours : derniers cours au livre (Revolut 15/12/2026 16:07 Europe/Paris). Solde du compte CFD 3 039,38 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition."
+      "libelle": "CFD 15/12 · long 17 598,11 $ · short 2 931,06 $ · net +14 667,05 $ · 61,7 % du patrimoine · XPD 41,4 % du nominal · niveau de marge 98 % (relevé 16 h 40 : valeur 3 023,01 $ ÷ marge réservée 3 087,40 $, prochain palier d'alerte 90 %) · alerte : XPD : 41,39 % du nominal CFD, au-dessus du seuil de 25 %. Net : variation de +27,07 points de pourcentage du patrimoine par rapport à la veille (2026-12-14), au-dessus du seuil de 10 points.",
+      "note": "Cours : derniers cours au livre (Revolut 15/12/2026 16:07 Europe/Paris). Solde du compte CFD 3 039,38 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Niveau de marge = valeur du compte CFD (3 023,01 $) ÷ marge réservée (3 087,40 $, relevée sur Revolut) × 100 = 97,90 %, affiché 98 % par Revolut (« Maintenance margin »). Revolut ferme les positions sous 1 543,70 $ de valeur de compte (50 % de la marge réservée). Repères : Revolut 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée à 50 %, fin de liquidation à 70 % ; le titulaire retient 70 % comme début de liquidation."
     },
     {
       "date": "2026-12-18",
