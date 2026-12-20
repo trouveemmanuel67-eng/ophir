@@ -556,6 +556,13 @@ function rgActionsGrid(v, opts){
       ${mm.precision?`<p class="rg-p">${rgEsc(mm.precision)}</p>`:''}
       <div class="rg-cards rg-cards-span">${mmCards}</div>
     </section>`:'';
+    /* 20/12/2026 : Fusion V2 (bonus +5 par confirmation, max +10) et ATR (information). */
+    const fu=v.fusion||null;
+    const fuBlock=fu?('<section class="rg-block" data-group="fusion"><header class="rg-block-h"><div class="rg-block-title">'+rgEsc(fu.label||'Fusion V2')+' <span class="rg-group-note">petit bonus · jamais bloquant</span></div><span class="rg-block-pts">'+rgEsc(fu.max_affiche||'0 à +10')+'</span></header>'
+      +(fu.precision?'<p class="rg-p">'+rgEsc(fu.precision)+'</p>':'')
+      +'<div class="rg-cards rg-cards-span">'+(fu.criteres||[]).map(function(el){return card(el.id, el.label||el.id, rgEsc(el.regle_courte||el.regle||''), el.points_max||'');}).join('')+'</div></section>'):'';
+    const at=v.atr_info||null;
+    const atBlock=at?('<section class="rg-block" data-group="atr-info"><header class="rg-block-h"><div class="rg-block-title">'+rgEsc(at.label||'ATR')+'</div><span class="rg-block-pts">information</span></header><p class="rg-p">'+rgEsc(at.regle||at.regle_courte||'')+'</p></section>'):'';
     const pf=v.plafond_fonda||null;
     const pfBlock=pf?`<section class="rg-block" data-group="plafond-fonda">
       <header class="rg-block-h">
@@ -595,7 +602,9 @@ function rgActionsGrid(v, opts){
     ${sentBlock}
     ${hyBlock}
     ${mmBlock}
+    ${fuBlock}
     ${pfBlock}
+    ${atBlock}
     ${ceBlock}
   </div>`;
 }

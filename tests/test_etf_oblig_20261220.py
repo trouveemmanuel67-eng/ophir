@@ -41,7 +41,7 @@ def test_aucun_critere_d_action_dans_la_note_des_etf_obligataires():
         assert 'mm40' not in a['decomp']['points'] and 'MM40 hebdo' not in a['decomp']['points']
 
 
-def test_cbu1_fibonacci_niveaux_emmanuel():
+def test_cbu1_fibonacci_niveaux_utilisateur():
     a = _etfs()['XETR:CBU1']
     f = a['decomp']['fibonacci']
     assert f['plus_haut'] == pytest.approx(6.2956, abs=1e-4)
@@ -53,7 +53,7 @@ def test_cbu1_fibonacci_niveaux_emmanuel():
     assert f['cours'] == pytest.approx(6.1006, abs=1e-4)
 
 
-def test_macd_regle_emmanuel_3_rouges_entree_3_bleues_sortie():
+def test_macd_regle_utilisateur_3_rouges_entree_3_bleues_sortie():
     from apex import etf_oblig as EO
     assert EO.bloc_macd([-1, -2, -3, -4])['points'] == 50
     assert EO.bloc_macd([1, -1, -2, -3])['points'] == 42

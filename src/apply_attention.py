@@ -286,13 +286,13 @@ def apply_rec(rec, h, att=None, fond_override=None):
     if isinstance((rec.get('detail') or {}).get('mm40'), dict) and (rec['detail']['mm40'] or {}).get('max') == 125:
         mm40 = p.get('mm40')
     base = sum(int(p.get(k) or 0) for k in ('rsi', 'macd', 'fibonacci', 'cci', 'fondamental', 'fear_greed'))
-    total = max(SCALE_MIN, min(SCALE_MAX, base + (h or 0) + (mm40 or 0)))
+    total = max(SCALE_MIN, min(SCALE_MAX, base + (h or 0) + (mm40 or 0) + int(p.get('fusion') or 0)))  # 20/12/2026 : bonus Fusion V2 (apply_fusion.py)
     p['total'] = total
     det40 = (rec.get('detail') or {}).get('mm40') or {}
     mm40_lab = det40.get('texte') or mm40_hebdo_texte(det40.get('ecart'), mm40)
     parts = [('RSI', p.get('rsi')), ('MACD', p.get('macd')), ('Fibo', p.get('fibonacci')), ('CCI', p.get('cci')),
              ('Fond', p.get('fondamental')), ('F&G', p.get('fear_greed')), ('H', h),
-             ('MM40 hebdo', mm40_lab if mm40_lab else mm40)]
+             ('MM40 hebdo', mm40_lab if mm40_lab else mm40)] + ([('Fusion', p.get('fusion'))] if p.get('fusion') else [])
     b = band_of(total)
     rec.update({'total': total, 'total_max': SCALE_MAX, 'total_min': SCALE_MIN,
                 'display': f'{total} / {SCALE_MAX}', 'band': b, 'hex': HEX[b], 'av_label': LABEL[b],

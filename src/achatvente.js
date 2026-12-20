@@ -273,6 +273,50 @@ function mm40Of(rec){
   if(points==null&&!b) return null;
   return {points,max:b&&typeof b==='object'?_numOrNull(b.max):null,ecart_pct:b&&typeof b==='object'?b.ecart_pct:null};
 }
+/* 20/12/2026 : Fusion V2 (bonus +5 par confirmation, max +10) et ATR (information) : lecture dans la note. */
+function fusionOf(rec){
+  if(!rec) return null;
+  const d=rec.decomp||{};
+  const f=rec.fusion||d.fusion;
+  return (f&&typeof f==='object')?f:null;
+}
+function atrOf(rec){
+  if(!rec) return null;
+  const d=rec.decomp||{};
+  const a=rec.atr||d.atr;
+  return (a&&typeof a==='object'&&a.atr_pct!=null)?a:null;
+}
+function fusionTip(f){
+  const bits=['Fusion V2 : bonus de poids faible, jamais bloquant (+5 par confirmation, maximum +10). Le pilier reste le MACD hebdo : '+f.barres_rouges+' barres rouges (le bonus n’existe qu’à partir de 3).'];
+  bits.push('Volume des 3 dernières semaines : '+(f.volume_rel==null?'n.d.':('× '+fmt(f.volume_rel,2)+' sa moyenne'))+' (seuil × 1,2) '+(f.volume_ok?'→ confirmation +5':'→ pas de confirmation'));
+  bits.push('Baisse depuis le plus haut 13 semaines : '+(f.baisse_atr==null?'n.d.':(fmt(f.baisse_atr,1)+' ATR'))+' (seuil 3 ATR) '+(f.atr_ok?'→ confirmation +5':'→ pas de confirmation'));
+  if(f.applique!=null&&f.bonus&&!f.applique) bits.push('Note plafonnée à 100 / 250 (plafond fonda) : bonus non compté.');
+  return bits.join(' · ').replace(/"/g,'&quot;');
+}
+function fusionPartHTML(rec){
+  const f=fusionOf(rec);
+  if(!f||!f.pilier) return '';
+  const pts=(f.applique!=null)?f.applique:f.bonus;
+  const txt=pts>0?('+'+pts):'0';
+  return '<span class="pilot-fu" title="'+fusionTip(f)+'">Fusion <b class="sc-t">'+txt+'</b></span>';
+}
+function atrPaliersTxt(a){
+  const ps=(a.paliers||[]).map(function(x){return x.prix==null?'–':fmt(x.prix,x.prix>=100?1:2);});
+  return ps.join(' / ');
+}
+function atrTip(a){
+  const bits=['ATR 14 hebdo (information, hors note, pas de stop) : '+fmt(a.atr_pct,1)+' % du cours.'];
+  if(a.taille_rel!=null) bits.push('Taille relative × '+fmt(a.taille_rel,2)+' (proportionnelle à 1 / ATR, référence ATR '+fmt(a.reference_pct||8,0)+' %).');
+  bits.push('Achat en 3 tranches à cours limité (un tiers chacune) : '+atrPaliersTxt(a)+' (cours, − 1 ATR, − 2 ATR).');
+  return bits.join(' ').replace(/"/g,'&quot;');
+}
+function atrPartHTML(rec, compact){
+  const a=atrOf(rec);
+  if(!a) return '';
+  const sz=(a.taille_rel!=null)?(' · taille × '+fmt(a.taille_rel,2)):'';
+  const pal=compact?'':(' · paliers '+atrPaliersTxt(a));
+  return '<span class="pilot-atr" title="'+atrTip(a)+'">ATR <b class="sc-t">'+fmt(a.atr_pct,1)+' %</b>'+sz+pal+'</span>';
+}
 function tauxOf(rec){
   if(!rec) return null;
   const dec=rec.decomp||{};
@@ -723,7 +767,7 @@ function dualBarPilot(rec, compact){
   const sPart=rs?`<span class="pilot-s"><i class="db-dot db-s" style="color:${scol}">S</i>${sNom} <b class="sc-t" style="color:${scol}">${fgTxt} ${sl}${sPtsTxt}</b></span>`:`<span class="pilot-s"><i class="db-dot db-s" style="color:#888">S</i>Sentiment <b class="sc-t" style="color:#888">–</b></span>`;
   const hPart=`<span class="pilot-h" title="${hTip}"><i class="db-dot db-h" style="color:${hcol}">H</i>Hype <b class="sc-t" style="color:${hcol}">${hTxt}${hAtt?` <small>(${hAtt})</small>`:''}</b></span>`;
   const brkPart=(rec&&rec.ligne)?`<span class="pilot-brk">${rec.ligne}</span>`:'';
-  const legParts=[avPart,tPart,fPart,sPart,hPart,mmPart,brkPart];
+  const legParts=[avPart,tPart,fPart,sPart,hPart,mmPart,fusionPartHTML(rec),atrPartHTML(rec,compact),brkPart];
   const bar=`<div class="db db-pilot ${compact?'db-sm':''}" role="img" aria-label="Score APEX ${totTxt} sur ${mn} à ${mx} ; ${rs?('Sentiment '+(rs.nom||'')):'Sentiment'} ${fgTxt} (${sl})${sPtsTxt} sur 0 à 100 ; H hype ${hTxt}${fd?' ; F fondamental '+fTxt:''}${mm?' ; MM40 hebdo '+mmTxt:''}">
    <div class="db-tk db-tk1">${tickHTML}</div>
    <div class="db-g"><div class="ind-bar"></div>${bandTicks}

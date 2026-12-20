@@ -109,7 +109,7 @@ def patch(rec, key, where):
     if isinstance(p, dict) and 'fear_greed' in p and all(x in p for x in ('rsi', 'macd', 'fondamental')):
         p['fear_greed'] = new
         base = sum(int(p.get(x) or 0) for x in ('rsi', 'macd', 'fibonacci', 'cci', 'fondamental', 'fear_greed'))
-        total = max(MIN, min(MAX, base + int(p.get('hype') or 0) + int(p.get('mm40') or 0)))
+        total = max(MIN, min(MAX, base + int(p.get('hype') or 0) + int(p.get('mm40') or 0) + int(p.get('fusion') or 0)))  # 20/12/2026 : bonus Fusion V2 (apply_fusion.py)
         p['total'] = total
     else:
         total = max(MIN, min(MAX, int(round(float(before))) - old + new))

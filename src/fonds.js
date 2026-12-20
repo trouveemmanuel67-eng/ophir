@@ -18,6 +18,8 @@ function apex250Rec(a){
   if(a.sentiment) rec.sentiment=a.sentiment;
   if(typeof fondOf==='function'){const f=fondOf(a);if(f) rec.fond=f;}
   else if(a.fond) rec.fond=a.fond;
+  if(a.fusion) rec.fusion=a.fusion;
+  if(a.atr) rec.atr=a.atr;
   if(typeof mm40Of==='function'){const m=mm40Of(a);if(m) rec.mm40=m;}
   else if(a.mm40) rec.mm40=a.mm40;
   return rec;

@@ -1707,6 +1707,41 @@
       "seuil_fonda_libelle": "40,5 / 81",
       "regle": "Si le sous-score fonda est inférieur à 40,5 / 81 (une donnée manquante compte comme pas bonne), la note totale est plafonnée à 100 / 250. Actions seulement ; ETF, obligations, métaux et cryptos non concernés.",
       "regle_courte": "Fonda < 40,5 / 81 (donnée manquante = pas bonne) → note plafonnée à 100 / 250. Actions seulement."
+    },
+    "fusion": {
+      "id": "fusion",
+      "label": "Fusion V2 (bonus)",
+      "max": 10,
+      "max_affiche": "0 à +10",
+      "min": 0,
+      "utilise_par_le_calcul": true,
+      "date": "2026-12-20",
+      "precision": "Depuis le 20/12/2026 (demande du titulaire, après un backtest 2000-2026 sur 145 actifs). Le pilier reste le MACD hebdo 12/26/9, règle inchangée : entrée à partir de 3-4 barres rouges, sortie jamais avant 3 barres bleues. Une fois 3 barres rouges atteintes, deux confirmations rapportent chacune +5 points sur 250 (maximum +10, dans la limite de 250). Le bonus ne bloque jamais rien : ni note, ni entrée dans Meilleures entrées. Actions et ETF/ETC non obligataires seulement ; les ETF obligataires gardent leur grille propre ; plafond fonda inchangé (note plafonnée à 100 : bonus non compté). Prudence : dans le test, l'avantage est petit (environ +1 à +3 points de rendement à 13 semaines face à l'indice, intervalle large, les deux filtres ont été retenus après avoir vu les résultats) ; les chiffres sont des moyennes passées, avec biais de survie, et ne promettent aucun rendement.",
+      "criteres": [
+        {
+          "id": "fusion_volume",
+          "label": "Volume fort",
+          "points_max": "+5",
+          "regle": "Volume moyen des 3 dernières semaines clôturées au moins 1,2 fois la moyenne des 26 semaines précédentes (baisse avec beaucoup d'échanges). Volume absent : pas de confirmation.",
+          "regle_courte": "Volume 3 sem. ≥ 1,2 × sa moyenne : +5"
+        },
+        {
+          "id": "fusion_atr",
+          "label": "Baisse étendue en ATR",
+          "points_max": "+5",
+          "regle": "Écart entre le plus haut des 13 dernières semaines et le dernier cours clôturé d'au moins 3 ATR hebdo (ATR 14 : moyenne des 14 dernières amplitudes vraies).",
+          "regle_courte": "Baisse depuis le plus haut 13 sem. ≥ 3 ATR : +5"
+        }
+      ]
+    },
+    "atr_info": {
+      "id": "atr_info",
+      "label": "ATR : taille de position et paliers d'achat (information)",
+      "utilise_par_le_calcul": false,
+      "affichage_seulement": true,
+      "date": "2026-12-20",
+      "regle": "Affiché sous la note, jamais compté dedans et sans aucun stop : ATR 14 hebdo en % du cours ; taille relative proportionnelle à 1 / ATR (référence : ATR de 8 % = taille 1, bornée entre 0,25 et 2) ; achat en 3 tranches d'un tiers à cours limité, au dernier cours clôturé puis à − 1 ATR puis à − 2 ATR. Dans le test, cette façon d'étaler réduit le risque (perte moyenne −0,5 % au lieu de −4,6 % quand le prix continue de baisser de plus de 8 %) mais rapporte moins quand le prix remonte tout de suite. MACD quotidien et force relative face à l'indice : testés, aucun apport, donc hors note.",
+      "regle_courte": "ATR %, taille relative (1 / ATR) et paliers 0 / −1 ATR / −2 ATR : information seulement."
     }
   },
   "apex_achat_v2_banque": {
@@ -2091,6 +2126,41 @@
           "regle_courte": "0 au-dessus ; linéaire 0 à +30 jusqu’à −40 % ; plafonné au-delà."
         }
       ]
+    },
+    "fusion": {
+      "id": "fusion",
+      "label": "Fusion V2 (bonus)",
+      "max": 10,
+      "max_affiche": "0 à +10",
+      "min": 0,
+      "utilise_par_le_calcul": true,
+      "date": "2026-12-20",
+      "precision": "Depuis le 20/12/2026 (demande du titulaire, après un backtest 2000-2026 sur 145 actifs). Le pilier reste le MACD hebdo 12/26/9, règle inchangée : entrée à partir de 3-4 barres rouges, sortie jamais avant 3 barres bleues. Une fois 3 barres rouges atteintes, deux confirmations rapportent chacune +5 points sur 250 (maximum +10, dans la limite de 250). Le bonus ne bloque jamais rien : ni note, ni entrée dans Meilleures entrées. Actions et ETF/ETC non obligataires seulement ; les ETF obligataires gardent leur grille propre ; plafond fonda inchangé (note plafonnée à 100 : bonus non compté). Prudence : dans le test, l'avantage est petit (environ +1 à +3 points de rendement à 13 semaines face à l'indice, intervalle large, les deux filtres ont été retenus après avoir vu les résultats) ; les chiffres sont des moyennes passées, avec biais de survie, et ne promettent aucun rendement.",
+      "criteres": [
+        {
+          "id": "fusion_volume",
+          "label": "Volume fort",
+          "points_max": "+5",
+          "regle": "Volume moyen des 3 dernières semaines clôturées au moins 1,2 fois la moyenne des 26 semaines précédentes (baisse avec beaucoup d'échanges). Volume absent : pas de confirmation.",
+          "regle_courte": "Volume 3 sem. ≥ 1,2 × sa moyenne : +5"
+        },
+        {
+          "id": "fusion_atr",
+          "label": "Baisse étendue en ATR",
+          "points_max": "+5",
+          "regle": "Écart entre le plus haut des 13 dernières semaines et le dernier cours clôturé d'au moins 3 ATR hebdo (ATR 14 : moyenne des 14 dernières amplitudes vraies).",
+          "regle_courte": "Baisse depuis le plus haut 13 sem. ≥ 3 ATR : +5"
+        }
+      ]
+    },
+    "atr_info": {
+      "id": "atr_info",
+      "label": "ATR : taille de position et paliers d'achat (information)",
+      "utilise_par_le_calcul": false,
+      "affichage_seulement": true,
+      "date": "2026-12-20",
+      "regle": "Affiché sous la note, jamais compté dedans et sans aucun stop : ATR 14 hebdo en % du cours ; taille relative proportionnelle à 1 / ATR (référence : ATR de 8 % = taille 1, bornée entre 0,25 et 2) ; achat en 3 tranches d'un tiers à cours limité, au dernier cours clôturé puis à − 1 ATR puis à − 2 ATR. Dans le test, cette façon d'étaler réduit le risque (perte moyenne −0,5 % au lieu de −4,6 % quand le prix continue de baisser de plus de 8 %) mais rapporte moins quand le prix remonte tout de suite. MACD quotidien et force relative face à l'indice : testés, aucun apport, donc hors note.",
+      "regle_courte": "ATR %, taille relative (1 / ATR) et paliers 0 / −1 ATR / −2 ATR : information seulement."
     }
   },
   "apex_metaux": {

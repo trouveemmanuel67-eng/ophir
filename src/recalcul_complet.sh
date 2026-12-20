@@ -9,7 +9,7 @@
 #      classes hors actions sur l'échelle unique −50..250 (build_long250.py : 1 seul ETC par métal,
 #      énergie /250, obligations notées) et applique les retraits du site (harmonise250.py :
 #      PHAG, PHPT, IFRB… via config/retraits_site.json) ;
-#   4. applique H, sentiment de secteur et MM40 hebdo (scripts idempotents), puis les notes /10 ;
+#   4. applique H, sentiment de secteur, MM40 hebdo et Fusion V2 / ATR (scripts idempotents), puis les notes /10 ;
 #   5. Meilleurs SHORT (univers forcé à neuf, plus de cache périmé) et Meilleures entrées ;
 #   6. data/maj.json (bandeau « Mise à jour ») puis build du site, tests (confidentialité bloquante) et, avec --publier, commit + rebase + push.
 #
@@ -114,6 +114,8 @@ step harmonise250.py
 step apply_attention.py
 step apply_sentiment.py
 step apply_mm40.py
+# 20/12/2026 : Fusion V2 (bonus +5 par confirmation, max +10, jamais bloquant, actions et ETF/ETC non obligataires) et ATR (information : taille, paliers d'achat) ; idempotent.
+step apply_fusion.py
 # apply_mm40 modifie les notes des membres sans recalculer les moyennes de segment (pays, secteurs, obligations…) :
 # second passage idempotent d'apply_sentiment pour les recalculer (sinon ex. France 59 au lieu de 57, garde-fou publication en échec).
 step apply_sentiment.py
