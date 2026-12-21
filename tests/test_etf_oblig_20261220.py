@@ -50,7 +50,7 @@ def test_cbu1_fibonacci_niveaux_utilisateur():
     assert n['38,2 %'] == pytest.approx(5.7892, abs=2e-3)
     assert n['61,8 %'] == pytest.approx(5.4766, abs=2e-3)
     assert n['78,6 %'] == pytest.approx(5.2538, abs=2e-3)
-    assert f['cours'] == pytest.approx(6.1006, abs=1e-4)
+    assert f['cours'] > 0  # cours du jour : ne plus figer le prix de la séance du 18/12
 
 
 def test_macd_regle_utilisateur_3_rouges_entree_3_bleues_sortie():
