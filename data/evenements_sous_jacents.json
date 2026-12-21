@@ -1,14 +1,14 @@
 {
   "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
-  "maj": "2026-12-20T09:30:00+01:00",
-  "maj_label": "20 décembre 2026, 9 h 30 (heure de Paris)",
-  "horizon": "90 jours (jusqu'au 20 mars 2027)",
+  "maj": "2026-12-21T06:10:00+01:00",
+  "maj_label": "21 décembre 2026, 6 h 10 (heure de Paris)",
+  "horizon": "90 jours (jusqu'au 21 mars 2027)",
   "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
   "methode": [
-    "Veille du 17 décembre 2026 : lectures publiques X (comptages sur 7 jours, 10 décembre 6 h 05 au 17 décembre 5 h 59, heure de Paris ; recherche de posts depuis le 15 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2, VIX, taux à 10 ans, SOFR), Reuters (via Investing.com, résultats HLEND du 16 décembre), TokenPost, AltsWire (enchères LODAS), FinancialMarkets.com (KBRA, défauts du lower middle market), CNBC (série de baisse des banques), ministère taïwanais de la Défense (relevé du 17 décembre), Windward (garde-côtes à Kinmen, 16 décembre), ISW (China-Taiwan Update du 15 décembre), USDA APHIS (page modifiée le 16 décembre), Cattle Range (bilan hebdo au 15 décembre), Newsweek (bilan TAHC), San Antonio Express-News.",
+    "Veille du 21 décembre 2026 : lectures publiques X (comptages sur 7 jours, 14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris ; recherche de posts depuis le 19 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2 à 3,71 % au 17 décembre, prochaine publication le 21), Reuters (via Investing.com, résultats HLEND du 16 décembre ; financement de fin d'année le 18 décembre), AFR (Metrics, 19 décembre), AltsWire (enchères LODAS, 16 décembre), FinancialMarkets.com (KBRA, défauts du lower middle market), Taiwan News / ministère taïwanais de la Défense (relevé du 21 décembre : 5 navires de guerre, 1 garde-côtes, 1 ballon ; 82 avions et 160 navires en décembre), NSYSU (relevé au 20 décembre), Windward, ISW, USDA APHIS (page modifiée le 18 décembre), TAHC (arrêté d'urgence du 18 décembre sur Bexar, Comal, Guadalupe et Hays), FOX 7 Austin (19 décembre), Cattle Range et San Antonio Express-News.",
     "Classement de surveillance (pas classement des probabilités) : intensité du signal /25 + corroboration indépendante /25 + sous-exposition médiatique estimée /25 + impact potentiel /25. Les quatre composantes sont des appréciations éditoriales, non des mesures statistiques. Les scores ne modifient pas les notes APEX des actifs.",
     "Probabilités subjectives sur 90 jours : non calibrées, sans modèle prédictif ni backtest ; ce ne sont pas des fréquences observées ou des probabilités de marché. La confiance porte sur le scénario, pas seulement sur l'existence des faits. Les événements sont indépendants : leurs pourcentages ne doivent pas totaliser 100 %.",
-    "Médiatisation : échantillon exploratoire de requêtes X (10 décembre 6 h 05 au 17 décembre 5 h 59, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (23 796 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
+    "Médiatisation : échantillon exploratoire de requêtes X (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (10 441 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
     "Trois fenêtres de surveillance par scénario, reliées à des échéances connues ou à un précédent daté. Il n'existe pas de base vérifiable pour désigner les trois dates de déclenchement les plus probables. Une échéance est un point de contrôle, pas une prédiction ; aucune probabilité n'est attribuée aux dates."
   ],
   "evenements": [
@@ -32,7 +32,7 @@
       ],
       "mediatisation": {
         "niveau": "angle spécialisé, couverture partielle",
-        "mesure": "123 posts X en 7 jours (13 décembre 9 h 30 au 20 décembre 9 h 10, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 12 le 13 décembre (partiel), 27 le 14, 18 le 15, 24 le 16, 12 le 17, 12 le 18, 13 le 19 et 5 le 20 jusqu'à 9 h 10 (jours UTC), contre 11 343 pour « Fed hike ».",
+        "mesure": "115 posts X en 7 jours (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 17 le 14 décembre, 18 le 15, 24 le 16, 12 le 17, 12 le 18, 13 le 19, 16 le 20 et 3 le 21 jusqu'à 6 h 10 (jours UTC), contre 10 441 pour « Fed hike ».",
         "pourquoi": "Le crédit privé est connu (Reuters, FT, Bloomberg, PitchBook). L'angle retenu est le calendrier précis des offres de rachat, le rationnement et la décote sur le marché secondaire ; l'attention X reste faible (une vingtaine de posts par jour) et, selon Churchill, les titres de presse sur les rachats ont baissé de plus de 80 % depuis avril.",
         "requete_x": "(private credit) (redemptions OR gated OR prorated)"
       },
@@ -141,7 +141,7 @@
       ],
       "mediatisation": {
         "niveau": "partielle / non établie",
-        "mesure": "12 posts X en 7 jours (13 décembre 9 h 30 au 20 décembre 9 h 10, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 2 le 13 décembre (partiel), 1 le 14, 2 le 15, 2 le 16, 2 le 17, 2 le 18, 0 le 19 et 1 le 20 jusqu'à 9 h 10 (jours UTC), contre 11 343 pour « Fed hike ».",
+        "mesure": "18 posts X en 7 jours (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 0 le 14 décembre, 2 le 15, 2 le 16, 2 le 17, 2 le 18, 0 le 19, 6 le 20 et 4 le 21 jusqu'à 6 h 10 (jours UTC), contre 10 441 pour « Fed hike ».",
         "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
         "requete_x": "Taiwan (blockade OR quarantine) coast guard"
       },
@@ -154,9 +154,9 @@
       ],
       "sources": [
         {
-          "nom": "Institute of Political Science (NSYSU) : PLA activity around Taiwan, December 2026 (through Dec 20)",
-          "url": "https://ips.nsysu.edu.tw/en/explore/strait/2026-12",
-          "date": "2026-12-20"
+          "nom": "Taiwan News : Taiwan tracks 6 Chinese ships around nation (MND, 21 déc.)",
+          "url": "https://www.taiwannews.com.tw/news/6491045",
+          "date": "2026-12-21"
         },
         {
           "nom": "Windward : China Coast Guard Cutters at Kinmen Now Operate as One Group",
@@ -242,11 +242,12 @@
       ],
       "mediatisation": {
         "niveau": "couvert par AP, Reuters, Bloomberg et la presse agricole",
-        "mesure": "1 087 posts X en 7 jours (13 décembre 9 h 30 au 20 décembre 9 h 10, heure de Paris) sur « screwworm » : 23 le 13 décembre (partiel), 88 le 14, 140 le 15, 115 le 16, 140 le 17, 146 le 18, 326 le 19 et 109 le 20 jusqu'à 9 h 10 (jours UTC), contre 11 343 pour « Fed hike » (requêtes de portée différente).",
+        "mesure": "1 220 posts X en 7 jours (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris) sur « screwworm » : 82 le 14 décembre, 140 le 15, 115 le 16, 140 le 17, 146 le 18, 326 le 19, 241 le 20 et 30 le 21 jusqu'à 6 h 10 (jours UTC), contre 10 441 pour « Fed hike » (requêtes de portée différente).",
         "pourquoi": "AP (15 décembre), Bloomberg (12 décembre), Reuters et la presse texane suivent les cas : ce n'est pas un événement caché, et l'attention X a quadruplé en deux jours après la lettre des élus. Le sujet reste dans le Top 3 faute de candidat moins médiatisé de score équivalent ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
         "requete_x": "screwworm"
       },
       "signaux": [
+        "Arrêté d'urgence de la Texas Animal Health Commission (TAHC) du 18 décembre étendant la quarantaine à des portions des comtés de Bexar, Comal, Guadalupe et Hays (TAHC / FOX 7 Austin, 18–19 décembre).",
         "Cattle Range (16 décembre 2026, d'après le tableau de bord USDA) : total des détections confirmées passé à 280 contre 226 une semaine plus tôt (+54, plus forte hausse hebdomadaire, toutes au Texas). Correction : la mise à jour du 17 décembre parlait de « 280 détections pour la semaine » ; il s'agit du total cumulé.",
         "FluTrackers (18 décembre 2026, d'après l'USDA) : 36 animaux supplémentaires cette semaine, total connu de 307 animaux dont 5 sauvages ; plus de comtés texans touchés ; 10 pièges à mouches au total.",
         "FOX 7 Austin (19 décembre 2026) : le sud du comté de Hays est ajouté à la zone de quarantaine n° 64 (avec des parties de Comal, Bexar et Guadalupe) après une détection dans des bovins du comté voisin de Comal le 16 décembre.",
