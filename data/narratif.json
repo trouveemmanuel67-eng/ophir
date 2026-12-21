@@ -1,11 +1,11 @@
 {
   "titre": "Narratif",
-  "maj": "2026-12-14T21:30:00+01:00",
-  "maj_label": "14/12/2026 à 21 h 30 (heure de Paris)",
+  "maj": "2026-12-21T21:10:00+01:00",
+  "maj_label": "21/12/2026 à 21 h 10 (heure de Paris)",
   "horizon": "2 à 6 semaines",
   "avertissement": "Lectures à contre-courant, pas des conseils ni des ordres. Aucun rendement n’est promis. Un récit peut se réaliser, s’essouffler ou arriver plus tard.",
   "methode": [
-    "Veille du 14 décembre 2026 : hausse de la Fed (communiqué FOMC du 9/12), 10-Q de Nvidia (Stock Titan), BoJ du 18/12 (sondage Reuters via Stablecoin Insider, BFM), perspectives 2027 des banques (FT, BFM), BTC et faille Ledger (QUE.com), pétrole et Ormuz (Al-Monitor, Bloomberg, hormuz.now), BCRED (AdvisorHub) et OAT (Agefi). Les récits « Fed de décembre » et « 10-Q de Nvidia » sont clos après les événements du 9/12 et versés dans les récits voisins. Reuters et Les Échos RSS inaccessibles depuis la veille automatique.",
+    "Veille du 21 décembre 2026 : hausse de la BoJ à 1,50 % le 18/12 sans choc sur le yen (Kyodo News, Reuters, FXStreet), consensus Wall Street 2027 à 8 700+ sur le S&P 500 (Motley Fool, Stock Alarm, BFM), record hebdomadaire d’attaques autour d’Ormuz et Brent vers 91 $ (BBC Verify, Business Times), bulle IA / OpenAI / ventes NVDA de Cathie Wood et short Anthropic préparé par Michael Burry (Washington Post, Motley Fool, Yahoo Finance, TipRanks), enchères secondaires LODAS sur BCRED/ADS (WealthManagement, AltsWire), record d’impayés CMBS bureaux US à 9,36 % (Fitch via QUE.com), budget 2027 et avis Fitch sur la France (BFM, Boursorama), craintes quantiques BTC (Standard Chartered, Bitwise) et capitulation du luxe européen à −350 Mds € (BFM Bourse, Bernstein). Le récit « Achat du repli sur l’IA » (début décembre) est clos et remplacé par « Luxe européen : capitulation (−350 Mds €) ». Reuters, Les Échos RSS et Google Trends inaccessibles depuis la veille automatique.",
     "Le stade (naissant / en montée / déjà grand public) est une appréciation éditoriale selon le type de source, pas une mesure d’audience. La date d’arrivée dans les médias traditionnels est une estimation liée à un catalyseur connu, pas une prédiction.",
     "Un acteur n’est relié à un récit en cours que si une source le documente. En l’absence de position déclarée récente, c’est indiqué « non trouvé ». Aucun chiffre n’est inventé.",
     "Rafraîchissement prévu chaque semaine : relancer `python3 src/build_narratif.py --veille` pour collecter les titres récents, puis mettre à jour `data/narratif.json` à la main (jugement éditorial), valider avec `python3 src/build_narratif.py`, et reconstruire le site.",
@@ -17,7 +17,7 @@
       "titre": "L’IA casse le chiffrement (crypto)",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là (FT, Reuters, Fortune ; relancé par la faille Ledger le 13/12)",
+      "arrivee_estimee": "déjà là (FT, Reuters ; relancé par Standard Chartered et Bitwise le 21/12)",
       "arrivee_debut": "2026-11-29",
       "secteurs": [
         "Cryptos",
@@ -29,7 +29,7 @@
         "MSTR",
         "CRWD"
       ],
-      "lecture": "Le BTC rebondit vers 48 200 $ mais la faille Ledger relance la peur sur les clés : risque = vraie faille démontrée.",
+      "lecture": "Standard Chartered coupe son objectif BTC à 60 000 $ sur fond de peur quantique alors que les paris sur une mise à jour résistante atteignent 60 % : risque = vraie faille démontrée.",
       "risque": "Si une attaque pratique sur le chiffrement actuel était confirmée, la baisse des cryptos pourrait s’aggraver fortement. Ce n’est pas un conseil.",
       "contrarien": "Récit déjà grand public. Anthropic dit que ses travaux n’ont pas de conséquence pratique pour les systèmes actuels ; la peur est peut-être déjà dans les prix, sans en faire un signal d’achat.",
       "acteurs": [
@@ -37,35 +37,27 @@
       ],
       "signaux": [
         {
+          "date": "2026-12-21",
+          "texte": "Standard Chartered (Geoff Kendrick) abaisse sa prévision Bitcoin fin 2026 de 100 000 $ à 60 000 $ en citant les craintes quantiques ; le même jour, Bitwise note que les marchés prédictifs donnent 60 % de chances à une mise à jour Bitcoin résistante au quantique en 2027.",
+          "source": {
+            "nom": "Stox News (Standard Chartered)",
+            "url": "https://stox.news/article/standard-chartered-slashes-bitcoin-forecast-to-60000-on-quantum-fears/"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "texte": "Bitwise (Weekly Crypto Market) : les marchés prédictifs dépassent 50 % et montent à un record de 60 % pour l’activation d’une mise à jour post-quantique sur le réseau principal Bitcoin d’ici fin 2027.",
+          "source": {
+            "nom": "Bitcoin Magazine",
+            "url": "https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds"
+          }
+        },
+        {
           "date": "2026-12-13",
           "texte": "QUE.com (données CoinGecko via OneMoreMoney) : le bitcoin cote 48 219 $ le 13/12, +9,94 % sur 7 jours, en passe de stopper une série record de neuf semaines de baisse. Même semaine : Ledger confirme que les versions de son app Bitcoin antérieures à 2.6.0 pouvaient laisser fuiter des clés privées Taproot (CoinDesk).",
           "source": {
             "nom": "QUE.com",
             "url": "https://que.com/bitcoin-is-up-10-this-week-its-keys-are-having-a-much-worse-one/"
-          }
-        },
-        {
-          "date": "2026-12-07",
-          "texte": "FT : le bitcoin est tombé ce week-end à 41 185 $, plus bas de près de trois ans, sur la crainte que l’IA casse la cryptographie ; Coinbase, Binance et OKX accélèrent leur passage au post-quantique après l’alerte de la NSA.",
-          "source": {
-            "nom": "Financial Times",
-            "url": "https://www.ft.com/content/41f99224-273b-444b-9823-3da7eee1bc1b"
-          }
-        },
-        {
-          "date": "2026-12-03",
-          "texte": "Reuters : une coalition d’entreprises tech américaines appelle les organisations à adopter « dès que possible » un chiffrement avancé. Investing.com : Palo Alto +14 %, CrowdStrike +13 %, Fortinet +11 % ; valeurs quantiques en forte hausse, cryptos en baisse.",
-          "source": {
-            "nom": "Reuters (via Investing.com)",
-            "url": "https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298"
-          }
-        },
-        {
-          "date": "2026-12-01",
-          "texte": "Fortune : Elon Musk a répondu « I’ve heard this from a few people » à un post affirmant qu’un labo d’IA aurait cassé RSA 2048 ; Anthropic a ensuite publié des travaux théoriques sur la cryptographie à réseaux, sans conséquence pratique immédiate selon la société.",
-          "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/"
           }
         }
       ],
@@ -120,7 +112,7 @@
       "titre": "Pression maximale USA–Iran",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là (attaques et mines à Ormuz relayées les 12-14/12)",
+      "arrivee_estimee": "déjà là (record d’attaques à Ormuz et Brent vers 91 $ le 21/12)",
       "arrivee_debut": "2026-11-22",
       "secteurs": [
         "Énergie",
@@ -133,74 +125,34 @@
         "argent (XAG)",
         "URNU"
       ],
-      "lecture": "Le Brent tombe vers 85 $ malgré les attaques, le marché croit au surplus : risque = vrai blocage des flux.",
+      "lecture": "Record hebdomadaire d’attaques à Ormuz et Brent vers 91 $ : risque = blocus durable propageant la hausse de l’énergie à l’inflation.",
       "risque": "Si les exportations du Golfe (environ 15 Mb/j) sont touchées, pétrole et refuges peuvent bondir vite. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
         {
+          "date": "2026-12-21",
+          "texte": "BBC Verify (données UKMTO) : le nombre de navires attaqués dans et autour du détroit d’Ormuz atteint un nouveau record hebdomadaire ; au 20/12, le CENTCOM a redirigé 174 navires commerciaux.",
+          "source": {
+            "nom": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cmn002vzxyg9o"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "texte": "The Business Times : le Brent grimpe vers 91 $ le baril après plus de 6 % de hausse la semaine précédente, alors que les attaques de pétroliers s’étendent au-delà du golfe Persique.",
+          "source": {
+            "nom": "The Business Times",
+            "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-extends-advance-iran-steps-tanker-attacks-mideast"
+          }
+        },
+        {
           "date": "2026-12-14",
           "texte": "Al-Monitor : le Brent remonte à 85,43 $ (+0,79 %) après −6 % vendredi, plus bas de quatre mois ; les Gardiens de la révolution affirment que cinq pétroliers ont heurté des mines à Ormuz, le CENTCOM dit qu’aucun navire n’a été touché. Bloomberg : l’AIE maintient la prévision du deuxième plus gros surplus jamais vu l’an prochain, l’ADNOC baisse sa prime de janvier.",
           "source": {
             "nom": "Al-Monitor",
             "url": "https://www.al-monitor.com/originals/2026/12/oil-rebounds-four-month-low-amid-hormuz-kuwait-attacks"
-          }
-        },
-        {
-          "date": "2026-12-12",
-          "texte": "hormuz.now : 10 traversées commerciales visibles en AIS à Ormuz le 12/12 (dont 4 pétroliers), moyenne sur 7 jours de 14,9 par jour contre 84,8 avant la crise.",
-          "source": {
-            "nom": "hormuz.now",
-            "url": "https://hormuz.now/traffic/2026-12-12"
-          }
-        },
-        {
-          "date": "2026-12-07",
-          "texte": "CNBC/Reuters : six pétroliers attaqués au large des Émirats en environ 48 h (Marisks) et un projectile a touché un pétrolier à Ormuz (UKMTO). Le Brent recule pourtant à 90,47 $ (−1,3 %) : chargements du Moyen-Orient au-dessus de 80 % de l’avant-guerre en novembre (Vortexa), marché attendu en surplus ce trimestre. Ole Hansen (Saxo) : pétrole probablement dans un range jusqu’à fin décembre.",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2026/12/07/wti-brent-oil-prices.html"
-          }
-        },
-        {
-          "date": "2026-11-30",
-          "texte": "CNBC : selon les Gardiens de la révolution, un troisième pétrolier a heurté une mine près de l’île de Ghanam ; le CENTCOM dit avoir frappé un drone de surface iranien qui posait des mines et assure que les routes principales restent dégagées. 109 passages en 72 h contre environ 138 par jour en 2025 (JMIC).",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html"
-          }
-        },
-        {
-          "date": "2026-11-30",
-          "texte": "CNBC/Reuters : Brent à 94,94 $ et WTI à 82,96 $, environ −20 % sur novembre ; exportations du Golfe autour de 15 Mb/j (Kpler). CBA (Vivek Dhar) : difficile de tenir le Brent au-dessus de 100 $ tant que les flux ne sont pas touchés.",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2026/11/30/oil-middle-east-exports-wti-brent-hormuz.html"
-          }
-        },
-        {
-          "date": "2026-11-27",
-          "texte": "Polymarket sur X (01 h 13, heure de Paris, environ 178 k vues) : l’Iran commence à rationner l’électricité, crise économique aggravée sous pression américaine. Relais d’un fait déjà annoncé par Tavanir le 21/11, avec coupures depuis le 22/11.",
-          "source": {
-            "nom": "Polymarket (X)",
-            "url": "https://x.com/Polymarket/status/2126106981488287847"
-          }
-        },
-        {
-          "date": "2026-11-22",
-          "texte": "AFP (reprise par The Straits Times) : l’Iran impose des coupures tournantes dès le 22 novembre. Mohammad Allahdad (Tavanir) : restrictions de distribution faute de carburant pour les centrales, jusqu’à deux heures par jour selon les zones. Le président Pezeshkian lie l’aggravation hivernale aux frappes sur les infrastructures gazières.",
-          "source": {
-            "nom": "AFP / The Straits Times",
-            "url": "https://www.straitstimes.com/world/middle-east/iran-to-ration-electricity-as-war-hits-energy-network"
-          }
-        },
-        {
-          "date": "2026-11-26",
-          "texte": "The Washington Post : l’Iran rationne l’électricité et réduit les subventions au pain et à l’essence, alors que la pression économique américaine s’accentue après près de neuf mois de guerre. Recoupé aussi par Al Jazeera (25/11). Aucun article Reuters ni Bloomberg trouvé sur ce rationnement à la date de cette mise à jour.",
-          "source": {
-            "nom": "The Washington Post",
-            "url": "https://www.washingtonpost.com/world/2026/11/26/tehran-imposes-austerity-under-us-pressure-iranians-frustrations-grow/"
           }
         }
       ],
@@ -311,8 +263,8 @@
       "id": "bulle-2027-wall-street",
       "titre": "Wall Street promet +20 % en 2027",
       "type": "Bulle-euphorie",
-      "stade": "en montée",
-      "arrivee_estimee": "fin décembre – début janvier (perspectives 2027 à la télé)",
+      "stade": "déjà grand public",
+      "arrivee_estimee": "déjà là (cibles S&P 500 à 8 700+ reprises par la presse les 19-21/12)",
       "arrivee_debut": "2026-12-21",
       "secteurs": [
         "Actions US",
@@ -324,7 +276,7 @@
         "Nasdaq",
         "NVDA"
       ],
-      "lecture": "Neuf banques visent 8 500 pts sur le S&P : risque = euphorie collective, les stratégistes ratent presque toutes les années de baisse.",
+      "lecture": "Cinq grandes banques convergent vers 8 700+ sur le S&P 500 fin 2027 : risque = euphorie collective sur un indice très concentré.",
       "risque": "Taux qui montent encore et ralentissement de l’investissement IA peuvent démentir ces prévisions. Ce n’est pas un conseil.",
       "contrarien": "Quand tout Wall Street est d’accord, la surprise vient souvent d’ailleurs ; BFM rappelle que depuis 2000 les stratégistes n’ont prévu aucune des 7 années de baisse.",
       "acteurs": [
@@ -378,19 +330,27 @@
       },
       "signaux": [
         {
+          "date": "2026-12-19",
+          "texte": "The Motley Fool / Stock Alarm : cinq banques de Wall Street (dont Goldman Sachs, Morgan Stanley et Barclays) convergent vers un S&P 500 à 8 700+ fin 2027 (BofA plus prudente à 7 800).",
+          "source": {
+            "nom": "The Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/19/5-wall-street-banks-see-the-s-and-p-500-at-8-700-in-2027-and-history-backs-them-up/"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "texte": "BFM : « le S&P 500, un indice plus concentré qu’il n’y paraît », rappelant la fragilité d’objectifs haussiers portés par une poignée de méga-capitalisations.",
+          "source": {
+            "nom": "BFM",
+            "url": "https://www.bfmtv.com/economie/video-le-s-p-500-un-indice-plus-concentre-qu-il-n-y-parait_VN-202612210598.html"
+          }
+        },
+        {
           "date": "2026-12-14",
           "texte": "FT (repris par Yahoo Finance) : la moyenne de neuf grandes banques place le S&P 500 à un peu plus de 8 500 points fin 2027, soit +20 %, la plus forte hausse annuelle depuis 2024 ; SG (Manish Kabra) : « le scénario va s’inverser en 2027 ».",
           "source": {
             "nom": "Yahoo Finance (FT)",
             "url": "https://finance.yahoo.com/markets/stocks/articles/us-stocks-shake-off-ai-050010628.html"
-          }
-        },
-        {
-          "date": "2026-12-14",
-          "texte": "BFM Bourse, la Data Room : depuis 2000, les stratégistes de Wall Street ont prévu 0 des 7 années de baisse du marché.",
-          "source": {
-            "nom": "BFM Bourse",
-            "url": "https://www.bfmtv.com/economie/replay-emissions/bfm-bourse/la-data-room-0-sur-7-depuis-2000-les-strategistes-de-wall-street-ont-prevu-0-des-7-annees-de-baisse-du-marche-14-12_EN-202612140649.html"
           }
         }
       ]
@@ -399,8 +359,8 @@
       "id": "boj-carry-trade",
       "titre": "BoJ : fin du carry trade sur le yen",
       "type": "Peur",
-      "stade": "en montée",
-      "arrivee_estimee": "18/12/2026 (décision de la Banque du Japon)",
+      "stade": "déjà grand public",
+      "arrivee_estimee": "déjà là (hausse BoJ à 1,50 % le 18/12 passée sans krach ; prochaine étape début 2027)",
       "arrivee_debut": "2026-12-18",
       "secteurs": [
         "Devises",
@@ -412,9 +372,9 @@
         "Nikkei",
         "BTC / IB1T"
       ],
-      "lecture": "Hausse à 1,5 % déjà attendue par 70 économistes sur 70 : risque = ton plus dur qui débouclerait le carry trade.",
+      "lecture": "La BoJ a relevé son taux à 1,50 % le 18/12 mais le yen est resté vers 161 : risque = surprise plus ferme d’Ueda début 2027.",
       "risque": "Un yen qui remonte vite peut forcer des ventes sur les actifs financés en yen (actions, cryptos), comme en août 2024. Ce n’est pas un conseil.",
-      "contrarien": "Si la hausse est déjà dans les prix, la peur peut retomber vite après la réunion ; tout dépend du rythme annoncé.",
+      "contrarien": "Récit déjà grand public. Malgré des semaines d’alertes sur un krach du carry trade, la hausse du 18/12 était déjà dans les prix et USD/JPY n’a bougé que d’environ 63 pips ; la peur immédiate s’est dégonflée, sans exclure un choc ultérieur si Ueda accélère.",
       "acteurs": [
         "medias-amplificateurs",
         "banques-recherche"
@@ -466,178 +426,123 @@
       },
       "signaux": [
         {
-          "date": "2026-12-14",
-          "texte": "Stablecoin Insider : les 70 économistes d’un sondage Reuters (1er-9/12) attendent une hausse de 25 pb à 1,5 % le 18/12, plus haut depuis environ 31 ans et 3e hausse de 2026 ; l’enjeu est le rythme des hausses suivantes, la Fed ayant monté ses taux le 9/12.",
+          "date": "2026-12-18",
+          "texte": "Kyodo News / Reuters : la Banque du Japon relève son taux directeur à 1,50 %, un plus haut depuis 31 ans et sa troisième hausse en 2026 (une première depuis 1989).",
           "source": {
-            "nom": "Stablecoin Insider",
-            "url": "https://stablecoininsider.org/bank-of-japan-rate-hike/"
+            "nom": "Kyodo News",
+            "url": "https://english.kyodonews.net/articles/-/94956"
           }
         },
         {
-          "date": "2026-12-14",
-          "texte": "BFM : « La Banque du Japon devrait relever ses taux vendredi ».",
+          "date": "2026-12-18",
+          "texte": "FXStreet / AInvest : après la hausse à 1,50 %, USD/JPY n’a bougé que d’environ 63 pips et le yen est resté autour de 161, Kazuo Ueda n’ayant donné aucun calendrier pour d’autres hausses.",
           "source": {
-            "nom": "BFM économie",
-            "url": "https://www.bfmtv.com/economie/video-la-banque-du-japon-devrait-relever-ses-taux-vendredi_VN-202612140701.html"
+            "nom": "FXStreet",
+            "url": "https://www.fxstreet.com/analysis/the-boj-hiked-to-15-and-usd-jpy-moved-just-63-pips-heres-why-the-yen-didnt-rally-202612181403"
           }
         }
       ]
     },
     {
-      "id": "achat-repli-ia",
-      "titre": "Achat du repli sur l’IA",
-      "type": "Bulle-euphorie",
+      "id": "luxe-europeen-capitulation",
+      "titre": "Luxe européen : capitulation (−350 Mds €)",
+      "type": "Peur",
       "stade": "en montée",
-      "arrivee_estimee": "dès cette semaine (auditions Huang 1er-3/12), puis FOMC du 9/12",
-      "arrivee_debut": "2026-12-01",
+      "arrivee_estimee": "fin janvier 2027 (résultats annuels LVMH, Kering, Hermès)",
+      "arrivee_debut": "2027-01-25",
       "secteurs": [
-        "Tech",
-        "semi-conducteurs",
-        "IA"
+        "Luxe européen",
+        "CAC 40",
+        "consommation Chine"
       ],
       "actifs": [
-        "panier IA",
-        "Nasdaq",
-        "NVDA"
+        "LVMH (MC.PA)",
+        "Kering (KER.PA)",
+        "Hermès (RMS.PA)"
       ],
-      "lecture": "« Nasdaq le moins cher depuis 2020 » monte chez Reuters : risque = rebond trop tôt avant Huang et la Fed.",
-      "risque": "Goldman elle-même juge les perspectives d’IA « très incertaines » à partir de 2028 ; le rebond n’est pas acquis. Ce n’est pas un conseil de vendre ou d’acheter.",
+      "lecture": "350 Mds € de capitalisation effacés en 2026 et les brokers restent négatifs pour 2027 : risque = panne durable de la demande chinoise et US.",
+      "risque": "Un nouvel avertissement sur les ventes en Chine ou aux États-Unis lors des publications annuelles de janvier peut prolonger la baisse. Ce n’est pas un conseil.",
+      "contrarien": "Quand les bilans « année noire » et les dégradations d’analystes se multiplient après −44 % à −50 % de baisse, une grande partie des mauvaises nouvelles peut déjà être intégrée — sans garantir un point bas.",
       "acteurs": [
         "banques-recherche",
-        "ark-cathie-wood",
         "medias-amplificateurs"
       ],
-      "signaux": [
-        {
-          "date": "2026-12-07",
-          "texte": "Reuters : la BRI juge la vente massive sur l’IA « saine » et ne voit pas de signe de vente désordonnée ; les CDS médians ont pris environ 36 pb pour les hyperscalers et 64 pb pour les autres firmes IA.",
-          "source": {
-            "nom": "Reuters (via Investing.com)",
-            "url": "https://www.investing.com/news/economy-news/ai-market-selloff-healthy-development-central-bank-body-bis-says-5070708"
-          }
-        },
-        {
-          "date": "2026-11-30",
-          "texte": "Reuters : pire mois de novembre du Nasdaq depuis 2008, NVDA −27 % sur le mois mais meilleure semaine depuis plus de trois ans vendredi ; PER prévisionnel du Nasdaq à 19,55 (LSEG), le plus bas depuis mars 2020. Note HSBC citée : de bonnes surprises devraient « remettre les fondamentaux au premier plan ».",
-          "source": {
-            "nom": "Reuters (via Investing.com)",
-            "url": "https://www.investing.com/news/economy-news/ai-trades-wild-november-ride-batters-nasdaq-5056490"
-          }
-        },
-        {
-          "date": "2026-11-25",
-          "texte": "Venu Krishna (Barclays, stratégie actions US) sur CNBC : « nous pensons que c’est de la panique en ce moment » ; selon lui le marché anticipe un choc macro.",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2026/11/25/nvidia-ai-stock-tech-selloff.html"
-          }
-        },
-        {
-          "date": "2026-11-21",
-          "texte": "Note Goldman Sachs (stratégiste Snider), reprise par Fortune : le repli est passé d’un « AI unwind » à une révision plus large de la croissance. Panier IA de Goldman : −32 % depuis le 6 octobre. Trois conditions pour un plancher (une seule suffirait selon la banque) : une meilleure visibilité sur les résultats d’IA, un signal dovish de la Fed, ou un net allègement des positions. Les économistes de Goldman attendent des hausses en décembre et en mars, vers un pic de 4,25 %-4,50 %.",
-          "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/11/21/goldman-sachs-sp-500-correction-ai-unwind-bottom-three-conditions-hedge-funds-positioning/"
-          }
-        },
-        {
-          "date": "2026-11-20",
-          "texte": "Cathie Wood, dirigeante d’ARK Invest, dit sur CNBC être « assez optimiste » et que la confiance d’ARK dans sa position Anthropic « a grandi avec le temps ». CNBC indique qu’ARK a été un gros acheteur d’Anthropic lors de l’introduction. Intérêt long déclaré du gérant, commenté à la télévision le jour de l’IPO.",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2026/11/20/cathie-woods-ark-invest-was-a-big-buyer-of-anthropic-during-debut.html"
-          }
-        }
-      ],
       "but_probable": {
-        "action": "faire acheter",
+        "action": "faire vendre",
         "secteurs": [
-          "IA",
-          "semi-conducteurs"
+          "luxe européen",
+          "CAC 40"
         ],
-        "en_face": "Hypothèse, pas un fait : banques et gérants déjà longs (note « plancher », ARK) ont besoin d’acheteurs ; en face, ceux qui vendent encore la reprise."
+        "en_face": "Hypothèse, pas un fait : les bilans catastrophistes de fin d’année et les dégradations tardives peuvent pousser les particuliers à capituler face à des fonds longs patients qui accumulent sur plusieurs trimestres."
       },
       "manipulation": {
-        "qui": "Les notes sell-side d’« achat de la baisse » (Goldman repris par Fortune) et les gérants déjà longs sur l’IA (ARK / Cathie Wood), qui ont intérêt à un retour des acheteurs.",
-        "inverse": "Si le plancher est trop tôt, NVDA, LRCX, AVGO, MU et GOOGL peuvent retomber ; un short IA (AMD) en profite alors."
+        "qui": "Notes de brokers (Bernstein le 17/12) et bilans médias de fin d’année (BFM Bourse le 21/12) amplifiant la chute de 2026.",
+        "inverse": "Si les ventes T4 ou les marges résistent mieux que prévu fin janvier, un rebond de couverture de shorts peut surprendre le consensus négatif."
       },
       "si_le_recit_prend": {
         "avertissement": "Si le récit prend. Estimation, pas un conseil.",
         "monter": [
           {
-            "ticker": "NVDA",
-            "nom": "NVIDIA",
-            "tv": "NASDAQ:NVDA",
-            "note": 169,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Épicentre du récit « racheter le repli IA »."
-          },
-          {
-            "ticker": "LRCX",
-            "nom": "Lam Research",
-            "tv": "NASDAQ:LRCX",
-            "note": 193,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Équipementier semi, dans le sillage d’un rebond IA."
-          },
-          {
-            "ticker": "AVGO",
-            "nom": "Broadcom",
-            "tv": "NASDAQ:AVGO",
-            "note": 117,
-            "en_position": false,
-            "sens": null,
-            "raison": "Semi et IA déjà en portefeuille."
-          },
-          {
-            "ticker": "MU",
-            "nom": "Micron",
-            "tv": "NASDAQ:MU",
-            "note": 133,
-            "en_position": true,
-            "sens": "long",
-            "raison": "Mémoires, souvent entraînées par le même flux."
-          },
-          {
-            "ticker": "GOOGL",
-            "nom": "Alphabet",
-            "tv": "NASDAQ:GOOGL",
-            "note": 113,
-            "en_position": false,
-            "sens": null,
-            "raison": "Hyperscaler : un retour d’appétit pour l’IA le soutient."
+            "ticker": "XAU",
+            "nom": "Or",
+            "tv": "OANDA:XAUUSD",
+            "raison": "Actif refuge en cas de défiance sur la consommation mondiale et la Chine.",
+            "note": 127,
+            "en_position": false
           }
         ],
         "baisser": [
           {
-            "ticker": "XAU",
-            "nom": "Or",
-            "tv": "TVC:GOLD",
-            "note": 147,
-            "en_position": false,
-            "sens": null,
-            "raison": "Si l’euphorie revient, une partie de l’argent quitte les refuges."
+            "ticker": "MC.PA",
+            "nom": "LVMH",
+            "tv": "EURONEXT:MC",
+            "raison": "Poids lourd du luxe européen (−44,2 % en 2026), baromètre de la demande chinoise.",
+            "note": 82,
+            "en_position": false
           },
           {
-            "ticker": "AMD",
-            "nom": "AMD",
-            "tv": "NASDAQ:AMD",
-            "note": 93,
-            "en_position": false,
-            "sens": null,
-            "raison": "Un rebond des semis IA irait contre le short."
+            "ticker": "KER.PA",
+            "nom": "Kering",
+            "tv": "EURONEXT:KER",
+            "raison": "Plus forte baisse du trio (−49,5 % en 2026), ciblée par la note prudente de Bernstein.",
+            "note": 131,
+            "en_position": false
+          },
+          {
+            "ticker": "RMS.PA",
+            "nom": "Hermès",
+            "tv": "EURONEXT:RMS",
+            "raison": "Valorisation exigeante (−45,1 % en 2026) exposée si le consensus doute d’un rebond en 2027.",
+            "note": 112,
+            "en_position": false
           }
         ]
-      }
+      },
+      "signaux": [
+        {
+          "date": "2026-12-21",
+          "texte": "BFM Bourse (« On refait la séance ») : le secteur du luxe européen a perdu environ 350 Mds € de capitalisation boursière en 2026, sous l’effet du recul de la demande en Chine et du ralentissement aux États-Unis.",
+          "source": {
+            "nom": "BFM Bourse",
+            "url": "https://www.bfmtv.com/economie/replay-emissions/bfm-bourse/on-refait-la-seance-luxe-350-mds-de-capitalisation-boursiere-disparus-cette-annee-21-12_EN-202612210562.html"
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "texte": "BFM Bourse / TradingSat (note Bernstein) : « Les limbes mais pas l’enfer » — le courtier attend une année 2027 mouvementée, voit Kering chuter et doute d’un rebond d’Hermès et LVMH après des baisses de 44,2 % à 49,5 % en 2026.",
+          "source": {
+            "nom": "BFM Bourse (Bernstein)",
+            "url": "https://www.tradingsat.com/actualites/informations-societes/les-limbes-mais-pas-l-enfer-bernstein-attend-une-annee-2027-mouvementee-pour-le-luxe-en-bourse-voit-kering-chuter-et-doute-qu-hermes-et-lvmh-rebondissent-les-trois-actions-perdent-plus-de-44-cette-annee-1175875.html"
+          }
+        }
+      ]
     },
     {
       "id": "credit-prive-banques",
       "titre": "Peur sur le crédit privé",
       "type": "Peur",
       "stade": "en montée",
-      "arrivee_estimee": "décembre 2026 – janvier 2027",
+      "arrivee_estimee": "fin décembre 2026 – janvier 2027 (enchères secondaires LODAS et résultats Q4 BDC)",
       "arrivee_debut": "2026-12-15",
       "secteurs": [
         "Crédit privé",
@@ -649,7 +554,7 @@
         "marché privé",
         "BDC"
       ],
-      "lecture": "Si ce récit, aujourd’hui surtout chez les spécialistes et les régulateurs, passe sur BFM ou CNBC après une nouvelle hausse de la Fed, l’excès de peur serait à surveiller ; le marché privé reste peu liquide et chargé de frais.",
+      "lecture": "Des enchères secondaires s’ouvrent sur BCRED et Apollo ADS après 8,37 Mds $ de retraits BDC : risque = décotes visibles qui déclenchent une vague de rachats.",
       "risque": "Les défauts peuvent encore monter si les taux restent élevés. L’illiquidité et les frais sont réels ; le capital n’est pas garanti. Ce n’est pas un conseil.",
       "acteurs": [
         "banques-recherche",
@@ -658,51 +563,27 @@
       ],
       "signaux": [
         {
+          "date": "2026-12-16",
+          "texte": "AltsWire / WealthManagement : LODAS Markets ouvre à partir du 18/12 des enchères sur le marché secondaire pour les parts Class I de Blackstone Private Credit Fund (BCRED) et d’Apollo Debt Solutions BDC (ADS).",
+          "source": {
+            "nom": "AltsWire",
+            "url": "https://altswire.com/lodas-secondary-auctions-bcred-apollo-debt-solutions/"
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "texte": "MarketStory : BCRED a annoncé honorer environ 55 % des demandes de rachat du T4 (2,0 Mds $), tandis que 8,37 Mds $ ont été retirés des 14 plus grands BDC perpétuels.",
+          "source": {
+            "nom": "MarketStory",
+            "url": "https://marketstory.com/data/private-credit-redemptions"
+          }
+        },
+        {
           "date": "2026-12-10",
           "texte": "Eccleston Law (d’après AdvisorHub) : Blackstone maintient pour le 3e trimestre d’affilée le plafond de rachat de 5 % de son fonds BCRED (74,5 Md$) ; demandes de retrait d’environ 3,7 Md$, soit 9 % des parts (10 % le trimestre précédent).",
           "source": {
             "nom": "Eccleston Law (AdvisorHub)",
             "url": "https://www.ecclestonlaw.com/eccleston-law-blog/blackstone-limits-redemptions-at-5-withdrawal-cap-at-745-billion-private-credit-fund"
-          }
-        },
-        {
-          "date": "2026-12-03",
-          "texte": "Bloomberg (repris par Investing.com) : Cliffwater limite les retraits de son fonds de 30 Md$ à 5 % pour le 4e trimestre consécutif, alors que les demandes atteignent environ 15 % des parts.",
-          "source": {
-            "nom": "Investing.com (Bloomberg)",
-            "url": "https://www.investing.com/news/economy-news/cliffwater-limits-q4-redemptions-at-5-as-investors-seek-to-pull-15--bloomberg-5065156"
-          }
-        },
-        {
-          "date": "2026-11-19",
-          "texte": "BCE (priorités de supervision 2027-29) : nouvelle campagne d’inspections sur le financement de fonds, le crédit privé et le private equity ; expositions directes jugées « relativement faibles » (Claudia Buch).",
-          "source": {
-            "nom": "Fixed Income News Australia",
-            "url": "https://www.fixedincomenews.com.au/ecb-targets-banks-private-credit-and-fund-financing-links-in-new-inspection-drive/"
-          }
-        },
-        {
-          "date": "2026-11-19",
-          "texte": "Houlihan Lokey, rapport du 19 novembre repris par PitchBook : taux de défaut des prêts de crédit privé à 1,5 % au T3, contre 0,8 % au T2, surtout chez les emprunteurs de moins de 100 M$ d’EBITDA. Santé : 7,1 % en nombre de dossiers, 4,6 % pondéré par la taille. Timothy Kang (Houlihan) : la récente hausse de la Fed et d’éventuelles hausses suivantes peuvent peser sur la couverture des intérêts.",
-          "source": {
-            "nom": "PitchBook / Houlihan Lokey",
-            "url": "https://pitchbook.com/news/articles/private-credit-default-rate-nearly-doubles-in-q3-houlihan-lokey"
-          }
-        },
-        {
-          "date": "2026-11-04",
-          "texte": "Fed de Boston : prêts des banques aux intermédiaires non bancaires à 1 700 milliards de dollars début 2026 (engagements tirés) ; 2 700 milliards en engagements totaux. Private equity et intermédiaires de crédit aux entreprises : 1 300 milliards d’engagements, dont plus de 800 milliards déjà tirés. Environ 20 % des prêts des grandes banques systémiques, contre 9 % en 2020.",
-          "source": {
-            "nom": "Federal Reserve Bank of Boston",
-            "url": "https://www.bostonfed.org/news-and-events/news/2026/11/bank-loans-nbfi-private-equity-private-credit.aspx"
-          }
-        },
-        {
-          "date": "2026-11-19",
-          "texte": "BCE : inspections sur les liens des banques avec les prêteurs directs et les hedge funds, après des lacunes dans la gestion des risques.",
-          "source": {
-            "nom": "Bloomberg Law",
-            "url": "https://news.bloomberglaw.com/banking-law/ecb-to-probe-riskier-private-credit-hedge-fund-links-at-banks"
           }
         }
       ],
@@ -785,7 +666,7 @@
       "titre": "Krach IA, effet richesse, récession",
       "type": "Peur",
       "stade": "en montée",
-      "arrivee_estimee": "relancé par la hausse de la Fed (9/12) ; mi-décembre à janvier",
+      "arrivee_estimee": "janvier 2027 (avant le FOMC du 27/01 et les publications T4)",
       "arrivee_debut": "2026-12-15",
       "secteurs": [
         "Actions US",
@@ -797,34 +678,26 @@
         "Nasdaq",
         "valeurs cycliques"
       ],
-      "lecture": "Si les plateaux grand public transforment les tribunes d’économistes en scénario de récession inévitable, le pessimisme lui-même peut devenir un contre-indicateur à surveiller, sans nier un vrai risque sur la croissance.",
+      "lecture": "Le Washington Post relaie l’inquiétude de la Fed et d’économistes sur une bulle IA prête à se propager à l’économie : risque = consommation US touchée si les actions décrochent.",
       "risque": "Un recul durable des actions et de l’investissement IA peut effectivement freiner l’économie. Les chiffrages d’effet richesse sont des hypothèses, pas des faits observés. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
         {
+          "date": "2026-12-20",
+          "texte": "The Washington Post : « Economists and the Fed are worried a bubble is set to burst » — retards de data centers, dette en hausse et ventes décevantes font craindre une contagion à l’ensemble de l’économie américaine.",
+          "source": {
+            "nom": "The Washington Post",
+            "url": "https://www.washingtonpost.com/technology/2026/12/20/economists-fed-are-worried-ai-boom-is-bubble-set-burst/"
+          }
+        },
+        {
           "date": "2026-12-09",
           "texte": "Fed (communiqué du FOMC) : hausse de 1/4 point, à 4 %-4,25 %, votée 12-0 ; « l’inflation reste élevée », l’activité « progresse à un rythme soutenu ».",
           "source": {
             "nom": "Federal Reserve (communiqué FOMC, via la Fed de New York)",
             "url": "https://www.newyorkfed.org/medialibrary/media/markets/fomc-statement-20261209.pdf"
-          }
-        },
-        {
-          "date": "2026-11-23",
-          "texte": "Fortune donne la parole à Paul Krugman, Matt Stoller et Dean Baker, qui jugent que la bulle IA a éclaté. Baker, sur la base d’un effet richesse d’environ 3 cents par dollar, calcule qu’une baisse de 30 % des actions effacerait environ 24 000 milliards de dollars de patrimoine boursier et 720 milliards de dépenses annuelles, « un peu plus de 2 % du PIB », assez selon lui, combiné à un recul de l’investissement IA, pour une récession.",
-          "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/11/23/ai-bubble-krugman-stoller-dean-baker-wall-street-recession-wealth-effect/"
-          }
-        },
-        {
-          "date": "2026-11-21",
-          "texte": "Le S&P 500 a clôturé le vendredi 20 novembre en correction, à 6 918,45, −3,59 % sur la séance, septième baisse d’affilée, 12 % sous le record du 6 octobre selon Goldman repris par Fortune. Le panier IA de Goldman : −32 % depuis le 6 octobre. Nvidia : −47,5 % depuis le 6 octobre (chiffres de cet article, avant le rebond lié au retour de Jensen Huang).",
-          "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/11/21/goldman-sachs-sp-500-correction-ai-unwind-bottom-three-conditions-hedge-funds-positioning/"
           }
         }
       ],
@@ -926,8 +799,8 @@
       "id": "bureaux-refinancement",
       "titre": "Mur de dette des bureaux",
       "type": "Peur",
-      "stade": "naissant",
-      "arrivee_estimee": "décembre 2026 – janvier 2027, si les taux US remontent encore",
+      "stade": "en montée",
+      "arrivee_estimee": "janvier – février 2027 (mur de 640 Mds $ de dette CRE en 2027)",
       "arrivee_debut": "2026-12-20",
       "secteurs": [
         "Immobilier commercial",
@@ -939,26 +812,26 @@
         "banques",
         "crédit immobilier pro"
       ],
-      "lecture": "Le sujet est encore surtout chez les superviseurs et les brokers. S’il devient un récit de « nouvelle crise immobilière » à la télévision, il faudra séparer le vrai mur de refinancement d’une peur trop large sur tout l’immobilier.",
+      "lecture": "Les impayés CMBS sur les bureaux US battent un record à 9,36 % à l’approche du mur de 640 Mds $ de 2027 : risque = pertes bancaires sur refinancements impossibles.",
       "risque": "Le refinancement peut vraiment se tendre si les taux restent hauts et si les valeurs de bureaux baissent encore. Ce n’est pas un conseil.",
       "acteurs": [
         "medias-amplificateurs"
       ],
       "signaux": [
         {
+          "date": "2026-12-20",
+          "texte": "QUE.com (citant Fitch Ratings du 11/12) : le taux d’impayés CMBS sur les bureaux US monte à un record historique de 9,36 % en novembre (après 9,33 % en octobre), face à un mur de 640 Mds $ d’échéances immobilières commerciales en 2027.",
+          "source": {
+            "nom": "QUE.com (Fitch)",
+            "url": "https://que.com/a-640-billion-debt-wall-hits-real-estate-in-2027-office-loans-are-already-failing-at-a-record-rate/"
+          }
+        },
+        {
           "date": "2026-11-01",
           "texte": "ACPR (analyses et synthèses n° 184) : le financement bancaire de l’immobilier commercial français est resté résilient en 2025, mais le rebond ne se confirme pas au T1 2026 (investissements −37 %). Expositions des cinq principaux groupes : 558 Md€ fin 2025. Risque plus marqué chez les professionnels de l’immobilier (crédits in fine, taux variables, maturités courtes).",
           "source": {
             "nom": "ACPR / Banque de France",
             "url": "https://acpr.banque-france.fr/fr/publications-et-statistiques/publications/ndeg-184-le-financement-de-limmobilier-commercial-par-les-banques-francaises-en-2025"
-          }
-        },
-        {
-          "date": "2026",
-          "texte": "Colliers, étude financement des bureaux en Île-de-France : environ 19 Md€ de prêts arrivent à échéance entre 2026 et 2028 ; déficit de financement estimé à 5 Md€ d’ici 2028 sur ce segment. Colliers ne voit pas de risque systémique pour les banques françaises, mais un risque majeur de refinancement pour certains propriétaires. La date exacte de publication de l’étude, au-delà de l’année 2026, : non trouvée.",
-          "source": {
-            "nom": "Colliers",
-            "url": "https://www.colliers.com/fr-fr/etudes/2026-etude-financement"
           }
         }
       ],
@@ -1041,7 +914,7 @@
       "titre": "L’IA ne rapporte pas",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là ; prochaine relance aux résultats de janvier",
+      "arrivee_estimee": "déjà là ; relancé par le Washington Post (20/12), Burry et Cathie Wood (21/12) avant les résultats de janvier",
       "arrivee_debut": "2026-12-09",
       "secteurs": [
         "Tech",
@@ -1053,7 +926,7 @@
         "Nasdaq",
         "hyperscalers"
       ],
-      "lecture": "Le récit de peur est déjà dans Fortune, Vox ou CNBC. S’il s’intensifie encore, certains noms déjà très vendus peuvent devenir intéressants à surveiller, seulement si le marché a déjà beaucoup payé cette peur.",
+      "lecture": "Revenus d’OpenAI sous cible, +355 Mds $ de dette chez les géants IA, Burry prépare un short sur Anthropic et ARK vend 48,9 M$ de NVDA : risque = pause réelle des capex IA en 2027.",
       "risque": "Le doute sur le retour des investissements IA peut être justifié ; la baisse peut continuer. SEC : enquête sur la comptabilité de Nvidia rapportée par Reuters (Fortune, 21/11). Ce n’est pas un conseil.",
       "acteurs": [
         "banques-recherche",
@@ -1063,35 +936,27 @@
       ],
       "signaux": [
         {
-          "date": "2026-12-09",
-          "texte": "Stock Titan : Nvidia dépose son 10-Q le dernier jour du délai ; contrôles de communication jugés « non efficaces », mais les 74 lignes comparables collent au communiqué du 17/11 (CA trimestriel 115,8 Md$). L’action clôture à +2,3 %, à 132,82 $.",
+          "date": "2026-12-21",
+          "texte": "TipRanks (Substack Cassandra Unchained) : Michael Burry affirme que « la bulle IA a éclaté et cela deviendra visible en 2027 », indique qu’Anthropic approche de son prix d’entrée en short et met en garde sur l’exposition d’Oracle à OpenAI.",
           "source": {
-            "nom": "Stock Titan",
-            "url": "https://www.stocktitan.net/articles/nvidia-files-delayed-10-q-december-2026"
+            "nom": "TipRanks",
+            "url": "https://www.tipranks.com/news/michael-burry-is-getting-ready-to-short-this-ai-giant-heres-why"
           }
         },
         {
-          "date": "2026-12-01",
-          "texte": "Business Insider : Michael Burry annonce sur Substack des shorts sur Apple, Costco, Coca-Cola, JPMorgan, Morgan Stanley, GE Aerospace et Apollo, et dit vouloir shorter Palo Alto et CrowdStrike ; il maintient que l’IA est une bulle qui fera chuter le marché.",
+          "date": "2026-12-21",
+          "texte": "Yahoo Finance / GuruFocus : ARK Invest (Cathie Wood) a vendu 48,9 M$ d’actions Nvidia la semaine dernière (sa plus grosse cession) et allégé Palantir, Meta et Amazon, tout en achetant 58,6 M$ d’Absci (biotech) et 10,6 M$ de TSMC.",
           "source": {
-            "nom": "Business Insider",
-            "url": "https://www.businessinsider.com/michael-burry-big-short-apple-coke-jpmorgan-costco-buffett-munger-2026-12"
+            "nom": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-48-9-141627784.html"
           }
         },
         {
-          "date": "2026-11-23",
-          "texte": "Fortune titre sur une bulle IA « qui a éclaté ». UBS, cité plus tôt par Fortune (21/11) : le débat a changé, il ne s’agit plus de savoir si l’investissement IA continue, mais s’il rapporte assez aux actionnaires.",
+          "date": "2026-12-17",
+          "texte": "The Motley Fool : les revenus annualisés d’OpenAI auraient stagné vers 50 Mds $ en novembre (près de 20 % sous sa cible interne), alors que Nvidia a garanti jusqu’à 105 Mds $ de baux de data centers liés à OpenAI.",
           "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/11/23/ai-bubble-krugman-stoller-dean-baker-wall-street-recession-wealth-effect/"
-          }
-        },
-        {
-          "date": "2026-11-21",
-          "texte": "Selon Fortune : Anthropic a levé 93,5 Md$ (plus grande IPO devant SpaceX, 85,7 Md$) ; l’action a fini le vendredi 20 novembre à 88,91 $, peu au-dessus du prix d’introduction de 83 $. Morgan Stanley, chef de file chargé de soutenir le cours, a clôturé sa position de soutien. Dan Niles sur CNBC : croissance séquentielle combinée Anthropic + OpenAI passée de 75 % au T2 à 48 % au T3, pertes combinées d’environ 7,9 à 8,4 Md$.",
-          "source": {
-            "nom": "Fortune",
-            "url": "https://fortune.com/2026/11/21/goldman-sachs-sp-500-correction-ai-unwind-bottom-three-conditions-hedge-funds-positioning/"
+            "nom": "The Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/17/openai-s-usd750-billion-bill-could-become-a-usd105-billion-problem-for-nvidia/"
           }
         }
       ],
@@ -1184,7 +1049,7 @@
       "titre": "Crise de la dette française",
       "type": "Peur",
       "stade": "déjà grand public",
-      "arrivee_estimee": "déjà là ; relancé par S&P (perspective négative) et la récession technique (27/11)",
+      "arrivee_estimee": "déjà là ; avis Fitch du 21/12 après l’adoption du budget 2027",
       "arrivee_debut": "2026-11-27",
       "secteurs": [
         "Obligations souveraines",
@@ -1196,7 +1061,7 @@
         "spread OAT-Bund",
         "banques françaises"
       ],
-      "lecture": "La peur de la dette reflue (OAT 10 ans à 4,42 % le 14/12) : risque = censure surprise sur le budget 2027.",
+      "lecture": "Budget 2027 adopté mais Fitch juge les coupes de dépenses insuffisantes avec une OAT 10 ans à 4,53 % : risque = nouvelle dégradation souveraine en 2027.",
       "risque": "Une hausse des taux de 1 point fait beaucoup baisser le prix d’une obligation longue. Le rendement n’est acquis que si on porte le titre jusqu’à l’échéance. Flat tax 30 %, hors PEA. Taux exact des OAT 10 ans au 26/11/2026 : non trouvé dans cette mise à jour (derniers chiffres publics cités en octobre).",
       "acteurs": [
         "medias-amplificateurs",
@@ -1204,51 +1069,27 @@
       ],
       "signaux": [
         {
+          "date": "2026-12-21",
+          "texte": "BFM / Boursorama : Fitch Ratings (A+ / perspective négative) salue l’adoption du budget 2027 qui éloigne l’incertitude politique à court terme, mais pointe que la France ne réduit pas assez ses dépenses et recourt trop à la fiscalité.",
+          "source": {
+            "nom": "BFM",
+            "url": "https://www.bfmtv.com/economie/economie-social/finances-publiques/l-agence-fitch-salue-l-adoption-du-budget-2027-qui-eloigne-l-incertitude-politique-mais-trouve-que-la-france-ne-baisse-pas-assez-ses-depenses-et-a-trop-recours-a-la-fiscalite_AD-202612210519.html"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "texte": "bondScovery : le taux de l’OAT française à 10 ans s’établit à 4,53 % le 21/12 (contre 3,44 % sur le 2 ans, soit une pente de +109 pb).",
+          "source": {
+            "nom": "bondScovery",
+            "url": "https://bondscovery.com/yield-curve/french-oat"
+          }
+        },
+        {
           "date": "2026-12-14",
           "texte": "ABC Bourse (Agefi-Dow Jones) : OAT 10 ans stable à 4,42 % ; 49.3 vendredi sur le budget de la Sécurité sociale 2027, motions de censure examinées lundi, que le RN dit ne pas voter. Capital (10/12) : échec de la CMP sur le budget de l’État.",
           "source": {
             "nom": "ABC Bourse (Agefi-Dow Jones)",
             "url": "https://www.abcbourse.com/marches/les-taux-en-ordre-disperse-l-oat-impassible-face-aux-debats-budgetaires_707575"
-          }
-        },
-        {
-          "date": "2026-12-07",
-          "texte": "L’Agefi : l’OAT 10 ans revient à 4,48 %, plus bas depuis le 23/09 (pic de plus de 5,1 % en octobre) ; écart avec l’Allemagne à 126 pb contre 173 pb le 22/10, aidé par la perspective d’un 49-3 sur le budget 2027 cette semaine.",
-          "source": {
-            "nom": "L’Agefi",
-            "url": "https://www.agefi.fr/news/economie-marches/le-taux-souverain-francais-poursuit-sa-detente-grace-au-budget-et-au-gre-des-sondages"
-          }
-        },
-        {
-          "date": "2026-11-27",
-          "texte": "S&P maintient la France à A+ mais passe la perspective à négative (déficits plus élevés, polarisation politique après 2027). Reuters : l’OAT 10 ans a dépassé 5,14 % en octobre, plus haut depuis 2002.",
-          "source": {
-            "nom": "Reuters",
-            "url": "https://www.reuters.com/5f374b32b07b/markets/currencies/sp-revises-france-outlook-negative-mounting-budget-pressures-weak-growth-2026-11-27/"
-          }
-        },
-        {
-          "date": "2026-11-27",
-          "texte": "Insee : PIB −0,2 % au 3e trimestre après une révision du 2e trimestre ; franceinfo et France 24 titrent sur l’entrée en récession technique.",
-          "source": {
-            "nom": "Insee",
-            "url": "https://www.insee.fr/fr/statistiques/9165918"
-          }
-        },
-        {
-          "date": "2026-10-03",
-          "texte": "BFM Business consacre un explainer à la « crise » de la dette française, alors que le taux à 10 ans est évoqué autour de 5 % et le spread avec l’Allemagne autour de 1,58 point (exemple BFM : Allemagne 3,42 %, France 5 %). Dette à 119 % du PIB, 3 595,5 Md€ fin T2 2026. BFM rappelle que le taux moyen du stock n’est pas 5 % (2,2 % cette année selon Rexecode, cité par BFM) et que la France continue d’emprunter.",
-          "source": {
-            "nom": "BFM Business",
-            "url": "https://www.bfmtv.com/economie/economie-social/finances-publiques/la-france-emprunte-a-5-et-alors-quel-est-le-probleme-taux-a-10-ans-oat-spread-on-vous-explique-la-crise-de-la-dette-francaise-sans-jargon-financier_AV-202610030055.html"
-          }
-        },
-        {
-          "date": "2026-10",
-          "texte": "Les Échos : une adjudication d’OAT 10 ans encore bien demandée (plus de 12 Md€ demandés pour 6,27 Md€ servis) alors que le taux est décrit comme particulièrement élevé (4,93 % dans l’article). Date de publication exacte au jour près : non trouvée au-delà du contexte d’octobre 2026.",
-          "source": {
-            "nom": "Les Échos",
-            "url": "https://www.lesechos.fr/finance-marches/marches-financiers/dette-le-taux-demprunt-a-dix-ans-de-la-france-a-son-plus-haut-depuis-2002-2254465"
           }
         }
       ],
@@ -1412,6 +1253,15 @@
       ],
       "exemples": [
         {
+          "titre": "Short Anthropic en préparation et alerte Oracle, 21 décembre 2026",
+          "date": "2026-12-21",
+          "fait": "Dans son Substack Cassandra Unchained (relayé par TipRanks), Burry affirme que la bulle IA a déjà éclaté et deviendra visible en 2027, indique qu’Anthropic (ANT) approche de son prix d’entrée pour une vente à découvert importante, et avertit sur l’exposition d’Oracle aux engagements d’OpenAI.",
+          "source": {
+            "nom": "TipRanks",
+            "url": "https://www.tipranks.com/news/michael-burry-is-getting-ready-to-short-this-ai-giant-heres-why"
+          }
+        },
+        {
           "titre": "Shorts « Generals », Substack de décembre 2026",
           "date": "2026-12-01",
           "fait": "Burry publie sur Substack une liste de shorts sur des valeurs réputées sûres (Apple, Costco, Coca-Cola, JPMorgan…) et des puts sur Apple, Apollo et Morgan Stanley, en se disant « loaded for bear ». Position déclarée par le gérant lui-même.",
@@ -1428,15 +1278,6 @@
             "nom": "Bloomberg",
             "url": "https://www.bloomberg.com/news/articles/2025-11-04/burry-discloses-puts-on-nvidia-and-palantir-after-bubble-warning"
           }
-        },
-        {
-          "titre": "Précision Tesla, 2021",
-          "date": "2021-10-15",
-          "fait": "Burry a déclaré n’être plus baissier sur Tesla et que sa position en puts n’était « qu’un trade », après une couverture médiatique qu’il jugeait exagérée sur la taille du pari.",
-          "source": {
-            "nom": "CNBC",
-            "url": "https://www.cnbc.com/2021/10/15/michael-burry-says-hes-no-longer-betting-against-tesla-and-that-his-put-position-was-just-a-trade.html"
-          }
         }
       ]
     },
@@ -1451,6 +1292,15 @@
         "Formules très confiantes (« conviction », « optimistic »)"
       ],
       "exemples": [
+        {
+          "titre": "Vente de 48,9 M$ de Nvidia et rotation vers la biotech, 21 décembre 2026",
+          "date": "2026-12-21",
+          "fait": "Selon les relevés de transactions relayés par Yahoo Finance / GuruFocus, ARK Invest a cédé 48,9 M$ de Nvidia la semaine dernière (sa plus grosse vente) et allégé Palantir, Meta et Amazon, tout en achetant 58,6 M$ d’Absci, 13,2 M$ de CRISPR Therapeutics et 10,6 M$ de TSMC.",
+          "source": {
+            "nom": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-48-9-141627784.html"
+          }
+        },
         {
           "titre": "IPO Anthropic, 20 novembre 2026",
           "date": "2026-11-20",

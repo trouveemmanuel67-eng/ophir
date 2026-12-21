@@ -422,6 +422,55 @@
       ],
       "libelle": "CFD 20/12 · long 17 866,54 $ · short 3 345,07 $ · net +14 521,47 $ · 63,7 % du patrimoine · XPD 40,9 % du nominal · niveau de marge 89 % (relevé : valeur 2 841,18 $ ÷ marge réservée 3 206,14 $) · alerte : XPD : 40,9 % du nominal CFD, au-dessus du seuil de 25 %. MARGE : niveau de marge 89 % (relevé), palier d'alerte 90 % franchi (alertes tous les 10 points ; repères Revolut : appel de marge sous 80 %, fermeture forcée à 50 %) : risque d'appel de marge ou de fermeture forcée si les cours bougent.",
       "note": "Cours : derniers cours au livre (Revolut 15/12/2026 16:07 Europe/Paris). Solde du compte CFD 3 039,38 $, à relire, non inventé. Le patrimoine retient ce solde, pas l'exposition. Niveau de marge = valeur du compte CFD (2 841,18 $) ÷ marge réservée (3 206,14 $, relevée sur Revolut) × 100 = 88,60 %, affiché 89 % par Revolut (« Maintenance margin »). Revolut ferme les positions sous 1 603,07 $ de valeur de compte (50 % de la marge réservée). Repères : Revolut 1er appel de marge sous 80 %, 2e sous 60 %, fermeture forcée à 50 %, fin de liquidation à 70 % ; le titulaire retient 70 % comme début de liquidation."
+    },
+    {
+      "date": "2026-12-21",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-21T17:40:00+01:00",
+      "marge_reservee_compte_usd": 3333.31,
+      "marge_reservee_source": "relevé",
+      "valeur_compte_marge_usd": 3332.12,
+      "niveau_marge_pct": 99.96,
+      "niveau_marge_affiche_pct": 100,
+      "marge_releve_le": "2026-12-21T17:40:00+01:00",
+      "seuil_fermeture_usd": 1666.66,
+      "niveau_marge_estime": false,
+      "palier_marge_franchi_pct": 100,
+      "prochain_palier_marge_pct": 90,
+      "cfd_cash_usd": 0.0,
+      "n_lignes": 17,
+      "n_long": 10,
+      "n_short": 7,
+      "nominal_long_usd": 17866.54,
+      "nominal_short_usd": 3345.07,
+      "nominal_total_usd": 21211.61,
+      "net_usd": 14521.47,
+      "patrimoine_usd": 33293.53,
+      "nominal_pct_patrimoine": 63.71,
+      "net_pct_patrimoine": 43.62,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8675.4,
+        "pct_nominal": 40.9
+      },
+      "marge_utilisee_usd": 3333.31,
+      "marge_n_lignes": 16,
+      "marge_sans_relecture": [],
+      "ordres_en_attente_exclus": [],
+      "cours_maj": {
+        "at": "2026-12-15T16:07:00+01:00",
+        "source": "Revolut",
+        "label": "15/12/2026 16:07 Europe/Paris"
+      },
+      "cfd_compte_usd": 3332.12,
+      "alertes": [
+        "XPD : 40,9 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "MARGE : niveau de marge 100,0 % (marge libre 0 $), palier des 100 % franchi (prochain palier 90 % ; fermeture forcée Revolut sous 50 %, repère personnel à 70 %)."
+      ],
+      "libelle": "CFD 21/12 (17 h 40) · long 17 866,54 $ · short 3 345,07 $ · net +14 521,47 $ · XPD 40,9 % du nominal · niveau de marge 100,0 % (valeur 3 332,12 $ ÷ marge réservée 3 333,31 $, marge libre 0 $) · alerte : XPD > 25 % et palier marge 100 % franchi.",
+      "note": "Relevé Revolut CFD du 21/12/2026 à 17:40 (Europe/Paris). Valeur du compte 3 332,12 $, marge libre 0 $, marge réservée 3 333,31 $, P&L latent total ≈ -2 732,31 $. Ordre BIPC annulé à 15:11. Niveau de marge = 3 332,12 ÷ 3 333,31 × 100 = 99,96 %. Fermeture forcée Revolut sous 1 666,66 $ (50 %); repère personnel à 70 % (2 333,32 $)."
     }
   ]
 }

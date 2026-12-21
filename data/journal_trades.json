@@ -5948,6 +5948,54 @@
       "devise": "USD",
       "id_ligne": "CFD-MSI",
       "date_note": "date d'ouverture non relue"
+    },
+    {
+      "id": "crypto-btc-revolutx-vente-2026-12-21",
+      "date": "2026-12-15",
+      "heure": null,
+      "heure_libelle": null,
+      "zone": "Europe/Paris",
+      "actif": "Bitcoin",
+      "ticker": "BTC",
+      "tv": "BITSTAMP:BTCUSD",
+      "sens": "long",
+      "support": "crypto spot",
+      "compte": "Revolut X",
+      "quantite": 0.01101418,
+      "prix": 45355.15,
+      "frais": null,
+      "montant": 499.55,
+      "levier": null,
+      "raison_entree": {
+        "note_apex": null,
+        "signaux": null,
+        "source": "relevé Revolut X",
+        "note_apex_date": null
+      },
+      "sortie": {
+        "date": "2026-12-21",
+        "heure": "12:07",
+        "prix": 45110.0,
+        "pnl_usd": -2.7,
+        "pnl_qualite": "exact",
+        "frais": null,
+        "net": 496.85,
+        "note": "Vente au marché de 0,01101418 BTC à 45 110 $ sur Revolut X (496,85 $). Perte réalisée ≈ -2,70 $ (-0,54 %) vs entrée enregistrée à 45 355,15 $ (499,55 $). Heure revx 12:07:13 sans fuseau (12 h 07 ou 13 h 07 Paris)."
+      },
+      "duree": "6 j",
+      "lecon": "non renseigné",
+      "statut": "cloture",
+      "evenements": [],
+      "sources_donnees": [
+        "revx CLI, relevé du 21/12/2026 17:37 Europe/Paris"
+      ],
+      "devise": "USD",
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null
     }
   ],
   "bilans_cfd": [
