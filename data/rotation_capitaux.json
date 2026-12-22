@@ -1,65 +1,26 @@
 {
   "titre": "Rotation de capitaux la plus probable",
-  "updated": "2026-12-20 22:56",
+  "updated": "2026-12-22 23:07",
   "updated_tz": "Europe/Paris",
   "ok": true,
   "affichage": {
-    "ligne": "Immobilier → Crypto · confiance faible",
+    "ligne": "Immobilier → Métaux · confiance faible",
     "from_label": "Immobilier",
-    "to_label": "Crypto",
+    "to_label": "Métaux",
     "confiance": "faible",
-    "infobulle": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 61,6 / 100 ; essoufflement 55,2 ; RSI 55,2 ; perf. 21 j +1,35 % (-0,38 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 13,0 / 100 ; retournement 64,8 ; RSI 43,3 ; perf. 21 j -14,53 % (+6,32 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+    "infobulle": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 65,9 / 100 ; essoufflement 21,3 ; RSI 58,6 ; perf. 21 j +1,91 % (+1,84 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Métaux (Métaux : sentiment 23,4 / 100 ; retournement 100,0 ; RSI 42,0 ; perf. 21 j +2,01 % (+12,52 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
     "secteurs": {
       "ligne": "Consommation de base → Technologie · confiance faible",
       "from_label": "Consommation de base",
       "to_label": "Technologie",
       "confiance": "faible",
-      "infobulle": "Score de sortie le plus élevé côté Consommation de base (Consommation de base : sentiment 47,9 / 100 ; essoufflement 85,7 ; RSI 45,8 ; perf. 21 j -2,24 % (-2,98 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Technologie (Technologie : sentiment 39,5 / 100 ; retournement 85,8 ; RSI 55,0 ; perf. 21 j +2,72 % (+11,61 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
+      "infobulle": "Score de sortie le plus élevé côté Consommation de base (Consommation de base : sentiment 40,9 / 100 ; essoufflement 100,0 ; RSI 42,1 ; perf. 21 j -2,76 % (-4,87 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Technologie (Technologie : sentiment 40,9 / 100 ; retournement 100,0 ; RSI 51,2 ; perf. 21 j +10,56 % (+13,71 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
     }
   },
   "classes": {
     "ok": true,
     "titre": "Rotation entre classes d'actifs",
     "paire": {
-      "from_id": "immobilier",
-      "from_label": "Immobilier",
-      "to_id": "crypto",
-      "to_label": "Crypto",
-      "affichage": "Immobilier → Crypto",
-      "score_combine": 64.6,
-      "from": {
-        "id": "immobilier",
-        "label": "Immobilier",
-        "sortie": 57.8,
-        "entree": 42.2,
-        "sentiment": 61.6,
-        "rsi": 55.2,
-        "fade": 55.2,
-        "turn": 44.8,
-        "ret21_pct": 1.35,
-        "delta_ret21_pct": -0.38,
-        "missing": []
-      },
-      "to": {
-        "id": "crypto",
-        "label": "Crypto",
-        "sortie": 28.8,
-        "entree": 71.3,
-        "sentiment": 13.0,
-        "rsi": 43.3,
-        "fade": 35.2,
-        "turn": 64.8,
-        "ret21_pct": -14.53,
-        "delta_ret21_pct": 6.32,
-        "missing": []
-      },
-      "pourquoi": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 61,6 / 100 ; essoufflement 55,2 ; RSI 55,2 ; perf. 21 j +1,35 % (-0,38 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 13,0 / 100 ; retournement 64,8 ; RSI 43,3 ; perf. 21 j -14,53 % (+6,32 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
-      "confiance": "faible",
-      "confiance_detail": "Les scores sont proches (écart mini 0,8 pts) : la paire est peu tranchée.",
-      "ecart_sortie_pts": 4.9,
-      "ecart_entree_pts": 0.8
-    },
-    "alternative": {
       "from_id": "immobilier",
       "from_label": "Immobilier",
       "to_id": "metaux",
@@ -69,51 +30,85 @@
       "from": {
         "id": "immobilier",
         "label": "Immobilier",
-        "sortie": 57.8,
-        "entree": 42.2,
-        "sentiment": 61.6,
-        "rsi": 55.2,
-        "fade": 55.2,
-        "turn": 44.8,
-        "ret21_pct": 1.35,
-        "delta_ret21_pct": -0.38,
+        "sortie": 50.3,
+        "entree": 49.7,
+        "sentiment": 65.9,
+        "rsi": 58.6,
+        "fade": 21.3,
+        "turn": 78.8,
+        "ret21_pct": 1.91,
+        "delta_ret21_pct": 1.84,
         "missing": []
       },
       "to": {
         "id": "metaux",
         "label": "Métaux",
-        "sortie": 29.5,
-        "entree": 70.5,
-        "sentiment": 18.4,
-        "rsi": 44.9,
-        "fade": 28.9,
-        "turn": 71.1,
-        "ret21_pct": -2.86,
-        "delta_ret21_pct": 5.45,
+        "sortie": 22.0,
+        "entree": 78.0,
+        "sentiment": 23.4,
+        "rsi": 42.0,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 2.01,
+        "delta_ret21_pct": 12.52,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 61,6 / 100 ; essoufflement 55,2 ; RSI 55,2 ; perf. 21 j +1,35 % (-0,38 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Métaux (Métaux : sentiment 18,4 / 100 ; retournement 71,1 ; RSI 44,9 ; perf. 21 j -2,86 % (+5,45 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
+      "pourquoi": "Score de sortie le plus élevé côté Immobilier (Immobilier : sentiment 65,9 / 100 ; essoufflement 21,3 ; RSI 58,6 ; perf. 21 j +1,91 % (+1,84 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Métaux (Métaux : sentiment 23,4 / 100 ; retournement 100,0 ; RSI 42,0 ; perf. 21 j +2,01 % (+12,52 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+      "confiance": "faible",
+      "confiance_detail": "Les scores sont proches (écart mini 3,5 pts) : la paire est peu tranchée.",
+      "ecart_sortie_pts": 3.5,
+      "ecart_entree_pts": 9.2
+    },
+    "alternative": {
+      "from_id": "energie",
+      "from_label": "Énergie",
+      "to_id": "metaux",
+      "to_label": "Métaux",
+      "affichage": "Énergie → Métaux",
+      "score_combine": 62.4,
+      "from": {
+        "id": "energie",
+        "label": "Énergie",
+        "sortie": 46.8,
+        "entree": 53.2,
+        "sentiment": 47.7,
+        "rsi": 47.5,
+        "fade": 45.0,
+        "turn": 55.0,
+        "ret21_pct": 1.55,
+        "delta_ret21_pct": 0.87,
+        "missing": []
+      },
+      "to": {
+        "id": "metaux",
+        "label": "Métaux",
+        "sortie": 22.0,
+        "entree": 78.0,
+        "sentiment": 23.4,
+        "rsi": 42.0,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 2.01,
+        "delta_ret21_pct": 12.52,
+        "missing": []
+      },
+      "pourquoi": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 47,7 / 100 ; essoufflement 45,0 ; RSI 47,5 ; perf. 21 j +1,55 % (+0,87 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Métaux (Métaux : sentiment 23,4 / 100 ; retournement 100,0 ; RSI 42,0 ; perf. 21 j +2,01 % (+12,52 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
     },
     "classement_sortie": [
       {
         "id": "immobilier",
         "label": "Immobilier",
-        "sortie": 57.8
+        "sortie": 50.3
       },
       {
         "id": "energie",
         "label": "Énergie",
-        "sortie": 52.9
+        "sortie": 46.8
       },
       {
         "id": "obligations",
         "label": "Obligations",
-        "sortie": 43.3
-      },
-      {
-        "id": "actions",
-        "label": "Actions",
-        "sortie": 43.3
+        "sortie": 45.3
       },
       {
         "id": "liquidites",
@@ -121,26 +116,36 @@
         "sortie": 40.6
       },
       {
-        "id": "metaux",
-        "label": "Métaux",
-        "sortie": 29.5
+        "id": "actions",
+        "label": "Actions",
+        "sortie": 38.0
       },
       {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 28.8
+        "sortie": 31.2
+      },
+      {
+        "id": "metaux",
+        "label": "Métaux",
+        "sortie": 22.0
       }
     ],
     "classement_entree": [
       {
-        "id": "crypto",
-        "label": "Crypto",
-        "entree": 71.3
-      },
-      {
         "id": "metaux",
         "label": "Métaux",
-        "entree": 70.5
+        "entree": 78.0
+      },
+      {
+        "id": "crypto",
+        "label": "Crypto",
+        "entree": 68.8
+      },
+      {
+        "id": "actions",
+        "label": "Actions",
+        "entree": 62.0
       },
       {
         "id": "liquidites",
@@ -148,207 +153,202 @@
         "entree": 59.4
       },
       {
-        "id": "actions",
-        "label": "Actions",
-        "entree": 56.7
-      },
-      {
         "id": "obligations",
         "label": "Obligations",
-        "entree": 56.7
+        "entree": 54.7
       },
       {
         "id": "energie",
         "label": "Énergie",
-        "entree": 47.2
+        "entree": 53.2
       },
       {
         "id": "immobilier",
         "label": "Immobilier",
-        "entree": 42.2
+        "entree": 49.7
       }
     ],
     "lignes": [
       {
         "id": "actions",
         "label": "Actions",
-        "sentiment": 42.0,
+        "sentiment": 46.8,
         "sentiment_detail": [
           {
             "id": "XLK",
-            "value": 39.5,
+            "value": 40.9,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLF",
-            "value": 33.7,
+            "value": 39.9,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLE",
-            "value": 28.2,
+            "value": 38.4,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLV",
-            "value": 49.3,
+            "value": 54.1,
             "label": "Neutre",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLI",
-            "value": 35.2,
+            "value": 41.7,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLC",
-            "value": 56.5,
+            "value": 63.7,
             "label": "Avidité",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLY",
-            "value": 45.5,
+            "value": 53.5,
             "label": "Neutre",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLP",
-            "value": 47.9,
-            "label": "Neutre",
-            "date": "2026-12-18"
+            "value": 40.9,
+            "label": "Peur",
+            "date": "2026-12-22"
           },
           {
             "id": "XLU",
-            "value": 35.4,
+            "value": 42.0,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLRE",
-            "value": 62.2,
+            "value": 66.9,
             "label": "Avidité",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "XLB",
-            "value": 28.1,
+            "value": 32.8,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Moyenne simple des 11 secteurs GICS US (ETF SPDR).",
-        "rsi": 51.0,
-        "fade": 37.2,
-        "turn": 62.8,
-        "ret21_pct": -0.0,
-        "delta_ret21_pct": 1.4,
+        "rsi": 52.0,
+        "fade": 12.3,
+        "turn": 87.7,
+        "ret21_pct": 4.13,
+        "delta_ret21_pct": 3.27,
         "prix": {
-          "date": "2026-12-18",
-          "close": 239.5889,
-          "rsi": 51.0,
-          "ret21_pct": -0.0,
-          "ret21_prev_pct": -1.41,
-          "delta_ret21_pct": 1.4,
-          "vol20_ann_pct": 18.87,
-          "vol21_pct": 5.45,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 240.1131,
+          "rsi": 52.0,
+          "ret21_pct": 4.13,
+          "ret21_prev_pct": 0.86,
+          "delta_ret21_pct": 3.27,
+          "vol20_ann_pct": 15.02,
+          "vol21_pct": 4.34,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLK",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLF",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLE",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLV",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLI",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLC",
-            "last": "2026-12-18",
-            "n": 2138
+            "last": "2026-12-22",
+            "n": 2140
           },
           {
             "ticker": "XLY",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLP",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLU",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLRE",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "XLB",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 43.3,
-        "entree": 56.7,
+        "date_prix": "2026-12-22",
+        "sortie": 38.0,
+        "entree": 62.0,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 42.0,
+            "value": 46.8,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 37.2,
+            "value": 12.3,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 51.0,
+            "value": 52.0,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 58.0,
+            "value": 53.2,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 62.8,
+            "value": 87.7,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 49.0,
+            "value": 48.0,
             "poids": 0.3
           }
         ],
@@ -357,183 +357,183 @@
       {
         "id": "obligations",
         "label": "Obligations",
-        "sentiment": 49.6,
+        "sentiment": 48.7,
         "sentiment_detail": [
           {
             "id": "oblig:tcourt",
-            "value": 27.1,
+            "value": 25.1,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:tlong",
-            "value": 55.9,
-            "label": "Avidité",
-            "date": "2026-12-18"
+            "value": 50.3,
+            "label": "Neutre",
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:t710",
-            "value": 47.7,
-            "label": "Neutre",
-            "date": "2026-12-18"
+            "value": 43.9,
+            "label": "Peur",
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:agg",
-            "value": 45.0,
-            "label": "Neutre",
-            "date": "2026-12-18"
+            "value": 41.7,
+            "label": "Peur",
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:usig",
-            "value": 49.2,
+            "value": 46.6,
             "label": "Neutre",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:hy",
-            "value": 39.9,
+            "value": 44.1,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:infl",
-            "value": 35.3,
+            "value": 33.6,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:em",
-            "value": 36.6,
+            "value": 43.7,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:eurgov",
-            "value": 70.5,
+            "value": 66.0,
             "label": "Avidité",
-            "date": "2026-12-17"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:eurig",
-            "value": 62.0,
+            "value": 65.8,
             "label": "Avidité",
-            "date": "2026-12-17"
+            "date": "2026-12-22"
           },
           {
             "id": "oblig:de",
-            "value": 76.6,
+            "value": 75.2,
             "label": "Euphorie",
-            "date": "2026-12-17"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Moyenne simple des 11 indicateurs obligataires APEX (US, Europe, HY, TIPS, émergents).",
-        "rsi": 43.6,
-        "fade": 34.7,
-        "turn": 65.3,
-        "ret21_pct": 0.14,
-        "delta_ret21_pct": 0.92,
+        "rsi": 41.5,
+        "fade": 44.7,
+        "turn": 55.3,
+        "ret21_pct": -0.46,
+        "delta_ret21_pct": 0.32,
         "prix": {
-          "date": "2026-12-18",
-          "close": 83.5619,
-          "rsi": 43.6,
-          "ret21_pct": 0.14,
-          "ret21_prev_pct": -0.78,
-          "delta_ret21_pct": 0.92,
-          "vol20_ann_pct": 5.06,
-          "vol21_pct": 1.46,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 83.4413,
+          "rsi": 41.5,
+          "ret21_pct": -0.46,
+          "ret21_prev_pct": -0.77,
+          "delta_ret21_pct": 0.32,
+          "vol20_ann_pct": 4.63,
+          "vol21_pct": 1.34,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "SHY",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "IEF",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "TLT",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "AGG",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "LQD",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "HYG",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "TIP",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "EMB",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "EUNH.DE",
-            "last": "2026-12-17",
-            "n": 2428
+            "last": "2026-12-22",
+            "n": 2429
           },
           {
             "ticker": "EUN5.DE",
-            "last": "2026-12-17",
-            "n": 2426
+            "last": "2026-12-22",
+            "n": 2427
           },
           {
             "ticker": "EXX6.DE",
-            "last": "2026-12-17",
-            "n": 2426
+            "last": "2026-12-22",
+            "n": 2427
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 43.3,
-        "entree": 56.7,
+        "date_prix": "2026-12-22",
+        "sortie": 45.3,
+        "entree": 54.7,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 49.6,
+            "value": 48.7,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 34.7,
+            "value": 44.7,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 43.6,
+            "value": 41.5,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 50.4,
+            "value": 51.3,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 65.3,
+            "value": 55.3,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 56.4,
+            "value": 58.5,
             "poids": 0.3
           }
         ],
@@ -542,106 +542,106 @@
       {
         "id": "metaux",
         "label": "Métaux",
-        "sentiment": 18.4,
+        "sentiment": 23.4,
         "sentiment_detail": [
           {
             "id": "metal:or",
-            "value": 15.9,
+            "value": 23.9,
             "label": "Peur extrême",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "metal:argent",
-            "value": 15.8,
+            "value": 20.9,
             "label": "Peur extrême",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "metal:platine",
-            "value": 18.7,
+            "value": 23.1,
             "label": "Peur extrême",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "metal:palladium",
-            "value": 23.1,
-            "label": "Peur extrême",
-            "date": "2026-12-18"
+            "value": 25.7,
+            "label": "Peur",
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Moyenne simple or, argent, platine, palladium (contrats Yahoo).",
-        "rsi": 44.9,
-        "fade": 28.9,
-        "turn": 71.1,
-        "ret21_pct": -2.86,
-        "delta_ret21_pct": 5.45,
+        "rsi": 42.0,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 2.01,
+        "delta_ret21_pct": 12.52,
         "prix": {
-          "date": "2026-12-18",
-          "close": 222.899,
-          "rsi": 44.9,
-          "ret21_pct": -2.86,
-          "ret21_prev_pct": -8.31,
-          "delta_ret21_pct": 5.45,
-          "vol20_ann_pct": 44.7,
-          "vol21_pct": 12.9,
-          "n": 2403
+          "date": "2026-12-22",
+          "close": 218.7621,
+          "rsi": 42.0,
+          "ret21_pct": 2.01,
+          "ret21_prev_pct": -10.51,
+          "delta_ret21_pct": 12.52,
+          "vol20_ann_pct": 40.24,
+          "vol21_pct": 11.62,
+          "n": 2405
         },
         "tickers_ok": [
           {
             "ticker": "GC=F",
-            "last": "2026-12-18",
-            "n": 2404
+            "last": "2026-12-22",
+            "n": 2406
           },
           {
             "ticker": "SI=F",
-            "last": "2026-12-18",
-            "n": 2403
+            "last": "2026-12-22",
+            "n": 2405
           },
           {
             "ticker": "PL=F",
-            "last": "2026-12-18",
-            "n": 2403
+            "last": "2026-12-22",
+            "n": 2405
           },
           {
             "ticker": "PA=F",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 29.5,
-        "entree": 70.5,
+        "date_prix": "2026-12-22",
+        "sortie": 22.0,
+        "entree": 78.0,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 18.4,
+            "value": 23.4,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 28.9,
+            "value": 0.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 44.9,
+            "value": 42.0,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 81.6,
+            "value": 76.6,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 71.1,
+            "value": 100.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 55.1,
+            "value": 58.0,
             "poids": 0.3
           }
         ],
@@ -650,95 +650,95 @@
       {
         "id": "energie",
         "label": "Énergie",
-        "sentiment": 39.5,
+        "sentiment": 47.7,
         "sentiment_detail": [
           {
             "id": "energie:petrole",
-            "value": 32.0,
+            "value": 44.5,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "energie:brent",
-            "value": 30.8,
+            "value": 42.0,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "energie:gaz",
-            "value": 55.8,
+            "value": 56.6,
             "label": "Avidité",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Moyenne simple WTI, Brent et gaz naturel (contrats). Classe matières premières, distincte du secteur actions XLE.",
-        "rsi": 53.4,
-        "fade": 70.1,
-        "turn": 29.9,
-        "ret21_pct": -0.19,
-        "delta_ret21_pct": -4.14,
+        "rsi": 47.5,
+        "fade": 45.0,
+        "turn": 55.0,
+        "ret21_pct": 1.55,
+        "delta_ret21_pct": 0.87,
         "prix": {
-          "date": "2026-12-18",
-          "close": -3.4055,
-          "rsi": 53.4,
-          "ret21_pct": -0.19,
-          "ret21_prev_pct": 3.95,
-          "delta_ret21_pct": -4.14,
-          "vol20_ann_pct": 35.74,
-          "vol21_pct": 10.32,
-          "n": 2404
+          "date": "2026-12-22",
+          "close": -3.497,
+          "rsi": 47.5,
+          "ret21_pct": 1.55,
+          "ret21_prev_pct": 0.68,
+          "delta_ret21_pct": 0.87,
+          "vol20_ann_pct": 30.27,
+          "vol21_pct": 8.74,
+          "n": 2406
         },
         "tickers_ok": [
           {
             "ticker": "CL=F",
-            "last": "2026-12-18",
-            "n": 2404
+            "last": "2026-12-22",
+            "n": 2406
           },
           {
             "ticker": "BZ=F",
-            "last": "2026-12-18",
-            "n": 2405
+            "last": "2026-12-22",
+            "n": 2407
           },
           {
             "ticker": "NG=F",
-            "last": "2026-12-18",
-            "n": 2405
+            "last": "2026-12-22",
+            "n": 2407
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 52.9,
-        "entree": 47.2,
+        "date_prix": "2026-12-22",
+        "sortie": 46.8,
+        "entree": 53.2,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 39.5,
+            "value": 47.7,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 70.1,
+            "value": 45.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 53.4,
+            "value": 47.5,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 60.5,
+            "value": 52.3,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 29.9,
+            "value": 55.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 46.6,
+            "value": 52.5,
             "poids": 0.3
           }
         ],
@@ -747,78 +747,78 @@
       {
         "id": "crypto",
         "label": "Crypto",
-        "sentiment": 13.0,
+        "sentiment": 12.0,
         "sentiment_detail": [
           {
             "id": "crypto",
-            "value": 13.0,
+            "value": 12.0,
             "label": "Peur extrême",
-            "date": "2026-12-20"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Crypto Fear & Greed d'alternative.me (officiel). Momentum : moyenne Bitcoin et Ether.",
-        "rsi": 43.3,
-        "fade": 35.2,
-        "turn": 64.8,
-        "ret21_pct": -14.53,
-        "delta_ret21_pct": 6.32,
+        "rsi": 47.6,
+        "fade": 40.3,
+        "turn": 59.7,
+        "ret21_pct": -12.65,
+        "delta_ret21_pct": 4.4,
         "prix": {
-          "date": "2026-12-20",
-          "close": 755.1215,
-          "rsi": 43.3,
-          "ret21_pct": -14.53,
-          "ret21_prev_pct": -20.85,
-          "delta_ret21_pct": 6.32,
-          "vol20_ann_pct": 74.12,
-          "vol21_pct": 21.4,
-          "n": 3329
+          "date": "2026-12-22",
+          "close": 771.176,
+          "rsi": 47.6,
+          "ret21_pct": -12.65,
+          "ret21_prev_pct": -17.05,
+          "delta_ret21_pct": 4.4,
+          "vol20_ann_pct": 78.49,
+          "vol21_pct": 22.66,
+          "n": 3331
         },
         "tickers_ok": [
           {
             "ticker": "BTC-USD",
-            "last": "2026-12-20",
-            "n": 3490
+            "last": "2026-12-22",
+            "n": 3492
           },
           {
             "ticker": "ETH-USD",
-            "last": "2026-12-20",
-            "n": 3329
+            "last": "2026-12-22",
+            "n": 3331
           }
         ],
-        "date_prix": "2026-12-20",
-        "sortie": 28.8,
-        "entree": 71.3,
+        "date_prix": "2026-12-22",
+        "sortie": 31.2,
+        "entree": 68.8,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 13.0,
+            "value": 12.0,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 35.2,
+            "value": 40.3,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 43.3,
+            "value": 47.6,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 87.0,
+            "value": 88.0,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 64.8,
+            "value": 59.7,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 56.7,
+            "value": 52.4,
             "poids": 0.3
           }
         ],
@@ -889,7 +889,7 @@
       {
         "id": "immobilier",
         "label": "Immobilier",
-        "sentiment": 61.6,
+        "sentiment": 65.9,
         "sentiment_detail": [
           {
             "id": "immo:fr",
@@ -899,80 +899,80 @@
           },
           {
             "id": "immo:reit_us",
-            "value": 65.2,
+            "value": 71.2,
             "label": "Avidité",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           },
           {
             "id": "immo:reit_eu",
-            "value": 66.6,
+            "value": 73.6,
             "label": "Avidité",
-            "date": "2026-12-17"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Moyenne de l'indice APEX immobilier France et des sentiments REIT US (VNQ) et Europe (EXI5). Momentum et RSI : uniquement les deux ETF REIT (pas de cours quotidien de l'immobilier physique français).",
-        "rsi": 55.2,
-        "fade": 55.2,
-        "turn": 44.8,
-        "ret21_pct": 1.35,
-        "delta_ret21_pct": -0.38,
+        "rsi": 58.6,
+        "fade": 21.3,
+        "turn": 78.8,
+        "ret21_pct": 1.91,
+        "delta_ret21_pct": 1.84,
         "prix": {
-          "date": "2026-12-17",
-          "close": 98.5174,
-          "rsi": 55.2,
-          "ret21_pct": 1.35,
-          "ret21_prev_pct": 1.73,
-          "delta_ret21_pct": -0.38,
-          "vol20_ann_pct": 12.66,
-          "vol21_pct": 3.66,
-          "n": 2361
+          "date": "2026-12-22",
+          "close": 99.1368,
+          "rsi": 58.6,
+          "ret21_pct": 1.91,
+          "ret21_prev_pct": 0.07,
+          "delta_ret21_pct": 1.84,
+          "vol20_ann_pct": 11.07,
+          "vol21_pct": 3.2,
+          "n": 2362
         },
         "tickers_ok": [
           {
             "ticker": "VNQ",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           },
           {
             "ticker": "EXI5.DE",
-            "last": "2026-12-17",
-            "n": 2426
+            "last": "2026-12-22",
+            "n": 2427
           }
         ],
-        "date_prix": "2026-12-17",
-        "sortie": 57.8,
-        "entree": 42.2,
+        "date_prix": "2026-12-22",
+        "sortie": 50.3,
+        "entree": 49.7,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 61.6,
+            "value": 65.9,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 55.2,
+            "value": 21.3,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 55.2,
+            "value": 58.6,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 38.4,
+            "value": 34.1,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 44.8,
+            "value": 78.8,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 44.8,
+            "value": 41.4,
             "poids": 0.3
           }
         ],
@@ -989,259 +989,259 @@
       "to_id": "XLK",
       "to_label": "Technologie",
       "affichage": "Consommation de base → Technologie",
-      "score_combine": 61.0,
+      "score_combine": 63.7,
       "from": {
         "id": "XLP",
         "label": "Consommation de base",
-        "sortie": 58.6,
-        "entree": 41.4,
-        "sentiment": 47.9,
-        "rsi": 45.8,
-        "fade": 85.7,
-        "turn": 14.3,
-        "ret21_pct": -2.24,
-        "delta_ret21_pct": -2.98,
+        "sortie": 59.0,
+        "entree": 41.0,
+        "sentiment": 40.9,
+        "rsi": 42.1,
+        "fade": 100.0,
+        "turn": 0.0,
+        "ret21_pct": -2.76,
+        "delta_ret21_pct": -4.87,
         "missing": []
       },
       "to": {
         "id": "XLK",
         "label": "Technologie",
-        "sortie": 36.6,
-        "entree": 63.4,
-        "sentiment": 39.5,
-        "rsi": 55.0,
-        "fade": 14.2,
-        "turn": 85.8,
-        "ret21_pct": 2.72,
-        "delta_ret21_pct": 11.61,
+        "sortie": 31.7,
+        "entree": 68.3,
+        "sentiment": 40.9,
+        "rsi": 51.2,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 10.56,
+        "delta_ret21_pct": 13.71,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Consommation de base (Consommation de base : sentiment 47,9 / 100 ; essoufflement 85,7 ; RSI 45,8 ; perf. 21 j -2,24 % (-2,98 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Technologie (Technologie : sentiment 39,5 / 100 ; retournement 85,8 ; RSI 55,0 ; perf. 21 j +2,72 % (+11,61 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+      "pourquoi": "Score de sortie le plus élevé côté Consommation de base (Consommation de base : sentiment 40,9 / 100 ; essoufflement 100,0 ; RSI 42,1 ; perf. 21 j -2,76 % (-4,87 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Technologie (Technologie : sentiment 40,9 / 100 ; retournement 100,0 ; RSI 51,2 ; perf. 21 j +10,56 % (+13,71 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
       "confiance": "faible",
-      "confiance_detail": "Les scores sont proches (écart mini 0,3 pts) : la paire est peu tranchée.",
-      "ecart_sortie_pts": 4.9,
-      "ecart_entree_pts": 0.3
+      "confiance_detail": "Les scores sont proches (écart mini 2,5 pts) : la paire est peu tranchée.",
+      "ecart_sortie_pts": 10.6,
+      "ecart_entree_pts": 2.5
     },
     "alternative": {
       "from_id": "XLP",
       "from_label": "Consommation de base",
-      "to_id": "XLF",
-      "to_label": "Finance",
-      "affichage": "Consommation de base → Finance",
-      "score_combine": 60.9,
+      "to_id": "XLB",
+      "to_label": "Matériaux",
+      "affichage": "Consommation de base → Matériaux",
+      "score_combine": 62.4,
       "from": {
         "id": "XLP",
         "label": "Consommation de base",
-        "sortie": 58.6,
-        "entree": 41.4,
-        "sentiment": 47.9,
-        "rsi": 45.8,
-        "fade": 85.7,
-        "turn": 14.3,
-        "ret21_pct": -2.24,
-        "delta_ret21_pct": -2.98,
+        "sortie": 59.0,
+        "entree": 41.0,
+        "sentiment": 40.9,
+        "rsi": 42.1,
+        "fade": 100.0,
+        "turn": 0.0,
+        "ret21_pct": -2.76,
+        "delta_ret21_pct": -4.87,
         "missing": []
       },
       "to": {
-        "id": "XLF",
-        "label": "Finance",
-        "sortie": 36.9,
-        "entree": 63.1,
-        "sentiment": 33.7,
-        "rsi": 45.9,
-        "fade": 32.3,
-        "turn": 67.7,
-        "ret21_pct": -2.68,
-        "delta_ret21_pct": 1.97,
+        "id": "XLB",
+        "label": "Matériaux",
+        "sortie": 34.2,
+        "entree": 65.8,
+        "sentiment": 32.8,
+        "rsi": 41.0,
+        "fade": 29.3,
+        "turn": 70.7,
+        "ret21_pct": 1.14,
+        "delta_ret21_pct": 2.72,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Consommation de base (Consommation de base : sentiment 47,9 / 100 ; essoufflement 85,7 ; RSI 45,8 ; perf. 21 j -2,24 % (-2,98 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Finance (Finance : sentiment 33,7 / 100 ; retournement 67,7 ; RSI 45,9 ; perf. 21 j -2,68 % (+1,97 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
+      "pourquoi": "Score de sortie le plus élevé côté Consommation de base (Consommation de base : sentiment 40,9 / 100 ; essoufflement 100,0 ; RSI 42,1 ; perf. 21 j -2,76 % (-4,87 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Matériaux (Matériaux : sentiment 32,8 / 100 ; retournement 70,7 ; RSI 41,0 ; perf. 21 j +1,14 % (+2,72 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
     },
     "classement_sortie": [
       {
         "id": "XLP",
         "label": "Consommation de base",
-        "sortie": 58.6
-      },
-      {
-        "id": "XLU",
-        "label": "Services aux collectivités",
-        "sortie": 53.7
-      },
-      {
-        "id": "XLY",
-        "label": "Consommation discrétionnaire",
-        "sortie": 47.6
-      },
-      {
-        "id": "XLC",
-        "label": "Communication",
-        "sortie": 46.5
+        "sortie": 59.0
       },
       {
         "id": "XLV",
         "label": "Santé",
-        "sortie": 46.2
+        "sortie": 48.4
       },
       {
-        "id": "XLI",
-        "label": "Industrie",
-        "sortie": 44.2
-      },
-      {
-        "id": "XLRE",
-        "label": "Immobilier",
-        "sortie": 43.8
+        "id": "XLU",
+        "label": "Services aux collectivités",
+        "sortie": 48.3
       },
       {
         "id": "XLE",
         "label": "Énergie",
-        "sortie": 41.7
+        "sortie": 45.9
       },
       {
-        "id": "XLB",
-        "label": "Matériaux",
-        "sortie": 39.7
+        "id": "XLC",
+        "label": "Communication",
+        "sortie": 45.5
+      },
+      {
+        "id": "XLRE",
+        "label": "Immobilier",
+        "sortie": 43.6
+      },
+      {
+        "id": "XLI",
+        "label": "Industrie",
+        "sortie": 38.2
+      },
+      {
+        "id": "XLY",
+        "label": "Consommation discrétionnaire",
+        "sortie": 37.5
       },
       {
         "id": "XLF",
         "label": "Finance",
-        "sortie": 36.9
+        "sortie": 37.4
+      },
+      {
+        "id": "XLB",
+        "label": "Matériaux",
+        "sortie": 34.2
       },
       {
         "id": "XLK",
         "label": "Technologie",
-        "sortie": 36.6
+        "sortie": 31.7
       }
     ],
     "classement_entree": [
       {
         "id": "XLK",
         "label": "Technologie",
-        "entree": 63.4
-      },
-      {
-        "id": "XLF",
-        "label": "Finance",
-        "entree": 63.1
+        "entree": 68.3
       },
       {
         "id": "XLB",
         "label": "Matériaux",
-        "entree": 60.3
+        "entree": 65.8
       },
       {
-        "id": "XLE",
-        "label": "Énergie",
-        "entree": 58.3
-      },
-      {
-        "id": "XLRE",
-        "label": "Immobilier",
-        "entree": 56.2
-      },
-      {
-        "id": "XLI",
-        "label": "Industrie",
-        "entree": 55.8
-      },
-      {
-        "id": "XLV",
-        "label": "Santé",
-        "entree": 53.8
-      },
-      {
-        "id": "XLC",
-        "label": "Communication",
-        "entree": 53.6
+        "id": "XLF",
+        "label": "Finance",
+        "entree": 62.6
       },
       {
         "id": "XLY",
         "label": "Consommation discrétionnaire",
-        "entree": 52.4
+        "entree": 62.5
+      },
+      {
+        "id": "XLI",
+        "label": "Industrie",
+        "entree": 61.8
+      },
+      {
+        "id": "XLRE",
+        "label": "Immobilier",
+        "entree": 56.4
+      },
+      {
+        "id": "XLC",
+        "label": "Communication",
+        "entree": 54.5
+      },
+      {
+        "id": "XLE",
+        "label": "Énergie",
+        "entree": 54.1
       },
       {
         "id": "XLU",
         "label": "Services aux collectivités",
-        "entree": 46.3
+        "entree": 51.7
+      },
+      {
+        "id": "XLV",
+        "label": "Santé",
+        "entree": 51.6
       },
       {
         "id": "XLP",
         "label": "Consommation de base",
-        "entree": 41.4
+        "entree": 41.0
       }
     ],
     "lignes": [
       {
         "id": "XLK",
         "label": "Technologie",
-        "sentiment": 39.5,
+        "sentiment": 40.9,
         "sentiment_detail": [
           {
             "id": "XLK",
-            "value": 39.5,
+            "value": 40.9,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Technologie (XLK).",
-        "rsi": 55.0,
-        "fade": 14.2,
-        "turn": 85.8,
-        "ret21_pct": 2.72,
-        "delta_ret21_pct": 11.61,
+        "rsi": 51.2,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 10.56,
+        "delta_ret21_pct": 13.71,
         "prix": {
-          "date": "2026-12-18",
-          "close": 168.27,
-          "rsi": 55.0,
-          "ret21_pct": 2.72,
-          "ret21_prev_pct": -8.89,
-          "delta_ret21_pct": 11.61,
-          "vol20_ann_pct": 56.15,
-          "vol21_pct": 16.21,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 164.74,
+          "rsi": 51.2,
+          "ret21_pct": 10.56,
+          "ret21_prev_pct": -3.15,
+          "delta_ret21_pct": 13.71,
+          "vol20_ann_pct": 39.47,
+          "vol21_pct": 11.4,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLK",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 36.6,
-        "entree": 63.4,
+        "date_prix": "2026-12-22",
+        "sortie": 31.7,
+        "entree": 68.3,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 39.5,
+            "value": 40.9,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 14.2,
+            "value": 0.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 55.0,
+            "value": 51.2,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 60.5,
+            "value": 59.1,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 85.8,
+            "value": 100.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 45.0,
+            "value": 48.8,
             "poids": 0.3
           }
         ],
@@ -1250,73 +1250,73 @@
       {
         "id": "XLF",
         "label": "Finance",
-        "sentiment": 33.7,
+        "sentiment": 39.9,
         "sentiment_detail": [
           {
             "id": "XLF",
-            "value": 33.7,
+            "value": 39.9,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Finance (XLF).",
-        "rsi": 45.9,
-        "fade": 32.3,
-        "turn": 67.7,
-        "ret21_pct": -2.68,
-        "delta_ret21_pct": 1.97,
+        "rsi": 48.3,
+        "fade": 23.1,
+        "turn": 76.9,
+        "ret21_pct": 1.25,
+        "delta_ret21_pct": 2.63,
         "prix": {
-          "date": "2026-12-18",
-          "close": 54.91,
-          "rsi": 45.9,
-          "ret21_pct": -2.68,
-          "ret21_prev_pct": -4.65,
-          "delta_ret21_pct": 1.97,
-          "vol20_ann_pct": 19.34,
-          "vol21_pct": 5.58,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 55.25,
+          "rsi": 48.3,
+          "ret21_pct": 1.25,
+          "ret21_prev_pct": -1.38,
+          "delta_ret21_pct": 2.63,
+          "vol20_ann_pct": 16.95,
+          "vol21_pct": 4.89,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLF",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 36.9,
-        "entree": 63.1,
+        "date_prix": "2026-12-22",
+        "sortie": 37.4,
+        "entree": 62.6,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 33.7,
+            "value": 39.9,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 32.3,
+            "value": 23.1,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 45.9,
+            "value": 48.3,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 66.3,
+            "value": 60.1,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 67.7,
+            "value": 76.9,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 54.1,
+            "value": 51.7,
             "poids": 0.3
           }
         ],
@@ -1325,73 +1325,73 @@
       {
         "id": "XLE",
         "label": "Énergie",
-        "sentiment": 28.2,
+        "sentiment": 38.4,
         "sentiment_detail": [
           {
             "id": "XLE",
-            "value": 28.2,
+            "value": 38.4,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Énergie (XLE).",
-        "rsi": 44.5,
-        "fade": 57.0,
-        "turn": 43.0,
-        "ret21_pct": -2.02,
-        "delta_ret21_pct": -1.06,
+        "rsi": 50.8,
+        "fade": 50.9,
+        "turn": 49.1,
+        "ret21_pct": 1.55,
+        "delta_ret21_pct": -0.13,
         "prix": {
-          "date": "2026-12-18",
-          "close": 60.05,
-          "rsi": 44.5,
-          "ret21_pct": -2.02,
-          "ret21_prev_pct": -0.96,
-          "delta_ret21_pct": -1.06,
-          "vol20_ann_pct": 26.19,
-          "vol21_pct": 7.56,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 61.45,
+          "rsi": 50.8,
+          "ret21_pct": 1.55,
+          "ret21_prev_pct": 1.69,
+          "delta_ret21_pct": -0.13,
+          "vol20_ann_pct": 26.44,
+          "vol21_pct": 7.63,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLE",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 41.7,
-        "entree": 58.3,
+        "date_prix": "2026-12-22",
+        "sortie": 45.9,
+        "entree": 54.1,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 28.2,
+            "value": 38.4,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 57.0,
+            "value": 50.9,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 44.5,
+            "value": 50.8,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 71.8,
+            "value": 61.6,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 43.0,
+            "value": 49.1,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 55.5,
+            "value": 49.2,
             "poids": 0.3
           }
         ],
@@ -1400,73 +1400,73 @@
       {
         "id": "XLV",
         "label": "Santé",
-        "sentiment": 49.3,
+        "sentiment": 54.1,
         "sentiment_detail": [
           {
             "id": "XLV",
-            "value": 49.3,
+            "value": 54.1,
             "label": "Neutre",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Santé (XLV).",
-        "rsi": 43.1,
-        "fade": 45.1,
-        "turn": 54.9,
-        "ret21_pct": -1.73,
-        "delta_ret21_pct": 0.53,
+        "rsi": 44.6,
+        "fade": 44.5,
+        "turn": 55.5,
+        "ret21_pct": 0.73,
+        "delta_ret21_pct": 0.57,
         "prix": {
-          "date": "2026-12-18",
-          "close": 178.04,
-          "rsi": 43.1,
-          "ret21_pct": -1.73,
-          "ret21_prev_pct": -2.26,
-          "delta_ret21_pct": 0.53,
-          "vol20_ann_pct": 18.56,
-          "vol21_pct": 5.36,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 178.54,
+          "rsi": 44.6,
+          "ret21_pct": 0.73,
+          "ret21_prev_pct": 0.16,
+          "delta_ret21_pct": 0.57,
+          "vol20_ann_pct": 18.06,
+          "vol21_pct": 5.21,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLV",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 46.2,
-        "entree": 53.8,
+        "date_prix": "2026-12-22",
+        "sortie": 48.4,
+        "entree": 51.6,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 49.3,
+            "value": 54.1,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 45.1,
+            "value": 44.5,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 43.1,
+            "value": 44.6,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 50.7,
+            "value": 45.9,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 54.9,
+            "value": 55.5,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 56.9,
+            "value": 55.4,
             "poids": 0.3
           }
         ],
@@ -1475,73 +1475,73 @@
       {
         "id": "XLI",
         "label": "Industrie",
-        "sentiment": 35.2,
+        "sentiment": 41.7,
         "sentiment_detail": [
           {
             "id": "XLI",
-            "value": 35.2,
+            "value": 41.7,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Industrie (XLI).",
-        "rsi": 51.1,
-        "fade": 49.4,
-        "turn": 50.6,
-        "ret21_pct": 0.8,
-        "delta_ret21_pct": 0.1,
+        "rsi": 51.8,
+        "fade": 19.8,
+        "turn": 80.2,
+        "ret21_pct": 6.44,
+        "delta_ret21_pct": 3.92,
         "prix": {
-          "date": "2026-12-18",
-          "close": 165.98,
-          "rsi": 51.1,
-          "ret21_pct": 0.8,
-          "ret21_prev_pct": 0.7,
-          "delta_ret21_pct": 0.1,
-          "vol20_ann_pct": 28.54,
-          "vol21_pct": 8.24,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 166.44,
+          "rsi": 51.8,
+          "ret21_pct": 6.44,
+          "ret21_prev_pct": 2.52,
+          "delta_ret21_pct": 3.92,
+          "vol20_ann_pct": 22.52,
+          "vol21_pct": 6.5,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLI",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 44.2,
-        "entree": 55.8,
+        "date_prix": "2026-12-22",
+        "sortie": 38.2,
+        "entree": 61.8,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 35.2,
+            "value": 41.7,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 49.4,
+            "value": 19.8,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 51.1,
+            "value": 51.8,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 64.8,
+            "value": 58.3,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 50.6,
+            "value": 80.2,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 48.9,
+            "value": 48.2,
             "poids": 0.3
           }
         ],
@@ -1550,73 +1550,73 @@
       {
         "id": "XLC",
         "label": "Communication",
-        "sentiment": 56.5,
+        "sentiment": 63.7,
         "sentiment_detail": [
           {
             "id": "XLC",
-            "value": 56.5,
+            "value": 63.7,
             "label": "Avidité",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Communication (XLC).",
-        "rsi": 62.8,
-        "fade": 16.7,
-        "turn": 83.3,
-        "ret21_pct": 7.97,
-        "delta_ret21_pct": 5.04,
+        "rsi": 66.6,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 16.2,
+        "delta_ret21_pct": 9.53,
         "prix": {
-          "date": "2026-12-18",
-          "close": 113.99,
-          "rsi": 62.8,
-          "ret21_pct": 7.97,
-          "ret21_prev_pct": 2.92,
-          "delta_ret21_pct": 5.04,
-          "vol20_ann_pct": 26.19,
-          "vol21_pct": 7.56,
-          "n": 2138
+          "date": "2026-12-22",
+          "close": 116.23,
+          "rsi": 66.6,
+          "ret21_pct": 16.2,
+          "ret21_prev_pct": 6.66,
+          "delta_ret21_pct": 9.53,
+          "vol20_ann_pct": 21.12,
+          "vol21_pct": 6.1,
+          "n": 2140
         },
         "tickers_ok": [
           {
             "ticker": "XLC",
-            "last": "2026-12-18",
-            "n": 2138
+            "last": "2026-12-22",
+            "n": 2140
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 46.5,
-        "entree": 53.6,
+        "date_prix": "2026-12-22",
+        "sortie": 45.5,
+        "entree": 54.5,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 56.5,
+            "value": 63.7,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 16.7,
+            "value": 0.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 62.8,
+            "value": 66.6,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 43.5,
+            "value": 36.3,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 83.3,
+            "value": 100.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 37.2,
+            "value": 33.4,
             "poids": 0.3
           }
         ],
@@ -1625,73 +1625,73 @@
       {
         "id": "XLY",
         "label": "Consommation discrétionnaire",
-        "sentiment": 45.5,
+        "sentiment": 53.5,
         "sentiment_detail": [
           {
             "id": "XLY",
-            "value": 45.5,
+            "value": 53.5,
             "label": "Neutre",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Consommation discrétionnaire (XLY).",
-        "rsi": 52.4,
-        "fade": 45.5,
-        "turn": 54.5,
-        "ret21_pct": -1.28,
-        "delta_ret21_pct": 0.66,
+        "rsi": 53.6,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 5.0,
+        "delta_ret21_pct": 5.33,
         "prix": {
-          "date": "2026-12-18",
-          "close": 117.67,
-          "rsi": 52.4,
-          "ret21_pct": -1.28,
-          "ret21_prev_pct": -1.95,
-          "delta_ret21_pct": 0.66,
-          "vol20_ann_pct": 25.16,
-          "vol21_pct": 7.26,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 118.08,
+          "rsi": 53.6,
+          "ret21_pct": 5.0,
+          "ret21_prev_pct": -0.33,
+          "delta_ret21_pct": 5.33,
+          "vol20_ann_pct": 18.12,
+          "vol21_pct": 5.23,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLY",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 47.6,
-        "entree": 52.4,
+        "date_prix": "2026-12-22",
+        "sortie": 37.5,
+        "entree": 62.5,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 45.5,
+            "value": 53.5,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 45.5,
+            "value": 0.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 52.4,
+            "value": 53.6,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 54.5,
+            "value": 46.5,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 54.5,
+            "value": 100.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 47.6,
+            "value": 46.4,
             "poids": 0.3
           }
         ],
@@ -1700,73 +1700,73 @@
       {
         "id": "XLP",
         "label": "Consommation de base",
-        "sentiment": 47.9,
+        "sentiment": 40.9,
         "sentiment_detail": [
           {
             "id": "XLP",
-            "value": 47.9,
-            "label": "Neutre",
-            "date": "2026-12-18"
+            "value": 40.9,
+            "label": "Peur",
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Consommation de base (XLP).",
-        "rsi": 45.8,
-        "fade": 85.7,
-        "turn": 14.3,
-        "ret21_pct": -2.24,
-        "delta_ret21_pct": -2.98,
+        "rsi": 42.1,
+        "fade": 100.0,
+        "turn": 0.0,
+        "ret21_pct": -2.76,
+        "delta_ret21_pct": -4.87,
         "prix": {
-          "date": "2026-12-18",
-          "close": 89.14,
-          "rsi": 45.8,
-          "ret21_pct": -2.24,
-          "ret21_prev_pct": 0.74,
-          "delta_ret21_pct": -2.98,
-          "vol20_ann_pct": 14.46,
-          "vol21_pct": 4.17,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 87.96,
+          "rsi": 42.1,
+          "ret21_pct": -2.76,
+          "ret21_prev_pct": 2.11,
+          "delta_ret21_pct": -4.87,
+          "vol20_ann_pct": 16.24,
+          "vol21_pct": 4.69,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLP",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 58.6,
-        "entree": 41.4,
+        "date_prix": "2026-12-22",
+        "sortie": 59.0,
+        "entree": 41.0,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 47.9,
+            "value": 40.9,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 85.7,
+            "value": 100.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 45.8,
+            "value": 42.1,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 52.1,
+            "value": 59.1,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 14.3,
+            "value": 0.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 54.2,
+            "value": 57.9,
             "poids": 0.3
           }
         ],
@@ -1775,73 +1775,73 @@
       {
         "id": "XLU",
         "label": "Services aux collectivités",
-        "sentiment": 35.4,
+        "sentiment": 42.0,
         "sentiment_detail": [
           {
             "id": "XLU",
-            "value": 35.4,
+            "value": 42.0,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Services aux collectivités (XLU).",
-        "rsi": 48.9,
-        "fade": 83.0,
-        "turn": 17.0,
-        "ret21_pct": -1.33,
-        "delta_ret21_pct": -3.17,
+        "rsi": 50.3,
+        "fade": 54.7,
+        "turn": 45.3,
+        "ret21_pct": 0.94,
+        "delta_ret21_pct": -0.43,
         "prix": {
-          "date": "2026-12-18",
-          "close": 42.97,
-          "rsi": 48.9,
-          "ret21_pct": -1.33,
-          "ret21_prev_pct": 1.83,
-          "delta_ret21_pct": -3.17,
-          "vol20_ann_pct": 16.67,
-          "vol21_pct": 4.81,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 43.09,
+          "rsi": 50.3,
+          "ret21_pct": 0.94,
+          "ret21_prev_pct": 1.37,
+          "delta_ret21_pct": -0.43,
+          "vol20_ann_pct": 15.77,
+          "vol21_pct": 4.55,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLU",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 53.7,
-        "entree": 46.3,
+        "date_prix": "2026-12-22",
+        "sortie": 48.3,
+        "entree": 51.7,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 35.4,
+            "value": 42.0,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 83.0,
+            "value": 54.7,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 48.9,
+            "value": 50.3,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 64.6,
+            "value": 58.0,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 17.0,
+            "value": 45.3,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 51.1,
+            "value": 49.7,
             "poids": 0.3
           }
         ],
@@ -1850,73 +1850,73 @@
       {
         "id": "XLRE",
         "label": "Immobilier",
-        "sentiment": 62.2,
+        "sentiment": 66.9,
         "sentiment_detail": [
           {
             "id": "XLRE",
-            "value": 62.2,
+            "value": 66.9,
             "label": "Avidité",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Immobilier (XLRE).",
-        "rsi": 57.7,
-        "fade": 5.4,
-        "turn": 94.6,
-        "ret21_pct": 1.56,
-        "delta_ret21_pct": 3.24,
+        "rsi": 56.1,
+        "fade": 0.0,
+        "turn": 100.0,
+        "ret21_pct": 4.19,
+        "delta_ret21_pct": 4.03,
         "prix": {
-          "date": "2026-12-18",
-          "close": 44.3,
-          "rsi": 57.7,
-          "ret21_pct": 1.56,
-          "ret21_prev_pct": -1.68,
-          "delta_ret21_pct": 3.24,
-          "vol20_ann_pct": 12.57,
-          "vol21_pct": 3.63,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 44.24,
+          "rsi": 56.1,
+          "ret21_pct": 4.19,
+          "ret21_prev_pct": 0.16,
+          "delta_ret21_pct": 4.03,
+          "vol20_ann_pct": 12.13,
+          "vol21_pct": 3.5,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLRE",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 43.8,
-        "entree": 56.2,
+        "date_prix": "2026-12-22",
+        "sortie": 43.6,
+        "entree": 56.4,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 62.2,
+            "value": 66.9,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 5.4,
+            "value": 0.0,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 57.7,
+            "value": 56.1,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 37.8,
+            "value": 33.1,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 94.6,
+            "value": 100.0,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 42.3,
+            "value": 43.9,
             "poids": 0.3
           }
         ],
@@ -1925,73 +1925,73 @@
       {
         "id": "XLB",
         "label": "Matériaux",
-        "sentiment": 28.1,
+        "sentiment": 32.8,
         "sentiment_detail": [
           {
             "id": "XLB",
-            "value": 28.1,
+            "value": 32.8,
             "label": "Peur",
-            "date": "2026-12-18"
+            "date": "2026-12-22"
           }
         ],
         "sentiment_note": "Sentiment APEX du secteur US Matériaux (XLB).",
-        "rsi": 41.3,
-        "fade": 53.5,
-        "turn": 46.5,
-        "ret21_pct": -2.97,
-        "delta_ret21_pct": -0.54,
+        "rsi": 41.0,
+        "fade": 29.3,
+        "turn": 70.7,
+        "ret21_pct": 1.14,
+        "delta_ret21_pct": 2.72,
         "prix": {
-          "date": "2026-12-18",
-          "close": 48.96,
-          "rsi": 41.3,
-          "ret21_pct": -2.97,
-          "ret21_prev_pct": -2.43,
-          "delta_ret21_pct": -0.54,
-          "vol20_ann_pct": 26.66,
-          "vol21_pct": 7.7,
-          "n": 2402
+          "date": "2026-12-22",
+          "close": 48.89,
+          "rsi": 41.0,
+          "ret21_pct": 1.14,
+          "ret21_prev_pct": -1.58,
+          "delta_ret21_pct": 2.72,
+          "vol20_ann_pct": 22.76,
+          "vol21_pct": 6.57,
+          "n": 2404
         },
         "tickers_ok": [
           {
             "ticker": "XLB",
-            "last": "2026-12-18",
-            "n": 2402
+            "last": "2026-12-22",
+            "n": 2404
           }
         ],
-        "date_prix": "2026-12-18",
-        "sortie": 39.7,
-        "entree": 60.3,
+        "date_prix": "2026-12-22",
+        "sortie": 34.2,
+        "entree": 65.8,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 28.1,
+            "value": 32.8,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 53.5,
+            "value": 29.3,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 41.3,
+            "value": 41.0,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 71.9,
+            "value": 67.2,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 46.5,
+            "value": 70.7,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 58.7,
+            "value": 59.0,
             "poids": 0.3
           }
         ],

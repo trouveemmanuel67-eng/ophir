@@ -1,20 +1,31 @@
 {
  "stats": {
-  "applique": 3111,
-  "notes": 3127,
+  "applique": 3108,
+  "notes": 3129,
   "paniers_saute": 202,
-  "nc": 55,
-  "modifiees": 250,
+  "nc": 58,
+  "modifiees": 420,
   "etf_oblig_saute": 158,
   "conserve_125": 18
  },
  "changes": [
   {
    "cat": "apex_achat_v2_pilot.json",
+   "tv": "NYSE:SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "avant": 100,
+   "apres": 70,
+   "delta": -30,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_pilot.json",
    "tv": "NASDAQ:SPCX",
    "nom": "SpaceX",
-   "avant": 29,
-   "apres": 29,
+   "avant": 26,
+   "apres": 26,
    "delta": 0,
    "mm40": null,
    "etat": "n.c.",
@@ -24,8 +35,30 @@
    "cat": "apex_achat_v2_pilot.json",
    "tv": "NASDAQ:SPCX",
    "nom": "SpaceX",
-   "avant": 29,
-   "apres": 29,
+   "avant": 26,
+   "apres": 26,
+   "delta": 0,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_scores_full.json",
+   "tv": "NYSE:SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "avant": 100,
+   "apres": 70,
+   "delta": -30,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_scores_full.json",
+   "tv": "NASDAQ:SPCX",
+   "nom": "SpaceX",
+   "avant": 26,
+   "apres": 26,
    "delta": 0,
    "mm40": null,
    "etat": "n.c.",
@@ -35,89 +68,1816 @@
    "cat": "apex_achat_v2_scores_full.json",
    "tv": "NASDAQ:SPCX",
    "nom": "SpaceX",
-   "avant": 29,
-   "apres": 29,
+   "avant": 26,
+   "apres": 26,
    "delta": 0,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
   },
   {
-   "cat": "apex_achat_v2_scores_full.json",
-   "tv": "NASDAQ:SPCX",
-   "nom": "SpaceX",
-   "avant": 29,
-   "apres": 29,
-   "delta": 0,
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:RDDT",
+   "nom": "Reddit, Inc.",
+   "avant": 153,
+   "apres": 146,
+   "delta": -7,
+   "mm40": 20,
+   "etat": "applique",
+   "ecart_pct": -26.19
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:GOOGL",
+   "nom": "Alphabet Inc.",
+   "avant": 103,
+   "apres": 100,
+   "delta": -3,
+   "mm40": 12,
+   "etat": "applique",
+   "ecart_pct": -15.36
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:TTWO",
+   "nom": "Take-Two Interactive Software, Inc.",
+   "avant": 32,
+   "apres": 36,
+   "delta": 4,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.89
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:TMUS",
+   "nom": "T-Mobile US, Inc.",
+   "avant": 78,
+   "apres": 75,
+   "delta": -3,
+   "mm40": 6,
+   "etat": "applique",
+   "ecart_pct": -7.78
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:DASH",
+   "nom": "DoorDash, Inc.",
+   "avant": 123,
+   "apres": 124,
+   "delta": 1,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.71
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:BKNG",
+   "nom": "Booking Holdings Inc.",
+   "avant": 122,
+   "apres": 123,
+   "delta": 1,
+   "mm40": 8,
+   "etat": "applique",
+   "ecart_pct": -10.77
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:EBAY",
+   "nom": "eBay Inc.",
+   "avant": 99,
+   "apres": 102,
+   "delta": 3,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -7.01
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:TSLA",
+   "nom": "Tesla, Inc.",
+   "avant": 74,
+   "apres": 69,
+   "delta": -5,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 4.41
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:ROST",
+   "nom": "Ross Stores, Inc.",
+   "avant": 133,
+   "apres": 130,
+   "delta": -3,
+   "mm40": 9,
+   "etat": "applique",
+   "ecart_pct": -12.03
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:MNST",
+   "nom": "Monster Beverage Corporation",
+   "avant": 115,
+   "apres": 113,
+   "delta": -2,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.6
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PM",
+   "nom": "Philip Morris International Inc.",
+   "avant": 71,
+   "apres": 70,
+   "delta": -1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.63
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:KMB",
+   "nom": "Kimberly-Clark Corporation",
+   "avant": 47,
+   "apres": 48,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.84
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:EQT",
+   "nom": "EQT Corporation",
+   "avant": 109,
+   "apres": 112,
+   "delta": 3,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -13.1
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:OXY",
+   "nom": "Occidental Petroleum Corporation",
+   "avant": 161,
+   "apres": 160,
+   "delta": -1,
+   "mm40": 9,
+   "etat": "applique",
+   "ecart_pct": -12.4
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:XOM",
+   "nom": "ExxonMobil Holdings Corporation",
+   "avant": 71,
+   "apres": 70,
+   "delta": -1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.94
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:DVN",
+   "nom": "Devon Energy Corporation",
+   "avant": 147,
+   "apres": 146,
+   "delta": -1,
+   "mm40": 8,
+   "etat": "applique",
+   "ecart_pct": -11.32
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SCHW",
+   "nom": "The Charles Schwab Corporation",
+   "avant": 112,
+   "apres": 111,
+   "delta": -1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.45
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:AXP",
+   "nom": "American Express Company",
+   "avant": 109,
+   "apres": 108,
+   "delta": -1,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.64
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:MS",
+   "nom": "Morgan Stanley",
+   "avant": 144,
+   "apres": 142,
+   "delta": -2,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -13.63
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:ISRG",
+   "nom": "Intuitive Surgical, Inc.",
+   "avant": 122,
+   "apres": 119,
+   "delta": -3,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.34
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SYK",
+   "nom": "Stryker Corporation",
+   "avant": 76,
+   "apres": 78,
+   "delta": 2,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -7.1
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:HWM",
+   "nom": "Howmet Aerospace Inc.",
+   "avant": 115,
+   "apres": 113,
+   "delta": -2,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.42
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:GEV",
+   "nom": "GE Vernova Inc.",
+   "avant": 148,
+   "apres": 137,
+   "delta": -11,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -13.5
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:TT",
+   "nom": "Trane Technologies plc",
+   "avant": 111,
+   "apres": 112,
+   "delta": 1,
+   "mm40": 9,
+   "etat": "applique",
+   "ecart_pct": -11.75
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PWR",
+   "nom": "Quanta Services, Inc.",
+   "avant": 94,
+   "apres": 89,
+   "delta": -5,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 2.23
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CAT",
+   "nom": "Caterpillar Inc.",
+   "avant": 137,
+   "apres": 132,
+   "delta": -5,
+   "mm40": 20,
+   "etat": "applique",
+   "ecart_pct": -27.33
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:ETN",
+   "nom": "Eaton Corporation plc",
+   "avant": 138,
+   "apres": 135,
+   "delta": -3,
+   "mm40": 11,
+   "etat": "applique",
+   "ecart_pct": -14.62
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:NEM",
+   "nom": "Newmont Corporation",
+   "avant": 109,
+   "apres": 110,
+   "delta": 1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.8
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PKG",
+   "nom": "Packaging Corporation of America",
+   "avant": 71,
+   "apres": 72,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.8
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:STLD",
+   "nom": "Steel Dynamics, Inc.",
+   "avant": 137,
+   "apres": 135,
+   "delta": -2,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -7.23
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CF",
+   "nom": "CF Industries Holdings, Inc.",
+   "avant": 99,
+   "apres": 98,
+   "delta": -1,
+   "mm40": 7,
+   "etat": "applique",
+   "ecart_pct": -8.79
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:LIN",
+   "nom": "Linde plc",
+   "avant": 83,
+   "apres": 84,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.5
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:MLM",
+   "nom": "Martin Marietta Materials, Inc.",
+   "avant": 78,
+   "apres": 79,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.27
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:IP",
+   "nom": "International Paper Company",
+   "avant": 84,
+   "apres": 86,
+   "delta": 2,
+   "mm40": 13,
+   "etat": "applique",
+   "ecart_pct": -17.33
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:EQIX",
+   "nom": "Equinix, Inc.",
+   "avant": 82,
+   "apres": 78,
+   "delta": -4,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 1.74
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CBRE",
+   "nom": "CBRE Group, Inc.",
+   "avant": 52,
+   "apres": 53,
+   "delta": 1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.24
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PLD",
+   "nom": "Prologis, Inc.",
+   "avant": 87,
+   "apres": 85,
+   "delta": -2,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.55
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:IRM",
+   "nom": "Iron Mountain Incorporated",
+   "avant": 96,
+   "apres": 90,
+   "delta": -6,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.96
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:DLR",
+   "nom": "Digital Realty Trust, Inc.",
+   "avant": 100,
+   "apres": 95,
+   "delta": -5,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.8
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "XETR:QDVE",
+   "nom": "iShares S&P 500 Information Technology Sector UCITS ETF (Acc)",
+   "avant": 131,
+   "apres": 129,
+   "delta": -2,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.79
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:NVDA",
+   "nom": "NVIDIA Corporation",
+   "avant": 159,
+   "apres": 153,
+   "delta": -6,
+   "mm40": 21,
+   "etat": "applique",
+   "ecart_pct": -28.63
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:AVGO",
+   "nom": "Broadcom Inc.",
+   "avant": 107,
+   "apres": 104,
+   "delta": -3,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 6.35
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:AMD",
+   "nom": "Advanced Micro Devices, Inc.",
+   "avant": 83,
+   "apres": 78,
+   "delta": -5,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 11.18
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:MU",
+   "nom": "Micron Technology, Inc.",
+   "avant": 123,
+   "apres": 120,
+   "delta": -3,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.75
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:LRCX",
+   "nom": "Lam Research Corporation",
+   "avant": 183,
+   "apres": 179,
+   "delta": -4,
+   "mm40": 22,
+   "etat": "applique",
+   "ecart_pct": -29.67
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:KLAC",
+   "nom": "KLA Corporation",
+   "avant": 160,
+   "apres": 155,
+   "delta": -5,
+   "mm40": 12,
+   "etat": "applique",
+   "ecart_pct": -16.32
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:VST",
+   "nom": "Vistra Corp.",
+   "avant": 88,
+   "apres": 80,
+   "delta": -8,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -4.47
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:ETR",
+   "nom": "Entergy Corporation",
+   "avant": 70,
+   "apres": 68,
+   "delta": -2,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.29
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:CEG",
+   "nom": "Constellation Energy Corporation",
+   "avant": 101,
+   "apres": 88,
+   "delta": -13,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.99
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:NEE",
+   "nom": "NextEra Energy, Inc.",
+   "avant": 58,
+   "apres": 56,
+   "delta": -2,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.7
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SO",
+   "nom": "The Southern Company",
+   "avant": 21,
+   "apres": 22,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.91
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:XEL",
+   "nom": "Xcel Energy Inc.",
+   "avant": 44,
+   "apres": 41,
+   "delta": -3,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.6
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CNP",
+   "nom": "CenterPoint Energy, Inc.",
+   "avant": 36,
+   "apres": 35,
+   "delta": -1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.94
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ORA",
+   "nom": "Orange S.A.",
+   "avant": 45,
+   "apres": 43,
+   "delta": -2,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 3.94
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ETL",
+   "nom": "Eutelsat Communications S.A.",
+   "avant": 89,
+   "apres": 87,
+   "delta": -2,
+   "mm40": 15,
+   "etat": "applique",
+   "ecart_pct": -20.66
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:BOL",
+   "nom": "Bolloré SE",
+   "avant": 66,
+   "apres": 64,
+   "delta": -2,
+   "mm40": 6,
+   "etat": "applique",
+   "ecart_pct": -8.6
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:TFI",
+   "nom": "TF1 SA",
+   "avant": 38,
+   "apres": 39,
+   "delta": 1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.79
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:RMS",
+   "nom": "Hermès International Société en commandite par actions",
+   "avant": 102,
+   "apres": 105,
+   "delta": 3,
+   "mm40": 17,
+   "etat": "applique",
+   "ecart_pct": -22.21
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:KER",
+   "nom": "Kering SA",
+   "avant": 121,
+   "apres": 127,
+   "delta": 6,
+   "mm40": 27,
+   "etat": "applique",
+   "ecart_pct": -35.35
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:MC",
+   "nom": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+   "avant": 72,
+   "apres": 75,
+   "delta": 3,
+   "mm40": 13,
+   "etat": "applique",
+   "ecart_pct": -16.98
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:RNO",
+   "nom": "Renault SA",
+   "avant": 38,
+   "apres": 36,
+   "delta": -2,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -3.1
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:CA",
+   "nom": "Carrefour SA",
+   "avant": 65,
+   "apres": 67,
+   "delta": 2,
+   "mm40": 12,
+   "etat": "applique",
+   "ecart_pct": -16.31
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:GTT",
+   "nom": "Gaztransport & Technigaz SA",
+   "avant": 63,
+   "apres": 61,
+   "delta": -2,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.43
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:TTE",
+   "nom": "TotalEnergies SE",
+   "avant": 62,
+   "apres": 61,
+   "delta": -1,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.34
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:MAU",
+   "nom": "Etablissements Maurel & Prom S.A.",
+   "avant": 160,
+   "apres": 158,
+   "delta": -2,
+   "mm40": 19,
+   "etat": "applique",
+   "ecart_pct": -24.74
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:BNP",
+   "nom": "BNP Paribas SA",
+   "avant": 72,
+   "apres": 71,
+   "delta": -1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -3.28
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:GLE",
+   "nom": "Société Générale Société anonyme",
+   "avant": 79,
+   "apres": 77,
+   "delta": -2,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -4.16
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ACA",
+   "nom": "Crédit Agricole S.A.",
+   "avant": 79,
+   "apres": 80,
+   "delta": 1,
+   "mm40": 8,
+   "etat": "applique",
+   "ecart_pct": -10.77
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:EL",
+   "nom": "EssilorLuxottica Société anonyme",
+   "avant": 43,
+   "apres": 48,
+   "delta": 5,
+   "mm40": 6,
+   "etat": "applique",
+   "ecart_pct": -8.26
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ABVX",
+   "nom": "ABIVAX Société Anonyme",
+   "avant": 100,
+   "apres": 97,
+   "delta": -3,
+   "mm40": 18,
+   "etat": "applique",
+   "ecart_pct": -23.76
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:SU",
+   "nom": "Schneider Electric S.E.",
+   "avant": 134,
+   "apres": 133,
+   "delta": -1,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -12.86
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:LR",
+   "nom": "Legrand SA",
+   "avant": 94,
+   "apres": 92,
+   "delta": -2,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.4
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:DG",
+   "nom": "Vinci SA",
+   "avant": 22,
+   "apres": 23,
+   "delta": 1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.13
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:SGO",
+   "nom": "Compagnie de Saint-Gobain S.A.",
+   "avant": 28,
+   "apres": 32,
+   "delta": 4,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.96
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:VK",
+   "nom": "Vallourec S.A.",
+   "avant": 177,
+   "apres": 174,
+   "delta": -3,
+   "mm40": 16,
+   "etat": "applique",
+   "ecart_pct": -21.89
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:GFC",
+   "nom": "Gecina",
+   "avant": 25,
+   "apres": 24,
+   "delta": -1,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -6.43
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:SOI",
+   "nom": "Soitec SA",
+   "avant": 136,
+   "apres": 131,
+   "delta": -5,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.55
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:RDDT",
+   "nom": "Reddit, Inc.",
+   "avant": 153,
+   "apres": 146,
+   "delta": -7,
+   "mm40": 20,
+   "etat": "applique",
+   "ecart_pct": -26.19
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:GOOGL",
+   "nom": "Alphabet Inc.",
+   "avant": 103,
+   "apres": 100,
+   "delta": -3,
+   "mm40": 12,
+   "etat": "applique",
+   "ecart_pct": -15.36
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:TTWO",
+   "nom": "Take-Two Interactive Software, Inc.",
+   "avant": 32,
+   "apres": 36,
+   "delta": 4,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.89
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:TMUS",
+   "nom": "T-Mobile US, Inc.",
+   "avant": 78,
+   "apres": 75,
+   "delta": -3,
+   "mm40": 6,
+   "etat": "applique",
+   "ecart_pct": -7.78
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:DASH",
+   "nom": "DoorDash, Inc.",
+   "avant": 123,
+   "apres": 124,
+   "delta": 1,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.71
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:BKNG",
+   "nom": "Booking Holdings Inc.",
+   "avant": 122,
+   "apres": 123,
+   "delta": 1,
+   "mm40": 8,
+   "etat": "applique",
+   "ecart_pct": -10.77
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:EBAY",
+   "nom": "eBay Inc.",
+   "avant": 99,
+   "apres": 102,
+   "delta": 3,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -7.01
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:TSLA",
+   "nom": "Tesla, Inc.",
+   "avant": 74,
+   "apres": 69,
+   "delta": -5,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 4.41
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:ROST",
+   "nom": "Ross Stores, Inc.",
+   "avant": 133,
+   "apres": 130,
+   "delta": -3,
+   "mm40": 9,
+   "etat": "applique",
+   "ecart_pct": -12.03
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:MNST",
+   "nom": "Monster Beverage Corporation",
+   "avant": 115,
+   "apres": 113,
+   "delta": -2,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.6
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PM",
+   "nom": "Philip Morris International Inc.",
+   "avant": 71,
+   "apres": 70,
+   "delta": -1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.63
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:KMB",
+   "nom": "Kimberly-Clark Corporation",
+   "avant": 47,
+   "apres": 48,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.84
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:EQT",
+   "nom": "EQT Corporation",
+   "avant": 109,
+   "apres": 112,
+   "delta": 3,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -13.1
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:OXY",
+   "nom": "Occidental Petroleum Corporation",
+   "avant": 161,
+   "apres": 160,
+   "delta": -1,
+   "mm40": 9,
+   "etat": "applique",
+   "ecart_pct": -12.4
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:XOM",
+   "nom": "ExxonMobil Holdings Corporation",
+   "avant": 71,
+   "apres": 70,
+   "delta": -1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.94
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:DVN",
+   "nom": "Devon Energy Corporation",
+   "avant": 147,
+   "apres": 146,
+   "delta": -1,
+   "mm40": 8,
+   "etat": "applique",
+   "ecart_pct": -11.32
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SCHW",
+   "nom": "The Charles Schwab Corporation",
+   "avant": 112,
+   "apres": 111,
+   "delta": -1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.45
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:AXP",
+   "nom": "American Express Company",
+   "avant": 109,
+   "apres": 108,
+   "delta": -1,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.64
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:MS",
+   "nom": "Morgan Stanley",
+   "avant": 144,
+   "apres": 142,
+   "delta": -2,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -13.63
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:ISRG",
+   "nom": "Intuitive Surgical, Inc.",
+   "avant": 122,
+   "apres": 119,
+   "delta": -3,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.34
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SYK",
+   "nom": "Stryker Corporation",
+   "avant": 76,
+   "apres": 78,
+   "delta": 2,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -7.1
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:HWM",
+   "nom": "Howmet Aerospace Inc.",
+   "avant": 115,
+   "apres": 113,
+   "delta": -2,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.42
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:GEV",
+   "nom": "GE Vernova Inc.",
+   "avant": 148,
+   "apres": 137,
+   "delta": -11,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -13.5
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:TT",
+   "nom": "Trane Technologies plc",
+   "avant": 111,
+   "apres": 112,
+   "delta": 1,
+   "mm40": 9,
+   "etat": "applique",
+   "ecart_pct": -11.75
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PWR",
+   "nom": "Quanta Services, Inc.",
+   "avant": 94,
+   "apres": 89,
+   "delta": -5,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 2.23
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CAT",
+   "nom": "Caterpillar Inc.",
+   "avant": 137,
+   "apres": 132,
+   "delta": -5,
+   "mm40": 20,
+   "etat": "applique",
+   "ecart_pct": -27.33
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:ETN",
+   "nom": "Eaton Corporation plc",
+   "avant": 138,
+   "apres": 135,
+   "delta": -3,
+   "mm40": 11,
+   "etat": "applique",
+   "ecart_pct": -14.62
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:NEM",
+   "nom": "Newmont Corporation",
+   "avant": 109,
+   "apres": 110,
+   "delta": 1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.8
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PKG",
+   "nom": "Packaging Corporation of America",
+   "avant": 71,
+   "apres": 72,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.8
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:STLD",
+   "nom": "Steel Dynamics, Inc.",
+   "avant": 137,
+   "apres": 135,
+   "delta": -2,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -7.23
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CF",
+   "nom": "CF Industries Holdings, Inc.",
+   "avant": 99,
+   "apres": 98,
+   "delta": -1,
+   "mm40": 7,
+   "etat": "applique",
+   "ecart_pct": -8.79
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:LIN",
+   "nom": "Linde plc",
+   "avant": 83,
+   "apres": 84,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.5
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:MLM",
+   "nom": "Martin Marietta Materials, Inc.",
+   "avant": 78,
+   "apres": 79,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.27
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:IP",
+   "nom": "International Paper Company",
+   "avant": 84,
+   "apres": 86,
+   "delta": 2,
+   "mm40": 13,
+   "etat": "applique",
+   "ecart_pct": -17.33
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:EQIX",
+   "nom": "Equinix, Inc.",
+   "avant": 82,
+   "apres": 78,
+   "delta": -4,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 1.74
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CBRE",
+   "nom": "CBRE Group, Inc.",
+   "avant": 52,
+   "apres": 53,
+   "delta": 1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.24
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:PLD",
+   "nom": "Prologis, Inc.",
+   "avant": 87,
+   "apres": 85,
+   "delta": -2,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.55
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:IRM",
+   "nom": "Iron Mountain Incorporated",
+   "avant": 96,
+   "apres": 90,
+   "delta": -6,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.96
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:DLR",
+   "nom": "Digital Realty Trust, Inc.",
+   "avant": 100,
+   "apres": 95,
+   "delta": -5,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.8
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "XETR:QDVE",
+   "nom": "iShares S&P 500 Information Technology Sector UCITS ETF (Acc)",
+   "avant": 131,
+   "apres": 129,
+   "delta": -2,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.79
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:NVDA",
+   "nom": "NVIDIA Corporation",
+   "avant": 159,
+   "apres": 153,
+   "delta": -6,
+   "mm40": 21,
+   "etat": "applique",
+   "ecart_pct": -28.63
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:AVGO",
+   "nom": "Broadcom Inc.",
+   "avant": 107,
+   "apres": 104,
+   "delta": -3,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 6.35
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:AMD",
+   "nom": "Advanced Micro Devices, Inc.",
+   "avant": 83,
+   "apres": 78,
+   "delta": -5,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 11.18
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:MU",
+   "nom": "Micron Technology, Inc.",
+   "avant": 123,
+   "apres": 120,
+   "delta": -3,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.75
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:LRCX",
+   "nom": "Lam Research Corporation",
+   "avant": 183,
+   "apres": 179,
+   "delta": -4,
+   "mm40": 22,
+   "etat": "applique",
+   "ecart_pct": -29.67
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:KLAC",
+   "nom": "KLA Corporation",
+   "avant": 160,
+   "apres": 155,
+   "delta": -5,
+   "mm40": 12,
+   "etat": "applique",
+   "ecart_pct": -16.32
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:VST",
+   "nom": "Vistra Corp.",
+   "avant": 88,
+   "apres": 80,
+   "delta": -8,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -4.47
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:ETR",
+   "nom": "Entergy Corporation",
+   "avant": 70,
+   "apres": 68,
+   "delta": -2,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -5.29
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:CEG",
+   "nom": "Constellation Energy Corporation",
+   "avant": 101,
+   "apres": 88,
+   "delta": -13,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.99
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:NEE",
+   "nom": "NextEra Energy, Inc.",
+   "avant": 58,
+   "apres": 56,
+   "delta": -2,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.7
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SO",
+   "nom": "The Southern Company",
+   "avant": 21,
+   "apres": 22,
+   "delta": 1,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -0.91
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NASDAQ:XEL",
+   "nom": "Xcel Energy Inc.",
+   "avant": 44,
+   "apres": 41,
+   "delta": -3,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.6
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:CNP",
+   "nom": "CenterPoint Energy, Inc.",
+   "avant": 36,
+   "apres": 35,
+   "delta": -1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.94
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ORA",
+   "nom": "Orange S.A.",
+   "avant": 45,
+   "apres": 43,
+   "delta": -2,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 3.94
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ETL",
+   "nom": "Eutelsat Communications S.A.",
+   "avant": 89,
+   "apres": 87,
+   "delta": -2,
+   "mm40": 15,
+   "etat": "applique",
+   "ecart_pct": -20.66
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:BOL",
+   "nom": "Bolloré SE",
+   "avant": 66,
+   "apres": 64,
+   "delta": -2,
+   "mm40": 6,
+   "etat": "applique",
+   "ecart_pct": -8.6
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:TFI",
+   "nom": "TF1 SA",
+   "avant": 38,
+   "apres": 39,
+   "delta": 1,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -3.79
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:RMS",
+   "nom": "Hermès International Société en commandite par actions",
+   "avant": 102,
+   "apres": 105,
+   "delta": 3,
+   "mm40": 17,
+   "etat": "applique",
+   "ecart_pct": -22.21
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:KER",
+   "nom": "Kering SA",
+   "avant": 121,
+   "apres": 127,
+   "delta": 6,
+   "mm40": 27,
+   "etat": "applique",
+   "ecart_pct": -35.35
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:MC",
+   "nom": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+   "avant": 72,
+   "apres": 75,
+   "delta": 3,
+   "mm40": 13,
+   "etat": "applique",
+   "ecart_pct": -16.98
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:RNO",
+   "nom": "Renault SA",
+   "avant": 38,
+   "apres": 36,
+   "delta": -2,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -3.1
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:CA",
+   "nom": "Carrefour SA",
+   "avant": 65,
+   "apres": 67,
+   "delta": 2,
+   "mm40": 12,
+   "etat": "applique",
+   "ecart_pct": -16.31
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:GTT",
+   "nom": "Gaztransport & Technigaz SA",
+   "avant": 63,
+   "apres": 61,
+   "delta": -2,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.43
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:TTE",
+   "nom": "TotalEnergies SE",
+   "avant": 62,
+   "apres": 61,
+   "delta": -1,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.34
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:MAU",
+   "nom": "Etablissements Maurel & Prom S.A.",
+   "avant": 160,
+   "apres": 158,
+   "delta": -2,
+   "mm40": 19,
+   "etat": "applique",
+   "ecart_pct": -24.74
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:BNP",
+   "nom": "BNP Paribas SA",
+   "avant": 72,
+   "apres": 71,
+   "delta": -1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -3.28
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:GLE",
+   "nom": "Société Générale Société anonyme",
+   "avant": 79,
+   "apres": 77,
+   "delta": -2,
+   "mm40": 3,
+   "etat": "applique",
+   "ecart_pct": -4.16
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ACA",
+   "nom": "Crédit Agricole S.A.",
+   "avant": 79,
+   "apres": 80,
+   "delta": 1,
+   "mm40": 8,
+   "etat": "applique",
+   "ecart_pct": -10.77
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:EL",
+   "nom": "EssilorLuxottica Société anonyme",
+   "avant": 43,
+   "apres": 48,
+   "delta": 5,
+   "mm40": 6,
+   "etat": "applique",
+   "ecart_pct": -8.26
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:ABVX",
+   "nom": "ABIVAX Société Anonyme",
+   "avant": 100,
+   "apres": 97,
+   "delta": -3,
+   "mm40": 18,
+   "etat": "applique",
+   "ecart_pct": -23.76
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:SU",
+   "nom": "Schneider Electric S.E.",
+   "avant": 134,
+   "apres": 133,
+   "delta": -1,
+   "mm40": 10,
+   "etat": "applique",
+   "ecart_pct": -12.86
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:LR",
+   "nom": "Legrand SA",
+   "avant": 94,
+   "apres": 92,
+   "delta": -2,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.4
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:DG",
+   "nom": "Vinci SA",
+   "avant": 22,
+   "apres": 23,
+   "delta": 1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -2.13
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:SGO",
+   "nom": "Compagnie de Saint-Gobain S.A.",
+   "avant": 28,
+   "apres": 32,
+   "delta": 4,
+   "mm40": 4,
+   "etat": "applique",
+   "ecart_pct": -4.96
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:VK",
+   "nom": "Vallourec S.A.",
+   "avant": 177,
+   "apres": 174,
+   "delta": -3,
+   "mm40": 16,
+   "etat": "applique",
+   "ecart_pct": -21.89
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:GFC",
+   "nom": "Gecina",
+   "avant": 25,
+   "apres": 24,
+   "delta": -1,
+   "mm40": 5,
+   "etat": "applique",
+   "ecart_pct": -6.43
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:SOI",
+   "nom": "Soitec SA",
+   "avant": 136,
+   "apres": 131,
+   "delta": -5,
+   "mm40": 1,
+   "etat": "applique",
+   "ecart_pct": -1.55
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "avant": 100,
+   "apres": 70,
+   "delta": -30,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:CAC",
+   "nom": "Marché France · ETF CAC 40 (Amundi, CAC.PA)",
+   "avant": 46,
+   "apres": 47,
+   "delta": 1,
+   "mm40": 2,
+   "etat": "applique",
+   "ecart_pct": -3.15
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "TSE:6954",
+   "nom": "Fanuc Corporation",
+   "avant": 128,
+   "apres": 124,
+   "delta": -4,
+   "mm40": 7,
+   "etat": "applique",
+   "ecart_pct": -9.24
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "TSE:6954",
+   "nom": "Fanuc Corporation",
+   "avant": 128,
+   "apres": 124,
+   "delta": -4,
+   "mm40": 7,
+   "etat": "applique",
+   "ecart_pct": -9.24
+  },
+  {
+   "cat": "apex_achat_v2_site.json",
+   "tv": "EURONEXT:VK",
+   "nom": "Vallourec S.A.",
+   "avant": 177,
+   "apres": 174,
+   "delta": -3,
+   "mm40": 16,
+   "etat": "applique",
+   "ecart_pct": -21.89
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:APP",
    "nom": "NASDAQ:APP",
-   "avant": 100,
-   "apres": 100,
+   "avant": 72,
+   "apres": 72,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.2
+   "ecart_pct": 22.75
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:META",
    "nom": "NASDAQ:META",
-   "avant": 69,
-   "apres": 69,
+   "avant": 59,
+   "apres": 59,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.53
+   "ecart_pct": 14.12
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:TKO",
    "nom": "NYSE:TKO",
-   "avant": 64,
-   "apres": 64,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 12.46
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NASDAQ:TTWO",
-   "nom": "NASDAQ:TTWO",
-   "avant": 42,
-   "apres": 42,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 5.07
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:OMC",
-   "nom": "NYSE:OMC",
-   "avant": 47,
-   "apres": 47,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 12.67
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:LYV",
-   "nom": "NYSE:LYV",
    "avant": 54,
    "apres": 54,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 14.29
+   "ecart_pct": 11.32
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NYSE:OMC",
+   "nom": "NYSE:OMC",
+   "avant": 37,
+   "apres": 37,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 7.8
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NYSE:LYV",
+   "nom": "NYSE:LYV",
+   "avant": 44,
+   "apres": 44,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 10.57
   },
   {
    "cat": "apex_bars.json",
@@ -128,7 +1888,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 21.6
+   "ecart_pct": 17.15
   },
   {
    "cat": "apex_bars.json",
@@ -139,7 +1899,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.64
+   "ecart_pct": 3.88
   },
   {
    "cat": "apex_bars.json",
@@ -150,7 +1910,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 14.63
+   "ecart_pct": 16.27
   },
   {
    "cat": "apex_bars.json",
@@ -161,7 +1921,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.43
+   "ecart_pct": 5.55
   },
   {
    "cat": "apex_bars.json",
@@ -172,7 +1932,29 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.84
+   "ecart_pct": 8.18
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:TSLA",
+   "nom": "NASDAQ:TSLA",
+   "avant": 60,
+   "apres": 60,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 4.41
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:MNST",
+   "nom": "NASDAQ:MNST",
+   "avant": 113,
+   "apres": 113,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.6
   },
   {
    "cat": "apex_bars.json",
@@ -183,7 +1965,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.67
+   "ecart_pct": 17.36
   },
   {
    "cat": "apex_bars.json",
@@ -194,7 +1976,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.57
+   "ecart_pct": 6.28
   },
   {
    "cat": "apex_bars.json",
@@ -205,18 +1987,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.42
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NASDAQ:KMB",
-   "nom": "NASDAQ:KMB",
-   "avant": 47,
-   "apres": 47,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 1.02
+   "ecart_pct": 5.54
   },
   {
    "cat": "apex_bars.json",
@@ -227,7 +1998,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.61
+   "ecart_pct": 4.82
   },
   {
    "cat": "apex_bars.json",
@@ -238,7 +2009,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.24
+   "ecart_pct": 8.79
   },
   {
    "cat": "apex_bars.json",
@@ -249,7 +2020,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 11.84
+   "ecart_pct": 10.31
   },
   {
    "cat": "apex_bars.json",
@@ -260,51 +2031,51 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 14.46
+   "ecart_pct": 14.82
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:COP",
    "nom": "NYSE:COP",
-   "avant": 100,
-   "apres": 100,
+   "avant": 90,
+   "apres": 90,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 1.6
+   "ecart_pct": 2.57
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:CVX",
    "nom": "NYSE:CVX",
-   "avant": 88,
-   "apres": 88,
+   "avant": 78,
+   "apres": 78,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": -0.19
+   "ecart_pct": 0.81
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:VLO",
    "nom": "NYSE:VLO",
-   "avant": 87,
-   "apres": 87,
+   "avant": 77,
+   "apres": 77,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.67
+   "ecart_pct": 13.51
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:TRGP",
    "nom": "NYSE:TRGP",
-   "avant": 73,
-   "apres": 73,
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.66
+   "ecart_pct": 11.43
   },
   {
    "cat": "apex_bars.json",
@@ -315,7 +2086,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.09
+   "ecart_pct": 17.09
   },
   {
    "cat": "apex_bars.json",
@@ -326,7 +2097,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.81
+   "ecart_pct": 18.48
   },
   {
    "cat": "apex_bars.json",
@@ -337,7 +2108,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 1.24
+   "ecart_pct": 2.59
   },
   {
    "cat": "apex_bars.json",
@@ -348,7 +2119,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 9.47
+   "ecart_pct": 9.41
   },
   {
    "cat": "apex_bars.json",
@@ -359,7 +2130,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.45
+   "ecart_pct": 12.75
   },
   {
    "cat": "apex_bars.json",
@@ -370,7 +2141,18 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 11.61
+   "ecart_pct": 10.77
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:ISRG",
+   "nom": "NASDAQ:ISRG",
+   "avant": 119,
+   "apres": 119,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.34
   },
   {
    "cat": "apex_bars.json",
@@ -381,7 +2163,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.44
+   "ecart_pct": 13.43
   },
   {
    "cat": "apex_bars.json",
@@ -392,7 +2174,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.71
+   "ecart_pct": 14.41
   },
   {
    "cat": "apex_bars.json",
@@ -403,7 +2185,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.66
+   "ecart_pct": 7.09
   },
   {
    "cat": "apex_bars.json",
@@ -414,7 +2196,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 35.48
+   "ecart_pct": 32.79
   },
   {
    "cat": "apex_bars.json",
@@ -425,7 +2207,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.79
+   "ecart_pct": 3.0
   },
   {
    "cat": "apex_bars.json",
@@ -436,7 +2218,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 20.7
+   "ecart_pct": 20.68
   },
   {
    "cat": "apex_bars.json",
@@ -447,7 +2229,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.77
+   "ecart_pct": 8.82
   },
   {
    "cat": "apex_bars.json",
@@ -458,95 +2240,73 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.11
+   "ecart_pct": 14.8
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:GE",
    "nom": "NYSE:GE",
-   "avant": 88,
-   "apres": 88,
+   "avant": 78,
+   "apres": 78,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.92
+   "ecart_pct": 4.52
   },
   {
    "cat": "apex_bars.json",
-   "tv": "NASDAQ:ADP",
-   "nom": "NASDAQ:ADP",
-   "avant": 79,
-   "apres": 79,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 22.95
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NASDAQ:CSX",
-   "nom": "NASDAQ:CSX",
-   "avant": 90,
-   "apres": 90,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 1.82
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:PKG",
-   "nom": "NYSE:PKG",
-   "avant": 81,
-   "apres": 81,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 3.67
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NASDAQ:LIN",
-   "nom": "NASDAQ:LIN",
-   "avant": 93,
-   "apres": 93,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 0.58
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:NUE",
-   "nom": "NYSE:NUE",
+   "tv": "NYSE:PWR",
+   "nom": "NYSE:PWR",
    "avant": 84,
    "apres": 84,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.3
+   "ecart_pct": 2.23
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:ADP",
+   "nom": "NASDAQ:ADP",
+   "avant": 69,
+   "apres": 69,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 21.61
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:CSX",
+   "nom": "NASDAQ:CSX",
+   "avant": 80,
+   "apres": 80,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.84
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NYSE:NUE",
+   "nom": "NYSE:NUE",
+   "avant": 74,
+   "apres": 74,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 11.54
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:ECL",
    "nom": "NYSE:ECL",
-   "avant": 76,
-   "apres": 76,
+   "avant": 66,
+   "apres": 66,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 9.2
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:MLM",
-   "nom": "NYSE:MLM",
-   "avant": 88,
-   "apres": 88,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 1.4
+   "ecart_pct": 8.56
   },
   {
    "cat": "apex_bars.json",
@@ -557,7 +2317,18 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.46
+   "ecart_pct": 4.14
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:EQIX",
+   "nom": "NASDAQ:EQIX",
+   "avant": 78,
+   "apres": 78,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 1.74
   },
   {
    "cat": "apex_bars.json",
@@ -568,7 +2339,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.53
+   "ecart_pct": 4.21
   },
   {
    "cat": "apex_bars.json",
@@ -579,135 +2350,113 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.83
+   "ecart_pct": 10.68
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:PLTR",
    "nom": "NASDAQ:PLTR",
-   "avant": 101,
-   "apres": 101,
+   "avant": 91,
+   "apres": 91,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.15
+   "ecart_pct": 29.68
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:AVGO",
+   "nom": "NASDAQ:AVGO",
+   "avant": 86,
+   "apres": 86,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 6.35
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:ANET",
    "nom": "NYSE:ANET",
-   "avant": 95,
-   "apres": 95,
+   "avant": 85,
+   "apres": 85,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 9.98
+   "ecart_pct": 29.49
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:AMD",
+   "nom": "NASDAQ:AMD",
+   "avant": 78,
+   "apres": 78,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 11.18
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:TXN",
    "nom": "NASDAQ:TXN",
-   "avant": 102,
-   "apres": 102,
+   "avant": 92,
+   "apres": 92,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 1.28
+   "ecart_pct": 9.02
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:CRWD",
    "nom": "NASDAQ:CRWD",
-   "avant": 93,
-   "apres": 93,
+   "avant": 65,
+   "apres": 65,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 23.01
+   "ecart_pct": 33.07
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:CEG",
+   "nom": "NASDAQ:CEG",
+   "avant": 79,
+   "apres": 79,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.99
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:AWK",
    "nom": "NYSE:AWK",
-   "avant": 45,
-   "apres": 45,
+   "avant": 35,
+   "apres": 35,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.95
+   "ecart_pct": 12.7
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:WEC",
    "nom": "NYSE:WEC",
-   "avant": 52,
-   "apres": 52,
+   "avant": 42,
+   "apres": 42,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.42
+   "ecart_pct": 2.1
   },
   {
    "cat": "apex_bars.json",
-   "tv": "NYSE:SO",
-   "nom": "NYSE:SO",
-   "avant": 31,
-   "apres": 31,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": -0.33
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:PUB",
-   "nom": "EURONEXT:PUB",
-   "avant": 44,
-   "apres": 44,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 16.19
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:DEC",
-   "nom": "EURONEXT:DEC",
-   "avant": 45,
-   "apres": 45,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 18.82
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:MMT",
-   "nom": "EURONEXT:MMT",
-   "avant": 56,
-   "apres": 56,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 5.04
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:AC",
-   "nom": "EURONEXT:AC",
-   "avant": 50,
-   "apres": 50,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 12.12
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:SK",
-   "nom": "EURONEXT:SK",
-   "avant": 87,
-   "apres": 87,
+   "tv": "NASDAQ:XEL",
+   "nom": "NASDAQ:XEL",
+   "avant": 41,
+   "apres": 41,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
@@ -715,135 +2464,223 @@
   },
   {
    "cat": "apex_bars.json",
-   "tv": "EURONEXT:OR",
-   "nom": "EURONEXT:OR",
-   "avant": 50,
-   "apres": 50,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 18.46
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:ITP",
-   "nom": "EURONEXT:ITP",
+   "tv": "EURONEXT:PUB",
+   "nom": "EURONEXT:PUB",
    "avant": 34,
    "apres": 34,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 32.73
+   "ecart_pct": 11.1
   },
   {
    "cat": "apex_bars.json",
-   "tv": "EURONEXT:RCO",
-   "nom": "EURONEXT:RCO",
+   "tv": "EURONEXT:DEC",
+   "nom": "EURONEXT:DEC",
+   "avant": 26,
+   "apres": 26,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 19.2
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:ORA",
+   "nom": "EURONEXT:ORA",
    "avant": 43,
    "apres": 43,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 32.95
+   "ecart_pct": 3.94
   },
   {
    "cat": "apex_bars.json",
-   "tv": "EURONEXT:BN",
-   "nom": "EURONEXT:BN",
-   "avant": -2,
-   "apres": -2,
+   "tv": "EURONEXT:MMT",
+   "nom": "EURONEXT:MMT",
+   "avant": 46,
+   "apres": 46,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.49
+   "ecart_pct": 4.41
   },
   {
    "cat": "apex_bars.json",
-   "tv": "EURONEXT:BB",
-   "nom": "EURONEXT:BB",
+   "tv": "EURONEXT:AC",
+   "nom": "EURONEXT:AC",
+   "avant": 40,
+   "apres": 40,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 6.98
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:SK",
+   "nom": "EURONEXT:SK",
+   "avant": 95,
+   "apres": 95,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.54
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:OR",
+   "nom": "EURONEXT:OR",
+   "avant": 40,
+   "apres": 40,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 15.27
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:ITP",
+   "nom": "EURONEXT:ITP",
+   "avant": 24,
+   "apres": 24,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 25.66
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:RCO",
+   "nom": "EURONEXT:RCO",
    "avant": 33,
    "apres": 33,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.83
+   "ecart_pct": 25.63
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:BN",
+   "nom": "EURONEXT:BN",
+   "avant": -12,
+   "apres": -12,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.6
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:BB",
+   "nom": "EURONEXT:BB",
+   "avant": 23,
+   "apres": 23,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 2.0
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:RI",
    "nom": "EURONEXT:RI",
-   "avant": 27,
-   "apres": 27,
+   "avant": 17,
+   "apres": 17,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.7
+   "ecart_pct": 4.54
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:GTT",
+   "nom": "EURONEXT:GTT",
+   "avant": 61,
+   "apres": 61,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.43
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:TE",
    "nom": "EURONEXT:TE",
-   "avant": 64,
-   "apres": 64,
+   "avant": 44,
+   "apres": 44,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.43
+   "ecart_pct": 5.5
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:VIRI",
    "nom": "EURONEXT:VIRI",
-   "avant": 112,
-   "apres": 112,
+   "avant": 83,
+   "apres": 83,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 0.2
+   "ecart_pct": 7.44
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "EURONEXT:TTE",
+   "nom": "EURONEXT:TTE",
+   "avant": 61,
+   "apres": 61,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.34
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:RUI",
    "nom": "EURONEXT:RUI",
-   "avant": 54,
-   "apres": 54,
+   "avant": 34,
+   "apres": 34,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.71
+   "ecart_pct": 5.28
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:CS",
    "nom": "EURONEXT:CS",
-   "avant": 68,
-   "apres": 68,
+   "avant": 58,
+   "apres": 58,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.43
+   "ecart_pct": 9.44
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:EDEN",
    "nom": "EURONEXT:EDEN",
-   "avant": 130,
-   "apres": 130,
+   "avant": 120,
+   "apres": 120,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": -0.35
+   "ecart_pct": 2.35
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:SCR",
    "nom": "EURONEXT:SCR",
-   "avant": 84,
-   "apres": 84,
+   "avant": 74,
+   "apres": 74,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.55
+   "ecart_pct": 15.39
   },
   {
    "cat": "apex_bars.json",
@@ -854,7 +2691,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.56
+   "ecart_pct": 7.41
   },
   {
    "cat": "apex_bars.json",
@@ -865,7 +2702,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.44
+   "ecart_pct": 8.14
   },
   {
    "cat": "apex_bars.json",
@@ -876,7 +2713,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 25.02
+   "ecart_pct": 22.43
   },
   {
    "cat": "apex_bars.json",
@@ -887,7 +2724,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 20.25
+   "ecart_pct": 21.25
   },
   {
    "cat": "apex_bars.json",
@@ -898,348 +2735,348 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.5
+   "ecart_pct": 17.69
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:SAF",
    "nom": "EURONEXT:SAF",
-   "avant": 96,
-   "apres": 96,
+   "avant": 86,
+   "apres": 86,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.1
+   "ecart_pct": 0.12
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:AM",
    "nom": "EURONEXT:AM",
-   "avant": 81,
-   "apres": 81,
+   "avant": 71,
+   "apres": 71,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.78
+   "ecart_pct": 16.1
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:HO",
    "nom": "EURONEXT:HO",
-   "avant": 78,
-   "apres": 78,
+   "avant": 68,
+   "apres": 68,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 14.72
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "EURONEXT:SGO",
-   "nom": "EURONEXT:SGO",
-   "avant": 38,
-   "apres": 38,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": -0.38
+   "ecart_pct": 12.53
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:VIE",
    "nom": "EURONEXT:VIE",
-   "avant": 35,
-   "apres": 35,
+   "avant": 25,
+   "apres": 25,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.27
+   "ecart_pct": 4.75
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:RBT",
    "nom": "EURONEXT:RBT",
-   "avant": 89,
-   "apres": 89,
+   "avant": 79,
+   "apres": 79,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.95
+   "ecart_pct": 4.56
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:AI",
    "nom": "EURONEXT:AI",
-   "avant": 66,
-   "apres": 66,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.84
+   "ecart_pct": 5.87
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:VCT",
    "nom": "EURONEXT:VCT",
-   "avant": 73,
-   "apres": 73,
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.88
+   "ecart_pct": 1.34
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:LI",
    "nom": "EURONEXT:LI",
-   "avant": 20,
-   "apres": 20,
+   "avant": 10,
+   "apres": 10,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.92
+   "ecart_pct": 8.33
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:VU",
    "nom": "EURONEXT:VU",
-   "avant": 69,
-   "apres": 69,
+   "avant": 79,
+   "apres": 79,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 13.14
+   "ecart_pct": 29.49
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:DSY",
    "nom": "EURONEXT:DSY",
-   "avant": 75,
-   "apres": 75,
+   "avant": 85,
+   "apres": 85,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 9.81
+   "ecart_pct": 13.56
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:OVH",
    "nom": "EURONEXT:OVH",
-   "avant": 64,
-   "apres": 64,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.24
+   "ecart_pct": 26.74
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:CAP",
    "nom": "EURONEXT:CAP",
-   "avant": 61,
-   "apres": 61,
+   "avant": 71,
+   "apres": 71,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.08
+   "ecart_pct": 19.28
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:ATE",
    "nom": "EURONEXT:ATE",
-   "avant": 67,
-   "apres": 67,
+   "avant": 77,
+   "apres": 77,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 31.09
+   "ecart_pct": 37.99
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:SOP",
    "nom": "EURONEXT:SOP",
-   "avant": 30,
-   "apres": 30,
+   "avant": 40,
+   "apres": 40,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.24
+   "ecart_pct": 24.8
   },
   {
    "cat": "apex_bars.json",
    "tv": "EURONEXT:ENGI",
    "nom": "EURONEXT:ENGI",
-   "avant": 12,
-   "apres": 12,
+   "avant": 2,
+   "apres": 2,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": -0.17
+   "ecart_pct": -0.01
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:G24",
    "nom": "XETR:G24",
-   "avant": 53,
-   "apres": 53,
+   "avant": 43,
+   "apres": 43,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 18.1
+   "ecart_pct": 17.31
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "XETR:DTE",
+   "nom": "XETR:DTE",
+   "avant": 61,
+   "apres": 61,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 1.01
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:EVD",
    "nom": "XETR:EVD",
-   "avant": 35,
-   "apres": 35,
+   "avant": 25,
+   "apres": 25,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 23.86
+   "ecart_pct": 25.27
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:SAX",
    "nom": "XETR:SAX",
-   "avant": 35,
-   "apres": 35,
+   "avant": 25,
+   "apres": 25,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.5
+   "ecart_pct": 18.32
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:1U1",
    "nom": "XETR:1U1",
-   "avant": 53,
-   "apres": 53,
+   "avant": 43,
+   "apres": 43,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.53
+   "ecart_pct": 6.14
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:SPG",
    "nom": "XETR:SPG",
-   "avant": 62,
-   "apres": 62,
+   "avant": 52,
+   "apres": 52,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 23.21
+   "ecart_pct": 25.44
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:UTDI",
    "nom": "XETR:UTDI",
-   "avant": 26,
-   "apres": 26,
+   "avant": 7,
+   "apres": 7,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.52
+   "ecart_pct": 5.36
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:FNTN",
    "nom": "XETR:FNTN",
-   "avant": 44,
-   "apres": 44,
+   "avant": 25,
+   "apres": 25,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.86
+   "ecart_pct": 10.25
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:ADS",
    "nom": "XETR:ADS",
-   "avant": 82,
-   "apres": 82,
+   "avant": 72,
+   "apres": 72,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.45
+   "ecart_pct": 2.7
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:P911",
    "nom": "XETR:P911",
-   "avant": 64,
-   "apres": 64,
+   "avant": 54,
+   "apres": 54,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.22
+   "ecart_pct": 2.26
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:CON",
    "nom": "XETR:CON",
-   "avant": 55,
-   "apres": 55,
+   "avant": 45,
+   "apres": 45,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.86
+   "ecart_pct": 9.17
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:DB1",
    "nom": "XETR:DB1",
-   "avant": 66,
-   "apres": 66,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.68
+   "ecart_pct": 13.42
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:TLX",
    "nom": "XETR:TLX",
-   "avant": 75,
-   "apres": 75,
+   "avant": 65,
+   "apres": 65,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 16.87
+   "ecart_pct": 15.94
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:ALV",
    "nom": "XETR:ALV",
-   "avant": 84,
-   "apres": 84,
+   "avant": 74,
+   "apres": 74,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.94
+   "ecart_pct": 10.91
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:HNR1",
    "nom": "XETR:HNR1",
-   "avant": 57,
-   "apres": 57,
+   "avant": 47,
+   "apres": 47,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.5
+   "ecart_pct": 11.33
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:MUV2",
    "nom": "XETR:MUV2",
-   "avant": 48,
-   "apres": 48,
+   "avant": 38,
+   "apres": 38,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.61
+   "ecart_pct": 10.47
   },
   {
    "cat": "apex_bars.json",
@@ -1250,7 +3087,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 21.46
+   "ecart_pct": 21.63
   },
   {
    "cat": "apex_bars.json",
@@ -1261,18 +3098,18 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.24
+   "ecart_pct": 14.11
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:SHL",
    "nom": "XETR:SHL",
-   "avant": 35,
-   "apres": 35,
+   "avant": 26,
+   "apres": 26,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 14.49
+   "ecart_pct": 15.48
   },
   {
    "cat": "apex_bars.json",
@@ -1283,194 +3120,150 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.94
+   "ecart_pct": 19.2
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:FRE",
    "nom": "XETR:FRE",
-   "avant": 8,
-   "apres": 8,
+   "avant": 17,
+   "apres": 17,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.44
+   "ecart_pct": 12.35
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:HLAG",
    "nom": "XETR:HLAG",
-   "avant": 73,
-   "apres": 73,
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.14
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:SIE",
-   "nom": "XETR:SIE",
-   "avant": 64,
-   "apres": 64,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": -0.56
+   "ecart_pct": 1.47
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:DTG",
    "nom": "XETR:DTG",
-   "avant": 55,
-   "apres": 55,
+   "avant": 45,
+   "apres": 45,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.44
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:MTX",
-   "nom": "XETR:MTX",
-   "avant": 64,
-   "apres": 64,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 7.06
+   "ecart_pct": 2.66
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:DHL",
    "nom": "XETR:DHL",
-   "avant": 46,
-   "apres": 46,
+   "avant": 36,
+   "apres": 36,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.14
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:HEI",
-   "nom": "XETR:HEI",
-   "avant": 65,
-   "apres": 65,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 9.8
+   "ecart_pct": 5.47
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:FPE3",
    "nom": "XETR:FPE3",
-   "avant": 65,
-   "apres": 65,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 5.41
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:SY1",
-   "nom": "XETR:SY1",
-   "avant": 38,
-   "apres": 38,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 14.35
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:EVK",
-   "nom": "XETR:EVK",
-   "avant": 83,
-   "apres": 83,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 2.22
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:LEG",
-   "nom": "XETR:LEG",
-   "avant": 44,
-   "apres": 44,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 6.79
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:SAP",
-   "nom": "XETR:SAP",
-   "avant": 82,
-   "apres": 82,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 8.86
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "XETR:IOS",
-   "nom": "XETR:IOS",
    "avant": 73,
    "apres": 73,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 14.78
+   "ecart_pct": 4.32
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "XETR:SY1",
+   "nom": "XETR:SY1",
+   "avant": 28,
+   "apres": 28,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 12.79
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "XETR:EVK",
+   "nom": "XETR:EVK",
+   "avant": 73,
+   "apres": 73,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 2.63
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "XETR:LEG",
+   "nom": "XETR:LEG",
+   "avant": 25,
+   "apres": 25,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 7.6
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "XETR:SAP",
+   "nom": "XETR:SAP",
+   "avant": 92,
+   "apres": 92,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 10.94
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "XETR:IOS",
+   "nom": "XETR:IOS",
+   "avant": 83,
+   "apres": 83,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 21.3
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:EOAN",
    "nom": "XETR:EOAN",
-   "avant": 26,
-   "apres": 26,
+   "avant": 25,
+   "apres": 25,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.21
+   "ecart_pct": 2.11
   },
   {
    "cat": "apex_bars.json",
    "tv": "XETR:RWE",
    "nom": "XETR:RWE",
-   "avant": 26,
-   "apres": 26,
+   "avant": 16,
+   "apres": 16,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 1.24
+   "ecart_pct": 2.33
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:IMAX",
    "nom": "NYSE:IMAX",
-   "avant": 81,
-   "apres": 81,
+   "avant": 71,
+   "apres": 71,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 13.97
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:MGA",
-   "nom": "NYSE:MGA",
-   "avant": 27,
-   "apres": 27,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 2.12
+   "ecart_pct": 6.48
   },
   {
    "cat": "apex_bars.json",
@@ -1481,29 +3274,51 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.68
+   "ecart_pct": 3.95
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NYSE:SU",
+   "nom": "NYSE:SU",
+   "avant": 118,
+   "apres": 118,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.23
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NYSE:SOBO",
+   "nom": "NYSE:SOBO",
+   "avant": 64,
+   "apres": 64,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.44
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:PBA",
    "nom": "NYSE:PBA",
-   "avant": 65,
-   "apres": 65,
+   "avant": 55,
+   "apres": 55,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.12
+   "ecart_pct": 6.15
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:TRP",
    "nom": "NYSE:TRP",
-   "avant": 47,
-   "apres": 47,
+   "avant": 37,
+   "apres": 37,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": -0.57
+   "ecart_pct": 3.07
   },
   {
    "cat": "apex_bars.json",
@@ -1514,18 +3329,18 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 51.62
+   "ecart_pct": 74.91
   },
   {
    "cat": "apex_bars.json",
-   "tv": "NASDAQ:CRON",
-   "nom": "NASDAQ:CRON",
-   "avant": 81,
-   "apres": 81,
+   "tv": "NASDAQ:XENE",
+   "nom": "NASDAQ:XENE",
+   "avant": 27,
+   "apres": 27,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.26
+   "ecart_pct": 0.62
   },
   {
    "cat": "apex_bars.json",
@@ -1536,7 +3351,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.35
+   "ecart_pct": 11.27
   },
   {
    "cat": "apex_bars.json",
@@ -1547,7 +3362,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 29.74
+   "ecart_pct": 40.78
   },
   {
    "cat": "apex_bars.json",
@@ -1558,7 +3373,18 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 40.35
+   "ecart_pct": 37.84
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NASDAQ:DFTX",
+   "nom": "NASDAQ:DFTX",
+   "avant": 45,
+   "apres": 45,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 5.48
   },
   {
    "cat": "apex_bars.json",
@@ -1569,106 +3395,84 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 27.61
+   "ecart_pct": 26.91
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:TRI",
    "nom": "NASDAQ:TRI",
-   "avant": 64,
-   "apres": 64,
+   "avant": 54,
+   "apres": 54,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.07
+   "ecart_pct": 3.06
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:CP",
    "nom": "NYSE:CP",
-   "avant": 64,
-   "apres": 64,
+   "avant": 54,
+   "apres": 54,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.12
+   "ecart_pct": -0.0
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:STN",
    "nom": "NYSE:STN",
-   "avant": 82,
-   "apres": 82,
+   "avant": 72,
+   "apres": 72,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.81
+   "ecart_pct": 16.64
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:CNI",
    "nom": "NYSE:CNI",
-   "avant": 46,
-   "apres": 46,
+   "avant": 36,
+   "apres": 36,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.29
+   "ecart_pct": -0.65
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:WCN",
    "nom": "NYSE:WCN",
-   "avant": 55,
-   "apres": 55,
+   "avant": 45,
+   "apres": 45,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.84
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:GFL",
-   "nom": "NYSE:GFL",
-   "avant": 37,
-   "apres": 37,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 1.11
+   "ecart_pct": 1.99
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:CAE",
    "nom": "NASDAQ:CAE",
-   "avant": 37,
-   "apres": 37,
+   "avant": 27,
+   "apres": 27,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 13.71
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "NYSE:IAG",
-   "nom": "NYSE:IAG",
-   "avant": 119,
-   "apres": 119,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 0.41
+   "ecart_pct": 14.1
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:FNV",
    "nom": "NYSE:FNV",
-   "avant": 102,
-   "apres": 102,
+   "avant": 92,
+   "apres": 92,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.11
+   "ecart_pct": 5.02
   },
   {
    "cat": "apex_bars.json",
@@ -1679,161 +3483,172 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 11.68
+   "ecart_pct": 6.68
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:SHOP",
    "nom": "NASDAQ:SHOP",
-   "avant": 91,
-   "apres": 91,
+   "avant": 81,
+   "apres": 81,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 22.35
+   "ecart_pct": 24.7
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:DSGX",
    "nom": "NASDAQ:DSGX",
-   "avant": 73,
-   "apres": 73,
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.4
+   "ecart_pct": 13.48
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:BB",
    "nom": "NYSE:BB",
-   "avant": 109,
-   "apres": 109,
+   "avant": 99,
+   "apres": 99,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 34.51
+   "ecart_pct": 57.46
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:GIB",
    "nom": "NYSE:GIB",
-   "avant": 55,
-   "apres": 55,
+   "avant": 45,
+   "apres": 45,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 16.53
+   "ecart_pct": 14.55
   },
   {
    "cat": "apex_bars.json",
    "tv": "NASDAQ:DCBO",
    "nom": "NASDAQ:DCBO",
-   "avant": 91,
-   "apres": 91,
+   "avant": 81,
+   "apres": 81,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 51.98
+   "ecart_pct": 59.45
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "NYSE:BEPC",
+   "nom": "NYSE:BEPC",
+   "avant": 54,
+   "apres": 54,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 5.28
   },
   {
    "cat": "apex_bars.json",
    "tv": "NYSE:FTS",
    "nom": "NYSE:FTS",
-   "avant": 37,
-   "apres": 37,
+   "avant": 27,
+   "apres": 27,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.81
+   "ecart_pct": 2.14
   },
   {
    "cat": "apex_bars.json",
-   "tv": "SIX:CFR",
-   "nom": "SIX:CFR",
-   "avant": 136,
-   "apres": 136,
+   "tv": "NYSE:AQN",
+   "nom": "NYSE:AQN",
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 0.17
+   "ecart_pct": -0.41
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:UHR",
    "nom": "SIX:UHR",
-   "avant": 73,
-   "apres": 73,
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 16.05
+   "ecart_pct": 14.11
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:SIGN",
    "nom": "SIX:SIGN",
-   "avant": 28,
-   "apres": 28,
+   "avant": 27,
+   "apres": 27,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 16.73
+   "ecart_pct": 15.8
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:NESN",
    "nom": "SIX:NESN",
-   "avant": 8,
-   "apres": 8,
+   "avant": -2,
+   "apres": -2,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.09
+   "ecart_pct": 5.21
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:BARN",
    "nom": "SIX:BARN",
-   "avant": 26,
-   "apres": 26,
+   "avant": 16,
+   "apres": 16,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 11.2
+   "ecart_pct": 10.83
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:ZURN",
    "nom": "SIX:ZURN",
-   "avant": 93,
-   "apres": 93,
+   "avant": 83,
+   "apres": 83,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.52
+   "ecart_pct": 13.36
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:SREN",
    "nom": "SIX:SREN",
-   "avant": 66,
-   "apres": 66,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.43
+   "ecart_pct": 8.07
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:SLHN",
    "nom": "SIX:SLHN",
-   "avant": 66,
-   "apres": 66,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.13
+   "ecart_pct": 4.71
   },
   {
    "cat": "apex_bars.json",
@@ -1844,7 +3659,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 18.56
+   "ecart_pct": 21.05
   },
   {
    "cat": "apex_bars.json",
@@ -1855,7 +3670,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.41
+   "ecart_pct": 4.37
   },
   {
    "cat": "apex_bars.json",
@@ -1866,7 +3681,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 24.08
+   "ecart_pct": 24.97
   },
   {
    "cat": "apex_bars.json",
@@ -1877,7 +3692,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 11.2
+   "ecart_pct": 14.28
   },
   {
    "cat": "apex_bars.json",
@@ -1888,7 +3703,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 33.71
+   "ecart_pct": 36.25
   },
   {
    "cat": "apex_bars.json",
@@ -1899,7 +3714,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.98
+   "ecart_pct": 5.57
   },
   {
    "cat": "apex_bars.json",
@@ -1910,7 +3725,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 31.09
+   "ecart_pct": 43.12
   },
   {
    "cat": "apex_bars.json",
@@ -1921,80 +3736,80 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.26
+   "ecart_pct": 15.29
+  },
+  {
+   "cat": "apex_bars.json",
+   "tv": "SIX:JFN",
+   "nom": "SIX:JFN",
+   "avant": 54,
+   "apres": 54,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.92
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:OERL",
    "nom": "SIX:OERL",
-   "avant": 100,
-   "apres": 100,
+   "avant": 90,
+   "apres": 90,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 6.92
+   "ecart_pct": 2.83
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:SGSN",
    "nom": "SIX:SGSN",
-   "avant": 46,
-   "apres": 46,
+   "avant": 36,
+   "apres": 36,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.26
+   "ecart_pct": 11.85
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:SCHN",
    "nom": "SIX:SCHN",
-   "avant": 46,
-   "apres": 46,
+   "avant": 36,
+   "apres": 36,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.57
+   "ecart_pct": 10.42
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:ADEN",
    "nom": "SIX:ADEN",
-   "avant": 46,
-   "apres": 46,
+   "avant": 36,
+   "apres": 36,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.73
-  },
-  {
-   "cat": "apex_bars.json",
-   "tv": "SIX:HOLN",
-   "nom": "SIX:HOLN",
-   "avant": 65,
-   "apres": 65,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 7.07
+   "ecart_pct": 26.56
   },
   {
    "cat": "apex_bars.json",
    "tv": "SIX:GIVN",
    "nom": "SIX:GIVN",
-   "avant": 56,
-   "apres": 56,
+   "avant": 46,
+   "apres": 46,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 28.61
+   "ecart_pct": 25.82
   },
   {
    "cat": "metaux",
    "tv": "OANDA:XAUUSD",
    "nom": "OANDA:XAUUSD",
-   "avant": 80,
-   "apres": 70,
+   "avant": 70,
+   "apres": 60,
    "delta": -10,
    "mm40": null,
    "etat": "n.c.",
@@ -2004,8 +3819,8 @@
    "cat": "metaux",
    "tv": "OANDA:XAGUSD",
    "nom": "OANDA:XAGUSD",
-   "avant": 124,
-   "apres": 100,
+   "avant": 94,
+   "apres": 70,
    "delta": -24,
    "mm40": null,
    "etat": "n.c.",
@@ -2015,9 +3830,9 @@
    "cat": "metaux",
    "tv": "OANDA:XPTUSD",
    "nom": "OANDA:XPTUSD",
-   "avant": 129,
-   "apres": 110,
-   "delta": -19,
+   "avant": 87,
+   "apres": 70,
+   "delta": -17,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2026,34 +3841,45 @@
    "cat": "metaux",
    "tv": "OANDA:XPDUSD",
    "nom": "OANDA:XPDUSD",
-   "avant": 122,
-   "apres": 100,
-   "delta": -22,
+   "avant": 101,
+   "apres": 80,
+   "delta": -21,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
   },
   {
-   "cat": "secteurs.json",
-   "tv": "XETR:ZPDK",
-   "nom": "XETR:ZPDK",
-   "avant": 70,
+   "cat": "liquidites_etf_devises.json",
+   "tv": "TSE:1631",
+   "nom": "TSE:1631",
+   "avant": 69,
    "apres": 70,
-   "delta": 0,
-   "mm40": 0,
+   "delta": 1,
+   "mm40": 6,
    "etat": "applique",
-   "ecart_pct": 2.61
+   "ecart_pct": -7.83
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDK",
    "nom": "XETR:ZPDK",
-   "avant": 70,
-   "apres": 70,
+   "avant": 51,
+   "apres": 51,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.61
+   "ecart_pct": 3.28
+  },
+  {
+   "cat": "secteurs.json",
+   "tv": "XETR:ZPDK",
+   "nom": "XETR:ZPDK",
+   "avant": 51,
+   "apres": 51,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 3.28
   },
   {
    "cat": "secteurs.json",
@@ -2064,7 +3890,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.69
+   "ecart_pct": 7.25
   },
   {
    "cat": "secteurs.json",
@@ -2075,7 +3901,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.69
+   "ecart_pct": 7.25
   },
   {
    "cat": "secteurs.json",
@@ -2086,7 +3912,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 13.27
+   "ecart_pct": 10.46
   },
   {
    "cat": "secteurs.json",
@@ -2097,29 +3923,29 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 13.27
+   "ecart_pct": 10.46
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:XDW0",
    "nom": "XETR:XDW0",
-   "avant": 85,
-   "apres": 85,
+   "avant": 75,
+   "apres": 75,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.44
+   "ecart_pct": 2.68
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:XDW0",
    "nom": "XETR:XDW0",
-   "avant": 85,
-   "apres": 85,
+   "avant": 75,
+   "apres": 75,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.44
+   "ecart_pct": 2.68
   },
   {
    "cat": "secteurs.json",
@@ -2130,7 +3956,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.08
+   "ecart_pct": 5.68
   },
   {
    "cat": "secteurs.json",
@@ -2141,7 +3967,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.08
+   "ecart_pct": 5.68
   },
   {
    "cat": "secteurs.json",
@@ -2152,7 +3978,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.9
+   "ecart_pct": 15.41
   },
   {
    "cat": "secteurs.json",
@@ -2163,51 +3989,51 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.9
+   "ecart_pct": 15.41
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDI",
    "nom": "XETR:ZPDI",
-   "avant": 79,
-   "apres": 79,
+   "avant": 69,
+   "apres": 69,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 1.42
+   "ecart_pct": 0.95
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDI",
    "nom": "XETR:ZPDI",
-   "avant": 79,
-   "apres": 79,
+   "avant": 69,
+   "apres": 69,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 1.42
+   "ecart_pct": 0.95
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDM",
    "nom": "XETR:ZPDM",
-   "avant": 87,
-   "apres": 87,
+   "avant": 77,
+   "apres": 77,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.16
+   "ecart_pct": 1.11
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDM",
    "nom": "XETR:ZPDM",
-   "avant": 87,
-   "apres": 87,
+   "avant": 77,
+   "apres": 77,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.16
+   "ecart_pct": 1.11
   },
   {
    "cat": "secteurs.json",
@@ -2218,7 +4044,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.52
+   "ecart_pct": 4.5
   },
   {
    "cat": "secteurs.json",
@@ -2229,70 +4055,81 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.52
+   "ecart_pct": 4.5
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDU",
    "nom": "XETR:ZPDU",
-   "avant": 48,
-   "apres": 48,
+   "avant": 38,
+   "apres": 38,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.8
+   "ecart_pct": 3.42
   },
   {
    "cat": "secteurs.json",
    "tv": "XETR:ZPDU",
    "nom": "XETR:ZPDU",
-   "avant": 48,
-   "apres": 48,
+   "avant": 38,
+   "apres": 38,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.8
+   "ecart_pct": 3.42
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:PUB",
    "nom": "EURONEXT:PUB",
-   "avant": 44,
-   "apres": 44,
+   "avant": 34,
+   "apres": 34,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 16.19
+   "ecart_pct": 11.1
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:DEC",
    "nom": "EURONEXT:DEC",
-   "avant": 45,
-   "apres": 45,
+   "avant": 26,
+   "apres": 26,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 18.82
+   "ecart_pct": 19.2
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:ORA",
+   "nom": "EURONEXT:ORA",
+   "avant": 43,
+   "apres": 43,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 3.94
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:MMT",
    "nom": "EURONEXT:MMT",
-   "avant": 56,
-   "apres": 56,
+   "avant": 46,
+   "apres": 46,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.04
+   "ecart_pct": 4.41
   },
   {
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 92,
-   "apres": 84,
-   "delta": -8,
+   "avant": 67,
+   "apres": 56,
+   "delta": -11,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2301,9 +4138,9 @@
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 92,
-   "apres": 84,
-   "delta": -8,
+   "avant": 67,
+   "apres": 56,
+   "delta": -11,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2312,19 +4149,63 @@
    "cat": "pays.json",
    "tv": "EURONEXT:AC",
    "nom": "EURONEXT:AC",
-   "avant": 50,
-   "apres": 50,
+   "avant": 40,
+   "apres": 40,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.12
+   "ecart_pct": 6.98
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:SK",
    "nom": "EURONEXT:SK",
-   "avant": 87,
-   "apres": 87,
+   "avant": 95,
+   "apres": 95,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.54
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:OR",
+   "nom": "EURONEXT:OR",
+   "avant": 40,
+   "apres": 40,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 15.27
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:ITP",
+   "nom": "EURONEXT:ITP",
+   "avant": 24,
+   "apres": 24,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 25.66
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:RCO",
+   "nom": "EURONEXT:RCO",
+   "avant": 33,
+   "apres": 33,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 25.63
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:BN",
+   "nom": "EURONEXT:BN",
+   "avant": -12,
+   "apres": -12,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
@@ -2332,135 +4213,113 @@
   },
   {
    "cat": "pays.json",
-   "tv": "EURONEXT:OR",
-   "nom": "EURONEXT:OR",
-   "avant": 50,
-   "apres": 50,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 18.46
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:ITP",
-   "nom": "EURONEXT:ITP",
-   "avant": 34,
-   "apres": 34,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 32.73
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:RCO",
-   "nom": "EURONEXT:RCO",
-   "avant": 43,
-   "apres": 43,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 32.95
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:BN",
-   "nom": "EURONEXT:BN",
-   "avant": -2,
-   "apres": -2,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 2.49
-  },
-  {
-   "cat": "pays.json",
    "tv": "EURONEXT:BB",
    "nom": "EURONEXT:BB",
-   "avant": 33,
-   "apres": 33,
+   "avant": 23,
+   "apres": 23,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.83
+   "ecart_pct": 2.0
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:RI",
    "nom": "EURONEXT:RI",
-   "avant": 27,
-   "apres": 27,
+   "avant": 17,
+   "apres": 17,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.7
+   "ecart_pct": 4.54
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:GTT",
+   "nom": "EURONEXT:GTT",
+   "avant": 61,
+   "apres": 61,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.43
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:TE",
    "nom": "EURONEXT:TE",
-   "avant": 64,
-   "apres": 64,
+   "avant": 44,
+   "apres": 44,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 2.43
+   "ecart_pct": 5.5
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:VIRI",
    "nom": "EURONEXT:VIRI",
-   "avant": 112,
-   "apres": 112,
+   "avant": 83,
+   "apres": 83,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 0.2
+   "ecart_pct": 7.44
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:TTE",
+   "nom": "EURONEXT:TTE",
+   "avant": 61,
+   "apres": 61,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": -0.34
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:RUI",
    "nom": "EURONEXT:RUI",
-   "avant": 54,
-   "apres": 54,
+   "avant": 34,
+   "apres": 34,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 4.71
+   "ecart_pct": 5.28
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:CS",
    "nom": "EURONEXT:CS",
-   "avant": 68,
-   "apres": 68,
+   "avant": 58,
+   "apres": 58,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 8.43
+   "ecart_pct": 9.44
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:EDEN",
    "nom": "EURONEXT:EDEN",
-   "avant": 130,
-   "apres": 130,
+   "avant": 120,
+   "apres": 120,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": -0.35
+   "ecart_pct": 2.35
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:SCR",
    "nom": "EURONEXT:SCR",
-   "avant": 84,
-   "apres": 84,
+   "avant": 74,
+   "apres": 74,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 12.55
+   "ecart_pct": 15.39
   },
   {
    "cat": "pays.json",
@@ -2471,7 +4330,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 10.56
+   "ecart_pct": 7.41
   },
   {
    "cat": "pays.json",
@@ -2482,7 +4341,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.44
+   "ecart_pct": 8.14
   },
   {
    "cat": "pays.json",
@@ -2493,7 +4352,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 25.02
+   "ecart_pct": 22.43
   },
   {
    "cat": "pays.json",
@@ -2504,7 +4363,7 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 20.25
+   "ecart_pct": 21.25
   },
   {
    "cat": "pays.json",
@@ -2515,70 +4374,15 @@
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 15.5
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:SAF",
-   "nom": "EURONEXT:SAF",
-   "avant": 96,
-   "apres": 96,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 4.1
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:AM",
-   "nom": "EURONEXT:AM",
-   "avant": 81,
-   "apres": 81,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 17.78
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:HO",
-   "nom": "EURONEXT:HO",
-   "avant": 78,
-   "apres": 78,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 14.72
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:SGO",
-   "nom": "EURONEXT:SGO",
-   "avant": 38,
-   "apres": 38,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": -0.38
-  },
-  {
-   "cat": "pays.json",
-   "tv": "EURONEXT:VIE",
-   "nom": "EURONEXT:VIE",
-   "avant": 35,
-   "apres": 35,
-   "delta": 0,
-   "mm40": 0,
-   "etat": "applique",
-   "ecart_pct": 5.27
+   "ecart_pct": 17.69
   },
   {
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 92,
-   "apres": 89,
-   "delta": -3,
+   "avant": 56,
+   "apres": 55,
+   "delta": -1,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2587,9 +4391,75 @@
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 92,
-   "apres": 89,
-   "delta": -3,
+   "avant": 56,
+   "apres": 55,
+   "delta": -1,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:SAF",
+   "nom": "EURONEXT:SAF",
+   "avant": 86,
+   "apres": 86,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 0.12
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:AM",
+   "nom": "EURONEXT:AM",
+   "avant": 71,
+   "apres": 71,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 16.1
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:HO",
+   "nom": "EURONEXT:HO",
+   "avant": 68,
+   "apres": 68,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 12.53
+  },
+  {
+   "cat": "pays.json",
+   "tv": "EURONEXT:VIE",
+   "nom": "EURONEXT:VIE",
+   "avant": 25,
+   "apres": 25,
+   "delta": 0,
+   "mm40": 0,
+   "etat": "applique",
+   "ecart_pct": 4.75
+  },
+  {
+   "cat": "pays.json",
+   "tv": null,
+   "nom": null,
+   "avant": 83,
+   "apres": 79,
+   "delta": -4,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "pays.json",
+   "tv": null,
+   "nom": null,
+   "avant": 83,
+   "apres": 79,
+   "delta": -4,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2598,41 +4468,41 @@
    "cat": "pays.json",
    "tv": "EURONEXT:RBT",
    "nom": "EURONEXT:RBT",
-   "avant": 89,
-   "apres": 89,
+   "avant": 79,
+   "apres": 79,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 3.95
+   "ecart_pct": 4.56
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:AI",
    "nom": "EURONEXT:AI",
-   "avant": 66,
-   "apres": 66,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.84
+   "ecart_pct": 5.87
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:VCT",
    "nom": "EURONEXT:VCT",
-   "avant": 73,
-   "apres": 73,
+   "avant": 63,
+   "apres": 63,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 5.88
+   "ecart_pct": 1.34
   },
   {
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 24,
-   "apres": 22,
+   "avant": 14,
+   "apres": 12,
    "delta": -2,
    "mm40": null,
    "etat": "n.c.",
@@ -2642,8 +4512,8 @@
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 24,
-   "apres": 22,
+   "avant": 14,
+   "apres": 12,
    "delta": -2,
    "mm40": null,
    "etat": "n.c.",
@@ -2653,86 +4523,86 @@
    "cat": "pays.json",
    "tv": "EURONEXT:LI",
    "nom": "EURONEXT:LI",
-   "avant": 20,
-   "apres": 20,
+   "avant": 10,
+   "apres": 10,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.92
+   "ecart_pct": 8.33
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:VU",
    "nom": "EURONEXT:VU",
-   "avant": 69,
-   "apres": 69,
+   "avant": 79,
+   "apres": 79,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 13.14
+   "ecart_pct": 29.49
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:DSY",
    "nom": "EURONEXT:DSY",
-   "avant": 75,
-   "apres": 75,
+   "avant": 85,
+   "apres": 85,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 9.81
+   "ecart_pct": 13.56
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:OVH",
    "nom": "EURONEXT:OVH",
-   "avant": 64,
-   "apres": 64,
+   "avant": 56,
+   "apres": 56,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 7.24
+   "ecart_pct": 26.74
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:CAP",
    "nom": "EURONEXT:CAP",
-   "avant": 61,
-   "apres": 61,
+   "avant": 71,
+   "apres": 71,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 17.08
+   "ecart_pct": 19.28
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:ATE",
    "nom": "EURONEXT:ATE",
-   "avant": 67,
-   "apres": 67,
+   "avant": 77,
+   "apres": 77,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 31.09
+   "ecart_pct": 37.99
   },
   {
    "cat": "pays.json",
    "tv": "EURONEXT:SOP",
    "nom": "EURONEXT:SOP",
-   "avant": 30,
-   "apres": 30,
+   "avant": 40,
+   "apres": 40,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": 19.24
+   "ecart_pct": 24.8
   },
   {
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 57,
-   "apres": 50,
-   "delta": -7,
+   "avant": 48,
+   "apres": 40,
+   "delta": -8,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2741,9 +4611,9 @@
    "cat": "pays.json",
    "tv": null,
    "nom": null,
-   "avant": 57,
-   "apres": 50,
-   "delta": -7,
+   "avant": 48,
+   "apres": 40,
+   "delta": -8,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2752,15 +4622,23 @@
    "cat": "pays.json",
    "tv": "EURONEXT:ENGI",
    "nom": "EURONEXT:ENGI",
-   "avant": 12,
-   "apres": 12,
+   "avant": 2,
+   "apres": 2,
    "delta": 0,
    "mm40": 0,
    "etat": "applique",
-   "ecart_pct": -0.17
+   "ecart_pct": -0.01
   }
  ],
  "nc": [
+  {
+   "tv": "NYSE:SMR",
+   "yahoo": "SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "fichier": "apex_achat_v2_pilot.json",
+   "raison": "série hebdomadaire absente",
+   "n": "série hebdomadaire absente"
+  },
   {
    "tv": "NASDAQ:SPCX",
    "yahoo": "SPCX",
