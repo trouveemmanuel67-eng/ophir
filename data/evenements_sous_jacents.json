@@ -1,14 +1,14 @@
 {
   "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
-  "maj": "2026-12-21T06:10:00+01:00",
-  "maj_label": "21 décembre 2026, 6 h 10 (heure de Paris)",
-  "horizon": "90 jours (jusqu'au 21 mars 2027)",
+  "maj": "2026-12-22T06:12:00+01:00",
+  "maj_label": "22 décembre 2026, 6 h 12 (heure de Paris)",
+  "horizon": "90 jours (jusqu'au 22 mars 2027)",
   "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
   "methode": [
-    "Veille du 21 décembre 2026 : lectures publiques X (comptages sur 7 jours, 14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris ; recherche de posts depuis le 19 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2 à 3,71 % au 17 décembre, prochaine publication le 21), Reuters (via Investing.com, résultats HLEND du 16 décembre ; financement de fin d'année le 18 décembre), AFR (Metrics, 19 décembre), AltsWire (enchères LODAS, 16 décembre), FinancialMarkets.com (KBRA, défauts du lower middle market), Taiwan News / ministère taïwanais de la Défense (relevé du 21 décembre : 5 navires de guerre, 1 garde-côtes, 1 ballon ; 82 avions et 160 navires en décembre), NSYSU (relevé au 20 décembre), Windward, ISW, USDA APHIS (page modifiée le 18 décembre), TAHC (arrêté d'urgence du 18 décembre sur Bexar, Comal, Guadalupe et Hays), FOX 7 Austin (19 décembre), Cattle Range et San Antonio Express-News.",
+    "Veille du 22 décembre 2026 : lectures publiques X (comptages sur 7 jours, 15 décembre 6 h 07 au 22 décembre 6 h 07, heure de Paris ; recherche de posts depuis le 20 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2 à 3,65 % et single-B BAMLH0A2HYB à 4,09 % au 18 décembre, publiés le 21), Bloomberg (Apollo Debt Solutions et Oaktree Strategic Credit, 21 décembre), AltsWire (Oaktree, 21 décembre), ministère taïwanais de la Défense via l'université Sun Yat-sen (relevé du 22 décembre), Asia Times (22 décembre), Texas Public Radio d'après l'USDA (21 décembre), FDIC (liste des faillites), OMS (MERS en Chine, 20 décembre) et Claims Journal (Ormuz, 21 décembre).",
     "Classement de surveillance (pas classement des probabilités) : intensité du signal /25 + corroboration indépendante /25 + sous-exposition médiatique estimée /25 + impact potentiel /25. Les quatre composantes sont des appréciations éditoriales, non des mesures statistiques. Les scores ne modifient pas les notes APEX des actifs.",
     "Probabilités subjectives sur 90 jours : non calibrées, sans modèle prédictif ni backtest ; ce ne sont pas des fréquences observées ou des probabilités de marché. La confiance porte sur le scénario, pas seulement sur l'existence des faits. Les événements sont indépendants : leurs pourcentages ne doivent pas totaliser 100 %.",
-    "Médiatisation : échantillon exploratoire de requêtes X (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (10 441 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
+    "Médiatisation : échantillon exploratoire de requêtes X (15 décembre 6 h 07 au 22 décembre 6 h 07, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (9 431 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
     "Trois fenêtres de surveillance par scénario, reliées à des échéances connues ou à un précédent daté. Il n'existe pas de base vérifiable pour désigner les trois dates de déclenchement les plus probables. Une échéance est un point de contrôle, pas une prédiction ; aucune probabilité n'est attribuée aux dates."
   ],
   "evenements": [
@@ -21,8 +21,8 @@
       "score": 83,
       "probabilite": 29,
       "confiance": "faible",
-      "resume": "Les demandes de sortie reculent chez les plus grands fonds (HLEND 9,4 % contre 11,4 %, BCRED environ 9 %, North Haven 9,1 %) mais restent au-dessus du plafond de 5 % ; Cliffwater (30 Md$) plafonne pour le 4e trimestre de suite, et Metrics (40 Md$ australiens) rouvre ses fonds fin décembre mais avec des conditions de retrait jusqu'en avril 2028. Le spread high yield s'est détendu à 3,71 % le 17 décembre (3,91 % le 15), mais celui des single-B atteint 4,21 %, plus haut depuis avril 2025 ; les défauts du lower middle market montent à 6,6 % (KBRA) et les enchères LODAS sur BCRED et Apollo Debt Solutions (décote de 2,5 à 10 %) ouvrent les 18 et 21 décembre.",
-      "resume_court": "Demandes de sortie en baisse mais au-dessus des plafonds ; Metrics restreint ses retraits jusqu'en 2028 ; crédit risqué encore tendu.",
+      "resume": "Apollo Debt Solutions (environ 25 Md$) plafonne encore ses rachats à 5 % : 13,3 % des parts demandaient à sortir au 4e trimestre, contre 14,7 % au précédent. Les demandes reculent aussi chez HLEND (9,4 % contre 11,4 %), mais restent au-dessus du plafond, et Metrics (40 Md$ australiens) limite ses retraits jusqu'en avril 2028. À l'inverse, Oaktree Strategic Credit sert toutes les demandes (4,9 %) et le spread high yield se détend à 3,65 % le 18 décembre (3,91 % le 15), single-B à 4,09 %. Les défauts du lower middle market montent à 6,6 % (KBRA).",
+      "resume_court": "Apollo plafonne encore ses rachats (13,3 % demandés, 5 % servis) ; Oaktree sert tout et le crédit risqué se détend.",
       "evenement_mesure": "Au moins un fonds de crédit privé non coté de plus de 5 Md$ suspend ses rachats, n'honore pas son offre trimestrielle ou annonce une baisse marquée de sa valeur liquidative, d'ici le 1er mars 2027.",
       "actifs": [
         "BDC cotées (ARCC, BXSL, OBDC, GSBD)",
@@ -32,24 +32,31 @@
       ],
       "mediatisation": {
         "niveau": "angle spécialisé, couverture partielle",
-        "mesure": "115 posts X en 7 jours (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 17 le 14 décembre, 18 le 15, 24 le 16, 12 le 17, 12 le 18, 13 le 19, 16 le 20 et 3 le 21 jusqu'à 6 h 10 (jours UTC), contre 10 441 pour « Fed hike ».",
+        "mesure": "115 posts X en 7 jours (15 décembre 6 h 07 au 22 décembre 6 h 07, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 15 le 15 décembre, 24 le 16, 12 le 17, 12 le 18, 13 le 19, 16 le 20, 19 le 21 et 4 le 22 jusqu'à 6 h 07 (jours UTC), contre 9 431 pour « Fed hike ».",
         "pourquoi": "Le crédit privé est connu (Reuters, FT, Bloomberg, PitchBook). L'angle retenu est le calendrier précis des offres de rachat, le rationnement et la décote sur le marché secondaire ; l'attention X reste faible (une vingtaine de posts par jour) et, selon Churchill, les titres de presse sur les rachats ont baissé de plus de 80 % depuis avril.",
         "requete_x": "(private credit) (redemptions OR gated OR prorated)"
       },
       "signaux": [
+        "Bloomberg (21 décembre 2026) : Apollo Debt Solutions BDC (environ 25 Md$ d'actifs) plafonne de nouveau ses rachats à 5 % après des demandes portant sur 13,3 % des parts au 4e trimestre (14,7 % au trimestre précédent) ; valeur de 23,48 $ par part au 18 décembre, en baisse de 0,55 % sur un mois. Le fonds estime que la grande majorité des demandes sont des resoumissions.",
+        "Contre-signal (AltsWire et Bloomberg, 21 décembre 2026) : Oaktree Strategic Credit Fund a reçu des demandes sur 4,9 % des parts (3,8 % au 3e trimestre), sous son plafond de 5 %, et les sert intégralement.",
+        "FRED (page lue le 22 décembre 2026) : spread high yield BAMLH0A0HYM2 à 3,65 % le 18 décembre (3,71 % le 17, 3,89 % le 16, 3,91 % le 15) ; single-B BAMLH0A2HYB à 4,09 % (4,37 % le 15 et le 16). Détente sur trois séances : contre-signal.",
         "Contre-signal (Reuters, 16 décembre 2026, via Investing.com) : les investisseurs du HPS Corporate Lending Fund (HLEND, 22 Md$, BlackRock) ont demandé à sortir environ 9,4 % des parts au 4e trimestre, contre 11,4 % au trimestre précédent ; le fonds rachètera 5 % des parts ; près des deux tiers des demandes sont des resoumissions de demandes non servies.",
         "Bloomberg (3 décembre 2026) : le Cliffwater Corporate Lending Fund (30 Md$) plafonne ses rachats à 5 % pour le quatrième trimestre consécutif ; environ 15 % des parts étaient demandées (16 % au 3e trimestre) et les investisseurs reçoivent environ un tiers de ce qu'ils demandent. MarketStory (14 décembre) : au moins 16 fonds de crédit privé non cotés n'ont payé qu'une partie des demandes en 2026.",
         "AFR (18 et 19 décembre 2026) : Metrics Credit Partners (40 Md$, Australie) lèvera d'ici fin décembre la suspension des retraits de ses fonds, mais avec des conditions temporaires qui limitent l'accès au cash jusqu'en avril 2028, 2,5 mois après un litige sur la valorisation. Cas hors États-Unis, déjà suspendu avant le 20 décembre : contexte, pas un événement nouveau de la définition.",
-        "FRED (CSV lu le 20 décembre 2026) : spread high yield BAMLH0A0HYM2 à 3,71 % le 17 décembre (3,89 % le 16, 3,91 % le 15, 3,85 % le 14, 3,80 % le 11 et 3,48 % le 3) : forte détente d'un jour, mais niveau encore supérieur de 23 points de base à celui du 3 décembre. 24/7 Wall St (19 décembre) : spread des single-B à 4,21 % sur les bons du Trésor, plus haut depuis avril 2025.",
         "AltsWire (16 décembre 2026) et LODAS Markets : ouverture le 18 décembre de l'enchère secondaire LODAS sur les parts de BCRED (jusqu'au 14 janvier, décote de 2,5 à 10 %) et le 21 décembre celle d'Apollo Debt Solutions (jusqu'au 21 janvier, 5 à 10 %) ; ni Blackstone ni Apollo ne les cautionnent.",
         "FinancialMarkets.com (15 décembre 2026, d'après KBRA) : le taux de défaut du lower middle market monte à 6,6 % en novembre contre 5,8 % en octobre, alors que celui de l'ensemble du middle market reste à 3,9 % ; le taux de dégradation sur trois mois atteint 16,9 %, cinquième hausse mensuelle.",
         "Contre-signal (AltsWire / J.P. Morgan et enquête Churchill Asset Management) : J.P. Morgan estime que la pression des rachats retail sur les BDC non cotées s'atténue malgré des demandes encore supérieures aux plafonds ; 56 % des 110 investisseurs interrogés par Churchill estiment que le pic est atteint fin 2026."
       ],
       "sources": [
         {
-          "nom": "Reuters via Investing.com : BlackRock private credit fund sees fewer withdrawal requests as sentiment improves",
-          "url": "https://www.investing.com/news/stock-market-news/blackrock-private-credit-fund-sees-fewer-withdrawal-requests-5090274",
-          "date": "2026-12-16"
+          "nom": "Bloomberg : Apollo Limits Private Credit Fund Redemptions as 13.3% Seek Exit",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-21/apollo-limits-private-credit-fund-redemptions-as-13-3-seek-exit",
+          "date": "2026-12-21"
+        },
+        {
+          "nom": "AltsWire : Oaktree BDC Tender Requests Rise to 4.9% but Stay Below 5% Cap",
+          "url": "https://altswire.com/oaktree-bdc-q4-tender-requests-rise/",
+          "date": "2026-12-21"
         },
         {
           "nom": "FinancialMarkets.com : Default Stress in Private Credit Is Concentrating in Its Smallest Borrowers, KBRA Data Show",
@@ -60,21 +67,16 @@
           "nom": "AFR : Metrics to restrict fund redemptions until April 2028",
           "url": "https://www.afr.com/companies/financial-services/metrics-imposes-new-fund-redemption-terms-until-april-2028-20261219-p61npm",
           "date": "2026-12-19"
-        },
-        {
-          "nom": "AltsWire : LODAS Sets Secondary Auctions for Blackstone, Apollo BDCs",
-          "url": "https://altswire.com/lodas-secondary-auctions-bcred-apollo-debt-solutions/",
-          "date": "2026-12-16"
         }
       ],
       "dates": [
         {
-          "fenetre": "21 – 22 déc. 2026",
-          "debut": "2026-12-21",
+          "fenetre": "22 déc. 2026",
+          "debut": "2026-12-22",
           "fin": "2026-12-22",
-          "fait": "Ouverture le 21 décembre de l'enchère LODAS sur Apollo Debt Solutions (jusqu'au 21 janvier) et clôture le 22 décembre de l'offre de Goldman Sachs Private Credit Corp. ; résultats de l'offre Ares Strategic Income Fund (close le 18 décembre, 38,2 % servis au 3e trimestre) à surveiller. Point de contrôle, pas une prédiction.",
+          "fait": "Clôture le 22 décembre de l'offre de rachat de Goldman Sachs Private Credit Corp. ; résultats de l'offre Ares Strategic Income Fund (close le 18 décembre, 38,2 % servis au 3e trimestre) toujours attendus. Point de contrôle, pas une prédiction.",
           "source": "https://altswire.com/nontraded-bdc-redemptions-jp-morgan-outlook/",
-          "label": "rachats Ares / GS / Apollo"
+          "label": "rachats Goldman Sachs"
         },
         {
           "fenetre": "30 – 31 déc. 2026",
@@ -128,8 +130,8 @@
       "score": 76,
       "probabilite": 30,
       "confiance": "faible",
-      "resume": "La pression chinoise passe par les garde-côtes plus que par l'armée. Windward (16 et 18 décembre) montre qu'à Kinmen les mêmes quatre garde-côtes ont fait cinq des six incursions depuis novembre (43 entrées cette année) et allument leur AIS ensemble à environ 10 milles ; les exercices à tirs réels de Taïwan au large de Kinmen en janvier testeront leur réaction. L'activité militaire reste très basse : 88 sorties aériennes et 135 navires de guerre du 1er au 20 décembre, dont 2 avions et 5 navires le 19 et 0 avion et 5 navires le 20. Le dîner Xi–Trump du G20 (15 décembre) n'a produit aucun accord ; la trêve commerciale expire le 10 janvier.",
-      "resume_court": "Garde-côtes mieux coordonnés à Kinmen ; activité militaire chinoise très basse ; dîner Xi–Trump sans accord.",
+      "resume": "La pression chinoise passe par les garde-côtes plus que par l'armée : à Kinmen, les mêmes quatre patrouilleurs ont fait cinq des six incursions depuis novembre (Windward). L'activité militaire reste basse malgré un léger rebond : 97 sorties aériennes et 146 navires de guerre du 1er au 22 décembre, dont 9 avions et 6 navires le 22 (0 avion les 20 et 21). La trêve commerciale États-Unis–Chine expire le 10 janvier, alors que le Sénat américain vient de voter un durcissement des contrôles sur les puces.",
+      "resume_court": "Garde-côtes mieux coordonnés à Kinmen ; activité militaire basse malgré un léger rebond ; trêve commerciale jusqu'au 10 janvier.",
       "evenement_mesure": "Un exercice militaire chinois nommé simulant un blocus, ou une inspection/quarantaine effective de navires à destination de Taïwan, d'ici le 1er mars 2027.",
       "actifs": [
         "Semi-conducteurs (TSM, ASML, NVDA, AMD, SOXX)",
@@ -141,22 +143,23 @@
       ],
       "mediatisation": {
         "niveau": "partielle / non établie",
-        "mesure": "18 posts X en 7 jours (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 0 le 14 décembre, 2 le 15, 2 le 16, 2 le 17, 2 le 18, 0 le 19, 6 le 20 et 4 le 21 jusqu'à 6 h 10 (jours UTC), contre 10 441 pour « Fed hike ».",
+        "mesure": "16 posts X en 7 jours (15 décembre 6 h 07 au 22 décembre 6 h 07, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 2 le 15 décembre, 2 le 16, 2 le 17, 2 le 18, 0 le 19, 3 le 20, 3 le 21 et 2 le 22 jusqu'à 6 h 07 (jours UTC), contre 9 431 pour « Fed hike ».",
         "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
         "requete_x": "Taiwan (blockade OR quarantine) coast guard"
       },
       "signaux": [
-        "Ministère taïwanais de la Défense (19 décembre 2026) et Institute of Political Science de l'université Sun Yat-sen (relevé du 20 décembre) : 2 sorties d'avions APL et 5 navires de guerre autour de Taïwan au 19 décembre, 0 avion et 5 navires au 20 ; total du 1er au 20 décembre : 88 sorties aériennes (dont 70 franchissant la ligne médiane ou la zone d'identification) et 135 navires, 30 jours glissants : 163 sorties.",
+        "Ministère taïwanais de la Défense, relevé par l'Institute of Political Science de l'université Sun Yat-sen (22 décembre 2026) : 9 sorties d'avions (dont 7 au-delà de la ligne médiane ou dans la zone d'identification) et 6 navires de guerre le 22 décembre, après 0 avion les 20 et 21 ; total du 1er au 22 décembre : 97 sorties (dont 77 au-delà de la ligne ou dans la zone) et 146 navires ; 30 jours glissants : 146 sorties.",
+        "Asia Times (22 décembre 2026) : le Sénat américain a adopté dimanche par consentement unanime le texte S.6088 durcissant les contrôles d'exportation de puces d'IA ; la trêve commerciale et la suspension chinoise des contrôles sur les terres rares expirent toutes deux le 10 janvier. Facteur de tension diplomatique, sans preuve de lien avec une action autour de Taïwan.",
         "Windward (16 décembre 2026, rappelé le 18 sur X) : les garde-côtes chinois sont entrés 43 fois dans les eaux restreintes de Kinmen cette année ; depuis novembre, les mêmes quatre patrouilleurs ont fait cinq des six incursions déclarées, AIS coupé puis rallumé ensemble à environ 10 milles, ce qui laisse peu de préavis à Taïwan.",
         "ISW (China & Taiwan Update, 18 décembre 2026) : dîner Xi–Trump du 15 décembre au G20 sans accord concret ; la communication chinoise prête à Trump une critique directe de Lai Ching-te, démentie par un responsable du Département d'État (la politique américaine n'a pas changé) ; la trêve commerciale expire le 10 janvier et Pékin dit travailler à sa prolongation. ISW fait une pause la semaine du 21 décembre.",
         "ISW (15 décembre 2026) et rapport INSS (via Yahoo Taiwan, 11 décembre) : évaluation d'une paralysie de 2 à 4 semaines de TSMC en cas de quarantaine maritime conduite par les garde-côtes chinois.",
-        "Contre-signal (Taipei Times, 17 décembre 2026, et relevé de la Défense au 19 décembre) : l'activité aérienne reste faible (2 à 3 sorties par jour), aucun exercice majeur de l'APL n'est relevé et le maire de Taipei a appelé à réduire les confrontations dans le détroit."
+        "Contre-signal (relevé de la Défense au 22 décembre et Taipei Times, 17 décembre 2026) : l'activité aérienne reste faible malgré les 9 sorties du 22, aucun exercice majeur de l'APL n'est relevé et le maire de Taipei a appelé à réduire les confrontations dans le détroit."
       ],
       "sources": [
         {
-          "nom": "Taiwan News : Taiwan tracks 6 Chinese ships around nation (MND, 21 déc.)",
-          "url": "https://www.taiwannews.com.tw/news/6491045",
-          "date": "2026-12-21"
+          "nom": "Université Sun Yat-sen : PLA activity around Taiwan, December 2026 (MND, relevé du 22 déc.)",
+          "url": "https://ips.nsysu.edu.tw/en/explore/strait/2026-12",
+          "date": "2026-12-22"
         },
         {
           "nom": "Windward : China Coast Guard Cutters at Kinmen Now Operate as One Group",
@@ -231,8 +234,8 @@
       "score": 70,
       "probabilite": 50,
       "confiance": "faible",
-      "resume": "La lucilie bouchère continue de progresser : 280 détections confirmées au total au 15 décembre contre 226 une semaine plus tôt (+54, la plus forte hausse hebdomadaire, toutes au Texas), puis 307 animaux connus (dont 5 sauvages) au 18 décembre selon FluTrackers d'après l'USDA ; de nouveaux comtés sont touchés (Comal, Hays, Bexar). L'USDA maintient la réouverture du port de Del Rio aux bovins mexicains le 25 janvier, et l'attention sur X double le 19 décembre.",
-      "resume_court": "Cas toujours en hausse au Texas, nouveaux comtés ; l'USDA maintient la réouverture de Del Rio le 25 janvier.",
+      "resume": "La lucilie bouchère continue de progresser : 316 animaux infestés recensés par l'USDA au 19 décembre contre 295 trois jours plus tôt, dont 116 cas encore actifs ; de nouvelles détections touchent les comtés texans de Bexar (18 décembre) et de Medina (19 décembre). L'USDA maintient la réouverture du port de Del Rio aux bovins mexicains le 25 janvier.",
+      "resume_court": "316 animaux infestés aux États-Unis au 19 décembre ; nouveaux cas près de San Antonio ; réouverture de Del Rio maintenue.",
       "evenement_mesure": "L'USDA suspend de nouveau des importations de bovins mexicains, ou des cas apparaissent dans les grandes zones d'engraissement du Texas, d'ici le 1er mars 2027.",
       "actifs": [
         "Futures bovins (Live Cattle LE, Feeder Cattle GF)",
@@ -242,11 +245,12 @@
       ],
       "mediatisation": {
         "niveau": "couvert par AP, Reuters, Bloomberg et la presse agricole",
-        "mesure": "1 220 posts X en 7 jours (14 décembre 6 h 10 au 21 décembre 6 h 10, heure de Paris) sur « screwworm » : 82 le 14 décembre, 140 le 15, 115 le 16, 140 le 17, 146 le 18, 326 le 19, 241 le 20 et 30 le 21 jusqu'à 6 h 10 (jours UTC), contre 10 441 pour « Fed hike » (requêtes de portée différente).",
-        "pourquoi": "AP (15 décembre), Bloomberg (12 décembre), Reuters et la presse texane suivent les cas : ce n'est pas un événement caché, et l'attention X a quadruplé en deux jours après la lettre des élus. Le sujet reste dans le Top 3 faute de candidat moins médiatisé de score équivalent ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
+        "mesure": "1 172 posts X en 7 jours (15 décembre 6 h 07 au 22 décembre 6 h 07, heure de Paris) sur « screwworm » : 112 le 15 décembre, 115 le 16, 140 le 17, 146 le 18, 326 le 19, 241 le 20, 77 le 21 et 15 le 22 jusqu'à 6 h 07 (jours UTC), contre 9 431 pour « Fed hike ».",
+        "pourquoi": "AP (15 décembre), Bloomberg (12 décembre), Reuters et la presse texane suivent les cas : ce n'est pas un événement caché, et l'attention X est retombée le 21 décembre après le pic du 19. Le sujet reste dans le Top 3 faute de candidat moins médiatisé de score équivalent ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
         "requete_x": "screwworm"
       },
       "signaux": [
+        "Texas Public Radio (21 décembre 2026, d'après l'USDA) : 316 infestations animales au Texas, au Nouveau-Mexique et en Arizona au 19 décembre, contre 295 trois jours plus tôt ; 116 actives ; 10 détections de mouches sauvages dans des pièges ; nouvelles détections bovines dans les comtés de Bexar (18 décembre) et de Medina (19 décembre).",
         "Arrêté d'urgence de la Texas Animal Health Commission (TAHC) du 18 décembre étendant la quarantaine à des portions des comtés de Bexar, Comal, Guadalupe et Hays (TAHC / FOX 7 Austin, 18–19 décembre).",
         "Cattle Range (16 décembre 2026, d'après le tableau de bord USDA) : total des détections confirmées passé à 280 contre 226 une semaine plus tôt (+54, plus forte hausse hebdomadaire, toutes au Texas). Correction : la mise à jour du 17 décembre parlait de « 280 détections pour la semaine » ; il s'agit du total cumulé.",
         "FluTrackers (18 décembre 2026, d'après l'USDA) : 36 animaux supplémentaires cette semaine, total connu de 307 animaux dont 5 sauvages ; plus de comtés texans touchés ; 10 pièges à mouches au total.",
@@ -258,9 +262,9 @@
       ],
       "sources": [
         {
-          "nom": "Cattle Range : New World Screwworm Update for Week Ending December 15, 2026 (280 cas)",
-          "url": "https://www.cattlerange.com/articles/2026/12/new-world-screwworm-update-for-week-ending-december-15-2026",
-          "date": "2026-12-16"
+          "nom": "Texas Public Radio : New World screwworm detected again in Bexar County as U.S. cases surpass 300",
+          "url": "https://www.tpr.org/public-health/2026-07-03/31-confirmed-new-world-screwworm-infestations-texas-tracker-and-what-you-need-to-know",
+          "date": "2026-12-21"
         },
         {
           "nom": "FOX 7 Austin : Detection of New World screwworm lands portion of Hays County in quarantine zone",
@@ -333,6 +337,11 @@
   ],
   "ecartes": [
     {
+      "sujet": "MERS en Chine (Urumqi, Xinjiang) : trois cas confirmés, dont un décès",
+      "raison": "Notifiés à l'OMS le 18 décembre, premiers cas en Chine depuis 2015 ; près de 400 contacts suivis, aucun infecté. Déjà couvert par Reuters et Al Jazeera, et jugé inhabituel mais pas alarmant par des experts : hors Top 3, à surveiller.",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638"
+    },
+    {
       "sujet": "Cyberattaque contre Orlen (Pologne) du 17 décembre : paiements en station perturbés dans 3 pays, trading de gaz suspendu",
       "raison": "Couvert par Euronews et les médias polonais ; raffineries restées en service, retour à la normale le 18 : médiatisé, impact marché limité, hors Top 3.",
       "url": "https://www.euronews.com/2026/12/18/cyberattack-on-polish-oil-giant-orlen-disrupts-operations-in-three-european-countries"
@@ -373,9 +382,9 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     },
     {
-      "sujet": "Détroit d'Ormuz : pétroliers et méthanier touchés par des mines selon l'Iran (24 au 26 novembre)",
-      "raison": "Choc pétrolier potentiel majeur, avec deux nouveaux pétroliers en feu le 26 novembre selon les Gardiens de la révolution, mais déjà en une des agences et de la presse internationale : sujet médiatisé, hors Top 3.",
-      "url": "https://www.arabnews.com/middle-east/irans-revolutionary-guards-say-two-oil-tankers-hit-sea-mines-near-omans-khasab-3014111"
+      "sujet": "Détroit d'Ormuz : attaques de navires et prime d'assurance de guerre en hausse",
+      "raison": "Selon Claims Journal (21 décembre), la prime de guerre pour traverser le détroit monte à environ 7 % de la valeur du navire, contre environ 5 % ces dernières semaines. Choc pétrolier potentiel majeur, mais déjà en une de la presse internationale : sujet médiatisé, hors Top 3.",
+      "url": "https://www.claimsjournal.com/news/national/2026/12/21/341943.htm"
     },
     {
       "sujet": "Ebola (virus Bundibugyo) en RDC",
@@ -408,6 +417,6 @@
     "La probabilité d'un choc de marché de grande ampleur n'est pas quantifiée ici ; le pourcentage porte uniquement sur l'événement défini.",
     "Les conséquences pour les actifs sont des canaux de risque plausibles, non une prévision de cours ni une recommandation.",
     "La mise à jour est manuelle / par routine agent ; aucun flux temps réel ni routine quotidienne n'est activé par ce module.",
-    "20 décembre (dimanche, marchés actions fermés) : Top 3 inchangé. Crédit privé 29 % (inchangé) : demandes toujours en baisse mais au-dessus des plafonds, Metrics (40 Md$) restreint ses retraits jusqu'en avril 2028, spread HY détendu à 3,71 % le 17 mais single-B à 4,21 % ; score 83. Taïwan 30 % (inchangé) : activité militaire très basse (88 avions, 135 navires du 1er au 20 décembre), dîner Xi–Trump sans accord, trêve commerciale au 10 janvier ; score 76. Lucilie 50 % (+1 point) : 280 cas cumulés au 15 décembre contre 226, 307 animaux connus au 18, nouveaux comtés ; score 70 (attention X doublée le 19). Correction : le « 280 » du 17 décembre est un total cumulé, pas un chiffre hebdomadaire. Séries FRED : WTI quotidien publié jusqu'au 15 décembre seulement, spread HY jusqu'au 17. Résultats Ares, Apollo, Oaktree et Antares non trouvés. ISW fait une pause la semaine du 21 décembre. Le comptage X couvre du 13 décembre 9 h 30 au 20 décembre 9 h 10 (limite des 7 jours de l'API)."
+    "22 décembre : Top 3 inchangé. Crédit privé 29 % (inchangé) : Apollo plafonne encore à 5 %, Oaktree sert tout, spread HY détendu à 3,65 % ; score 83. Taïwan 30 % (inchangé) : 9 sorties aériennes le 22 après deux jours à zéro, niveau toujours bas ; score 76. Lucilie 50 % (inchangé) : 316 animaux au 19 décembre ; score 70. Séries FRED : WTI quotidien publié jusqu'au 15 décembre seulement (prochaine publication le 23), spread HY jusqu'au 18. Résultats Ares et Antares non trouvés. L'article Bloomberg sur Apollo a été lu par extrait de recherche, pas en entier."
   ]
 }
