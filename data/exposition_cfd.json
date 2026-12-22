@@ -475,49 +475,49 @@
     {
       "date": "2026-12-22",
       "zone": "Europe/Paris",
-      "genere_le": "2026-12-22T10:37:00+01:00",
-      "marge_reservee_compte_usd": 3291.67,
+      "genere_le": "2026-12-22T17:34:00+01:00",
+      "marge_reservee_compte_usd": 3268.89,
       "marge_reservee_source": "relevé",
-      "valeur_compte_marge_usd": 3033.06,
-      "niveau_marge_pct": 92.14,
-      "niveau_marge_affiche_pct": 92,
-      "marge_releve_le": "2026-12-22T10:37:00+01:00",
-      "seuil_fermeture_usd": 1645.84,
+      "valeur_compte_marge_usd": 2919.43,
+      "niveau_marge_pct": 89.31,
+      "niveau_marge_affiche_pct": 89,
+      "marge_releve_le": "2026-12-22T17:34:00+01:00",
+      "seuil_fermeture_usd": 1634.45,
       "niveau_marge_estime": false,
-      "palier_marge_franchi_pct": 100,
-      "prochain_palier_marge_pct": 90,
+      "palier_marge_franchi_pct": 90,
+      "prochain_palier_marge_pct": 80,
       "cfd_cash_usd": 0.0,
       "n_lignes": 17,
       "n_long": 10,
       "n_short": 7,
-      "nominal_long_usd": 17783.19,
-      "nominal_short_usd": 3454.51,
-      "nominal_total_usd": 21237.7,
-      "net_usd": 14328.68,
+      "nominal_long_usd": 17680.33,
+      "nominal_short_usd": 3432.75,
+      "nominal_total_usd": 21113.08,
+      "net_usd": 14247.58,
       "plus_grosse_ligne": {
         "id": "CFD-XPD",
         "ticker": "XPD",
         "sens": "long",
-        "nominal_usd": 8532.33,
-        "pct_nominal": 40.2
+        "nominal_usd": 8501.66,
+        "pct_nominal": 40.3
       },
-      "marge_utilisee_usd": 3291.67,
+      "marge_utilisee_usd": 3268.89,
       "marge_n_lignes": 17,
       "marge_sans_relecture": [],
       "ordres_en_attente_exclus": [],
       "cours_maj": {
-        "at": "2026-12-22T10:37:00+01:00",
+        "at": "2026-12-22T17:34:00+01:00",
         "source": "Revolut",
-        "label": "22/12/2026 10:37 Europe/Paris"
+        "label": "22/12/2026 17:34 Europe/Paris"
       },
-      "cfd_compte_usd": 3033.06,
+      "cfd_compte_usd": 2919.43,
       "alertes": [
-        "XPD : 40,2 % du nominal CFD, au-dessus du seuil de 25 %.",
-        "MARGE : niveau de marge 92,1 % (marge libre 0 $), sous 100 % (prochain palier 90 % ; repère personnel 70 % à 2 304,17 $ ; fermeture forcée Revolut sous 50 %, 1 645,84 $)."
+        "XPD : 40,3 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "MARGE : PALIER 90 % FRANCHI — niveau de marge 89,31 % (marge libre 0 $, valeur 2 919,43 $ ÷ marge réservée 3 268,89 $ ; prochain palier 80 % ; repère personnel 70 % à 2 288,22 $ ; fermeture forcée Revolut sous 50 %, 1 634,45 $)."
       ],
-      "libelle": "CFD 22/12 (10 h 37) · long 17,783.19 $ · short 3,454.51 $ · XPD 40.2 % du nominal · niveau de marge 92,14 % (valeur 3 033,06 $ ÷ marge réservée 3 291,67 $, marge libre 0 $).",
-      "note": "Relevé Revolut CFD du 22/12/2026 à 10:37 (Europe/Paris), lecture seule. Valeur du compte 3 033,06 $ (3 032,98 $ au premier chargement), marge libre 0 $, marge réservée 3 291,67 $ (13 positions), P&L latent total -3 031,37 $, aucun ordre en attente. Niveau de marge = 3 033,06 ÷ 3 291,67 = 92,14 %. Repère 70 % : 2 304,17 $ ; fermeture forcée 50 % : 1 645,84 $. Compte courtage 12 574,46 $ (0,85 $ dispo), total Revolut 15 607,44 $.",
-      "seuil_70_usd": 2304.17,
+      "libelle": "CFD 22/12 (17 h 34) · long 17 680,33 $ · short 3 432,75 $ · XPD 40,3 % du nominal · niveau de marge 89,31 % (palier 90 % franchi ; valeur 2 919,43 $ ÷ marge réservée 3 268,89 $, marge libre 0 $).",
+      "note": "Relevé Revolut CFD du 22/12/2026 à 17:34 (Europe/Paris), lecture seule. Valeur du compte 2 919,43 $, marge libre 0 $, marge réservée 3 268,89 $ (13 instruments), P&L latent total -3 142,11 $, aucun ordre en attente. Niveau de marge = 2 919,43 ÷ 3 268,89 = 89,31 % (palier 90 % franchi, vs 92,14 % à 10:37). Repère 70 % : 2 288,22 $ ; fermeture forcée 50 % : 1 634,45 $. Compte courtage 12 536,78 $ (0,85 $ dispo), total Revolut 15 456,21 $.",
+      "seuil_70_usd": 2288.22,
       "n_positions_revolut": 13
     }
   ]
