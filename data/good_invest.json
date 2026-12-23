@@ -163,34 +163,6 @@
       ]
     },
     {
-      "tv": "NYSE:MS",
-      "yahoo": "MS",
-      "nom": "Morgan Stanley",
-      "note": 142.0,
-      "display": "142",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -36.9,
-      "section": "USA – XLF",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 38,2",
-        "CCI D 11,3",
-        "Fibonacci 66,8 % (dernier mouvement)",
-        "MM40 -13,6 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "FX:EURAUD",
       "yahoo": "EURAUD=X",
       "nom": "Dollar australien",
@@ -217,26 +189,54 @@
       ]
     },
     {
-      "tv": "EURONEXT:SOI",
-      "yahoo": "SOI.PA",
-      "nom": "Soitec SA",
-      "note": 131.0,
-      "display": "131",
+      "tv": "XETR:8PSG",
+      "yahoo": "8PSG.DE",
+      "nom": "Invesco Physical Gold ETC",
+      "note": 136.0,
+      "display": "136",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 0.2,
-      "section": "France – Technologie",
+      "av": 8.0,
+      "section": "Métaux – Or",
       "montant": 500,
       "brokers": {
-        "revolut": false,
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "metaux",
+      "signaux": [
+        "Fibonacci 61,6 % (dernier mouvement)",
+        "MM40 -7,9 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NYSE:MS",
+      "yahoo": "MS",
+      "nom": "Morgan Stanley",
+      "note": 132.0,
+      "display": "132",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -36.9,
+      "section": "USA – XLF",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
         "xtb": true
       },
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "CCI D 19,2",
-        "Fibonacci 40,7 % (dernier mouvement)"
+        "RSI hebdo 38,2",
+        "CCI D 11,3",
+        "Fibonacci 66,8 % (dernier mouvement)",
+        "MM40 -13,6 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -364,26 +364,6 @@
       "macd_x_signal": false,
       "cci20": -147.3
     },
-    "EURONEXT:SOI": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 19,2",
-        "Fibonacci 40,7 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 50.9,
-      "cci": 19.23,
-      "mm40_pct": -1.55,
-      "fib_mvt": 0.4068,
-      "fib_mvt_pct": 40.7,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -33.3
-    },
     "XETR:CBK": {
       "ok": true,
       "surachat": false,
@@ -467,27 +447,6 @@
       "histo_up": false,
       "macd_x_signal": false,
       "cci20": -125.6
-    },
-    "XETR:IFX": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 9,78",
-        "Fibonacci 64,6 % (dernier mouvement)",
-        "MM40 -13,9 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 46.3,
-      "cci": 9.78,
-      "mm40_pct": -13.89,
-      "fib_mvt": 0.6465,
-      "fib_mvt_pct": 64.6,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -60.8
     },
     "XETR:ELG": {
       "ok": true,
@@ -669,6 +628,26 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -115.3
+    },
+    "XETR:8PSG": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 61,6 % (dernier mouvement)",
+        "MM40 -7,9 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 42.4,
+      "cci": 43.3,
+      "mm40_pct": -7.92,
+      "fib_mvt": 0.6162,
+      "fib_mvt_pct": 61.6,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -90.5
     },
     "LSE:IPLT": {
       "ok": true,
