@@ -519,6 +519,54 @@
       "note": "Relevé Revolut CFD du 22/12/2026 à 17:34 (Europe/Paris), lecture seule. Valeur du compte 2 919,43 $, marge libre 0 $, marge réservée 3 268,89 $ (13 instruments), P&L latent total -3 142,11 $, aucun ordre en attente. Niveau de marge = 2 919,43 ÷ 3 268,89 = 89,31 % (palier 90 % franchi, vs 92,14 % à 10:37). Repère 70 % : 2 288,22 $ ; fermeture forcée 50 % : 1 634,45 $. Compte courtage 12 536,78 $ (0,85 $ dispo), total Revolut 15 456,21 $.",
       "seuil_70_usd": 2288.22,
       "n_positions_revolut": 13
+    },
+    {
+      "date": "2026-12-23",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-23T06:59:00+01:00",
+      "marge_reservee_compte_usd": 3570.98,
+      "marge_reservee_source": "relevé",
+      "valeur_compte_marge_usd": 3559.24,
+      "niveau_marge_pct": 99.67,
+      "niveau_marge_affiche_pct": 100,
+      "marge_releve_le": "2026-12-23T06:59:00+01:00",
+      "seuil_fermeture_usd": 1785.49,
+      "niveau_marge_estime": false,
+      "palier_marge_franchi_pct": 100,
+      "prochain_palier_marge_pct": 90,
+      "cfd_cash_usd": 0.0,
+      "n_lignes": 16,
+      "n_long": 6,
+      "n_short": 10,
+      "nominal_long_usd": 17762.72,
+      "nominal_short_usd": 4855.29,
+      "nominal_total_usd": 22618.01,
+      "net_usd": 12907.43,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8459.94,
+        "pct_nominal": 37.4
+      },
+      "marge_utilisee_usd": 3570.98,
+      "marge_n_lignes": 16,
+      "marge_sans_relecture": [],
+      "ordres_en_attente_exclus": [],
+      "cours_maj": {
+        "at": "2026-12-23T06:59:00+01:00",
+        "source": "Revolut",
+        "label": "23/12/2026 06:59 Europe/Paris"
+      },
+      "cfd_compte_usd": 3559.24,
+      "alertes": [
+        "XPD : 37,4 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "MARGE : niveau de marge 99,67 % (marge libre 0 $, valeur 3 559,24 $ ÷ marge réservée 3 570,98 $ ; remonté au-dessus du palier 90 % ; prochain palier 90 % ; repère personnel 70 % à 2 499,69 $ ; fermeture forcée Revolut sous 50 %, 1 785,49 $)."
+      ],
+      "libelle": "Exposition CFD du 23/12/2026 6 h 59 : marge 99,67 %, nominal long 17762.72 $, short 4855.29 $.",
+      "note": "Relevé Revolut web du 23/12/2026 à 6 h 59 (Europe/Paris) : 16 instruments, 3 nouveaux shorts (PG, BIPC, WAT) ouverts le 22/12 au soir. Niveau de marge 99,67 %.",
+      "seuil_70_usd": 2499.69,
+      "n_positions_revolut": 16
     }
   ]
 }
