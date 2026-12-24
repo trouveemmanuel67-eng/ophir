@@ -2,130 +2,130 @@
  "avant_apres": {
   "metaux": {
    "XETR:GLDA": [
-    111,
-    131
+    101,
+    121
    ],
    "OANDA:XAUUSD": [
     null,
-    150
+    140
    ],
    "XETR:XAD5": [
-    102,
-    122
+    92,
+    112
    ],
    "XETR:8PSG": [
-    111,
-    131
+    101,
+    121
    ],
    "XETR:4GLD": [
-    111,
-    131
+    101,
+    121
    ],
    "LSE:IGLN": [
-    135,
-    155
+    125,
+    145
    ],
    "LSE:PHGP": [
-    106,
-    126
+    96,
+    116
    ],
    "NASDAQ:RGLD": [
-    120,
-    120
-   ],
-   "NYSE:FNV": [
     110,
     110
    ],
+   "NYSE:FNV": [
+    100,
+    100
+   ],
    "XETR:XAD6": [
-    128,
-    157
+    118,
+    147
    ],
    "OANDA:XAGUSD": [
     null,
-    234
+    224
    ],
    "XETR:8PSB": [
-    137,
-    166
+    127,
+    156
    ],
    "LSE:PHAG": [
-    161,
-    190
+    151,
+    180
    ],
    "LSE:ISLN": [
-    150,
-    179
+    140,
+    169
    ],
    "NYSE:AG": [
-    177,
-    177
+    167,
+    167
    ],
    "NYSE:PAAS": [
-    191,
-    191
+    181,
+    181
    ],
    "LSE:IPLT": [
-    145,
-    174
+    135,
+    164
    ],
    "OANDA:XPTUSD": [
     null,
-    196
+    186
    ],
    "XETR:8PSA": [
-    121,
-    150
+    111,
+    140
    ],
    "XETR:XPPT": [
-    112,
-    141
+    102,
+    131
    ],
    "XETR:XAD3": [
-    136,
-    165
+    126,
+    155
    ],
    "EURONEXT:PHPT": [
     null,
-    161
+    151
    ],
    "NYSE:SBSW": [
-    180,
-    180
+    170,
+    170
    ],
    "LSE:IPDM": [
-    137,
-    182
+    127,
+    172
    ],
    "OANDA:XPDUSD": [
     null,
-    250
+    246
    ],
    "XETR:8PSC": [
-    133,
-    178
+    123,
+    168
    ],
    "EURONEXT:PHPD": [
-    114,
-    159
+    104,
+    149
    ]
   },
   "metaux_un_etc": {
    "Or": [
     null,
-    131
+    121
    ],
    "Argent": [
     null,
-    179
+    169
    ],
    "Platine": [
     null,
-    174
+    164
    ],
    "Palladium": [
     null,
-    182
+    172
    ]
   },
   "obligations": {
@@ -154,8 +154,8 @@
     151
    ],
    "XETR:DJAD": [
-    37.0,
-    149
+    null,
+    57
    ],
    "XETR:XUTL": [
     33.0,
@@ -202,7 +202,7 @@
     150
    ],
    "XETR:EUN5": [
-    74.0,
+    72.0,
     136
    ],
    "XETR:D5BG": [
@@ -262,7 +262,7 @@
     71
    ],
    "XETR:IUS7": [
-    27.0,
+    26.0,
     164
    ],
    "XETR:XUEM": [
@@ -337,15 +337,15 @@
    ],
    "NYMEX:NG1!": [
     null,
-    40
+    50
    ],
    "XETR:EGAS": [
     73.0,
-    50
+    60
    ],
    "LSE:NGAS": [
     47.0,
-    86
+    96
    ]
   },
   "devises": {
@@ -443,6 +443,10 @@
    ]
   },
   "obligations": {
+   "XETR:DJAD": [
+    "Fibonacci (série hebdomadaire introuvable)",
+    "MACD hebdo (série hebdomadaire introuvable)"
+   ],
    "XETR:EUN5": [
     "Rendement à maturité (indice du segment), percentile de son historique",
     "Spread de crédit (OAS), percentile de son historique"

@@ -1,19 +1,19 @@
 {
   "seuil": 75.0,
-  "n": 9,
+  "n": 8,
   "liste": [
     {
       "tv": "LSE:IPLT",
       "yahoo": "IPLT.L",
       "nom": "iShares Physical Platinum ETC",
-      "note": 184.0,
-      "display": "184",
+      "note": 174.0,
+      "display": "174",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
       "av": 17.7,
       "section": "Métaux – Platine",
-      "montant": 700,
+      "montant": 600,
       "brokers": {
         "revolut": false,
         "xtb": true
@@ -186,32 +186,6 @@
       ],
       "signaux_retournement": [
         "CCI 20 hebdo revenu au-dessus de 0"
-      ]
-    },
-    {
-      "tv": "XETR:8PSG",
-      "yahoo": "8PSG.DE",
-      "nom": "Invesco Physical Gold ETC",
-      "note": 136.0,
-      "display": "136",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 8.0,
-      "section": "Métaux – Or",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": false
-      },
-      "scale": 250,
-      "tab": "metaux",
-      "signaux": [
-        "Fibonacci 61,6 % (dernier mouvement)",
-        "MM40 -7,9 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
       ]
     },
     {
@@ -469,25 +443,6 @@
       "macd_x_signal": false,
       "cci20": -70.0
     },
-    "NYSE:CVE": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [
-        "CCI D 7,45",
-        "Fibonacci 44,9 % (dernier mouvement)",
-        "MM40 -10,1 %"
-      ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": 42.4,
-      "cci": 7.45,
-      "mm40_pct": -10.08,
-      "fib_mvt": 0.4492,
-      "fib_mvt_pct": 44.9,
-      "histo_up": false,
-      "macd_x_signal": false,
-      "cci20": -138.1
-    },
     "NASDAQ:AUPH": {
       "ok": true,
       "surachat": false,
@@ -629,26 +584,6 @@
       "macd_x_signal": false,
       "cci20": -115.3
     },
-    "XETR:8PSG": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "Fibonacci 61,6 % (dernier mouvement)",
-        "MM40 -7,9 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 42.4,
-      "cci": 43.3,
-      "mm40_pct": -7.92,
-      "fib_mvt": 0.6162,
-      "fib_mvt_pct": 61.6,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -90.5
-    },
     "LSE:IPLT": {
       "ok": true,
       "surachat": false,
@@ -717,21 +652,6 @@
       "fib_mvt": 0.9144,
       "fib_mvt_pct": 91.4,
       "histo_up": false,
-      "macd_x_signal": null,
-      "cci20": null
-    },
-    "XETR:DJAD": {
-      "ok": false,
-      "surachat": false,
-      "signaux": [],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": null,
-      "cci": null,
-      "mm40_pct": null,
-      "fib_mvt": 0.9487,
-      "fib_mvt_pct": 94.9,
-      "histo_up": true,
       "macd_x_signal": null,
       "cci20": null
     },
