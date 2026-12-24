@@ -567,6 +567,54 @@
       "note": "Relevé Revolut web du 23/12/2026 à 6 h 59 (Europe/Paris) : 16 instruments, 3 nouveaux shorts (PG, BIPC, WAT) ouverts le 22/12 au soir. Niveau de marge 99,67 %.",
       "seuil_70_usd": 2499.69,
       "n_positions_revolut": 16
+    },
+    {
+      "date": "2026-12-23",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-23T22:25:00+01:00",
+      "marge_reservee_compte_usd": 3733.25,
+      "marge_reservee_source": "relevé",
+      "valeur_compte_marge_usd": 3907.26,
+      "niveau_marge_pct": 104.66,
+      "niveau_marge_affiche_pct": 105,
+      "marge_releve_le": "2026-12-23T22:25:00+01:00",
+      "seuil_fermeture_usd": 1866.62,
+      "niveau_marge_estime": false,
+      "palier_marge_franchi_pct": null,
+      "prochain_palier_marge_pct": 90,
+      "cfd_cash_usd": 0.0,
+      "n_lignes": 17,
+      "n_long": 6,
+      "n_short": 11,
+      "nominal_long_usd": 18123.43,
+      "nominal_short_usd": 5422.57,
+      "nominal_total_usd": 23546.0,
+      "net_usd": 12700.86,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8687.66,
+        "pct_nominal": 36.9
+      },
+      "marge_utilisee_usd": 3733.18,
+      "marge_n_lignes": 17,
+      "marge_sans_relecture": [],
+      "ordres_en_attente_exclus": [],
+      "cours_maj": {
+        "at": "2026-12-23T22:25:00+01:00",
+        "source": "Revolut",
+        "label": "23/12/2026 22:25 Europe/Paris"
+      },
+      "cfd_compte_usd": 3907.26,
+      "alertes": [
+        "XPD : 36,9 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "MARGE : niveau de marge 104,66 % (valeur 3 907,26 $ ÷ marge réservée 3 733,25 $, disponible pour investir 174,08 $ ; au-dessus de 100 % ; prochain palier d'alerte 90 % ; repère personnel 70 % à 2 613,27 $ ; fermeture forcée Revolut sous 50 %, 1 866,62 $)."
+      ],
+      "libelle": "Exposition CFD du 23/12/2026 22 h 25 : marge 104,66 %, nominal long 18123.43 $, short 5422.57 $.",
+      "note": "Relevé Revolut web du 23/12/2026 à 22 h 25 (Europe/Paris), lecture seule : 17 instruments (21 lignes au livre, MSTR en 4 lots et NVDA en 2 lots), nouveau short BIIB 1,65 @ 299,52 $ exécuté à 18 h 52. Valeur du compte 3 907,26 $, marge réservée 3 733,25 $, disponible pour investir 174,08 $, aucun ordre en attente. Niveau de marge 104,66 % (99,67 % à 06 h 59).",
+      "seuil_70_usd": 2613.27,
+      "n_positions_revolut": 17
     }
   ]
 }
