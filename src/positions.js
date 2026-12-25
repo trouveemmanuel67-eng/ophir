@@ -883,10 +883,6 @@ function renderMesPositions(){
     <div class="pos-body" id="posBody">
       <div class="pos-total">
         <div class="pos-total-v" title="${((T.entete_detail||((POS.totaux&&POS.totaux.officiels&&POS.totaux.officiels.entete_detail)||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.'))+' '+headTip).replace(/"/g,'&quot;')}">${posAmt(T.total_usd||0,'USD')} <small>${totDeb}</small></div>
-        ${posCfdAlertHTML()}
-        ${posExpoCfdHTML()}
-        ${posExpoBtcHTML()}
-        ${posBtcLocateHTML()}
       </div>
       ${(()=>{
         const long=act.filter(p=>posBlocOf(p)==='long');

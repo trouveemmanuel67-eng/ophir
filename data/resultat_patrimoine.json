@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "zone": "Europe/Paris",
+  "definition": "Résultat = valeur du patrimoine à la fin de la période − valeur au début − dépôts extérieurs + retraits extérieurs. Ce n'est ni le P&L réalisé des trades clos, ni le gain latent du moment.",
+  "convention_patrimoine": "Total du site (totaux.total_usd / total_eur) : CFD comptés à la valeur nette du compte CFD, Tesla RSU compris, comptes personnels Revolut compris, compte joint exclu. Cette convention s'applique depuis le 01/12/2026 à 17 h 59.",
+  "perimetre_flux": "Un flux extérieur est un dépôt ou un retrait qui entre ou sort de ce périmètre (par exemple depuis le compte joint ou un compte bancaire). Un virement entre deux comptes du périmètre n'en est pas un.",
+  "instantanes": [
+    {
+      "date": "2026-12-01T17:47:00+01:00",
+      "patrimoine_usd": 33480.14,
+      "patrimoine_eur": 30587.45,
+      "convention": "valeur_nette_cfd",
+      "complet": true,
+      "source": "data/positions.json au commit 70ba556 : patrimoine en valeur nette CFD, soldes officiels du 01/12/2026 à 17 h 47 (Europe/Paris)."
+    },
+    {
+      "date": "2026-12-11T22:00:00+01:00",
+      "patrimoine_usd": 33952.25,
+      "patrimoine_eur": 31469.32,
+      "convention": "valeur_nette_cfd",
+      "complet": true,
+      "source": "Relevé Revolut complet du 11/12/2026 vers 22 h 00 (commit 083684a). Revolut X, XTB et Tesla non relus ce soir-là."
+    },
+    {
+      "date": "2026-12-15T16:07:00+01:00",
+      "patrimoine_usd": 33293.53,
+      "patrimoine_eur": 31042.92,
+      "convention": "valeur_nette_cfd",
+      "complet": true,
+      "source": "Relevé Revolut du 15/12/2026 à 16 h 07 (commit 626e69e). Comptes personnels, XTB et Tesla non relus à cette heure. C'est encore le total affiché le 25/12/2026."
+    }
+  ],
+  "instantanes_ecartes": [
+    {
+      "periode": "avant le 01/12/2026 17 h 59",
+      "raison": "Le total comptait les CFD à leur exposition (notionnel), pas à la valeur du compte CFD, et le périmètre a changé plusieurs fois entre le 23/11 et le 25/11 (ajout de Tesla, etc.). Non comparable au total actuel."
+    }
+  ],
+  "flux_externes": [],
+  "flux_complets": [],
+  "note_flux": "flux_complets liste les périodes pour lesquelles tous les dépôts et retraits extérieurs ont été relevés, sous la forme {\"du\": \"AAAA-MM-JJ\", \"au\": \"AAAA-MM-JJ\"}. Tant qu'une période n'y figure pas, le résultat de cette période reste vide : un dépôt non relevé serait compté comme un gain.",
+  "dernier_calcul": {
+    "definition": "Résultat = valeur du patrimoine à la fin de la période − valeur au début − dépôts extérieurs + retraits extérieurs. Ce n'est ni le P&L réalisé des trades clos, ni le gain latent du moment.",
+    "calcule_le": "2026-12-25T18:23+01:00",
+    "mois": {
+      "eur": null,
+      "usd": null,
+      "depuis": null,
+      "jusqu": "2026-12-15T16:07+01:00",
+      "statut": "indisponible",
+      "raison": "Pas de valeur du patrimoine enregistrée avant le 1er décembre 2026."
+    },
+    "annee": {
+      "eur": null,
+      "usd": null,
+      "depuis": null,
+      "jusqu": "2026-12-15T16:07+01:00",
+      "statut": "indisponible",
+      "raison": "Pas de valeur du patrimoine enregistrée avant le 1er janvier 2026."
+    }
+  }
+}

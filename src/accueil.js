@@ -780,15 +780,42 @@ function homeMoreHTML(cards){
   </div>`;
 }
 
+function homeResultatOf(T){
+  const R=(T&&T.resultat)||{};
+  const pick=(o)=>{
+    const v=(o&&o.eur!=null&&Number.isFinite(Number(o.eur)))?Number(o.eur):null;
+    return {eur:v,raison:(o&&o.raison)||'',depuis:(o&&o.depuis)||'',jusqu:(o&&o.jusqu)||''};
+  };
+  return {mois:pick(R.mois),annee:pick(R.annee)};
+}
+function homeResultatTxt(r){
+  if(!r||r.eur==null) return '—';
+  const n=r.eur;
+  const txt=(n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})+'\u00a0€';
+  return `<span class="${n>0?'up':n<0?'down':''}">${txt}</span>`;
+}
+function homeResultatDate(s){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));
+  return m?(m[3]+'/'+m[2]+'/'+m[1]):'';
+}
+function homeResultatTip(res){
+  const part=(nom,r)=>{
+    if(r.eur==null) return nom+' : pas encore calculable'+(r.raison?' ('+r.raison+')':'')+'.';
+    const d1=homeResultatDate(r.depuis), d2=homeResultatDate(r.jusqu);
+    return nom+' : du '+d1+' au '+d2+', variation du patrimoine corrigée des dépôts et retraits.';
+  };
+  return 'Résultat = variation de la valeur du patrimoine, moins les dépôts et plus les retraits. '+part('Mois',res.mois)+' '+part('Année',res.annee);
+}
+
 function homeHeroHTML(P,cards){
   const T=(P&&P.totaux)||{};
   const totU=T.total_usd!=null&&Number.isFinite(Number(T.total_usd))?Number(T.total_usd):null;
   const totE=T.total_eur!=null&&Number.isFinite(Number(T.total_eur))?Number(T.total_eur):null;
   const totTxt=totU!=null?((typeof posAmt==='function')?posAmt(totU,'USD'):homeNum(totU,0)+'\u00a0$'):'—';
   const totEur=totE!=null?((typeof posAmt==='function')?posAmt(totE,'EUR'):homeNum(totE,0)+'\u00a0€'):'';
-  const lat=homeLatentOf(T);
-  const latPct=lat.pct==null?'—':`<span class="${lat.pct>=0?'up':'down'}">${(typeof posPct==='function')?posPct(lat.pct):homePct1(lat.pct)}</span>`;
-  const latAmt=lat.amt==null?'':((lat.amt<0?'−':lat.amt>0?'+':'')+((typeof posAmt==='function')?posAmt(Math.abs(lat.amt),'USD'):homeNum(Math.abs(lat.amt),0)+'\u00a0$'));
+  const res=homeResultatOf(T);
+  const resMois=homeResultatTxt(res.mois);
+  const resAnnee=homeResultatTxt(res.annee);
   const inc=homeIncomeAmt(cards);
   const g=homeGlobalNote(cards);
   let noteHtml='<b>—</b><small>/ 250</small>';
@@ -806,12 +833,12 @@ function homeHeroHTML(P,cards){
     bar=homeBarHTML(null,null);
   }
   const totTip=(T.entete_detail||'Total en dollars de toutes les positions : le patrimoine retient le solde du compte CFD, pas l\'exposition ; Tesla RSU compris, sans double compte.')+' '+homeFxTip();
-  const latTip='Gain ou perte latent des positions avec prix de revient connu (Tesla non liquide exclu, P/L non calculé). Montant = investi × variation, d’après le % déjà affiché dans Mes positions. '+homeFxTip();
+  const resTip=homeResultatTip(res);
   const noteTip=g?('Moyenne pondérée des notes APEX déjà publiées des positions détenues ('+g.n+' ligne'+(g.n>1?'s':'')+' notée'+(g.n>1?'s':'')+', échelle −50 à 250). Poids = valeur en dollars ; CFD au prorata du solde officiel du compte, pas de l’exposition. Cash sans note exclu. Vente en attente encore détenue, incluse. Aucune note de titre n’est recalculée.'):'Aucune note de position disponible.';
   return `<div class="card home-hero no-acc no-group" id="homeHero">
     <div class="home-sum">
       <div class="home-sum-k" title="${homeEsc(totTip)}"><span class="l">Patrimoine</span><b class="home-big">${totTxt}</b>${totEur?`<small>${totEur}</small>`:''}</div>
-      <div class="home-sum-k" title="${homeEsc(latTip)}"><span class="l">Latent</span><b>${latPct}</b>${latAmt?`<small>${latAmt}</small>`:''}</div>
+      <div class="home-sum-k home-sum-res" title="${homeEsc(resTip)}"><div><span class="l">Résultat mois</span><b>${resMois}</b></div><div><span class="l">Résultat année</span><b>${resAnnee}</b></div></div>
       <div class="home-sum-k" title="${homeEsc(homeIncomeTip(cards))}"><span class="l">Revenu / an</span><b>${inc}</b></div>
       <div class="home-sum-k home-sum-note" title="${homeEsc(noteTip)}"><span class="l">Note APEX</span><div class="home-note"${noteCol}>${noteHtml}${bar}</div></div>
     </div>

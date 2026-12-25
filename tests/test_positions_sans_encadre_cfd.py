@@ -21,7 +21,7 @@ def test_pos_cfd_alert_html_encart_neutre():
     assert "pos-cfd-alert" not in body
     assert "afficher_encadre" not in body
     assert "pos-cfd-expo" in body
-    assert "${posCfdAlertHTML()}" in JS
+    assert "${posCfdAlertHTML()}" not in JS
     # Plus d'encadré rouge : l'encart est rendu dans le bandeau du total
     assert "pos-cfd-expo" in CSS
     assert ".pos-cfd-alert{" not in CSS
