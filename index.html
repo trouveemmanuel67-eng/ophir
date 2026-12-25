@@ -6,18 +6,18 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="ophir-build" content="882cf99-20261225-182938">
+<meta name="ophir-build" content="091075b-20261225-185633">
 <title>APEX INDICATOR INVESTMENT</title>
 <meta name="description" content="APEX Indicator Investment — notes et indicateurs de marché.">
 <meta name="theme-color" content="#0a1128">
 <meta name="apple-mobile-web-app-title" content="APEX">
 <meta name="application-name" content="APEX">
-<link rel="icon" href="favicon.ico?v=882cf99-20261225-182938" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=882cf99-20261225-182938">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=882cf99-20261225-182938">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=882cf99-20261225-182938">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=882cf99-20261225-182938">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=882cf99-20261225-182938">
+<link rel="icon" href="favicon.ico?v=091075b-20261225-185633" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=091075b-20261225-185633">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=091075b-20261225-185633">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=091075b-20261225-185633">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=091075b-20261225-185633">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=091075b-20261225-185633">
 <meta property="og:type" content="website">
 <meta property="og:title" content="APEX INDICATOR INVESTMENT">
 <meta property="og:description" content="APEX Indicator Investment — notes et indicateurs de marché.">
@@ -52,9 +52,9 @@ body{color:var(--txt);font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-
 *::-webkit-scrollbar-thumb:active{background-color:var(--scroll-thumb-active)}
 *::-webkit-scrollbar-button,*::-webkit-scrollbar-button:single-button,*::-webkit-scrollbar-button:start:decrement,*::-webkit-scrollbar-button:end:increment,*::-webkit-scrollbar-button:vertical:start:increment,*::-webkit-scrollbar-button:vertical:end:decrement{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
-#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=882cf99-20261225-182938");background-image:image-set(url("assets/bg/accueil.webp?v=882cf99-20261225-182938") type("image/webp"),url("assets/bg/accueil.jpg?v=882cf99-20261225-182938") type("image/jpeg"))}
-body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=882cf99-20261225-182938");background-image:image-set(url("assets/bg/analyse.webp?v=882cf99-20261225-182938") type("image/webp"),url("assets/bg/analyse.jpg?v=882cf99-20261225-182938") type("image/jpeg"))}
-body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=882cf99-20261225-182938");background-image:image-set(url("assets/bg/outils.webp?v=882cf99-20261225-182938") type("image/webp"),url("assets/bg/outils.jpg?v=882cf99-20261225-182938") type("image/jpeg"))}
+#hbg{position:fixed;inset:0;z-index:-1;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/accueil.jpg?v=091075b-20261225-185633");background-image:image-set(url("assets/bg/accueil.webp?v=091075b-20261225-185633") type("image/webp"),url("assets/bg/accueil.jpg?v=091075b-20261225-185633") type("image/jpeg"))}
+body.bg-analyse #hbg{background-image:url("assets/bg/analyse.jpg?v=091075b-20261225-185633");background-image:image-set(url("assets/bg/analyse.webp?v=091075b-20261225-185633") type("image/webp"),url("assets/bg/analyse.jpg?v=091075b-20261225-185633") type("image/jpeg"))}
+body.bg-outils #hbg{background-image:url("assets/bg/outils.jpg?v=091075b-20261225-185633");background-image:image-set(url("assets/bg/outils.webp?v=091075b-20261225-185633") type("image/webp"),url("assets/bg/outils.jpg?v=091075b-20261225-185633") type("image/jpeg"))}
 #hbg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #hh{text-align:left;padding:8px 12px 4px;position:relative}
 #hh .hh-top{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;position:relative}
@@ -756,6 +756,70 @@ body{display:flex;flex-direction:column;min-height:100vh}
   .mp-card h3{font-size:14px}
 }
 
+
+/* ===== Onglet SCAN INVEST ===== */
+.si-intro,.si-methode{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+.si-methode{margin-top:12px;font-size:12px}
+.si-c-up{color:var(--up);font-weight:600}
+.si-c-down{color:var(--down);font-weight:600}
+.si-delay{margin:10px 0 0;padding:9px 12px;border-radius:10px;border:1px solid rgba(230,194,122,.35);background:rgba(230,194,122,.08);color:var(--acc2);font-size:12.5px;line-height:1.45}
+.si-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.si-fbtn{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:500;cursor:pointer;transition:background-color .2s,border-color .2s}
+.si-fbtn:hover{background:rgba(255,255,255,.10)}
+.si-fbtn.on{background:rgba(169,205,245,.18);border-color:var(--acc);color:#fff;font-weight:600}
+.si-grid{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.si-card{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.si-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px}
+.si-id h3{margin:0;font-size:16px;font-weight:750;color:#fff;line-height:1.25}
+.si-profil{margin:3px 0 0;font-size:12px;color:var(--mut);line-height:1.35}
+.si-meta{display:flex;flex-wrap:wrap;gap:6px}
+.si-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}
+.si-pill b{color:#fff;font-weight:600}
+.si-note-entite{margin:8px 0 0;font-size:11.5px;color:var(--mut);font-style:italic}
+.si-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.si-col{border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+.si-col-buy{border-color:rgba(127,209,168,.25)}
+.si-col-sell{border-color:rgba(232,143,143,.25)}
+.si-col-short{border-color:rgba(230,194,122,.35)}
+.si-col h4{margin:0 0 8px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.si-col-buy h4{color:var(--up)}
+.si-col-sell h4{color:var(--down)}
+.si-col-short h4{color:var(--acc2)}
+.si-c-short{color:var(--acc2);font-weight:600}
+.si-dot-short{background:var(--acc2)}
+.si-tag-short{background:rgba(230,194,122,.16);color:var(--acc2)}
+.si-short .si-flux{color:var(--acc2);font-size:12px}
+.si-short-more{margin:8px 0 0;font-size:11px;color:var(--mut);line-height:1.35}
+.si-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.si-dot-up{background:var(--up)}
+.si-dot-down{background:var(--down)}
+.si-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.si-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03)}
+.si-row-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.si-titre{font-size:13px;font-weight:600;color:#fff;overflow-wrap:anywhere}
+.si-tag{font-size:10.5px;padding:1px 6px;border-radius:999px;font-weight:600;white-space:nowrap}
+.si-tag-new{background:rgba(127,209,168,.18);color:var(--up)}
+.si-tag-exit{background:rgba(232,143,143,.18);color:var(--down)}
+.si-tag-chg{background:rgba(255,255,255,.08);color:var(--mut)}
+.si-row-nums{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.25}
+.si-buy .si-flux{color:var(--up);font-size:13px}
+.si-sell .si-flux{color:var(--down);font-size:13px}
+.si-pct{font-size:11px;color:var(--mut)}
+.si-empty{font-size:12px;color:var(--mut);padding:4px 0}
+.si-det{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.si-det summary{cursor:pointer;font-size:12px;color:var(--acc);font-weight:500}
+.si-top-pos{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}
+.si-top-pos li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.03);font-size:12px}
+.si-top-pos li b{color:#fff;font-weight:600}
+.si-top-pos li span{color:var(--mut);white-space:nowrap}
+.si-det-foot{margin-top:8px}
+.si-sec-link{font-size:12px;color:var(--acc);text-decoration:none}
+.si-sec-link:hover{text-decoration:underline}
+@media(max-width:980px){
+  .si-cols{grid-template-columns:1fr}
+  .si-card{padding:10px 11px}
+}
+
 /* ===== Prévisionnel Immobilier ===== */
 .immo-prev h2{margin-bottom:6px}
 .immo-intro,.immo-saison,.immo-resume{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
@@ -1126,7 +1190,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rg-btn:hover,body.rg-on .rg-btn{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .rg-btn:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:2px}
 
-#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=882cf99-20261225-182938");background-image:image-set(url("assets/bg/outils.webp?v=882cf99-20261225-182938") type("image/webp"),url("assets/bg/outils.jpg?v=882cf99-20261225-182938") type("image/jpeg"))}
+#bdg-page{display:none;position:fixed;inset:0;z-index:241;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=091075b-20261225-185633");background-image:image-set(url("assets/bg/outils.webp?v=091075b-20261225-185633") type("image/webp"),url("assets/bg/outils.jpg?v=091075b-20261225-185633") type("image/jpeg"))}
 #bdg-page:before,#rg-page:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,10,12,.58),rgba(8,10,12,.40) 42%,rgba(8,10,12,.62))}
 #bdg-page>*,#rg-page>*{position:relative;z-index:1}
 body.bdg-on{overflow:hidden}
@@ -1335,7 +1399,7 @@ body.bdg-on .rg-btn[aria-expanded="true"],#bdgBtn.rg-btn[aria-expanded="true"],b
   .bdg-moy-th span:nth-child(3),.bdg-moy-row > :nth-child(3){display:none}
 }
 
-#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=882cf99-20261225-182938");background-image:image-set(url("assets/bg/outils.webp?v=882cf99-20261225-182938") type("image/webp"),url("assets/bg/outils.jpg?v=882cf99-20261225-182938") type("image/jpeg"))}
+#rg-page{display:none;position:fixed;inset:0;z-index:240;flex-direction:column;color:#fff;overflow:hidden;background-color:#0c1016;background-position:center center;background-size:cover;background-repeat:no-repeat;background-image:url("assets/bg/outils.jpg?v=091075b-20261225-185633");background-image:image-set(url("assets/bg/outils.webp?v=091075b-20261225-185633") type("image/webp"),url("assets/bg/outils.jpg?v=091075b-20261225-185633") type("image/jpeg"))}
 body.rg-on{overflow:hidden}
 body.rg-on #rg-page{display:flex}
 body.rg-on #rg-page[hidden]{display:flex}
@@ -2292,8 +2356,8 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
   <div class="hh-top">
     <h1>
       <picture>
-        <source type="image/webp" srcset="apex-logo.webp?v=882cf99-20261225-182938 1x, apex-logo@2x.webp?v=882cf99-20261225-182938 2x">
-        <img class="brand" src="apex-logo.png?v=882cf99-20261225-182938" srcset="apex-logo.png?v=882cf99-20261225-182938 1x, apex-logo@2x.png?v=882cf99-20261225-182938 2x" width="233" height="256" alt="APEX">
+        <source type="image/webp" srcset="apex-logo.webp?v=091075b-20261225-185633 1x, apex-logo@2x.webp?v=091075b-20261225-185633 2x">
+        <img class="brand" src="apex-logo.png?v=091075b-20261225-185633" srcset="apex-logo.png?v=091075b-20261225-185633 1x, apex-logo@2x.png?v=091075b-20261225-185633 2x" width="233" height="256" alt="APEX">
       </picture>
       <span class="brand-sub">Indicator<br>Investment</span>
     </h1>
@@ -35736,7 +35800,7 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
   }
 }
 </script>
-<script type="application/json" id="dataBuild">{"version":"882cf99-20261225-182938"}</script>
+<script type="application/json" id="dataBuild">{"version":"091075b-20261225-185633"}</script>
 <script>
 /* Cache iOS / Pages : le bloc Meilleurs short est embarqué dans index.html.
    Meta no-cache seules ne suffisent pas ; on casse le cache avec ?v= et on recharge si la version distante a changé. */
@@ -35793,7 +35857,7 @@ if(navigator.serviceWorker){
 })();
 </script>
 
-<link rel="preload" href="config/regles.json?v=882cf99-20261225-182938" as="fetch" crossorigin>
+<link rel="preload" href="config/regles.json?v=091075b-20261225-185633" as="fetch" crossorigin>
 
 <script type="application/json" id="dataMaj">{
   "at": "2026-12-24T23:02:00+01:00",
@@ -44131,7 +44195,7 @@ if(navigator.serviceWorker){
     "avertissements": []
   },
   "cadre": "Charles Gave · ratio S&P 500 / WTI",
-  "updated": "2026-12-25 06:09",
+  "updated": "2026-12-25 18:56",
   "updated_tz": "Europe/Paris",
   "ma_mois": 84,
   "officiel": {
@@ -58343,6 +58407,1054 @@ if(navigator.serviceWorker){
 }
 </script>
 <script type="application/json" id="dataScenarios">{"generated": "2026-11-28 22:00", "avertissement": "Scénarios d'anticipation : indications, jamais des certitudes. Ni conseil ni ordre. Aucun rendement n'est promis.", "sources": {"1": {"l": "World Gold Council · Gold Demand Trends T3 2026 (03/11/2026)", "u": "https://www.gold.org/news-and-events/press-releases/central-bank-buying-and-etf-inflows-support-gold-demand-q3"}, "2": {"l": "World Gold Council · Banques centrales T3 2026 (03/11/2026)", "u": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks"}, "3": {"l": "World Gold Council · Gold Market Commentary octobre 2026 (05/11/2026)", "u": "https://www.gold.org/goldhub/research/gold-market-commentary-october-2026"}, "4": {"l": "World Gold Council · Flux des ETF or, octobre 2026 (05/11/2026)", "u": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11"}, "5": {"l": "GoldPrice.com · clôtures du 27/11/2026 (or, argent)", "u": "https://www.goldprice.com/gold-price-today/2026-11-27"}, "6": {"l": "Kitco · sondage hebdo et rapport PM du 27/11/2026", "u": "https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600"}, "7": {"l": "Corgano · bilan du soir 27/11/2026 (10 ans US 4,94 %)", "u": "https://corgano.com/evening-market-recap-2026-11-27/"}, "8": {"l": "Investing.com · Bitcoin et flux ETF, 28/11/2026", "u": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"}, "9": {"l": "Coinfolytics · Bitcoin −26 % en un mois, sorties ETF 5,78 Md$ (28/11/2026)", "u": "https://www.coinfolytics.com/news/bitcoin-falls-26-in-a-month-as-etf-outflows-hit-5-78b"}, "10": {"l": "The Block · ETF bitcoin, pire mois (26/11/2026) : Galaxy, 21Shares", "u": "https://www.theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814"}, "11": {"l": "EconoTimes / Trésor US · dette fédérale 24/11/2026 ; ratio dette/PIB FRED", "u": "https://econotimes.com/U-S-Treasury-reports-federal-debt-at-40-79-trillion-on-Nov-24-1780743"}, "12": {"l": "Trésor US · Monthly Treasury Statement sept. 2026 (déficit FY2026) ; USAspending (intérêts nets)", "u": "https://www.usaspending.us/blog/fy2026-federal-spending-final-numbers"}, "13": {"l": "JEC (Sénat US) · mise à jour dette, 06/11/2026 (taux moyen 3,570 %)", "u": "https://www.jec.senate.gov/public/vendor/_accounts/JEC-R/debt/Monthly%20Debt%20Update%20mobile.html"}, "14": {"l": "CNBC · inflation US octobre 2026 (10/11/2026)", "u": "https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html"}, "15": {"l": "CNBC · Fed, hausse de décembre (25/11/2026, CME FedWatch 97 %)", "u": "https://www.cnbc.com/2026/11/25/fed-december-rate-hike-consumer-impact.html"}, "16": {"l": "Eurostat · inflation zone euro octobre 2026 : 4,0 % (18/11/2026)", "u": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap"}, "17": {"l": "BCE · décision du 29/10/2026 (taux de dépôt 2,50 %)", "u": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"}, "18": {"l": "Admirals · aperçu BCE 17/12/2026 (sondage Reuters : 71 économistes sur 71)", "u": "https://admiralmarkets.com/analytics/traders-blog/ecb-rate-decision-december-2026-preview"}, "19": {"l": "CNBC · BNS maintient 0 % (24/09/2026)", "u": "https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html"}, "20": {"l": "BNS · calendrier : décision du 10/12/2026", "u": "https://www.snb.ch/en/services-events/digital-services/event-schedule"}, "21": {"l": "Eurostat · dette publique zone euro T2 2026 : 88,8 % du PIB (21/10/2026)", "u": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp"}, "22": {"l": "Portfolio Terminal (FRED DFII10) · taux réel 10 ans TIPS, novembre 2026", "u": "https://portfolio-terminal.com/markets/10-year-tips-real-yield/november-2026"}, "23": {"l": "Exa · indice dollar DXY, novembre 2026", "u": "https://exa.ai/library/markets/index/mdjx0kb11w5?date=2026-11-28&view=series&from=2026-11-01"}, "24": {"l": "Reuters / Investing.com · TIC : avoirs étrangers en Treasuries, sept. 2026", "u": "https://www.investing.com/news/economic-indicators/foreign-holdings-of-us-treasuries-dip-in-sept-china-holdings-hit-2008-low-data-show-5037222"}, "25": {"l": "Westmetall / FT Mercati · cuivre LME 27/11/2026 ; CNN · record de sept. 2026", "u": "https://www.cnn.com/2026/09/10/investing/copper-price-record-high"}, "26": {"l": "CNBC · Brent 95,44 $ le 27/11/2026", "u": "https://www.cnbc.com/2026/11/27/brent-oil-wti-hormuz-middle-east.html"}, "27": {"l": "Investing.com · argent : déficit et sorties d'ETF (SLV 503,5 Moz le 27/11)", "u": "https://www.investing.com/analysis/silvers-6th-annual-deficit-masks-a-surplus-as-etf-selling-adds-supply-200691562"}, "28": {"l": "Données APEX du site : notes /250, sentiment, positions (27/11/2026)", "u": "https://trouveemmanuel67-eng.github.io/ophir/"}}, "themes": [{"id": "devaluation", "titre": "Dévaluation des monnaies", "accroche": "Si l'argent perd de la valeur, on sort de la monnaie : or, argent, bitcoin, actifs réels.", "date": "2026-11-28", "donnees_au": "27–28/11/2026", "verdict": "La thèse est en place, la confirmation par les prix non : les taux réels à 2,73 % écrasent tous les refuges.", "jauge": {"score": 5, "max": 10, "titre": "Avancement du scénario", "resume": "Causes présentes, déclencheur absent.", "note_methode": "Estimation APEX (5 critères × 0 à 2 points). Ce n'est pas une probabilité de gain ni une prévision.", "criteres": [{"nom": "Dettes et déficits non soutenables", "pts": 2, "etat": "ok", "txt": "Dette US 40,79 T$ (121,2 % du PIB), déficit FY2026 de 1,99 T$, intérêts nets 1,05 T$.", "s": [11, 12]}, {"nom": "Banques centrales qui s'adossent à l'or", "pts": 2, "etat": "ok", "txt": "675 t achetées en 9 mois (+6 % sur un an), 321 t au T3, plus haut trimestre depuis fin 2024.", "s": [1, 2]}, {"nom": "Défiance visible envers la dette et le dollar", "pts": 1, "etat": "mi", "txt": "10 ans US à 4,94 % (il a touché son plus haut depuis 2002 le 07/10) mais dollar en hausse (DXY +2 % en nov.) : pas de fuite hors du dollar. Avoirs étrangers en Treasuries : 9,24 T$ contre 9,49 T$ au record de février.", "s": [3, 7, 23, 24]}, {"nom": "Taux réels bas ou en baisse", "pts": 0, "etat": "ko", "txt": "Taux réel 10 ans à 2,73 % contre 1,79 % il y a un an : le contraire du scénario.", "s": [22]}, {"nom": "Les prix et les flux confirment", "pts": 0, "etat": "ko", "txt": "Or −32 % du record, argent −39 % depuis janvier, bitcoin −52 % du record, ETF bitcoin US : −5,78 Md$ en novembre (record). Seuls les ETF or européens continuent d'entrer.", "s": [4, 5, 9]}]}, "cles": [{"l": "Or", "v": "3 652 $", "d": "−32 % vs record · −16 % depuis début 2026", "c": "ko", "s": [5], "h": "Clôture du 27/11 : 3 652,33 $/once (≈ 3 337 € au EUR/USD 1,0946, calcul APEX). Record 5 405 $ le 29/01. Plus bas de la semaine : 3 426 $ (25/11), plus bas depuis août 2025."}, {"l": "Argent", "v": "43,71 $", "d": "−39 % depuis début 2026 · ratio or/argent 83,6", "c": "ko", "s": [5], "h": "Plus haut sur 52 semaines 118,45 $, plus bas 40,92 $. SLV : 503,5 millions d'onces au 27/11, soit 24,4 M de moins qu'à fin 2025."}, {"l": "Bitcoin", "v": "59 857 $", "d": "−52 % vs record · ETF US −5,78 Md$ en nov.", "c": "ko", "s": [8, 9], "h": "Clôture du 27/11 : 59 857 $. Plus bas en séance 55 300 $ le 21/11 (2 ans). Sorties d'ETF bitcoin US de novembre : record historique (ancien : 4,51 Md$ en juin). Record : 123 482 $ le 03/10/2025 (clôture, données APEX) : −51,5 %."}, {"l": "Cuivre", "v": "12 312 $/t", "d": "−17 % vs record de sept.", "c": "mi", "s": [25], "h": "LME comptant 12 311,50 $/t le 27/11. Record de septembre autour de 14 850 $/t (IA, tarifs, offre minière limitée)."}, {"l": "Taux réel 10 ans", "v": "2,73 %", "d": "+0,94 pt sur 1 an", "c": "ko", "s": [22], "h": "TIPS 10 ans : 2,73 % au 25/11 contre 1,79 % fin nov. 2025 ; plus haut de novembre 2,92 % le 16/11 ; 2,60 % fin octobre. C'est le prix du papier : plus il monte, plus les refuges sans rendement souffrent."}, {"l": "Dollar (DXY)", "v": "103,79", "d": "+2,0 % en novembre", "c": "mi", "s": [23], "h": "DXY 101,80 le 02/11, 103,79 le 26/11 (+1,96 %). Le 27/11, +0,34 % selon Corgano (niveau exact non trouvé)."}, {"l": "Dette US", "v": "40,79 T$", "d": "121 % du PIB · intérêts nets 1,05 T$", "c": "ko", "s": [11, 12], "h": "Dette brute 40,79 T$ au 24/11 (+2,46 T$ sur un an). Intérêts nets FY2026 : 1,052 T$, soit 14,2 % des dépenses, plus que la défense (965 Md$). Zone euro : dette publique 88,8 % du PIB au T2 2026."}, {"l": "Banques centrales (or)", "v": "675 t", "d": "9 mois 2026 · T3 : 321 t", "c": "ok", "s": [1, 2], "h": "321 t au T3 (+42 % sur un an), 675 t cumulées (+6 %). Achats déclarés : seulement 120 t au T3, environ 63 % de la demande n'est pas déclarée. Chine et Pologne : 104 t."}, {"l": "Inflation", "v": "4,0 %", "d": "zone euro oct. · PCE US 3,8 %", "c": "ko", "s": [16, 6], "h": "Zone euro 4,0 % en octobre (énergie +21 %, hors énergie 2,3 %). États-Unis : PCE 3,8 % sur un an en octobre. L'inflation annuelle (IPC) US n'a pas été publiée par le BLS (shutdown 2025)."}, {"l": "Fed", "v": "3,75–4,00 %", "d": "hausse 9/12 · BCE 2,5 % (17/12) · BNS 0 % (10/12)", "c": "mi", "s": [15, 17, 18, 19, 20], "h": "Fed : 3,75–4,00 %, hausse de 25 pb à 97 % pour le 09/12 (50 pb : 10–15 % juste après l'IPC). BCE : dépôt 2,50 %, 2,75 % attendu le 17/12. BNS : 0 %, décision le 10/12 ; probabilité de hausse divergente selon les sources."}], "integre": [{"t": "Hausse de la Fed en décembre", "x": "25 pb à 97 % (CME), vers 4,00–4,25 %. Une hausse de 50 pb serait la vraie surprise.", "s": [14, 15]}, {"t": "Hausse de la BCE", "x": "2,75 % le 17/12 : 71 économistes sur 71 l'attendent (Reuters).", "s": [18]}, {"t": "Inflation haute et choc d'énergie", "x": "Zone euro 4,0 %, énergie +21 % ; US : PCE 3,8 %. Brent 95,44 $.", "s": [16, 6, 26]}, {"t": "Dollar fort, taux longs hauts", "x": "10 ans US 4,94 %, taux réel 2,73 % : le marché paie cher le papier.", "s": [7, 22]}, {"t": "Banques centrales acheteuses d'or", "x": "675 t depuis janvier : connu. ETF or européens : 18 semaines d'entrées d'affilée à fin octobre.", "s": [1, 4]}], "non_pense": [{"t": "Une Fed qui monte dans un mur de dette", "x": "Coût moyen de la dette 3,57 % contre 4,94 % pour le 10 ans : chaque refinancement alourdit la charge. Intérêts nets +11–12 % en un an. Une Fed qui doit s'arrêter ou pivoter ferait baisser les taux réels d'un coup.", "s": [7, 12, 13]}, {"t": "L'acheteur majeur est invisible", "x": "Au T3, 321 t estimées contre 120 t déclarées : environ 63 % des achats des banques centrales ne sont pas publiés.", "s": [2]}, {"t": "Le bitcoin n'est pas un refuge (pour l'instant)", "x": "Il a rebondi avec le Nasdaq (+6,5 % le 23/11) puis a tout rendu : il se comporte en actif de croissance, pas en or numérique.", "s": [8, 9]}, {"t": "Le franc suisse, refuge fragilisé", "x": "BNS à 0 % pendant que Fed et BCE montent ; franc −3 % pondéré depuis juin (sept.). Décision le 10/12 : une hausse le ferait remonter.", "s": [19, 20]}, {"t": "En euros, l'or protège mieux", "x": "Fin octobre : −5,6 % depuis janvier en euros contre −10,4 % en dollars. Le dollar fort amortit la baisse pour un Européen, et l'inverse si le dollar recule.", "s": [3]}, {"t": "L'énergie masque la monnaie", "x": "Zone euro hors énergie : 2,3 % contre 4,0 % au total. Si le pétrole se calme, les taux réels peuvent baisser sans « dévaluation ».", "s": [16, 26]}, {"t": "La fuite des Treasuries est lente", "x": "Avoirs étrangers 9,24 T$ (record 9,49 T$ en février). Chine 564 Md$, plus bas depuis 2008 ; Japon plus bas depuis fin 2024. Ce n'est pas une panique.", "s": [24]}], "contrarien": {"verdict": "Aucun refuge n'est euphorique : tous sont boudés.", "avertissement": "Peur extrême n'est pas un plancher : taux réels et Fed jouent contre. Fin octobre, le WGC jugeait la purge des positions spéculatives incomplète.", "items": [{"a": "Or", "v": "7,7", "e": "Peur extrême", "x": "Sentiment APEX métaux (20/11). Sondage Kitco : 43 % des particuliers baissiers.", "s": [28, 6]}, {"a": "Argent", "v": "8,4", "e": "Peur extrême", "x": "Sentiment APEX (20/11). Plus haut 52 semaines : 118 $. L'euphorie était là-haut.", "s": [28, 5]}, {"a": "Bitcoin", "v": "12", "e": "Peur extrême", "x": "Fear & Greed crypto (27/11). Sorties d'ETF record : peut signaler une capitulation.", "s": [28, 9]}]}, "actifs": {"gagnants": [{"n": "Or", "note": 140, "nl": "APEX métaux", "pos": ["XAU"], "x": "Cœur du scénario, achats des banques centrales."}, {"n": "Argent", "note": 224, "nl": "APEX métaux", "pos": ["XAG"], "x": "Plus fort levier, ratio or/argent 83,6."}, {"n": "Mineurs d'argent", "note": 181, "nl": "PAAS 181 · AG 167", "pos": [], "x": "Démultiplient l'argent. En watchlist, pas en position."}, {"n": "Mineurs d'or", "note": 133, "nl": "AGI 133 · NEM 137", "pos": [], "x": "Levier sur le prix de l'or."}, {"n": "Bitcoin", "note": 245, "nl": "APEX crypto", "pos": ["RX-BTC"], "x": "Gagnant seulement si le marché le traite en refuge."}, {"n": "Ether", "note": 223, "nl": "APEX crypto", "pos": ["RX-ETH"], "x": "Même logique, plus risqué."}, {"n": "Strategy (MSTR, CFD)", "note": 100, "nl": "APEX actions", "pos": ["CFD-MSTR"], "x": "Bitcoin à effet de levier : gain comme perte amplifiés.", "levier": true}, {"n": "Cuivre · Freeport", "note": 152, "nl": "FCX 152", "pos": [], "x": "Actif réel, mais cyclique (IA, tarifs)."}, {"n": "Uranium · Pétrole (URNU, MAU)", "note": 117, "nl": "URNU 117 · MAU 158", "pos": ["URNU", "XTB-MAU"], "x": "Actifs réels énergétiques."}], "perdants": [{"n": "Obligations nominales longues", "pos": [], "x": "Taux qui montent, valeur qui baisse."}, {"n": "Liquidités en euros et dollars", "pos": ["CASH-REV-EUR-REG", "CASH-REV-USD-REG", "CASH-REV"], "x": "Pouvoir d'achat érodé si l'inflation dépasse le rendement (rendement du cash : non trouvé)."}, {"n": "Haut rendement euro (XHYG)", "pos": ["XHYG"], "x": "Sensible aux spreads si le crédit se tend."}], "hors_these": {"n": "Platine et palladium", "pos": ["XPT", "XPD", "CFD-XPD"], "x": "Métaux industriels : exposés au cycle, pas à la monnaie. Notes APEX 186 et 246."}, "note": "Positions lues dans ton relevé du site (valeur en $, part du total). CFD en exposition."}, "signaux": [{"n": "Taux réel 10 ans (TIPS)", "now": "2,73 %", "pos": "< 2,45 % (niveau d'août)", "neg": "> 3,00 % (sept. : 2,93 %)", "s": [22]}, {"n": "Fed 08–09/12 et BCE 17/12", "now": "+25 pb attendu (97 %)", "pos": "pause ou « dernière hausse »", "neg": "+50 pb ou ton plus dur", "s": [14, 15, 18]}, {"n": "Dollar (DXY) et 10 ans US", "now": "103,79 · 4,94 %", "pos": "DXY < 101,8 (bas de nov.) ou 10 ans en hausse malgré un dollar en baisse", "neg": "DXY > 103,8 (haut de nov.)", "s": [7, 23]}, {"n": "Achats des banques centrales", "now": "321 t au T3", "pos": "au-dessus de 227 t (moyenne 5 ans)", "neg": "sous 227 t", "s": [2]}, {"n": "Bitcoin : clôture et flux ETF", "now": "59 857 $ · −5,78 Md$", "pos": "3 séances d'entrées et > 64 500 $", "neg": "clôture < 58 525 $", "s": [9, 10]}, {"n": "Or", "now": "3 652 $", "pos": "> 3 705 $ (résistance)", "neg": "< 3 426 $ puis 3 300 $", "s": [6]}], "risques": ["Si la Fed et la BCE gagnent contre l'inflation, les taux réels dépassent 3 % : l'or peut viser 3 300 $ puis 3 000 $ (niveaux cités par des analystes).", "Bitcoin : une clôture sous 58 525 $ ouvrirait un nouveau plus bas ; prix réalisé vers 53 250 $ (21Shares).", "Le WGC écarte le parallèle avec 2011–2015, mais une longue période sans refuge reste possible.", "Ton CFD MSTR (levier) amplifie une baisse du bitcoin ; le palladium CFD ne couvre pas ce scénario.", "Anticipation de comportements, pas une prévision. Aucun rendement n'est promis."], "non_trouve": ["Inflation annuelle (IPC) américaine d'octobre : non publiée par le BLS.", "EUR/CHF actuel et probabilité de hausse de la BNS : sources divergentes (85 % contre ≈ 25 %), non tranché.", "Niveau exact du DXY le 27/11 et plus haut du 10 ans US du 07/10 : non trouvés.", "Masse monétaire M2 : donnée non trouvée.", "Flux mensuels des ETF argent et flux or de novembre (WGC début décembre) : non trouvés.", "Date de publication du WGC pour le T4 2026 : non trouvée.", "Rendement des liquidités Revolut : non trouvé."]}, {"id": "taux", "titre": "Taux", "statut": "bientôt"}, {"id": "dollar", "titre": "Dollar", "statut": "bientôt"}, {"id": "banques", "titre": "Banques régionales", "statut": "bientôt"}, {"id": "ia", "titre": "IA", "statut": "bientôt"}, {"id": "petrole", "titre": "Pétrole", "statut": "bientôt"}]}</script>
+<script type="application/json" id="dataScanInvest">{
+  "mise_a_jour": "2026-12-25T17:43:09Z",
+  "date_collecte_fr": "25/12/2026",
+  "source": "SEC EDGAR — déclarations officielles Form 13F-HR (actions américaines, hors options)",
+  "delai_13f_note": "Les grands gestionnaires américains déclarent leurs positions une fois par trimestre auprès de la SEC (Form 13F), avec jusqu'à 45 jours de retard après la fin du trimestre. Ces mouvements montrent le dernier trimestre clos, pas les achats d'aujourd'hui.",
+  "methode_note": "Variation du nombre d'actions entre les deux derniers trimestres (hors options, hors divisions d'actions et après réconciliation des changements de code CUSIP). Le montant affiché est le flux estimé au cours de fin de trimestre.",
+  "investisseurs": [
+    {
+      "id": "blackrock",
+      "nom": "BlackRock",
+      "nom_officiel": "BlackRock, Inc.",
+      "profil": "N° 1 mondial de la gestion d'actifs (ETF iShares et fonds institutionnels)",
+      "ciks": [
+        "0002012383"
+      ],
+      "date_depot": "2026-11-13",
+      "date_depot_fr": "13/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/0002012383-26-003985-index.htm",
+      "valeur_totale_mds_usd": 6768.4,
+      "valeur_precedente_mds_usd": 6706.5,
+      "nb_positions": 5555,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 443.26,
+          "poids_pct": 6.5
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 385.33,
+          "poids_pct": 5.7
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 311.39,
+          "poids_pct": 4.6
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 186.33,
+          "poids_pct": 2.8
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 157.94,
+          "poids_pct": 2.3
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "80004C200",
+          "titre": "SanDisk",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4109.1,
+          "valeur_actuelle_musd": 22021.8,
+          "titres_avant": 10295300,
+          "titres_apres": 12657009,
+          "delta_titres": 2361709,
+          "delta_pct": 22.9
+        },
+        {
+          "cusip": "458140100",
+          "titre": "Intel",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4089.5,
+          "valeur_actuelle_musd": 55365.1,
+          "titres_avant": 426478962,
+          "titres_apres": 460492943,
+          "delta_titres": 34013981,
+          "delta_pct": 8.0
+        },
+        {
+          "cusip": "84615Q103",
+          "titre": "SpaceX (Space Exploration Tech)",
+          "classe": "CLASS A COM STK",
+          "action": "Renforcement",
+          "flux_estime_musd": 3577.1,
+          "valeur_actuelle_musd": 11276.5,
+          "titres_avant": 51037137,
+          "titres_apres": 74748399,
+          "delta_titres": 23711262,
+          "delta_pct": 46.5
+        },
+        {
+          "cusip": "29476L107",
+          "titre": "Vivmark Residential",
+          "classe": "SH BEN INT",
+          "action": "Renforcement",
+          "flux_estime_musd": 2612.0,
+          "valeur_actuelle_musd": 5389.5,
+          "titres_avant": 45712847,
+          "titres_apres": 88702206,
+          "delta_titres": 42989359,
+          "delta_pct": 94.0
+        },
+        {
+          "cusip": "78392B206",
+          "titre": "SK Hynix",
+          "classe": "AMERICAN DEPOSIT",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 2395.8,
+          "valeur_actuelle_musd": 2395.8,
+          "titres_avant": 0,
+          "titres_apres": 13010177,
+          "delta_titres": 13010177,
+          "delta_pct": null
+        },
+        {
+          "cusip": "093712107",
+          "titre": "Bloom Energy",
+          "classe": "COM CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 1704.6,
+          "valeur_actuelle_musd": 6812.8,
+          "titres_avant": 18442336,
+          "titres_apres": 24596598,
+          "delta_titres": 6154262,
+          "delta_pct": 33.4
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "285512109",
+          "titre": "Electronic Arts",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -5125.8,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 24999210,
+          "titres_apres": 0,
+          "delta_titres": -24999210,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "053484101",
+          "titre": "AvalonBay Communities",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -3368.7,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 17852876,
+          "titres_apres": 0,
+          "delta_titres": -17852876,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1971.3,
+          "valeur_actuelle_musd": 385329.9,
+          "titres_avant": 1162996939,
+          "titres_apres": 1157077341,
+          "delta_titres": -5919598,
+          "delta_pct": -0.5
+        },
+        {
+          "cusip": "02079K107",
+          "titre": "Alphabet",
+          "classe": "CAP STK CL C",
+          "action": "Allègement",
+          "flux_estime_musd": -1289.9,
+          "valeur_actuelle_musd": 124757.5,
+          "titres_avant": 369922502,
+          "titres_apres": 366136908,
+          "delta_titres": -3785594,
+          "delta_pct": -1.0
+        },
+        {
+          "cusip": "16115Q308",
+          "titre": "Chart Inds",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -1272.1,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 6088514,
+          "titres_apres": 0,
+          "delta_titres": -6088514,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "947890109",
+          "titre": "Webster Finl",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -1182.1,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 15468858,
+          "titres_apres": 0,
+          "delta_titres": -15468858,
+          "delta_pct": -100.0
+        }
+      ],
+      "shorts": [
+        {
+          "titre": "Lanxess",
+          "titre_brut": "LANXESS Aktiengesellschaft",
+          "isin": "DE0005470405",
+          "marche": "Allemagne",
+          "part_capital_pct": 3.51,
+          "date": "2026-12-04",
+          "date_fr": "04/12/2026",
+          "nb_entites": 2
+        },
+        {
+          "titre": "Embracer Group",
+          "titre_brut": "Embracer Group AB",
+          "isin": "SE0023615885",
+          "marche": "Suède",
+          "part_capital_pct": 2.43,
+          "date": "2026-11-16",
+          "date_fr": "16/11/2026",
+          "nb_entites": 1
+        },
+        {
+          "titre": "Valeo",
+          "titre_brut": "Valeo",
+          "isin": "FR0013176526",
+          "marche": "France",
+          "part_capital_pct": 2.2,
+          "date": "2026-11-04",
+          "date_fr": "04/11/2026",
+          "nb_entites": 1
+        },
+        {
+          "titre": "TeamViewer",
+          "titre_brut": "TeamViewer SE",
+          "isin": "DE000A2YN900",
+          "marche": "Allemagne",
+          "part_capital_pct": 2.01,
+          "date": "2026-12-15",
+          "date_fr": "15/12/2026",
+          "nb_entites": 2
+        },
+        {
+          "titre": "Vallourec",
+          "titre_brut": "Vallourec",
+          "isin": "FR0013506730",
+          "marche": "France",
+          "part_capital_pct": 1.8,
+          "date": "2026-12-18",
+          "date_fr": "18/12/2026",
+          "nb_entites": 3
+        },
+        {
+          "titre": "Akzo Nobel",
+          "titre_brut": "Akzo Nobel N.V.",
+          "isin": "NL0013267909",
+          "marche": "Pays-Bas",
+          "part_capital_pct": 1.54,
+          "date": "2026-11-05",
+          "date_fr": "05/11/2026",
+          "nb_entites": 1
+        }
+      ],
+      "shorts_total": 62,
+      "short_info": true
+    },
+    {
+      "id": "vanguard",
+      "nom": "Vanguard",
+      "nom_officiel": "Vanguard Portfolio Management LLC + Vanguard Capital Management LLC",
+      "profil": "N° 2 mondial, géant de la gestion indicielle et des ETF à frais réduits",
+      "ciks": [
+        "0002100121",
+        "0002100119"
+      ],
+      "date_depot": "2026-11-13",
+      "date_depot_fr": "13/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/0002100121-26-001150-index.htm",
+      "valeur_totale_mds_usd": 6976.4,
+      "valeur_precedente_mds_usd": 6899.3,
+      "nb_positions": 4152,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 468.83,
+          "poids_pct": 6.7
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 428.02,
+          "poids_pct": 6.1
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 335.08,
+          "poids_pct": 4.8
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 188.65,
+          "poids_pct": 2.7
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 165.78,
+          "poids_pct": 2.4
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "46625H100",
+          "titre": "JPMorgan Chase",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 5699.6,
+          "valeur_actuelle_musd": 80932.2,
+          "titres_avant": 227405526,
+          "titres_apres": 244633677,
+          "delta_titres": 17228151,
+          "delta_pct": 7.6
+        },
+        {
+          "cusip": "11135F101",
+          "titre": "Broadcom",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4524.1,
+          "valeur_actuelle_musd": 157702.6,
+          "titres_avant": 436170095,
+          "titres_apres": 449052181,
+          "delta_titres": 12882086,
+          "delta_pct": 3.0
+        },
+        {
+          "cusip": "458140100",
+          "titre": "Intel",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4090.8,
+          "valeur_actuelle_musd": 49132.1,
+          "titres_avant": 374626158,
+          "titres_apres": 408650819,
+          "delta_titres": 34024661,
+          "delta_pct": 9.1
+        },
+        {
+          "cusip": "29476L107",
+          "titre": "Vivmark Residential",
+          "classe": "SH BEN INT",
+          "action": "Renforcement",
+          "flux_estime_musd": 3557.2,
+          "valeur_actuelle_musd": 6868.5,
+          "titres_avant": 54499399,
+          "titres_apres": 113043772,
+          "delta_titres": 58544373,
+          "delta_pct": 107.4
+        },
+        {
+          "cusip": "92826C839",
+          "titre": "Visa",
+          "classe": "COM CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 2388.1,
+          "valeur_actuelle_musd": 53770.6,
+          "titres_avant": 142995119,
+          "titres_apres": 149641219,
+          "delta_titres": 6646100,
+          "delta_pct": 4.6
+        },
+        {
+          "cusip": "093712107",
+          "titre": "Bloom Energy",
+          "classe": "COM CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 2074.6,
+          "valeur_actuelle_musd": 8897.1,
+          "titres_avant": 24632050,
+          "titres_apres": 32121945,
+          "delta_titres": 7489895,
+          "delta_pct": 30.4
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "285512109",
+          "titre": "Electronic Arts",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -5525.0,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 26946064,
+          "titres_apres": 0,
+          "delta_titres": -26946064,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "053484101",
+          "titre": "AvalonBay Communities",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -4001.7,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 21207651,
+          "titres_apres": 0,
+          "delta_titres": -21207651,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "G7997R103",
+          "titre": "Seagate Technology",
+          "classe": "ORD SHS",
+          "action": "Allègement",
+          "flux_estime_musd": -2670.3,
+          "valeur_actuelle_musd": 18202.0,
+          "titres_avant": 22629753,
+          "titres_apres": 19734593,
+          "delta_titres": -2895160,
+          "delta_pct": -12.8
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -2652.8,
+          "valeur_actuelle_musd": 428017.7,
+          "titres_avant": 1293227067,
+          "titres_apres": 1285261288,
+          "delta_titres": -7965779,
+          "delta_pct": -0.6
+        },
+        {
+          "cusip": "958102105",
+          "titre": "Western Digital",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1874.7,
+          "valeur_actuelle_musd": 14313.3,
+          "titres_avant": 35620285,
+          "titres_apres": 31495082,
+          "delta_titres": -4125203,
+          "delta_pct": -11.6
+        },
+        {
+          "cusip": "67066G104",
+          "titre": "NVIDIA",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1323.9,
+          "valeur_actuelle_musd": 468826.7,
+          "titres_avant": 2058633307,
+          "titres_apres": 2052836241,
+          "delta_titres": -5797066,
+          "delta_pct": -0.3
+        }
+      ],
+      "note_entite": "En 2026, Vanguard dépose ses 13F américains sous deux entités principales (Portfolio Management et Capital Management), additionnées ici sur le même trimestre.",
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    },
+    {
+      "id": "state-street",
+      "nom": "State Street",
+      "nom_officiel": "State Street Corp",
+      "profil": "N° 3 mondial de la gestion indicielle (ETF SPDR, dont SPY)",
+      "ciks": [
+        "0000093751"
+      ],
+      "date_depot": "2026-11-12",
+      "date_depot_fr": "12/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/0000093751-26-000747-index.htm",
+      "valeur_totale_mds_usd": 3431.3,
+      "valeur_precedente_mds_usd": 3367.5,
+      "nb_positions": 4120,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 234.36,
+          "poids_pct": 6.8
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 207.31,
+          "poids_pct": 6.0
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 164.5,
+          "poids_pct": 4.8
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 99.78,
+          "poids_pct": 2.9
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 83.36,
+          "poids_pct": 2.4
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "438516205",
+          "titre": "Honeywell",
+          "classe": "COM",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 4063.6,
+          "valeur_actuelle_musd": 4063.6,
+          "titres_avant": 0,
+          "titres_apres": 19264303,
+          "delta_titres": 19264303,
+          "delta_pct": null
+        },
+        {
+          "cusip": "67066G104",
+          "titre": "NVIDIA",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 3496.1,
+          "valeur_actuelle_musd": 234355.6,
+          "titres_avant": 1009783437,
+          "titres_apres": 1025075347,
+          "delta_titres": 15291910,
+          "delta_pct": 1.5
+        },
+        {
+          "cusip": "84615Q103",
+          "titre": "SpaceX (Space Exploration Tech)",
+          "classe": "CLASS A COM STK",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 2917.1,
+          "valeur_actuelle_musd": 2917.1,
+          "titres_avant": 0,
+          "titres_apres": 19336612,
+          "delta_titres": 19336612,
+          "delta_pct": null
+        },
+        {
+          "cusip": "594918104",
+          "titre": "Microsoft",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 2596.7,
+          "valeur_actuelle_musd": 164495.2,
+          "titres_avant": 315653206,
+          "titres_apres": 320715997,
+          "delta_titres": 5062791,
+          "delta_pct": 1.6
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 2456.9,
+          "valeur_actuelle_musd": 207307.4,
+          "titres_avant": 615129929,
+          "titres_apres": 622507478,
+          "delta_titres": 7377549,
+          "delta_pct": 1.2
+        },
+        {
+          "cusip": "43849R105",
+          "titre": "Honeywell Aerospace",
+          "classe": "COM",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 2255.2,
+          "valeur_actuelle_musd": 2255.2,
+          "titres_avant": 0,
+          "titres_apres": 14552595,
+          "delta_titres": 14552595,
+          "delta_pct": null
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "285512109",
+          "titre": "Electronic Arts",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -2880.5,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 14048406,
+          "titres_apres": 0,
+          "delta_titres": -14048406,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "053484101",
+          "titre": "AvalonBay Communities",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -1725.8,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 9062583,
+          "titres_apres": 0,
+          "delta_titres": -9062583,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "56585A102",
+          "titre": "Marathon Petroleum",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -764.3,
+          "valeur_actuelle_musd": 6539.9,
+          "titres_avant": 18471905,
+          "titres_apres": 16539047,
+          "delta_titres": -1932858,
+          "delta_pct": -10.5
+        },
+        {
+          "cusip": "718546104",
+          "titre": "Phillips 66",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -718.3,
+          "valeur_actuelle_musd": 5931.2,
+          "titres_avant": 26044694,
+          "titres_apres": 23231187,
+          "delta_titres": -2813507,
+          "delta_pct": -10.8
+        },
+        {
+          "cusip": "91913Y100",
+          "titre": "Valero Energy",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -650.4,
+          "valeur_actuelle_musd": 6676.6,
+          "titres_avant": 18903012,
+          "titres_apres": 17225163,
+          "delta_titres": -1677849,
+          "delta_pct": -8.9
+        },
+        {
+          "cusip": "947890109",
+          "titre": "Webster Finl",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -472.4,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 6181564,
+          "titres_apres": 0,
+          "delta_titres": -6181564,
+          "delta_pct": -100.0
+        }
+      ],
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    },
+    {
+      "id": "fidelity",
+      "nom": "Fidelity (FMR)",
+      "nom_officiel": "FMR LLC",
+      "profil": "Géant américain de la gestion active et de l'épargne retraite",
+      "ciks": [
+        "0000315066"
+      ],
+      "date_depot": "2026-11-10",
+      "date_depot_fr": "10/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/0000315066-26-002964-index.htm",
+      "valeur_totale_mds_usd": 2313.6,
+      "valeur_precedente_mds_usd": 2300.6,
+      "nb_positions": 5548,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 213.03,
+          "poids_pct": 9.2
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 123.21,
+          "poids_pct": 5.3
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 104.52,
+          "poids_pct": 4.5
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 85.22,
+          "poids_pct": 3.7
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 80.39,
+          "poids_pct": 3.5
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "007903107",
+          "titre": "AMD",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 16965.1,
+          "valeur_actuelle_musd": 32600.8,
+          "titres_avant": 25558552,
+          "titres_apres": 53290183,
+          "delta_titres": 27731631,
+          "delta_pct": 108.5
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 14866.0,
+          "valeur_actuelle_musd": 123213.7,
+          "titres_avant": 325348754,
+          "titres_apres": 369988793,
+          "delta_titres": 44640039,
+          "delta_pct": 13.7
+        },
+        {
+          "cusip": "595112103",
+          "titre": "Micron",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 9346.6,
+          "valeur_actuelle_musd": 37805.1,
+          "titres_avant": 26718869,
+          "titres_apres": 35494113,
+          "delta_titres": 8775244,
+          "delta_pct": 32.8
+        },
+        {
+          "cusip": "594918104",
+          "titre": "Microsoft",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 9141.3,
+          "valeur_actuelle_musd": 104520.2,
+          "titres_avant": 185960066,
+          "titres_apres": 203782761,
+          "delta_titres": 17822695,
+          "delta_pct": 9.6
+        },
+        {
+          "cusip": "883556102",
+          "titre": "Thermo Fisher",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 5460.7,
+          "valeur_actuelle_musd": 14968.4,
+          "titres_avant": 14084488,
+          "titres_apres": 22173792,
+          "delta_titres": 8089304,
+          "delta_pct": 57.4
+        },
+        {
+          "cusip": "69608A108",
+          "titre": "Palantir",
+          "classe": "CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 4940.5,
+          "valeur_actuelle_musd": 9161.9,
+          "titres_avant": 22568609,
+          "titres_apres": 48981219,
+          "delta_titres": 26412610,
+          "delta_pct": 117.0
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "67066G104",
+          "titre": "NVIDIA",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -21295.0,
+          "valeur_actuelle_musd": 213034.6,
+          "titres_avant": 1026051548,
+          "titres_apres": 932807820,
+          "delta_titres": -93243728,
+          "delta_pct": -9.1
+        },
+        {
+          "cusip": "023135106",
+          "titre": "Amazon",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -10717.4,
+          "valeur_actuelle_musd": 80386.9,
+          "titres_avant": 365660364,
+          "titres_apres": 322644691,
+          "delta_titres": -43015673,
+          "delta_pct": -11.8
+        },
+        {
+          "cusip": "84615Q103",
+          "titre": "SpaceX (Space Exploration Tech)",
+          "classe": "CLASS A COM STK",
+          "action": "Allègement",
+          "flux_estime_musd": -7939.4,
+          "valeur_actuelle_musd": 36327.4,
+          "titres_avant": 302555831,
+          "titres_apres": 248291710,
+          "delta_titres": -54264121,
+          "delta_pct": -17.9
+        },
+        {
+          "cusip": "11135F101",
+          "titre": "Broadcom",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -5944.9,
+          "valeur_actuelle_musd": 44752.6,
+          "titres_avant": 144359173,
+          "titres_apres": 127431404,
+          "delta_titres": -16927769,
+          "delta_pct": -11.7
+        },
+        {
+          "cusip": "084670108",
+          "titre": "Berkshire Hathaway",
+          "classe": "CL A",
+          "action": "Allègement",
+          "flux_estime_musd": -5657.8,
+          "valeur_actuelle_musd": 5198.4,
+          "titres_avant": 14533,
+          "titres_apres": 6959,
+          "delta_titres": -7574,
+          "delta_pct": -52.1
+        },
+        {
+          "cusip": "64110L106",
+          "titre": "Netflix Inc.",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -4638.1,
+          "valeur_actuelle_musd": 4820.4,
+          "titres_avant": 135937268,
+          "titres_apres": 69278198,
+          "delta_titres": -66659070,
+          "delta_pct": -49.0
+        }
+      ],
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    },
+    {
+      "id": "berkshire",
+      "nom": "Berkshire Hathaway",
+      "nom_officiel": "Berkshire Hathaway Inc",
+      "profil": "Holding de conviction (portefeuille concentré, mouvements très lisibles)",
+      "ciks": [
+        "0001067983"
+      ],
+      "date_depot": "2026-11-16",
+      "date_depot_fr": "16/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+      "valeur_totale_mds_usd": 304.2,
+      "valeur_precedente_mds_usd": 299.3,
+      "nb_positions": 30,
+      "top_positions": [
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 75.9,
+          "poids_pct": 25.0
+        },
+        {
+          "titre": "American Express",
+          "valeur_mds_usd": 46.1,
+          "poids_pct": 15.2
+        },
+        {
+          "titre": "Coca-Cola",
+          "valeur_mds_usd": 34.43,
+          "poids_pct": 11.3
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 27.11,
+          "poids_pct": 8.9
+        },
+        {
+          "titre": "Bank of America",
+          "valeur_mds_usd": 24.81,
+          "poids_pct": 8.2
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "526057104",
+          "titre": "Lennar (CL A)",
+          "classe": "CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 1054.4,
+          "valeur_actuelle_musd": 2124.1,
+          "titres_avant": 13111741,
+          "titres_apres": 26034436,
+          "delta_titres": 12922695,
+          "delta_pct": 98.6
+        },
+        {
+          "cusip": "T19377109",
+          "titre": "Bending Spoons",
+          "classe": "COM SHS",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 689.4,
+          "valeur_actuelle_musd": 689.4,
+          "titres_avant": 0,
+          "titres_apres": 20689655,
+          "delta_titres": 20689655,
+          "delta_pct": null
+        },
+        {
+          "cusip": "247361702",
+          "titre": "Delta Air Lines",
+          "classe": "COM NEW",
+          "action": "Renforcement",
+          "flux_estime_musd": 595.1,
+          "valeur_actuelle_musd": 5379.0,
+          "titres_avant": 57320000,
+          "titres_apres": 64450000,
+          "delta_titres": 7130000,
+          "delta_pct": 12.4
+        },
+        {
+          "cusip": "526057302",
+          "titre": "Lennar (CL B)",
+          "classe": "CL B",
+          "action": "Renforcement",
+          "flux_estime_musd": 20.4,
+          "valeur_actuelle_musd": 44.2,
+          "titres_avant": 298117,
+          "titres_apres": 553000,
+          "delta_titres": 254883,
+          "delta_pct": 85.5
+        },
+        {
+          "cusip": "55616P104",
+          "titre": "Macy's",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4.4,
+          "valeur_actuelle_musd": 171.7,
+          "titres_avant": 7347426,
+          "titres_apres": 7538800,
+          "delta_titres": 191374,
+          "delta_pct": 2.6
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "060505104",
+          "titre": "Bank of America",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1498.6,
+          "valeur_actuelle_musd": 24812.5,
+          "titres_avant": 483394015,
+          "titres_apres": 455860908,
+          "delta_titres": -27533107,
+          "delta_pct": -5.7
+        },
+        {
+          "cusip": "92343E102",
+          "titre": "VeriSign",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -865.1,
+          "valeur_actuelle_musd": 1670.1,
+          "titres_avant": 8989880,
+          "titres_apres": 5922136,
+          "delta_titres": -3067744,
+          "delta_pct": -34.1
+        },
+        {
+          "cusip": "14040H105",
+          "titre": "Capital One",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -357.2,
+          "valeur_actuelle_musd": 222.0,
+          "titres_avant": 3000000,
+          "titres_apres": 1150000,
+          "delta_titres": -1850000,
+          "delta_pct": -61.7
+        },
+        {
+          "cusip": "501044101",
+          "titre": "Kroger",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -234.5,
+          "valeur_actuelle_musd": 2051.7,
+          "titres_avant": 39000000,
+          "titres_apres": 35000000,
+          "delta_titres": -4000000,
+          "delta_pct": -10.3
+        },
+        {
+          "cusip": "670346105",
+          "titre": "Nucor",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -64.7,
+          "valeur_actuelle_musd": 369.5,
+          "titres_avant": 1857752,
+          "titres_apres": 1580776,
+          "delta_titres": -276976,
+          "delta_pct": -14.9
+        },
+        {
+          "cusip": "23918K108",
+          "titre": "DaVita",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -32.0,
+          "valeur_actuelle_musd": 5019.7,
+          "titres_avant": 28880209,
+          "titres_apres": 28697229,
+          "delta_titres": -182980,
+          "delta_pct": -0.6
+        }
+      ],
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    }
+  ],
+  "short_note": "Les déclarations 13F ne montrent pas les ventes à découvert. Les positions SHORT viennent des registres publics européens et japonais, qui nomment le détenteur à partir de 0,5 % du capital. Les États-Unis et le Royaume-Uni publient un total par action, sans le nom de l'investisseur. Quand plusieurs entités BlackRock déclarent la même société, on affiche la plus forte déclaration, sans les additionner.",
+  "short_source": "Registres publics des positions courtes nettes (Europe et Japon), relevés via QuiVad le 25/12/2026"
+}
+</script>
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -58401,6 +59513,7 @@ const TABS=[
   {id:'scenarios',label:'Scénarios',enabled:true,render:renderScenarios},
   {id:'chartiste',label:'Chartiste',enabled:true,render:renderChartiste},
   {id:'marche-prive',label:'Marché privé',enabled:true,render:renderMarchePrive},
+  {id:'scan-invest',label:'SCAN INVEST',enabled:true,render:renderScanInvest},
 ];
 
 function buildTabs(){
@@ -68587,6 +69700,128 @@ function renderScenarios(el){
   </div>`;
   el.querySelectorAll('.sc-chip:not(.off)').forEach(c=>c.addEventListener('click',()=>{scnTheme=c.dataset.id;draw();}));
   draw();
+}
+
+/* ===== Onglet SCAN INVEST : mouvements 13F de 5 grands investisseurs ===== */
+const SI=(()=>{try{return JSON.parse(document.getElementById('dataScanInvest').textContent);}catch(e){return {investisseurs:[]};}})();
+
+function siEsc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function siFlux(musd){
+  const n=Number(musd);
+  if(!Number.isFinite(n)) return 'n.c.';
+  const sign=n>0?'+':(n<0?'−':'');
+  const abs=Math.abs(n);
+  if(abs>=1000){
+    return sign+(abs/1000).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' Md$';
+  }
+  return sign+abs.toLocaleString('fr-FR',{maximumFractionDigits:abs>=100?0:1})+' M$';
+}
+function siMds(mds){
+  const n=Number(mds);
+  if(!Number.isFinite(n)) return 'n.c.';
+  return n.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' Md$';
+}
+function siPct(pct, action){
+  if(action==='Nouvel achat'||pct==null) return 'Nouveau';
+  const n=Number(pct);
+  if(!Number.isFinite(n)) return '';
+  const sign=n>0?'+':(n<0?'−':'');
+  return sign+Math.abs(n).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+}
+function siRow(r, isBuy){
+  const cls=isBuy?'si-buy':'si-sell';
+  const tagCls=r.action==='Nouvel achat'?'si-tag-new':(r.action==='Vente totale'?'si-tag-exit':'si-tag-chg');
+  return `<li class="si-row ${cls}">
+    <div class="si-row-main">
+      <span class="si-titre">${siEsc(r.titre)}</span>
+      <span class="si-tag ${tagCls}">${siEsc(r.action)}</span>
+    </div>
+    <div class="si-row-nums">
+      <b class="si-flux">${siEsc(siFlux(r.flux_estime_musd))}</b>
+      <span class="si-pct">${siEsc(siPct(r.delta_pct, r.action))}</span>
+    </div>
+  </li>`;
+}
+function siCard(inv){
+  const buys=(inv.achats||[]).map(r=>siRow(r,true)).join('')||'<li class="si-empty">Aucun achat majeur déclaré</li>';
+  const sells=(inv.ventes||[]).map(r=>siRow(r,false)).join('')||'<li class="si-empty">Aucune vente majeure déclarée</li>';
+  const shorts=(inv.shorts||[]).map(r=>`<li class="si-row si-short">
+    <div class="si-row-main">
+      <span class="si-titre">${siEsc(r.titre)}</span>
+      <span class="si-tag si-tag-short">${siEsc(r.marche)}</span>
+    </div>
+    <div class="si-row-nums">
+      <b class="si-flux">${Number(r.part_capital_pct).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:2})} % du capital</b>
+      <span class="si-pct">${siEsc(r.date_fr)}</span>
+    </div>
+  </li>`).join('');
+  const shortBody=inv.short_info
+    ? `<ul class="si-list">${shorts}</ul>${inv.shorts_total>shorts.length?`<p class="si-short-more">${Number(inv.shorts_total).toLocaleString('fr-FR')} sociétés au total, les 6 plus fortes déclarations sont affichées.</p>`:''}`
+    : '<p class="si-empty">Pas d’info SHORT publiée à son nom.</p>';
+  const tops=(inv.top_positions||[]).map(p=>`<li><b>${siEsc(p.titre)}</b><span>${siEsc(siMds(p.valeur_mds_usd))} · ${Number(p.poids_pct).toLocaleString('fr-FR',{maximumFractionDigits:1})} %</span></li>`).join('');
+  const entite=inv.note_entite?`<p class="si-note-entite">${siEsc(inv.note_entite)}</p>`:'';
+  const secLink=inv.source_sec_url?`<a class="si-sec-link" href="${siEsc(inv.source_sec_url)}" target="_blank" rel="noopener noreferrer">Voir le dépôt officiel SEC 13F ↗</a>`:'';
+  return `<article class="si-card" data-si-id="${siEsc(inv.id)}">
+    <div class="si-head">
+      <div class="si-id">
+        <h3>${siEsc(inv.nom)}</h3>
+        <p class="si-profil">${siEsc(inv.profil||'')}</p>
+      </div>
+      <div class="si-meta">
+        <span class="si-pill">Portefeuille 13F : <b>${siEsc(siMds(inv.valeur_totale_mds_usd))}</b></span>
+        <span class="si-pill">Période : <b>${siEsc(inv.trimestre)}</b> (vs ${siEsc(inv.trimestre_precedent)})</span>
+        <span class="si-pill">Déposé le <b>${siEsc(inv.date_depot_fr)}</b></span>
+      </div>
+    </div>
+    ${entite}
+    <div class="si-cols">
+      <div class="si-col si-col-buy">
+        <h4><span class="si-dot si-dot-up" aria-hidden="true"></span>Achat</h4>
+        <ul class="si-list">${buys}</ul>
+      </div>
+      <div class="si-col si-col-sell">
+        <h4><span class="si-dot si-dot-down" aria-hidden="true"></span>Vendu</h4>
+        <ul class="si-list">${sells}</ul>
+      </div>
+      <div class="si-col si-col-short">
+        <h4><span class="si-dot si-dot-short" aria-hidden="true"></span>SHORT</h4>
+        ${shortBody}
+      </div>
+    </div>
+    <details class="si-det">
+      <summary>Plus grosses positions du portefeuille (${Number(inv.nb_positions||0).toLocaleString('fr-FR')} lignes)</summary>
+      <ul class="si-top-pos">${tops}</ul>
+      <div class="si-det-foot">${secLink}</div>
+    </details>
+  </article>`;
+}
+function renderScanInvest(el){
+  const L=Array.isArray(SI.investisseurs)?SI.investisseurs:[];
+  const filtBtns=['<button type="button" class="si-fbtn on" data-f="all">Tous (5)</button>']
+    .concat(L.map(inv=>`<button type="button" class="si-fbtn" data-f="${siEsc(inv.id)}">${siEsc(inv.nom)}</button>`)).join('');
+  el.innerHTML=`<div class="card si-wrap no-acc">
+    <h2>SCAN INVEST — 5 grands investisseurs</h2>
+    <p class="si-intro">Ce que les 5 plus grands investisseurs américains achètent (<span class="si-c-up">Achat</span>), vendent (<span class="si-c-down">Vendu</span>) et, quand l’info existe, vendent à découvert (<span class="si-c-short">SHORT</span>).</p>
+    <div class="si-delay">
+      <b>Important — délai de publication :</b> ${siEsc(SI.delai_13f_note||'Les déclarations 13F arrivent jusqu’à 45 jours après la fin du trimestre.')}
+    </div>
+    <div class="si-filters" role="group" aria-label="Filtrer par investisseur">${filtBtns}</div>
+    <div class="si-grid">${L.map(siCard).join('')}</div>
+    <p class="si-methode">${siEsc(SI.methode_note||'')}</p>
+    <p class="si-methode">${siEsc(SI.short_note||'')}</p>
+    <p class="src">Source : ${siEsc(SI.source||'SEC EDGAR Form 13F-HR')}${SI.date_collecte_fr?(' · Données relevées le '+siEsc(SI.date_collecte_fr)):''}.</p>
+  </div>`;
+  el.querySelectorAll('.si-fbtn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const f=btn.dataset.f;
+      el.querySelectorAll('.si-fbtn').forEach(b=>b.classList.toggle('on',b===btn));
+      el.querySelectorAll('.si-card').forEach(card=>{
+        card.hidden=(f!=='all'&&card.dataset.siId!==f);
+      });
+    });
+  });
 }
 
 /* ===== Recherche d'actifs (t449u, t458u) : début de mot du nom ou début du ticker ===== */

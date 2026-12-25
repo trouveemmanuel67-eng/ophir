@@ -1,0 +1,1047 @@
+{
+  "mise_a_jour": "2026-12-25T17:43:09Z",
+  "date_collecte_fr": "25/12/2026",
+  "source": "SEC EDGAR — déclarations officielles Form 13F-HR (actions américaines, hors options)",
+  "delai_13f_note": "Les grands gestionnaires américains déclarent leurs positions une fois par trimestre auprès de la SEC (Form 13F), avec jusqu'à 45 jours de retard après la fin du trimestre. Ces mouvements montrent le dernier trimestre clos, pas les achats d'aujourd'hui.",
+  "methode_note": "Variation du nombre d'actions entre les deux derniers trimestres (hors options, hors divisions d'actions et après réconciliation des changements de code CUSIP). Le montant affiché est le flux estimé au cours de fin de trimestre.",
+  "investisseurs": [
+    {
+      "id": "blackrock",
+      "nom": "BlackRock",
+      "nom_officiel": "BlackRock, Inc.",
+      "profil": "N° 1 mondial de la gestion d'actifs (ETF iShares et fonds institutionnels)",
+      "ciks": [
+        "0002012383"
+      ],
+      "date_depot": "2026-11-13",
+      "date_depot_fr": "13/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/0002012383-26-003985-index.htm",
+      "valeur_totale_mds_usd": 6768.4,
+      "valeur_precedente_mds_usd": 6706.5,
+      "nb_positions": 5555,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 443.26,
+          "poids_pct": 6.5
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 385.33,
+          "poids_pct": 5.7
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 311.39,
+          "poids_pct": 4.6
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 186.33,
+          "poids_pct": 2.8
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 157.94,
+          "poids_pct": 2.3
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "80004C200",
+          "titre": "SanDisk",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4109.1,
+          "valeur_actuelle_musd": 22021.8,
+          "titres_avant": 10295300,
+          "titres_apres": 12657009,
+          "delta_titres": 2361709,
+          "delta_pct": 22.9
+        },
+        {
+          "cusip": "458140100",
+          "titre": "Intel",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4089.5,
+          "valeur_actuelle_musd": 55365.1,
+          "titres_avant": 426478962,
+          "titres_apres": 460492943,
+          "delta_titres": 34013981,
+          "delta_pct": 8.0
+        },
+        {
+          "cusip": "84615Q103",
+          "titre": "SpaceX (Space Exploration Tech)",
+          "classe": "CLASS A COM STK",
+          "action": "Renforcement",
+          "flux_estime_musd": 3577.1,
+          "valeur_actuelle_musd": 11276.5,
+          "titres_avant": 51037137,
+          "titres_apres": 74748399,
+          "delta_titres": 23711262,
+          "delta_pct": 46.5
+        },
+        {
+          "cusip": "29476L107",
+          "titre": "Vivmark Residential",
+          "classe": "SH BEN INT",
+          "action": "Renforcement",
+          "flux_estime_musd": 2612.0,
+          "valeur_actuelle_musd": 5389.5,
+          "titres_avant": 45712847,
+          "titres_apres": 88702206,
+          "delta_titres": 42989359,
+          "delta_pct": 94.0
+        },
+        {
+          "cusip": "78392B206",
+          "titre": "SK Hynix",
+          "classe": "AMERICAN DEPOSIT",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 2395.8,
+          "valeur_actuelle_musd": 2395.8,
+          "titres_avant": 0,
+          "titres_apres": 13010177,
+          "delta_titres": 13010177,
+          "delta_pct": null
+        },
+        {
+          "cusip": "093712107",
+          "titre": "Bloom Energy",
+          "classe": "COM CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 1704.6,
+          "valeur_actuelle_musd": 6812.8,
+          "titres_avant": 18442336,
+          "titres_apres": 24596598,
+          "delta_titres": 6154262,
+          "delta_pct": 33.4
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "285512109",
+          "titre": "Electronic Arts",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -5125.8,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 24999210,
+          "titres_apres": 0,
+          "delta_titres": -24999210,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "053484101",
+          "titre": "AvalonBay Communities",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -3368.7,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 17852876,
+          "titres_apres": 0,
+          "delta_titres": -17852876,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1971.3,
+          "valeur_actuelle_musd": 385329.9,
+          "titres_avant": 1162996939,
+          "titres_apres": 1157077341,
+          "delta_titres": -5919598,
+          "delta_pct": -0.5
+        },
+        {
+          "cusip": "02079K107",
+          "titre": "Alphabet",
+          "classe": "CAP STK CL C",
+          "action": "Allègement",
+          "flux_estime_musd": -1289.9,
+          "valeur_actuelle_musd": 124757.5,
+          "titres_avant": 369922502,
+          "titres_apres": 366136908,
+          "delta_titres": -3785594,
+          "delta_pct": -1.0
+        },
+        {
+          "cusip": "16115Q308",
+          "titre": "Chart Inds",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -1272.1,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 6088514,
+          "titres_apres": 0,
+          "delta_titres": -6088514,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "947890109",
+          "titre": "Webster Finl",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -1182.1,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 15468858,
+          "titres_apres": 0,
+          "delta_titres": -15468858,
+          "delta_pct": -100.0
+        }
+      ],
+      "shorts": [
+        {
+          "titre": "Lanxess",
+          "titre_brut": "LANXESS Aktiengesellschaft",
+          "isin": "DE0005470405",
+          "marche": "Allemagne",
+          "part_capital_pct": 3.51,
+          "date": "2026-12-04",
+          "date_fr": "04/12/2026",
+          "nb_entites": 2
+        },
+        {
+          "titre": "Embracer Group",
+          "titre_brut": "Embracer Group AB",
+          "isin": "SE0023615885",
+          "marche": "Suède",
+          "part_capital_pct": 2.43,
+          "date": "2026-11-16",
+          "date_fr": "16/11/2026",
+          "nb_entites": 1
+        },
+        {
+          "titre": "Valeo",
+          "titre_brut": "Valeo",
+          "isin": "FR0013176526",
+          "marche": "France",
+          "part_capital_pct": 2.2,
+          "date": "2026-11-04",
+          "date_fr": "04/11/2026",
+          "nb_entites": 1
+        },
+        {
+          "titre": "TeamViewer",
+          "titre_brut": "TeamViewer SE",
+          "isin": "DE000A2YN900",
+          "marche": "Allemagne",
+          "part_capital_pct": 2.01,
+          "date": "2026-12-15",
+          "date_fr": "15/12/2026",
+          "nb_entites": 2
+        },
+        {
+          "titre": "Vallourec",
+          "titre_brut": "Vallourec",
+          "isin": "FR0013506730",
+          "marche": "France",
+          "part_capital_pct": 1.8,
+          "date": "2026-12-18",
+          "date_fr": "18/12/2026",
+          "nb_entites": 3
+        },
+        {
+          "titre": "Akzo Nobel",
+          "titre_brut": "Akzo Nobel N.V.",
+          "isin": "NL0013267909",
+          "marche": "Pays-Bas",
+          "part_capital_pct": 1.54,
+          "date": "2026-11-05",
+          "date_fr": "05/11/2026",
+          "nb_entites": 1
+        }
+      ],
+      "shorts_total": 62,
+      "short_info": true
+    },
+    {
+      "id": "vanguard",
+      "nom": "Vanguard",
+      "nom_officiel": "Vanguard Portfolio Management LLC + Vanguard Capital Management LLC",
+      "profil": "N° 2 mondial, géant de la gestion indicielle et des ETF à frais réduits",
+      "ciks": [
+        "0002100121",
+        "0002100119"
+      ],
+      "date_depot": "2026-11-13",
+      "date_depot_fr": "13/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/0002100121-26-001150-index.htm",
+      "valeur_totale_mds_usd": 6976.4,
+      "valeur_precedente_mds_usd": 6899.3,
+      "nb_positions": 4152,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 468.83,
+          "poids_pct": 6.7
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 428.02,
+          "poids_pct": 6.1
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 335.08,
+          "poids_pct": 4.8
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 188.65,
+          "poids_pct": 2.7
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 165.78,
+          "poids_pct": 2.4
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "46625H100",
+          "titre": "JPMorgan Chase",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 5699.6,
+          "valeur_actuelle_musd": 80932.2,
+          "titres_avant": 227405526,
+          "titres_apres": 244633677,
+          "delta_titres": 17228151,
+          "delta_pct": 7.6
+        },
+        {
+          "cusip": "11135F101",
+          "titre": "Broadcom",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4524.1,
+          "valeur_actuelle_musd": 157702.6,
+          "titres_avant": 436170095,
+          "titres_apres": 449052181,
+          "delta_titres": 12882086,
+          "delta_pct": 3.0
+        },
+        {
+          "cusip": "458140100",
+          "titre": "Intel",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4090.8,
+          "valeur_actuelle_musd": 49132.1,
+          "titres_avant": 374626158,
+          "titres_apres": 408650819,
+          "delta_titres": 34024661,
+          "delta_pct": 9.1
+        },
+        {
+          "cusip": "29476L107",
+          "titre": "Vivmark Residential",
+          "classe": "SH BEN INT",
+          "action": "Renforcement",
+          "flux_estime_musd": 3557.2,
+          "valeur_actuelle_musd": 6868.5,
+          "titres_avant": 54499399,
+          "titres_apres": 113043772,
+          "delta_titres": 58544373,
+          "delta_pct": 107.4
+        },
+        {
+          "cusip": "92826C839",
+          "titre": "Visa",
+          "classe": "COM CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 2388.1,
+          "valeur_actuelle_musd": 53770.6,
+          "titres_avant": 142995119,
+          "titres_apres": 149641219,
+          "delta_titres": 6646100,
+          "delta_pct": 4.6
+        },
+        {
+          "cusip": "093712107",
+          "titre": "Bloom Energy",
+          "classe": "COM CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 2074.6,
+          "valeur_actuelle_musd": 8897.1,
+          "titres_avant": 24632050,
+          "titres_apres": 32121945,
+          "delta_titres": 7489895,
+          "delta_pct": 30.4
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "285512109",
+          "titre": "Electronic Arts",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -5525.0,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 26946064,
+          "titres_apres": 0,
+          "delta_titres": -26946064,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "053484101",
+          "titre": "AvalonBay Communities",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -4001.7,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 21207651,
+          "titres_apres": 0,
+          "delta_titres": -21207651,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "G7997R103",
+          "titre": "Seagate Technology",
+          "classe": "ORD SHS",
+          "action": "Allègement",
+          "flux_estime_musd": -2670.3,
+          "valeur_actuelle_musd": 18202.0,
+          "titres_avant": 22629753,
+          "titres_apres": 19734593,
+          "delta_titres": -2895160,
+          "delta_pct": -12.8
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -2652.8,
+          "valeur_actuelle_musd": 428017.7,
+          "titres_avant": 1293227067,
+          "titres_apres": 1285261288,
+          "delta_titres": -7965779,
+          "delta_pct": -0.6
+        },
+        {
+          "cusip": "958102105",
+          "titre": "Western Digital",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1874.7,
+          "valeur_actuelle_musd": 14313.3,
+          "titres_avant": 35620285,
+          "titres_apres": 31495082,
+          "delta_titres": -4125203,
+          "delta_pct": -11.6
+        },
+        {
+          "cusip": "67066G104",
+          "titre": "NVIDIA",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1323.9,
+          "valeur_actuelle_musd": 468826.7,
+          "titres_avant": 2058633307,
+          "titres_apres": 2052836241,
+          "delta_titres": -5797066,
+          "delta_pct": -0.3
+        }
+      ],
+      "note_entite": "En 2026, Vanguard dépose ses 13F américains sous deux entités principales (Portfolio Management et Capital Management), additionnées ici sur le même trimestre.",
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    },
+    {
+      "id": "state-street",
+      "nom": "State Street",
+      "nom_officiel": "State Street Corp",
+      "profil": "N° 3 mondial de la gestion indicielle (ETF SPDR, dont SPY)",
+      "ciks": [
+        "0000093751"
+      ],
+      "date_depot": "2026-11-12",
+      "date_depot_fr": "12/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/0000093751-26-000747-index.htm",
+      "valeur_totale_mds_usd": 3431.3,
+      "valeur_precedente_mds_usd": 3367.5,
+      "nb_positions": 4120,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 234.36,
+          "poids_pct": 6.8
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 207.31,
+          "poids_pct": 6.0
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 164.5,
+          "poids_pct": 4.8
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 99.78,
+          "poids_pct": 2.9
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 83.36,
+          "poids_pct": 2.4
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "438516205",
+          "titre": "Honeywell",
+          "classe": "COM",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 4063.6,
+          "valeur_actuelle_musd": 4063.6,
+          "titres_avant": 0,
+          "titres_apres": 19264303,
+          "delta_titres": 19264303,
+          "delta_pct": null
+        },
+        {
+          "cusip": "67066G104",
+          "titre": "NVIDIA",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 3496.1,
+          "valeur_actuelle_musd": 234355.6,
+          "titres_avant": 1009783437,
+          "titres_apres": 1025075347,
+          "delta_titres": 15291910,
+          "delta_pct": 1.5
+        },
+        {
+          "cusip": "84615Q103",
+          "titre": "SpaceX (Space Exploration Tech)",
+          "classe": "CLASS A COM STK",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 2917.1,
+          "valeur_actuelle_musd": 2917.1,
+          "titres_avant": 0,
+          "titres_apres": 19336612,
+          "delta_titres": 19336612,
+          "delta_pct": null
+        },
+        {
+          "cusip": "594918104",
+          "titre": "Microsoft",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 2596.7,
+          "valeur_actuelle_musd": 164495.2,
+          "titres_avant": 315653206,
+          "titres_apres": 320715997,
+          "delta_titres": 5062791,
+          "delta_pct": 1.6
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 2456.9,
+          "valeur_actuelle_musd": 207307.4,
+          "titres_avant": 615129929,
+          "titres_apres": 622507478,
+          "delta_titres": 7377549,
+          "delta_pct": 1.2
+        },
+        {
+          "cusip": "43849R105",
+          "titre": "Honeywell Aerospace",
+          "classe": "COM",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 2255.2,
+          "valeur_actuelle_musd": 2255.2,
+          "titres_avant": 0,
+          "titres_apres": 14552595,
+          "delta_titres": 14552595,
+          "delta_pct": null
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "285512109",
+          "titre": "Electronic Arts",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -2880.5,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 14048406,
+          "titres_apres": 0,
+          "delta_titres": -14048406,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "053484101",
+          "titre": "AvalonBay Communities",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -1725.8,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 9062583,
+          "titres_apres": 0,
+          "delta_titres": -9062583,
+          "delta_pct": -100.0
+        },
+        {
+          "cusip": "56585A102",
+          "titre": "Marathon Petroleum",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -764.3,
+          "valeur_actuelle_musd": 6539.9,
+          "titres_avant": 18471905,
+          "titres_apres": 16539047,
+          "delta_titres": -1932858,
+          "delta_pct": -10.5
+        },
+        {
+          "cusip": "718546104",
+          "titre": "Phillips 66",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -718.3,
+          "valeur_actuelle_musd": 5931.2,
+          "titres_avant": 26044694,
+          "titres_apres": 23231187,
+          "delta_titres": -2813507,
+          "delta_pct": -10.8
+        },
+        {
+          "cusip": "91913Y100",
+          "titre": "Valero Energy",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -650.4,
+          "valeur_actuelle_musd": 6676.6,
+          "titres_avant": 18903012,
+          "titres_apres": 17225163,
+          "delta_titres": -1677849,
+          "delta_pct": -8.9
+        },
+        {
+          "cusip": "947890109",
+          "titre": "Webster Finl",
+          "classe": "COM",
+          "action": "Vente totale",
+          "flux_estime_musd": -472.4,
+          "valeur_actuelle_musd": 0.0,
+          "titres_avant": 6181564,
+          "titres_apres": 0,
+          "delta_titres": -6181564,
+          "delta_pct": -100.0
+        }
+      ],
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    },
+    {
+      "id": "fidelity",
+      "nom": "Fidelity (FMR)",
+      "nom_officiel": "FMR LLC",
+      "profil": "Géant américain de la gestion active et de l'épargne retraite",
+      "ciks": [
+        "0000315066"
+      ],
+      "date_depot": "2026-11-10",
+      "date_depot_fr": "10/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/0000315066-26-002964-index.htm",
+      "valeur_totale_mds_usd": 2313.6,
+      "valeur_precedente_mds_usd": 2300.6,
+      "nb_positions": 5548,
+      "top_positions": [
+        {
+          "titre": "NVIDIA",
+          "valeur_mds_usd": 213.03,
+          "poids_pct": 9.2
+        },
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 123.21,
+          "poids_pct": 5.3
+        },
+        {
+          "titre": "Microsoft",
+          "valeur_mds_usd": 104.52,
+          "poids_pct": 4.5
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 85.22,
+          "poids_pct": 3.7
+        },
+        {
+          "titre": "Amazon",
+          "valeur_mds_usd": 80.39,
+          "poids_pct": 3.5
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "007903107",
+          "titre": "AMD",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 16965.1,
+          "valeur_actuelle_musd": 32600.8,
+          "titres_avant": 25558552,
+          "titres_apres": 53290183,
+          "delta_titres": 27731631,
+          "delta_pct": 108.5
+        },
+        {
+          "cusip": "037833100",
+          "titre": "Apple",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 14866.0,
+          "valeur_actuelle_musd": 123213.7,
+          "titres_avant": 325348754,
+          "titres_apres": 369988793,
+          "delta_titres": 44640039,
+          "delta_pct": 13.7
+        },
+        {
+          "cusip": "595112103",
+          "titre": "Micron",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 9346.6,
+          "valeur_actuelle_musd": 37805.1,
+          "titres_avant": 26718869,
+          "titres_apres": 35494113,
+          "delta_titres": 8775244,
+          "delta_pct": 32.8
+        },
+        {
+          "cusip": "594918104",
+          "titre": "Microsoft",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 9141.3,
+          "valeur_actuelle_musd": 104520.2,
+          "titres_avant": 185960066,
+          "titres_apres": 203782761,
+          "delta_titres": 17822695,
+          "delta_pct": 9.6
+        },
+        {
+          "cusip": "883556102",
+          "titre": "Thermo Fisher",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 5460.7,
+          "valeur_actuelle_musd": 14968.4,
+          "titres_avant": 14084488,
+          "titres_apres": 22173792,
+          "delta_titres": 8089304,
+          "delta_pct": 57.4
+        },
+        {
+          "cusip": "69608A108",
+          "titre": "Palantir",
+          "classe": "CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 4940.5,
+          "valeur_actuelle_musd": 9161.9,
+          "titres_avant": 22568609,
+          "titres_apres": 48981219,
+          "delta_titres": 26412610,
+          "delta_pct": 117.0
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "67066G104",
+          "titre": "NVIDIA",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -21295.0,
+          "valeur_actuelle_musd": 213034.6,
+          "titres_avant": 1026051548,
+          "titres_apres": 932807820,
+          "delta_titres": -93243728,
+          "delta_pct": -9.1
+        },
+        {
+          "cusip": "023135106",
+          "titre": "Amazon",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -10717.4,
+          "valeur_actuelle_musd": 80386.9,
+          "titres_avant": 365660364,
+          "titres_apres": 322644691,
+          "delta_titres": -43015673,
+          "delta_pct": -11.8
+        },
+        {
+          "cusip": "84615Q103",
+          "titre": "SpaceX (Space Exploration Tech)",
+          "classe": "CLASS A COM STK",
+          "action": "Allègement",
+          "flux_estime_musd": -7939.4,
+          "valeur_actuelle_musd": 36327.4,
+          "titres_avant": 302555831,
+          "titres_apres": 248291710,
+          "delta_titres": -54264121,
+          "delta_pct": -17.9
+        },
+        {
+          "cusip": "11135F101",
+          "titre": "Broadcom",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -5944.9,
+          "valeur_actuelle_musd": 44752.6,
+          "titres_avant": 144359173,
+          "titres_apres": 127431404,
+          "delta_titres": -16927769,
+          "delta_pct": -11.7
+        },
+        {
+          "cusip": "084670108",
+          "titre": "Berkshire Hathaway",
+          "classe": "CL A",
+          "action": "Allègement",
+          "flux_estime_musd": -5657.8,
+          "valeur_actuelle_musd": 5198.4,
+          "titres_avant": 14533,
+          "titres_apres": 6959,
+          "delta_titres": -7574,
+          "delta_pct": -52.1
+        },
+        {
+          "cusip": "64110L106",
+          "titre": "Netflix Inc.",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -4638.1,
+          "valeur_actuelle_musd": 4820.4,
+          "titres_avant": 135937268,
+          "titres_apres": 69278198,
+          "delta_titres": -66659070,
+          "delta_pct": -49.0
+        }
+      ],
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    },
+    {
+      "id": "berkshire",
+      "nom": "Berkshire Hathaway",
+      "nom_officiel": "Berkshire Hathaway Inc",
+      "profil": "Holding de conviction (portefeuille concentré, mouvements très lisibles)",
+      "ciks": [
+        "0001067983"
+      ],
+      "date_depot": "2026-11-16",
+      "date_depot_fr": "16/11/2026",
+      "trimestre": "T3 2026",
+      "date_fin_trimestre": "2026-09-30",
+      "trimestre_precedent": "T2 2026",
+      "date_fin_precedent": "2026-06-30",
+      "source_sec_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+      "valeur_totale_mds_usd": 304.2,
+      "valeur_precedente_mds_usd": 299.3,
+      "nb_positions": 30,
+      "top_positions": [
+        {
+          "titre": "Apple",
+          "valeur_mds_usd": 75.9,
+          "poids_pct": 25.0
+        },
+        {
+          "titre": "American Express",
+          "valeur_mds_usd": 46.1,
+          "poids_pct": 15.2
+        },
+        {
+          "titre": "Coca-Cola",
+          "valeur_mds_usd": 34.43,
+          "poids_pct": 11.3
+        },
+        {
+          "titre": "Alphabet",
+          "valeur_mds_usd": 27.11,
+          "poids_pct": 8.9
+        },
+        {
+          "titre": "Bank of America",
+          "valeur_mds_usd": 24.81,
+          "poids_pct": 8.2
+        }
+      ],
+      "achats": [
+        {
+          "cusip": "526057104",
+          "titre": "Lennar (CL A)",
+          "classe": "CL A",
+          "action": "Renforcement",
+          "flux_estime_musd": 1054.4,
+          "valeur_actuelle_musd": 2124.1,
+          "titres_avant": 13111741,
+          "titres_apres": 26034436,
+          "delta_titres": 12922695,
+          "delta_pct": 98.6
+        },
+        {
+          "cusip": "T19377109",
+          "titre": "Bending Spoons",
+          "classe": "COM SHS",
+          "action": "Nouvel achat",
+          "flux_estime_musd": 689.4,
+          "valeur_actuelle_musd": 689.4,
+          "titres_avant": 0,
+          "titres_apres": 20689655,
+          "delta_titres": 20689655,
+          "delta_pct": null
+        },
+        {
+          "cusip": "247361702",
+          "titre": "Delta Air Lines",
+          "classe": "COM NEW",
+          "action": "Renforcement",
+          "flux_estime_musd": 595.1,
+          "valeur_actuelle_musd": 5379.0,
+          "titres_avant": 57320000,
+          "titres_apres": 64450000,
+          "delta_titres": 7130000,
+          "delta_pct": 12.4
+        },
+        {
+          "cusip": "526057302",
+          "titre": "Lennar (CL B)",
+          "classe": "CL B",
+          "action": "Renforcement",
+          "flux_estime_musd": 20.4,
+          "valeur_actuelle_musd": 44.2,
+          "titres_avant": 298117,
+          "titres_apres": 553000,
+          "delta_titres": 254883,
+          "delta_pct": 85.5
+        },
+        {
+          "cusip": "55616P104",
+          "titre": "Macy's",
+          "classe": "COM",
+          "action": "Renforcement",
+          "flux_estime_musd": 4.4,
+          "valeur_actuelle_musd": 171.7,
+          "titres_avant": 7347426,
+          "titres_apres": 7538800,
+          "delta_titres": 191374,
+          "delta_pct": 2.6
+        }
+      ],
+      "ventes": [
+        {
+          "cusip": "060505104",
+          "titre": "Bank of America",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -1498.6,
+          "valeur_actuelle_musd": 24812.5,
+          "titres_avant": 483394015,
+          "titres_apres": 455860908,
+          "delta_titres": -27533107,
+          "delta_pct": -5.7
+        },
+        {
+          "cusip": "92343E102",
+          "titre": "VeriSign",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -865.1,
+          "valeur_actuelle_musd": 1670.1,
+          "titres_avant": 8989880,
+          "titres_apres": 5922136,
+          "delta_titres": -3067744,
+          "delta_pct": -34.1
+        },
+        {
+          "cusip": "14040H105",
+          "titre": "Capital One",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -357.2,
+          "valeur_actuelle_musd": 222.0,
+          "titres_avant": 3000000,
+          "titres_apres": 1150000,
+          "delta_titres": -1850000,
+          "delta_pct": -61.7
+        },
+        {
+          "cusip": "501044101",
+          "titre": "Kroger",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -234.5,
+          "valeur_actuelle_musd": 2051.7,
+          "titres_avant": 39000000,
+          "titres_apres": 35000000,
+          "delta_titres": -4000000,
+          "delta_pct": -10.3
+        },
+        {
+          "cusip": "670346105",
+          "titre": "Nucor",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -64.7,
+          "valeur_actuelle_musd": 369.5,
+          "titres_avant": 1857752,
+          "titres_apres": 1580776,
+          "delta_titres": -276976,
+          "delta_pct": -14.9
+        },
+        {
+          "cusip": "23918K108",
+          "titre": "DaVita",
+          "classe": "COM",
+          "action": "Allègement",
+          "flux_estime_musd": -32.0,
+          "valeur_actuelle_musd": 5019.7,
+          "titres_avant": 28880209,
+          "titres_apres": 28697229,
+          "delta_titres": -182980,
+          "delta_pct": -0.6
+        }
+      ],
+      "shorts": [],
+      "shorts_total": 0,
+      "short_info": false
+    }
+  ],
+  "short_note": "Les déclarations 13F ne montrent pas les ventes à découvert. Les positions SHORT viennent des registres publics européens et japonais, qui nomment le détenteur à partir de 0,5 % du capital. Les États-Unis et le Royaume-Uni publient un total par action, sans le nom de l'investisseur. Quand plusieurs entités BlackRock déclarent la même société, on affiche la plus forte déclaration, sans les additionner.",
+  "short_source": "Registres publics des positions courtes nettes (Europe et Japon), relevés via QuiVad le 25/12/2026"
+}

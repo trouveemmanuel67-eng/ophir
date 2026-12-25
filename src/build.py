@@ -121,6 +121,11 @@ scn=_scn.read_text() if _scn.exists() else ''
 t=t.replace('__DATA_SCENARIOS__', esc(scn) if scn else 'null')
 _scnjs=_P(B+'src/scenarios.js')
 t=t.replace('/*__SCENARIOS_JS__*/', _scnjs.read_text() if _scnjs.exists() else '')
+_si=_P(B+'data/scan_invest.json')
+si=_si.read_text() if _si.exists() else ''
+t=t.replace('__DATA_SCAN_INVEST__', esc(si) if si else 'null')
+_sijs=_P(B+'src/scan_invest.js')
+t=t.replace('/*__SCAN_INVEST_JS__*/', _sijs.read_text() if _sijs.exists() else '')
 
 
 
