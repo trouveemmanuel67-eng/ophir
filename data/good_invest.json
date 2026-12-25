@@ -163,32 +163,6 @@
       ]
     },
     {
-      "tv": "FX:EURAUD",
-      "yahoo": "EURAUD=X",
-      "nom": "Dollar australien",
-      "note": 141.0,
-      "display": "141",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -26.8,
-      "section": "Liquidités – devises",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": null
-      },
-      "scale": 250,
-      "tab": "liquidites",
-      "signaux": [
-        "CCI D 15,8",
-        "Fibonacci 95,0 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "CCI 20 hebdo revenu au-dessus de 0"
-      ]
-    },
-    {
       "tv": "NYSE:MS",
       "yahoo": "MS",
       "nom": "Morgan Stanley",
@@ -214,6 +188,32 @@
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "FX:EURAUD",
+      "yahoo": "EURAUD=X",
+      "nom": "Dollar australien",
+      "note": 131.0,
+      "display": "131",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -26.8,
+      "section": "Liquidités – devises",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
+        "xtb": null
+      },
+      "scale": 250,
+      "tab": "liquidites",
+      "signaux": [
+        "CCI D 15,8",
+        "Fibonacci 95,0 % (dernier mouvement)"
+      ],
+      "signaux_retournement": [
+        "CCI 20 hebdo revenu au-dessus de 0"
       ]
     }
   ],

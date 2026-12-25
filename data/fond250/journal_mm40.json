@@ -1,20 +1,31 @@
 {
  "stats": {
-  "applique": 3090,
+  "applique": 3087,
   "notes": 3108,
   "paniers_saute": 197,
-  "nc": 55,
-  "modifiees": 255,
+  "nc": 58,
+  "modifiees": 258,
   "etf_oblig_saute": 158,
   "conserve_125": 18
  },
  "changes": [
   {
    "cat": "apex_achat_v2_pilot.json",
+   "tv": "NYSE:SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "avant": 100,
+   "apres": 70,
+   "delta": -30,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_pilot.json",
    "tv": "NASDAQ:SPCX",
    "nom": "SpaceX",
-   "avant": 17,
-   "apres": 17,
+   "avant": 20,
+   "apres": 20,
    "delta": 0,
    "mm40": null,
    "etat": "n.c.",
@@ -24,8 +35,30 @@
    "cat": "apex_achat_v2_pilot.json",
    "tv": "NASDAQ:SPCX",
    "nom": "SpaceX",
-   "avant": 17,
-   "apres": 17,
+   "avant": 20,
+   "apres": 20,
+   "delta": 0,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_scores_full.json",
+   "tv": "NYSE:SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "avant": 100,
+   "apres": 70,
+   "delta": -30,
+   "mm40": null,
+   "etat": "n.c.",
+   "ecart_pct": null
+  },
+  {
+   "cat": "apex_achat_v2_scores_full.json",
+   "tv": "NASDAQ:SPCX",
+   "nom": "SpaceX",
+   "avant": 20,
+   "apres": 20,
    "delta": 0,
    "mm40": null,
    "etat": "n.c.",
@@ -35,20 +68,20 @@
    "cat": "apex_achat_v2_scores_full.json",
    "tv": "NASDAQ:SPCX",
    "nom": "SpaceX",
-   "avant": 17,
-   "apres": 17,
+   "avant": 20,
+   "apres": 20,
    "delta": 0,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
   },
   {
-   "cat": "apex_achat_v2_scores_full.json",
-   "tv": "NASDAQ:SPCX",
-   "nom": "SpaceX",
-   "avant": 17,
-   "apres": 17,
-   "delta": 0,
+   "cat": "apex_achat_v2_site.json",
+   "tv": "NYSE:SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "avant": 100,
+   "apres": 70,
+   "delta": -30,
    "mm40": null,
    "etat": "n.c.",
    "ecart_pct": null
@@ -2816,6 +2849,14 @@
   }
  ],
  "nc": [
+  {
+   "tv": "NYSE:SMR",
+   "yahoo": "SMR",
+   "nom": "NuScale Power Corporation (nucléaire)",
+   "fichier": "apex_achat_v2_pilot.json",
+   "raison": "série hebdomadaire absente",
+   "n": "série hebdomadaire absente"
+  },
   {
    "tv": "NASDAQ:SPCX",
    "yahoo": "SPCX",
