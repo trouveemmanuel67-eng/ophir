@@ -1,6 +1,6 @@
 {
   "titre": "Rotation de capitaux la plus probable",
-  "updated": "2026-12-25 23:03",
+  "updated": "2026-12-26 23:04",
   "updated_tz": "Europe/Paris",
   "ok": true,
   "affichage": {
@@ -8,7 +8,7 @@
     "from_label": "Énergie",
     "to_label": "Crypto",
     "confiance": "faible",
-    "infobulle": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 43,1 / 100 ; essoufflement 69,9 ; RSI 53,5 ; perf. 21 j +0,99 % (-3,61 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 51,3 ; perf. 21 j +11,26 % (+33,12 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+    "infobulle": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 43,1 / 100 ; essoufflement 69,9 ; RSI 53,5 ; perf. 21 j +0,99 % (-3,61 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 50,0 ; perf. 21 j +16,77 % (+40,14 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
     "secteurs": {
       "ligne": "Consommation de base → Matériaux · confiance faible",
       "from_label": "Consommation de base",
@@ -26,7 +26,7 @@
       "to_id": "crypto",
       "to_label": "Crypto",
       "affichage": "Énergie → Crypto",
-      "score_combine": 66.5,
+      "score_combine": 66.7,
       "from": {
         "id": "energie",
         "label": "Énergie",
@@ -43,21 +43,21 @@
       "to": {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 21.4,
-        "entree": 78.6,
+        "sortie": 21.0,
+        "entree": 79.0,
         "sentiment": 15.0,
-        "rsi": 51.3,
+        "rsi": 50.0,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 11.26,
-        "delta_ret21_pct": 33.12,
+        "ret21_pct": 16.77,
+        "delta_ret21_pct": 40.14,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 43,1 / 100 ; essoufflement 69,9 ; RSI 53,5 ; perf. 21 j +0,99 % (-3,61 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 51,3 ; perf. 21 j +11,26 % (+33,12 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+      "pourquoi": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 43,1 / 100 ; essoufflement 69,9 ; RSI 53,5 ; perf. 21 j +0,99 % (-3,61 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 50,0 ; perf. 21 j +16,77 % (+40,14 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
       "confiance": "faible",
       "confiance_detail": "Les scores sont proches (écart mini 3,6 pts) : la paire est peu tranchée.",
       "ecart_sortie_pts": 3.6,
-      "ecart_entree_pts": 4.2
+      "ecart_entree_pts": 4.6
     },
     "alternative": {
       "from_id": "obligations",
@@ -65,7 +65,7 @@
       "to_id": "crypto",
       "to_label": "Crypto",
       "affichage": "Obligations → Crypto",
-      "score_combine": 64.7,
+      "score_combine": 64.9,
       "from": {
         "id": "obligations",
         "label": "Obligations",
@@ -82,17 +82,17 @@
       "to": {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 21.4,
-        "entree": 78.6,
+        "sortie": 21.0,
+        "entree": 79.0,
         "sentiment": 15.0,
-        "rsi": 51.3,
+        "rsi": 50.0,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 11.26,
-        "delta_ret21_pct": 33.12,
+        "ret21_pct": 16.77,
+        "delta_ret21_pct": 40.14,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Obligations (Obligations : sentiment 49,0 / 100 ; essoufflement 62,3 ; RSI 41,3 ; perf. 21 j -0,62 % (-0,74 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 51,3 ; perf. 21 j +11,26 % (+33,12 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
+      "pourquoi": "Score de sortie le plus élevé côté Obligations (Obligations : sentiment 49,0 / 100 ; essoufflement 62,3 ; RSI 41,3 ; perf. 21 j -0,62 % (-0,74 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 50,0 ; perf. 21 j +16,77 % (+40,14 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
     },
     "classement_sortie": [
       {
@@ -128,14 +128,14 @@
       {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 21.4
+        "sortie": 21.0
       }
     ],
     "classement_entree": [
       {
         "id": "crypto",
         "label": "Crypto",
-        "entree": 78.6
+        "entree": 79.0
       },
       {
         "id": "metaux",
@@ -753,41 +753,41 @@
             "id": "crypto",
             "value": 15.0,
             "label": "Peur extrême",
-            "date": "2026-12-25"
+            "date": "2026-12-26"
           }
         ],
         "sentiment_note": "Crypto Fear & Greed d'alternative.me (officiel). Momentum : moyenne Bitcoin et Ether.",
-        "rsi": 51.3,
+        "rsi": 50.0,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 11.26,
-        "delta_ret21_pct": 33.12,
+        "ret21_pct": 16.77,
+        "delta_ret21_pct": 40.14,
         "prix": {
-          "date": "2026-12-25",
-          "close": 790.6583,
-          "rsi": 51.3,
-          "ret21_pct": 11.26,
-          "ret21_prev_pct": -21.86,
-          "delta_ret21_pct": 33.12,
-          "vol20_ann_pct": 55.3,
-          "vol21_pct": 15.96,
-          "n": 3334
+          "date": "2026-12-26",
+          "close": 783.6043,
+          "rsi": 50.0,
+          "ret21_pct": 16.77,
+          "ret21_prev_pct": -23.37,
+          "delta_ret21_pct": 40.14,
+          "vol20_ann_pct": 49.4,
+          "vol21_pct": 14.26,
+          "n": 3335
         },
         "tickers_ok": [
           {
             "ticker": "BTC-USD",
-            "last": "2026-12-25",
-            "n": 3495
+            "last": "2026-12-26",
+            "n": 3496
           },
           {
             "ticker": "ETH-USD",
-            "last": "2026-12-25",
-            "n": 3334
+            "last": "2026-12-26",
+            "n": 3335
           }
         ],
-        "date_prix": "2026-12-25",
-        "sortie": 21.4,
-        "entree": 78.6,
+        "date_prix": "2026-12-26",
+        "sortie": 21.0,
+        "entree": 79.0,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
@@ -801,7 +801,7 @@
           },
           {
             "nom": "RSI élevé",
-            "value": 51.3,
+            "value": 50.0,
             "poids": 0.3
           }
         ],
@@ -818,7 +818,7 @@
           },
           {
             "nom": "RSI bas",
-            "value": 48.7,
+            "value": 50.0,
             "poids": 0.3
           }
         ],
