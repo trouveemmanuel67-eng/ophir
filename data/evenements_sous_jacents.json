@@ -1,8 +1,8 @@
 {
   "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
-  "maj": "2026-12-25T06:12:00+01:00",
-  "maj_label": "25 décembre 2026, 6 h (heure de Paris)",
-  "horizon": "90 jours (jusqu'au 25 mars 2027)",
+  "maj": "2026-12-26T06:10:00+01:00",
+  "maj_label": "26 décembre 2026, 06 h (heure de Paris)",
+  "horizon": "90 jours (jusqu'au 26 mars 2027)",
   "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
   "methode": [
     "Veille du 23 décembre 2026 : lectures publiques X (comptages sur 7 jours, 16 décembre au 23 décembre 6 h 06, heure de Paris ; recherche de posts depuis le 21 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2 à 3,57 % au 21 décembre), AltsWire / Bloomberg / Reuters (Apollo Debt Solutions BDC et Oaktree, 21 décembre), ministère taïwanais de la Défense via l'université Sun Yat-sen (relevé du 23 décembre : 114 sorties aériennes et 152 navires PLAN depuis le 1er décembre), USDA APHIS (page Current Status mise à jour le 22 décembre) et KSAT (316 cas au Texas dont 116 actifs, 3e cas dans le comté de Bexar, 22 décembre), OMS / presse internationale (MERS en Chine, écarté car fortement médiatisé : 18 214 posts X en 7 jours).",
@@ -21,7 +21,7 @@
       "score": 83,
       "probabilite": 29,
       "confiance": "faible",
-      "resume": "Apollo Debt Solutions (environ 25 Md$) plafonne encore ses rachats à 5 % : 13,3 % des parts demandaient à sortir au 4e trimestre, contre 14,7 % au précédent. Les demandes reculent aussi chez HLEND (9,4 % contre 11,4 %), mais restent au-dessus du plafond, et Metrics (40 Md$ australiens) limite ses retraits jusqu'en avril 2028. À l'inverse, Oaktree Strategic Credit sert toutes les demandes (4,9 %) et le spread high yield US (FRED BAMLH0A0HYM2) se détend encore à 3,58 % le 22 décembre (3,65 % le 18, 3,91 % le 15). Les défauts du lower middle market montent à 6,6 % (KBRA).",
+      "resume": "Apollo Debt Solutions (environ 25 Md$) plafonne encore ses rachats à 5 % : 13,3 % des parts demandaient à sortir au 4e trimestre, contre 14,7 % au précédent. Les demandes reculent aussi chez HLEND (9,4 % contre 11,4 %), mais restent au-dessus du plafond, et Metrics (40 Md$ australiens) limite ses retraits jusqu'en avril 2028. À l'inverse, Oaktree Strategic Credit sert toutes les demandes (4,9 %) et le spread high yield US (FRED BAMLH0A0HYM2) se détend encore à 3,55 % le 23 décembre (3,58 % le 22, 3,91 % le 15). Les défauts du lower middle market montent à 6,6 % (KBRA).",
       "resume_court": "Rachats en léger repli fin 2026 mais 2,93 Md$ de prêts passés en PIK ; crédit risqué détendu (3,55 %).",
       "evenement_mesure": "Au moins un fonds de crédit privé non coté de plus de 5 Md$ suspend ses rachats, n'honore pas son offre trimestrielle ou annonce une baisse marquée de sa valeur liquidative, d'ici le 1er mars 2027.",
       "actifs": [
@@ -32,7 +32,7 @@
       ],
       "mediatisation": {
         "niveau": "angle spécialisé, couverture partielle",
-        "mesure": "220 posts X en 7 jours (18 au 25 décembre 6 h 11, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 10 le 18 décembre, 13 le 19, 16 le 20, 19 le 21, 96 le 22 (pic après la lettre d'Apollo), 29 le 23, 34 le 24 et 3 le 25 au matin (jours UTC), contre 8 552 pour « Fed hike ».",
+        "mesure": "220 posts X en 7 jours (19 au 26 décembre 6 h 09, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 11 le 19 décembre, 16 le 20, 19 le 21, 96 le 22 (pic après la lettre d'Apollo), 29 le 23, 34 le 24, 11 le 25 et 4 le 26 au matin (jours UTC), contre 7 799 pour « Fed hike ».",
         "pourquoi": "Le crédit privé est connu (Reuters, FT, Bloomberg, PitchBook). L'angle retenu est le calendrier précis des offres de rachat, le rationnement et la décote sur le marché secondaire ; l'attention X reste faible (une vingtaine de posts par jour) et, selon Churchill, les titres de presse sur les rachats ont baissé de plus de 80 % depuis avril.",
         "requete_x": "(private credit) (redemptions OR gated OR prorated)"
       },
@@ -119,7 +119,7 @@
       "score": 78,
       "probabilite": 32,
       "confiance": "faible",
-      "resume": "La pression chinoise passe par les garde-côtes plus que par l'armée : à Kinmen, les mêmes quatre patrouilleurs ont fait cinq des six incursions depuis novembre (Windward). L'activité militaire reste basse malgré un léger rebond : 97 sorties aériennes et 146 navires de guerre du 1er au 22 décembre, dont 9 avions et 6 navires le 22 (0 avion les 20 et 21). La trêve commerciale États-Unis–Chine expire le 10 janvier, alors que le Sénat américain vient de voter un durcissement des contrôles sur les puces.",
+      "resume": "La pression chinoise passe par les garde-côtes plus que par l'armée : le 25 décembre, Taïwan a dénoncé la 2e « opération spéciale de maintien de l'ordre maritime » chinoise à l'est de l'île depuis juin (3 navires gouvernementaux et le garde-côte CCG 2102). Le 26 décembre, l'activité aérienne retombe à 1 drone (0 ADIZ) mais 5 navires de l'APL et 4 navires officiels restent autour de l'île. La trêve commerciale États-Unis–Chine expire le 10 janvier.",
       "resume_court": "2e opération maritime chinoise à l'est de Taïwan depuis juin (24 déc.) et 23 avions APL ; trafic normal.",
       "evenement_mesure": "Un exercice militaire chinois nommé simulant un blocus, ou une inspection/quarantaine effective de navires à destination de Taïwan, d'ici le 1er mars 2027.",
       "actifs": [
@@ -132,16 +132,21 @@
       ],
       "mediatisation": {
         "niveau": "partielle / non établie",
-        "mesure": "16 posts X en 7 jours (18 au 25 décembre 6 h 11, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 1 le 18 décembre, 0 le 19, 3 le 20, 3 le 21, 4 le 22, 3 le 23, 2 le 24 et 0 le 25 au matin (jours UTC), contre 8 552 pour « Fed hike ».",
+        "mesure": "17 posts X en 7 jours (19 au 26 décembre 6 h 09, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 0 le 19 décembre, 3 le 20, 3 le 21, 4 le 22, 3 le 23, 2 le 24, 2 le 25 et 0 le 26 au matin (jours UTC), contre 7 799 pour « Fed hike ».",
         "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
         "requete_x": "Taiwan (blockade OR quarantine) coast guard"
       },
       "signaux": [
         "2e « opération spéciale de maintien de l'ordre maritime » de Pékin à l'est de Taïwan depuis juin : 3 navires gouvernementaux partis de Xiamen escortés par le garde-côte CCG 2102 le long des eaux restreintes (Taipei Times / CGA, 25 décembre 2026).",
-        "Rebond tactique : 23 appareils militaires chinois et 11 navires suivis autour de Taïwan le 24 décembre (Taiwan News / MND, 24 décembre 2026).",
-        "Contre-signal : les navires chinois n'ont pas pénétré dans les eaux restreintes, le trafic commercial environnant est resté normal (Taipei Times, 25 décembre) et la trêve commerciale États-Unis–Chine tient jusqu'au 10 janvier."
+        "Activité suivie au 26 décembre (rapport MND 06 h) : 5 navires de guerre APL et 4 navires officiels chinois autour de Taïwan, après un pic à 23 appareils et 11 navires le 24 décembre (Taiwan Strait Watch, 26 décembre ; Taiwan News, 24 décembre).",
+        "Contre-signal : seulement 1 drone (0 entrée ADIZ) le 26 décembre, aucune pénétration des navires chinois dans les eaux restreintes, trafic commercial normal (Taipei Times, 25 décembre) et trêve commerciale États-Unis–Chine en place jusqu'au 10 janvier."
       ],
       "sources": [
+        {
+          "nom": "Taiwan Strait Watch (relevé MND du 26 décembre : 1 drone, 5 navires APL, 4 officiels)",
+          "url": "https://taiwanstraitwatch.org/today/",
+          "date": "2026-12-26"
+        },
         {
           "nom": "Taipei Times (CGA : opération maritime chinoise à l'est de Taïwan)",
           "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870062",
@@ -226,12 +231,12 @@
       ],
       "mediatisation": {
         "niveau": "couvert par AP, Reuters, Bloomberg et la presse agricole",
-        "mesure": "1 023 posts X en 7 jours (18 au 25 décembre 6 h 11, heure de Paris) sur « screwworm » : 92 le 18 décembre, 326 le 19, 241 le 20, 77 le 21, 67 le 22, 84 le 23, 129 le 24 et 7 le 25 au matin (jours UTC), contre 8 552 pour « Fed hike ».",
+        "mesure": "926 posts X en 7 jours (19 au 26 décembre 6 h 09, heure de Paris) sur « screwworm » : 297 le 19 décembre, 241 le 20, 77 le 21, 67 le 22, 84 le 23, 129 le 24, 27 le 25 et 4 le 26 au matin (jours UTC), contre 7 799 pour « Fed hike ».",
         "pourquoi": "AP (15 décembre), Bloomberg (12 décembre), Reuters et la presse texane suivent les cas : ce n'est pas un événement caché, et l'attention X est retombée le 21 décembre après le pic du 19. Le sujet reste dans le Top 3 faute de candidat moins médiatisé de score équivalent ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
         "requete_x": "screwworm"
       },
       "signaux": [
-        "Accélération confirmée : 327 cas animaux aux États-Unis au 23 décembre (271 au Texas, 47 au Nouveau-Mexique, 9 en Arizona), dont 128 en 23 jours de décembre — déjà au-dessus des 112 de tout novembre ; 66 % chez les bovins (GenomicEpi / USDA APHIS, 23 décembre 2026).",
+        "Accélération confirmée : 329 cas animaux aux États-Unis au 24 décembre (273 au Texas, 47 au Nouveau-Mexique, 9 en Arizona), dont 128 en 23 jours de décembre — déjà au-dessus des 112 de tout novembre ; 66 % chez les bovins (GenomicEpi / USDA APHIS, 24 décembre 2026).",
         "Extension territoriale : 17 des 21 comtés frontaliers touchés et nouveaux foyers jusqu'au comté de Bexar (près de San Antonio) et de Bee (KSAT / Beeville Bee-Picayune, 22 décembre 2026).",
         "Contre-signal : l'USDA lance une installation de réponse rapide de mouches stériles en Arizona et progresse sur son site du Texas (Capital Press, 24 décembre 2026), tout en maintenant la réouverture de Del Rio au 25 janvier."
       ],
@@ -242,9 +247,9 @@
           "date": "2026-12-23"
         },
         {
-          "nom": "GenomicEpi (suivi USDA : 327 cas au 23 décembre)",
+          "nom": "GenomicEpi (suivi USDA : 329 cas au 24 décembre, dont 273 au Texas)",
           "url": "https://www.genomicepi.com/outbreaks/new-world-screwworm/",
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         {
           "nom": "Capital Press (nouvelle base USDA de mouches stériles)",
@@ -257,7 +262,7 @@
           "fenetre": "29 déc. 2026",
           "debut": "2026-12-29",
           "fin": "2026-12-29",
-          "fait": "Prochaine mise à jour bi-hebdomadaire (mardi et jeudi) de la carte USDA APHIS des détections confirmées, pour suivre l'évolution des 327 cas américains (dont 271 au Texas). Point de contrôle, pas une prédiction.",
+          "fait": "Prochaine mise à jour bi-hebdomadaire (mardi et jeudi) de la carte USDA APHIS des détections confirmées, pour suivre l'évolution des 329 cas américains (dont 273 au Texas). Point de contrôle, pas une prédiction.",
           "source": "https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/current-status/confirmed"
         },
         {
