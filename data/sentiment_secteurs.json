@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 23:04 Europe/Paris",
+ "generated": "2026-12-27 22:55 Europe/Paris",
  "secteurs_us": {
   "XLK": {
    "value": 41.6,
@@ -1007,7 +1007,7 @@
  },
  "classes": {
   "metal:or": {
-   "value": 24.5,
+   "value": 24.9,
    "label": "Peur extrême",
    "nom": "Or (GC)",
    "court": "Or (GC)",
@@ -1019,8 +1019,8 @@
    "yahoo": "GC=F"
   },
   "metal:argent": {
-   "value": 24.6,
-   "label": "Peur extrême",
+   "value": 25.6,
+   "label": "Peur",
    "nom": "Argent (SI)",
    "court": "Argent (SI)",
    "date": "2026-12-24",
@@ -1043,7 +1043,7 @@
    "yahoo": "PL=F"
   },
   "metal:palladium": {
-   "value": 31.2,
+   "value": 32.1,
    "label": "Peur",
    "nom": "Palladium (PA)",
    "court": "Palladium (PA)",
@@ -1055,7 +1055,7 @@
    "yahoo": "PA=F"
   },
   "energie:petrole": {
-   "value": 34.3,
+   "value": 33.4,
    "label": "Peur",
    "nom": "Pétrole WTI (CL)",
    "court": "Pétrole WTI (CL)",
@@ -1067,25 +1067,25 @@
    "yahoo": "CL=F"
   },
   "energie:brent": {
-   "value": 40.2,
+   "value": 31.2,
    "label": "Peur",
    "nom": "Pétrole Brent (BZ)",
    "court": "Pétrole Brent (BZ)",
    "date": "2026-12-24",
-   "points_long": 0,
-   "points_short": 0,
+   "points_long": 10,
+   "points_short": -6,
    "official": false,
    "source": "Yahoo Finance (BZ=F)",
    "yahoo": "BZ=F"
   },
   "energie:gaz": {
-   "value": 54.7,
-   "label": "Neutre",
+   "value": 39.3,
+   "label": "Peur",
    "nom": "Gaz naturel (NG)",
    "court": "Gaz naturel (NG)",
    "date": "2026-12-24",
-   "points_long": 0,
-   "points_short": 0,
+   "points_long": 10,
+   "points_short": -6,
    "official": false,
    "source": "Yahoo Finance (NG=F)",
    "yahoo": "NG=F"
@@ -1259,11 +1259,11 @@
    "yahoo": "DX-Y.NYB"
   },
   "fx:audjpy": {
-   "value": 34.5,
+   "value": 33.0,
    "label": "Peur",
    "nom": "AUD/JPY",
    "court": "AUD/JPY",
-   "date": "2026-12-24",
+   "date": "2026-12-27",
    "points_long": 10,
    "points_short": -6,
    "official": false,
@@ -1378,18 +1378,18 @@
    "source": "metaux.json"
   },
   "metaux": {
-   "value": 24.9,
-   "label": "Peur extrême",
+   "value": 25.4,
+   "label": "Peur",
    "nom": "Métaux précieux (panier)",
    "court": "Métaux précieux",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "points_long": 20,
    "points_short": -12,
    "official": false,
    "source": "moyenne pondérée : metal:or 0.4, metal:argent 0.2, metal:platine 0.1, metal:palladium 0.1, metal:cftc 0.2"
   },
   "devises": {
-   "value": 29.4,
+   "value": 28.6,
    "label": "Peur",
    "nom": "Devises : appétit pour le risque",
    "court": "Devises",
@@ -1400,11 +1400,11 @@
    "source": "(100 − sentiment DXY + sentiment AUD/JPY) / 2"
   },
   "crypto": {
-   "value": 15.0,
+   "value": 16.0,
    "label": "Peur extrême",
    "nom": "Crypto Fear & Greed (alternative.me)",
    "court": "Crypto (alternative.me)",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "points_long": 30,
    "points_short": -18,
    "official": true,

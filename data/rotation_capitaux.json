@@ -1,14 +1,14 @@
 {
   "titre": "Rotation de capitaux la plus probable",
-  "updated": "2026-12-26 23:04",
+  "updated": "2026-12-27 22:55",
   "updated_tz": "Europe/Paris",
   "ok": true,
   "affichage": {
-    "ligne": "Énergie → Crypto · confiance faible",
+    "ligne": "Énergie → Crypto · confiance moyenne",
     "from_label": "Énergie",
     "to_label": "Crypto",
-    "confiance": "faible",
-    "infobulle": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 43,1 / 100 ; essoufflement 69,9 ; RSI 53,5 ; perf. 21 j +0,99 % (-3,61 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 50,0 ; perf. 21 j +16,77 % (+40,14 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+    "confiance": "moyenne",
+    "infobulle": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 34,6 / 100 ; essoufflement 87,7 ; RSI 60,5 ; perf. 21 j -3,27 % (-7,86 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 16,0 / 100 ; retournement 100,0 ; RSI 50,7 ; perf. 21 j +8,80 % (+29,34 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
     "secteurs": {
       "ligne": "Consommation de base → Matériaux · confiance faible",
       "from_label": "Consommation de base",
@@ -26,79 +26,79 @@
       "to_id": "crypto",
       "to_label": "Crypto",
       "affichage": "Énergie → Crypto",
-      "score_combine": 66.7,
+      "score_combine": 68.4,
       "from": {
         "id": "energie",
         "label": "Énergie",
-        "sortie": 54.3,
-        "entree": 45.7,
-        "sentiment": 43.1,
-        "rsi": 53.5,
-        "fade": 69.9,
-        "turn": 30.1,
-        "ret21_pct": 0.99,
-        "delta_ret21_pct": -3.61,
+        "sortie": 58.3,
+        "entree": 41.7,
+        "sentiment": 34.6,
+        "rsi": 60.5,
+        "fade": 87.7,
+        "turn": 12.3,
+        "ret21_pct": -3.27,
+        "delta_ret21_pct": -7.86,
         "missing": []
       },
       "to": {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 21.0,
-        "entree": 79.0,
-        "sentiment": 15.0,
-        "rsi": 50.0,
+        "sortie": 21.6,
+        "entree": 78.4,
+        "sentiment": 16.0,
+        "rsi": 50.7,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 16.77,
-        "delta_ret21_pct": 40.14,
+        "ret21_pct": 8.8,
+        "delta_ret21_pct": 29.34,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 43,1 / 100 ; essoufflement 69,9 ; RSI 53,5 ; perf. 21 j +0,99 % (-3,61 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 50,0 ; perf. 21 j +16,77 % (+40,14 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
-      "confiance": "faible",
-      "confiance_detail": "Les scores sont proches (écart mini 3,6 pts) : la paire est peu tranchée.",
-      "ecart_sortie_pts": 3.6,
-      "ecart_entree_pts": 4.6
+      "pourquoi": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 34,6 / 100 ; essoufflement 87,7 ; RSI 60,5 ; perf. 21 j -3,27 % (-7,86 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 16,0 / 100 ; retournement 100,0 ; RSI 50,7 ; perf. 21 j +8,80 % (+29,34 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés.",
+      "confiance": "moyenne",
+      "confiance_detail": "Écart mini 4,5 pts entre le premier et le deuxième de chaque côté.",
+      "ecart_sortie_pts": 7.6,
+      "ecart_entree_pts": 4.5
     },
     "alternative": {
-      "from_id": "obligations",
-      "from_label": "Obligations",
-      "to_id": "crypto",
-      "to_label": "Crypto",
-      "affichage": "Obligations → Crypto",
-      "score_combine": 64.9,
+      "from_id": "energie",
+      "from_label": "Énergie",
+      "to_id": "metaux",
+      "to_label": "Métaux",
+      "affichage": "Énergie → Métaux",
+      "score_combine": 66.1,
       "from": {
-        "id": "obligations",
-        "label": "Obligations",
-        "sortie": 50.7,
-        "entree": 49.3,
-        "sentiment": 49.0,
-        "rsi": 41.3,
-        "fade": 62.3,
-        "turn": 37.7,
-        "ret21_pct": -0.62,
-        "delta_ret21_pct": -0.74,
+        "id": "energie",
+        "label": "Énergie",
+        "sortie": 58.3,
+        "entree": 41.7,
+        "sentiment": 34.6,
+        "rsi": 60.5,
+        "fade": 87.7,
+        "turn": 12.3,
+        "ret21_pct": -3.27,
+        "delta_ret21_pct": -7.86,
         "missing": []
       },
       "to": {
-        "id": "crypto",
-        "label": "Crypto",
-        "sortie": 21.0,
-        "entree": 79.0,
-        "sentiment": 15.0,
-        "rsi": 50.0,
+        "id": "metaux",
+        "label": "Métaux",
+        "sortie": 26.1,
+        "entree": 73.9,
+        "sentiment": 28.8,
+        "rsi": 48.5,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 16.77,
-        "delta_ret21_pct": 40.14,
+        "ret21_pct": 6.4,
+        "delta_ret21_pct": 18.29,
         "missing": []
       },
-      "pourquoi": "Score de sortie le plus élevé côté Obligations (Obligations : sentiment 49,0 / 100 ; essoufflement 62,3 ; RSI 41,3 ; perf. 21 j -0,62 % (-0,74 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Crypto (Crypto : sentiment 15,0 / 100 ; retournement 100,0 ; RSI 50,0 ; perf. 21 j +16,77 % (+40,14 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
+      "pourquoi": "Score de sortie le plus élevé côté Énergie (Énergie : sentiment 34,6 / 100 ; essoufflement 87,7 ; RSI 60,5 ; perf. 21 j -3,27 % (-7,86 pt vs il y a 10 séances)). Score d'entrée le plus élevé côté Métaux (Métaux : sentiment 28,8 / 100 ; retournement 100,0 ; RSI 48,5 ; perf. 21 j +6,40 % (+18,29 pt vs il y a 10 séances)). Flux ETF non disponibles, non utilisés."
     },
     "classement_sortie": [
       {
         "id": "energie",
         "label": "Énergie",
-        "sortie": 54.3
+        "sortie": 58.3
       },
       {
         "id": "obligations",
@@ -123,24 +123,24 @@
       {
         "id": "metaux",
         "label": "Métaux",
-        "sortie": 25.6
+        "sortie": 26.1
       },
       {
         "id": "crypto",
         "label": "Crypto",
-        "sortie": 21.0
+        "sortie": 21.6
       }
     ],
     "classement_entree": [
       {
         "id": "crypto",
         "label": "Crypto",
-        "entree": 79.0
+        "entree": 78.4
       },
       {
         "id": "metaux",
         "label": "Métaux",
-        "entree": 74.4
+        "entree": 73.9
       },
       {
         "id": "actions",
@@ -165,7 +165,7 @@
       {
         "id": "energie",
         "label": "Énergie",
-        "entree": 45.7
+        "entree": 41.7
       }
     ],
     "lignes": [
@@ -542,18 +542,18 @@
       {
         "id": "metaux",
         "label": "Métaux",
-        "sentiment": 28.2,
+        "sentiment": 28.8,
         "sentiment_detail": [
           {
             "id": "metal:or",
-            "value": 24.5,
+            "value": 24.9,
             "label": "Peur extrême",
             "date": "2026-12-24"
           },
           {
             "id": "metal:argent",
-            "value": 24.6,
-            "label": "Peur extrême",
+            "value": 25.6,
+            "label": "Peur",
             "date": "2026-12-24"
           },
           {
@@ -564,26 +564,26 @@
           },
           {
             "id": "metal:palladium",
-            "value": 31.2,
+            "value": 32.1,
             "label": "Peur",
             "date": "2026-12-24"
           }
         ],
         "sentiment_note": "Moyenne simple or, argent, platine, palladium (contrats Yahoo).",
-        "rsi": 47.7,
+        "rsi": 48.5,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 5.94,
-        "delta_ret21_pct": 17.82,
+        "ret21_pct": 6.4,
+        "delta_ret21_pct": 18.29,
         "prix": {
           "date": "2026-12-24",
-          "close": 224.0679,
-          "rsi": 47.7,
-          "ret21_pct": 5.94,
+          "close": 225.0488,
+          "rsi": 48.5,
+          "ret21_pct": 6.4,
           "ret21_prev_pct": -11.88,
-          "delta_ret21_pct": 17.82,
-          "vol20_ann_pct": 37.63,
-          "vol21_pct": 10.86,
+          "delta_ret21_pct": 18.29,
+          "vol20_ann_pct": 37.87,
+          "vol21_pct": 10.93,
           "n": 2407
         },
         "tickers_ok": [
@@ -609,12 +609,12 @@
           }
         ],
         "date_prix": "2026-12-24",
-        "sortie": 25.6,
-        "entree": 74.4,
+        "sortie": 26.1,
+        "entree": 73.9,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 28.2,
+            "value": 28.8,
             "poids": 0.4
           },
           {
@@ -624,14 +624,14 @@
           },
           {
             "nom": "RSI élevé",
-            "value": 47.7,
+            "value": 48.5,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 71.8,
+            "value": 71.2,
             "poids": 0.4
           },
           {
@@ -641,7 +641,7 @@
           },
           {
             "nom": "RSI bas",
-            "value": 52.3,
+            "value": 51.5,
             "poids": 0.3
           }
         ],
@@ -650,42 +650,42 @@
       {
         "id": "energie",
         "label": "Énergie",
-        "sentiment": 43.1,
+        "sentiment": 34.6,
         "sentiment_detail": [
           {
             "id": "energie:petrole",
-            "value": 34.3,
+            "value": 33.4,
             "label": "Peur",
             "date": "2026-12-24"
           },
           {
             "id": "energie:brent",
-            "value": 40.2,
+            "value": 31.2,
             "label": "Peur",
             "date": "2026-12-24"
           },
           {
             "id": "energie:gaz",
-            "value": 54.7,
-            "label": "Neutre",
+            "value": 39.3,
+            "label": "Peur",
             "date": "2026-12-24"
           }
         ],
         "sentiment_note": "Moyenne simple WTI, Brent et gaz naturel (contrats). Classe matières premières, distincte du secteur actions XLE.",
-        "rsi": 53.5,
-        "fade": 69.9,
-        "turn": 30.1,
-        "ret21_pct": 0.99,
-        "delta_ret21_pct": -3.61,
+        "rsi": 60.5,
+        "fade": 87.7,
+        "turn": 12.3,
+        "ret21_pct": -3.27,
+        "delta_ret21_pct": -7.86,
         "prix": {
           "date": "2026-12-24",
-          "close": -3.4068,
-          "rsi": 53.5,
-          "ret21_pct": 0.99,
+          "close": -3.2633,
+          "rsi": 60.5,
+          "ret21_pct": -3.27,
           "ret21_prev_pct": 4.59,
-          "delta_ret21_pct": -3.61,
-          "vol20_ann_pct": 31.42,
-          "vol21_pct": 9.07,
+          "delta_ret21_pct": -7.86,
+          "vol20_ann_pct": 36.1,
+          "vol21_pct": 10.42,
           "n": 2408
         },
         "tickers_ok": [
@@ -706,39 +706,39 @@
           }
         ],
         "date_prix": "2026-12-24",
-        "sortie": 54.3,
-        "entree": 45.7,
+        "sortie": 58.3,
+        "entree": 41.7,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 43.1,
+            "value": 34.6,
             "poids": 0.4
           },
           {
             "nom": "essoufflement du momentum",
-            "value": 69.9,
+            "value": 87.7,
             "poids": 0.3
           },
           {
             "nom": "RSI élevé",
-            "value": 53.5,
+            "value": 60.5,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 56.9,
+            "value": 65.4,
             "poids": 0.4
           },
           {
             "nom": "retournement du momentum",
-            "value": 30.1,
+            "value": 12.3,
             "poids": 0.3
           },
           {
             "nom": "RSI bas",
-            "value": 46.5,
+            "value": 39.5,
             "poids": 0.3
           }
         ],
@@ -747,51 +747,51 @@
       {
         "id": "crypto",
         "label": "Crypto",
-        "sentiment": 15.0,
+        "sentiment": 16.0,
         "sentiment_detail": [
           {
             "id": "crypto",
-            "value": 15.0,
+            "value": 16.0,
             "label": "Peur extrême",
-            "date": "2026-12-26"
+            "date": "2026-12-27"
           }
         ],
         "sentiment_note": "Crypto Fear & Greed d'alternative.me (officiel). Momentum : moyenne Bitcoin et Ether.",
-        "rsi": 50.0,
+        "rsi": 50.7,
         "fade": 0.0,
         "turn": 100.0,
-        "ret21_pct": 16.77,
-        "delta_ret21_pct": 40.14,
+        "ret21_pct": 8.8,
+        "delta_ret21_pct": 29.34,
         "prix": {
-          "date": "2026-12-26",
-          "close": 783.6043,
-          "rsi": 50.0,
-          "ret21_pct": 16.77,
-          "ret21_prev_pct": -23.37,
-          "delta_ret21_pct": 40.14,
-          "vol20_ann_pct": 49.4,
-          "vol21_pct": 14.26,
-          "n": 3335
+          "date": "2026-12-27",
+          "close": 787.3434,
+          "rsi": 50.7,
+          "ret21_pct": 8.8,
+          "ret21_prev_pct": -20.54,
+          "delta_ret21_pct": 29.34,
+          "vol20_ann_pct": 49.26,
+          "vol21_pct": 14.22,
+          "n": 3336
         },
         "tickers_ok": [
           {
             "ticker": "BTC-USD",
-            "last": "2026-12-26",
-            "n": 3496
+            "last": "2026-12-27",
+            "n": 3497
           },
           {
             "ticker": "ETH-USD",
-            "last": "2026-12-26",
-            "n": 3335
+            "last": "2026-12-27",
+            "n": 3336
           }
         ],
-        "date_prix": "2026-12-26",
-        "sortie": 21.0,
-        "entree": 79.0,
+        "date_prix": "2026-12-27",
+        "sortie": 21.6,
+        "entree": 78.4,
         "sortie_detail": [
           {
             "nom": "sentiment élevé",
-            "value": 15.0,
+            "value": 16.0,
             "poids": 0.4
           },
           {
@@ -801,14 +801,14 @@
           },
           {
             "nom": "RSI élevé",
-            "value": 50.0,
+            "value": 50.7,
             "poids": 0.3
           }
         ],
         "entree_detail": [
           {
             "nom": "sentiment bas",
-            "value": 85.0,
+            "value": 84.0,
             "poids": 0.4
           },
           {
@@ -818,7 +818,7 @@
           },
           {
             "nom": "RSI bas",
-            "value": 50.0,
+            "value": 49.3,
             "poids": 0.3
           }
         ],
