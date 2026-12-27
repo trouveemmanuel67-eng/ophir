@@ -1,8 +1,8 @@
 {
   "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
-  "maj": "2026-12-26T06:10:00+01:00",
-  "maj_label": "26 décembre 2026, 06 h (heure de Paris)",
-  "horizon": "90 jours (jusqu'au 26 mars 2027)",
+  "maj": "2026-12-27T06:30:00+01:00",
+  "maj_label": "27 décembre 2026, 6 h 30 (heure de Paris)",
+  "horizon": "90 jours (jusqu'au 27 mars 2027)",
   "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
   "methode": [
     "Veille du 23 décembre 2026 : lectures publiques X (comptages sur 7 jours, 16 décembre au 23 décembre 6 h 06, heure de Paris ; recherche de posts depuis le 21 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2 à 3,57 % au 21 décembre), AltsWire / Bloomberg / Reuters (Apollo Debt Solutions BDC et Oaktree, 21 décembre), ministère taïwanais de la Défense via l'université Sun Yat-sen (relevé du 23 décembre : 114 sorties aériennes et 152 navires PLAN depuis le 1er décembre), USDA APHIS (page Current Status mise à jour le 22 décembre) et KSAT (316 cas au Texas dont 116 actifs, 3e cas dans le comté de Bexar, 22 décembre), OMS / presse internationale (MERS en Chine, écarté car fortement médiatisé : 18 214 posts X en 7 jours).",
@@ -32,14 +32,15 @@
       ],
       "mediatisation": {
         "niveau": "angle spécialisé, couverture partielle",
-        "mesure": "220 posts X en 7 jours (19 au 26 décembre 6 h 09, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 11 le 19 décembre, 16 le 20, 19 le 21, 96 le 22 (pic après la lettre d'Apollo), 29 le 23, 34 le 24, 11 le 25 et 4 le 26 au matin (jours UTC), contre 7 799 pour « Fed hike ».",
+        "mesure": "219 posts X en 7 jours (20 au 27 décembre 6 h 15, heure de Paris) sur « (private credit) (redemptions OR gated OR prorated) » : 13 le 20 décembre, 19 le 21, 96 le 22 (pic après la lettre d'Apollo), 29 le 23, 34 le 24, 11 le 25, 15 le 26 et 2 le 27 au matin (jours UTC), contre 7 728 pour « Fed hike ».",
         "pourquoi": "Le crédit privé est connu (Reuters, FT, Bloomberg, PitchBook). L'angle retenu est le calendrier précis des offres de rachat, le rationnement et la décote sur le marché secondaire ; l'attention X reste faible (une vingtaine de posts par jour) et, selon Churchill, les titres de presse sur les rachats ont baissé de plus de 80 % depuis avril.",
         "requete_x": "(private credit) (redemptions OR gated OR prorated)"
       },
       "signaux": [
         "Bilan fin 2026 : Octus recense 50 emprunteurs ayant basculé 2,93 Md$ de prêts en paiement en nature (PIK), et Morningstar DBRS anticipe fusions de BDC, cessions d'actifs et baisses de dividendes en 2027 (Reuters, 24 décembre 2026).",
         "Apollo Debt Solutions BDC a encore plafonné ses rachats du 4e trimestre (13,3 % demandés, 5 % servis, ~700 M$ rachetés) après les plafonnements de Blue Owl au 3e trimestre (Reuters, 21 et 24 décembre 2026).",
-        "Contre-signal : la pression de rachats reflue légèrement fin décembre (Oaktree a servi 100 % des demandes) et le spread high yield américain (FRED BAMLH0A0HYM2) recule encore à 3,55 % le 23 décembre, contre 3,91 % le 15 décembre et 3,58 % le 22 décembre."
+        "Contre-signal : la pression de rachats reflue légèrement fin décembre (Oaktree a servi 100 % des demandes) et le spread high yield américain (FRED BAMLH0A0HYM2) recule encore à 3,55 % le 23 décembre, contre 3,91 % le 15 décembre et 3,58 % le 22 décembre.",
+        "Contre-signal : Reuters (24 décembre 2026) note qu'en fin d'année les demandes de rachat se calment, même si le stress sur les prêts augmente ; BCRED à environ 9 % de demandes au T4 contre 10 % au T3 (Bankers by Day, 26 décembre)."
       ],
       "sources": [
         {
@@ -120,7 +121,7 @@
       "probabilite": 32,
       "confiance": "faible",
       "resume": "La pression chinoise passe par les garde-côtes plus que par l'armée : le 25 décembre, Taïwan a dénoncé la 2e « opération spéciale de maintien de l'ordre maritime » chinoise à l'est de l'île depuis juin (3 navires gouvernementaux et le garde-côte CCG 2102). Le 26 décembre, l'activité aérienne retombe à 1 drone (0 ADIZ) mais 5 navires de l'APL et 4 navires officiels restent autour de l'île. La trêve commerciale États-Unis–Chine expire le 10 janvier.",
-      "resume_court": "2e opération maritime chinoise à l'est de Taïwan depuis juin (24 déc.) et 23 avions APL ; trafic normal.",
+      "resume_court": "2e opération maritime chinoise à l'est de Taïwan terminée le 26 déc. ; trafic commercial normal.",
       "evenement_mesure": "Un exercice militaire chinois nommé simulant un blocus, ou une inspection/quarantaine effective de navires à destination de Taïwan, d'ici le 1er mars 2027.",
       "actifs": [
         "Semi-conducteurs (TSM, ASML, NVDA, AMD, SOXX)",
@@ -132,16 +133,22 @@
       ],
       "mediatisation": {
         "niveau": "partielle / non établie",
-        "mesure": "17 posts X en 7 jours (19 au 26 décembre 6 h 09, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 0 le 19 décembre, 3 le 20, 3 le 21, 4 le 22, 3 le 23, 2 le 24, 2 le 25 et 0 le 26 au matin (jours UTC), contre 7 799 pour « Fed hike ».",
+        "mesure": "21 posts X en 7 jours (20 au 27 décembre 6 h 15, heure de Paris) sur « Taiwan (blockade OR quarantine) coast guard » : 2 le 20 décembre, 3 le 21, 4 le 22, 3 le 23, 2 le 24, 2 le 25, 4 le 26 et 1 le 27 au matin (jours UTC), contre 7 728 pour « Fed hike ».",
         "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
         "requete_x": "Taiwan (blockade OR quarantine) coast guard"
       },
       "signaux": [
+        "Le ministère chinois des Transports annonce le 26 décembre la fin de sa 2e opération de contrôle du trafic maritime à l'est de Taïwan (23 au 26 décembre), présentée comme une réponse aux négociations Japon–Philippines sur leur frontière maritime (CGTN, 26 décembre 2026).",
         "2e « opération spéciale de maintien de l'ordre maritime » de Pékin à l'est de Taïwan depuis juin : 3 navires gouvernementaux partis de Xiamen escortés par le garde-côte CCG 2102 le long des eaux restreintes (Taipei Times / CGA, 25 décembre 2026).",
         "Activité suivie au 26 décembre (rapport MND 06 h) : 5 navires de guerre APL et 4 navires officiels chinois autour de Taïwan, après un pic à 23 appareils et 11 navires le 24 décembre (Taiwan Strait Watch, 26 décembre ; Taiwan News, 24 décembre).",
         "Contre-signal : seulement 1 drone (0 entrée ADIZ) le 26 décembre, aucune pénétration des navires chinois dans les eaux restreintes, trafic commercial normal (Taipei Times, 25 décembre) et trêve commerciale États-Unis–Chine en place jusqu'au 10 janvier."
       ],
       "sources": [
+        {
+          "nom": "CGTN (fin de la 2e opération maritime chinoise à l'est de Taïwan, 23-26 déc.)",
+          "url": "https://news.cgtn.com/news/2026-12-26/China-concludes-2nd-maritime-traffic-law-mission-near-Taiwan-Island-1Tc2WSUnX7q/p.html",
+          "date": "2026-12-26"
+        },
         {
           "nom": "Taiwan Strait Watch (relevé MND du 26 décembre : 1 drone, 5 navires APL, 4 officiels)",
           "url": "https://taiwanstraitwatch.org/today/",
@@ -153,25 +160,12 @@
           "date": "2026-12-25"
         },
         {
-          "nom": "Taiwan News (MND : 23 avions et 11 navires de l'APL)",
-          "url": "https://www.taiwannews.com.tw/news/6492444",
-          "date": "2026-12-24"
-        },
-        {
           "nom": "Windward (garde-côtes chinois groupés à Kinmen)",
           "url": "https://windward.ai/blog/china-coast-guard-cutters-at-kinmen-now-operate-as-one-group/",
           "date": "2026-12-22"
         }
       ],
       "dates": [
-        {
-          "fenetre": "25 – 28 déc. 2026",
-          "debut": "2026-12-25",
-          "fin": "2026-12-28",
-          "fait": "Prise de fonction des maires et magistrats élus, prévue le 25 décembre 2026. C'est un jalon politique, sans preuve qu'il provoquera une opération chinoise.",
-          "source": "https://en.wikipedia.org/wiki/2026_Taiwanese_local_elections",
-          "label": "prise de fonction"
-        },
         {
           "fenetre": "10 janv. 2027",
           "debut": "2027-01-10",
@@ -187,6 +181,14 @@
           "fait": "Échéance demandée par le président Lai Ching-te au Yuan législatif pour adopter le budget 2027 (incluant les crédits de défense). Jalon politique intérieur, pas une prédiction.",
           "source": "https://www.taiwannews.com.tw/news/6484016",
           "label": "vote budget 2027"
+        },
+        {
+          "fenetre": "13 mars 2027",
+          "debut": "2027-03-13",
+          "fin": "2027-03-13",
+          "fait": "Élections législatives partielles pour 8 sièges du Yuan législatif (avis publié le 29 décembre, candidatures du 4 au 8 janvier). Jalon politique, sans preuve qu'il provoquera une opération chinoise.",
+          "source": "https://www.rti.org.tw/news?uid=3&pid=1058390",
+          "label": "partielles"
         }
       ],
       "decomposition_score": {
@@ -231,11 +233,12 @@
       ],
       "mediatisation": {
         "niveau": "couvert par AP, Reuters, Bloomberg et la presse agricole",
-        "mesure": "926 posts X en 7 jours (19 au 26 décembre 6 h 09, heure de Paris) sur « screwworm » : 297 le 19 décembre, 241 le 20, 77 le 21, 67 le 22, 84 le 23, 129 le 24, 27 le 25 et 4 le 26 au matin (jours UTC), contre 7 799 pour « Fed hike ».",
+        "mesure": "574 posts X en 7 jours (20 au 27 décembre 6 h 15, heure de Paris) sur « screwworm » : 156 le 20 décembre, 77 le 21, 67 le 22, 84 le 23, 129 le 24, 27 le 25, 31 le 26 et 3 le 27 au matin (jours UTC), contre 7 728 pour « Fed hike ».",
         "pourquoi": "AP (15 décembre), Bloomberg (12 décembre), Reuters et la presse texane suivent les cas : ce n'est pas un événement caché, et l'attention X est retombée le 21 décembre après le pic du 19. Le sujet reste dans le Top 3 faute de candidat moins médiatisé de score équivalent ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
         "requete_x": "screwworm"
       },
       "signaux": [
+        "Bilan hebdomadaire au 22 décembre : 324 détections confirmées contre 280 une semaine plus tôt, soit 44 nouveaux cas, tous au Texas (Cattle Range News d'après le tableau de bord USDA, 23 décembre 2026).",
         "Accélération confirmée : 329 cas animaux aux États-Unis au 24 décembre (273 au Texas, 47 au Nouveau-Mexique, 9 en Arizona), dont 128 en 23 jours de décembre — déjà au-dessus des 112 de tout novembre ; 66 % chez les bovins (GenomicEpi / USDA APHIS, 24 décembre 2026).",
         "Extension territoriale : 17 des 21 comtés frontaliers touchés et nouveaux foyers jusqu'au comté de Bexar (près de San Antonio) et de Bee (KSAT / Beeville Bee-Picayune, 22 décembre 2026).",
         "Contre-signal : l'USDA lance une installation de réponse rapide de mouches stériles en Arizona et progresse sur son site du Texas (Capital Press, 24 décembre 2026), tout en maintenant la réouverture de Del Rio au 25 janvier."
@@ -255,6 +258,11 @@
           "nom": "Capital Press (nouvelle base USDA de mouches stériles)",
           "url": "https://capitalpress.com/2026/12/24/usda-to-fight-new-world-screwworm-from-wwii-bomber-base/",
           "date": "2026-12-24"
+        },
+        {
+          "nom": "Cattle Range News (324 détections au 22 décembre, d'après l'USDA)",
+          "url": "https://www.cattlerange.com/articles/2026/12/new-world-screwworm-update-for-week-ending-december-22-2026",
+          "date": "2026-12-23"
         }
       ],
       "dates": [
