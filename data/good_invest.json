@@ -6,12 +6,12 @@
       "tv": "EURONEXT:EMBH",
       "yahoo": "EMBH.PA",
       "nom": "BNP Paribas Easy JPM ESG EMBI Global Diversified UCITS ETF EUR Hedged",
-      "note": 161.0,
-      "display": "161",
+      "note": 162.0,
+      "display": "162",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -21.8,
+      "av": -19.8,
       "section": "Obligations – Dette émergente",
       "montant": 600,
       "brokers": {
@@ -22,7 +22,7 @@
       "tab": "obligations",
       "signaux": [
         "MACD hebdo : 24 barres rouges",
-        "Fibonacci 26,5 % (base → plus haut)"
+        "Fibonacci 27,3 % (base → plus haut)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
@@ -138,8 +138,8 @@
       "tv": "LSE:IPLT",
       "yahoo": "IPLT.L",
       "nom": "iShares Physical Platinum ETC",
-      "note": 145.0,
-      "display": "145",
+      "note": 150.0,
+      "display": "150",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
@@ -180,8 +180,8 @@
       "scale": 250,
       "tab": "liquidites",
       "signaux": [
-        "CCI D 18,0",
-        "Fibonacci 104,3 % (dernier mouvement)"
+        "CCI D 17,6",
+        "Fibonacci 101,3 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "CCI 20 hebdo revenu au-dessus de 0"
@@ -269,6 +269,32 @@
       ]
     },
     {
+      "tv": "XETR:8PSG",
+      "yahoo": "8PSG.DE",
+      "nom": "Invesco Physical Gold ETC",
+      "note": 137.0,
+      "display": "137",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 11.3,
+      "section": "Métaux – Or",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "metaux",
+      "signaux": [
+        "Fibonacci 65,4 % (dernier mouvement)",
+        "MM40 -9,5 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
       "tv": "NYSE:CF",
       "yahoo": "CF",
       "nom": "CF Industries Holdings, Inc.",
@@ -342,32 +368,6 @@
         "CCI D 10,9",
         "Fibonacci 43,5 % (dernier mouvement)",
         "MM40 -5,3 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:8PSG",
-      "yahoo": "8PSG.DE",
-      "nom": "Invesco Physical Gold ETC",
-      "note": 132.0,
-      "display": "132",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -7.3,
-      "section": "Métaux – Or",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": false
-      },
-      "scale": 250,
-      "tab": "metaux",
-      "signaux": [
-        "Fibonacci 65,4 % (dernier mouvement)",
-        "MM40 -9,5 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -604,27 +604,6 @@
       "macd_x_signal": false,
       "cci20": -99.1
     },
-    "XETR:IFX": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 14,3",
-        "Fibonacci 66,1 % (dernier mouvement)",
-        "MM40 -15,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 45.5,
-      "cci": 14.3,
-      "mm40_pct": -15.65,
-      "fib_mvt": 0.6614,
-      "fib_mvt_pct": 66.1,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -41.2
-    },
     "XETR:ELG": {
       "ok": true,
       "surachat": false,
@@ -804,7 +783,7 @@
       "fib_mvt_pct": 65.4,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -76.0
+      "cci20": -100.6
     },
     "LSE:IPLT": {
       "ok": true,
@@ -825,7 +804,7 @@
       "fib_mvt_pct": 76.7,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -85.7
+      "cci20": -84.2
     },
     "NYSE:SBSW": {
       "ok": true,
@@ -1092,7 +1071,7 @@
       "surachat": false,
       "signaux": [
         "MACD hebdo : 24 barres rouges",
-        "Fibonacci 26,5 % (base → plus haut)"
+        "Fibonacci 27,3 % (base → plus haut)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
@@ -1101,8 +1080,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.2645,
-      "fib_mvt_pct": 26.5,
+      "fib_mvt": 0.2732,
+      "fib_mvt_pct": 27.3,
       "histo_up": true,
       "macd_x_signal": null,
       "cci20": null
@@ -1186,13 +1165,13 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -14,1 %"
+        "MM40 -14,2 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -14.14,
+      "mm40_pct": -14.25,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
@@ -1203,13 +1182,13 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -19,2 %"
+        "MM40 -19,1 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -19.2,
+      "mm40_pct": -19.12,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
@@ -1220,21 +1199,21 @@
       "ok": true,
       "surachat": false,
       "signaux": [
-        "CCI D 18,0",
-        "Fibonacci 104,3 % (dernier mouvement)"
+        "CCI D 17,6",
+        "Fibonacci 101,3 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "CCI 20 hebdo revenu au-dessus de 0"
       ],
       "retournement_ok": true,
-      "rsi": 48.5,
-      "cci": 18.03,
-      "mm40_pct": -0.4,
-      "fib_mvt": 1.0433,
-      "fib_mvt_pct": 104.3,
+      "rsi": 47.2,
+      "cci": 17.61,
+      "mm40_pct": -0.6,
+      "fib_mvt": 1.0126,
+      "fib_mvt_pct": 101.3,
       "histo_up": false,
       "macd_x_signal": false,
-      "cci20": 82.8
+      "cci20": 91.5
     }
   }
 }
