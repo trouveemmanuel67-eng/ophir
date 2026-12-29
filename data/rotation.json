@@ -3,32 +3,29 @@
   "sources_statut": {
     "wti_daily": {
       "ok": true,
-      "from_fallback": true,
-      "date": "2026-12-15",
-      "date_fr": "15/12",
-      "value": 77.73,
-      "path": "/workspace/invest/wt-maj-2812/data/rotation/fred_DCOILWTICO.csv",
-      "warning": "AVERTISSEMENT FRED (WTI) indisponible (The read operation timed out) : repli sur WTI au 15/12 (/workspace/invest/wt-maj-2812/data/rotation/fred_DCOILWTICO.csv)"
+      "from_fallback": false,
+      "date": "2026-12-22",
+      "date_fr": "22/12",
+      "value": 86.64,
+      "path": "/workspace/invest/ophir-events/data/rotation/fred_DCOILWTICO.csv",
+      "warning": null
     },
     "wti_monthly": {
       "ok": true,
-      "from_fallback": true,
+      "from_fallback": false,
       "date": "2026-11-01",
       "date_fr": "01/11",
       "value": 89.38,
-      "path": "/workspace/invest/wt-maj-2812/data/rotation/fred_WTISPLC.csv",
-      "warning": "AVERTISSEMENT FRED (WTI mensuel) indisponible (The read operation timed out) : repli sur WTI mensuel au 01/11 (/workspace/invest/wt-maj-2812/data/rotation/fred_WTISPLC.csv)"
+      "path": "/workspace/invest/ophir-events/data/rotation/fred_WTISPLC.csv",
+      "warning": null
     },
     "spx_last": "2026-12-28",
     "spx_label": "^GSPC au 28/12",
-    "wti_label": "WTI au 15/12",
-    "avertissements": [
-      "AVERTISSEMENT FRED (WTI) indisponible (The read operation timed out) : repli sur WTI au 15/12 (/workspace/invest/wt-maj-2812/data/rotation/fred_DCOILWTICO.csv)",
-      "AVERTISSEMENT FRED (WTI mensuel) indisponible (The read operation timed out) : repli sur WTI mensuel au 01/11 (/workspace/invest/wt-maj-2812/data/rotation/fred_WTISPLC.csv)"
-    ]
+    "wti_label": "WTI au 22/12",
+    "avertissements": []
   },
   "cadre": "Charles Gave · ratio S&P 500 / WTI",
-  "updated": "2026-12-28 23:13",
+  "updated": "2026-12-29 06:42",
   "updated_tz": "Europe/Paris",
   "ma_mois": 84,
   "officiel": {
@@ -44,12 +41,12 @@
     "above": true
   },
   "provisoire": {
-    "date": "2026-12-15",
-    "spx": 6893.46,
-    "wti": 77.73,
-    "ratio": 88.6847,
+    "date": "2026-12-22",
+    "spx": 7318.07,
+    "wti": 86.64,
+    "ratio": 84.4653,
     "ma84": 71.9697,
-    "ecart_pct": 23.23,
+    "ecart_pct": 17.36,
     "above": true
   },
   "regime_officiel": {
@@ -4604,7 +4601,7 @@
     "spx_premier": "1927-12-30",
     "spx_dernier": "2026-12-28",
     "wti_daily_premier": "1986-01-02",
-    "wti_daily_dernier": "2026-12-15",
+    "wti_daily_dernier": "2026-12-22",
     "wti_mensuel_premier": "1946-01-01",
     "wti_mensuel_dernier": "2026-11-01"
   },
