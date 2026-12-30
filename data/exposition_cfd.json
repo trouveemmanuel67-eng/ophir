@@ -615,6 +615,54 @@
       "note": "Relevé Revolut web du 23/12/2026 à 22 h 25 (Europe/Paris), lecture seule : 17 instruments (21 lignes au livre, MSTR en 4 lots et NVDA en 2 lots), nouveau short BIIB 1,65 @ 299,52 $ exécuté à 18 h 52. Valeur du compte 3 907,26 $, marge réservée 3 733,25 $, disponible pour investir 174,08 $, aucun ordre en attente. Niveau de marge 104,66 % (99,67 % à 06 h 59).",
       "seuil_70_usd": 2613.27,
       "n_positions_revolut": 17
+    },
+    {
+      "date": "2026-12-29",
+      "zone": "Europe/Paris",
+      "genere_le": "2026-12-29T19:41:01+01:00",
+      "marge_reservee_compte_usd": 4240.96,
+      "marge_reservee_source": "relevé",
+      "valeur_compte_marge_usd": 3872.87,
+      "niveau_marge_pct": 91,
+      "niveau_marge_affiche_pct": 91,
+      "marge_releve_le": "2026-12-29T19:37:00+01:00",
+      "seuil_fermeture_usd": 2120.48,
+      "niveau_marge_estime": false,
+      "palier_marge_franchi_pct": null,
+      "prochain_palier_marge_pct": 90,
+      "cfd_cash_usd": 0.0,
+      "n_lignes": 18,
+      "n_long": 6,
+      "n_short": 12,
+      "nominal_long_usd": 18155.2,
+      "nominal_short_usd": 7864.1,
+      "nominal_total_usd": 26019.3,
+      "net_usd": 10291.1,
+      "plus_grosse_ligne": {
+        "id": "CFD-XPD",
+        "ticker": "XPD",
+        "sens": "long",
+        "nominal_usd": 8665.9,
+        "pct_nominal": 33.31
+      },
+      "marge_utilisee_usd": 4240.96,
+      "marge_n_lignes": 18,
+      "marge_sans_relecture": [],
+      "ordres_en_attente_exclus": [],
+      "cours_maj": {
+        "at": "2026-12-29T19:37:00+01:00",
+        "source": "Revolut",
+        "label": "29/12/2026 19:37 Europe/Paris"
+      },
+      "cfd_compte_usd": 3872.87,
+      "alertes": [
+        "XPD : 33,31 % du nominal CFD, au-dessus du seuil de 25 %.",
+        "MARGE : niveau de marge 91 % (valeur 3 872,87 $ ÷ marge réservée 4 240,96 $, disponible pour investir 0 $ ; sous 100 % ; prochain palier d'alerte 90 % ; repère personnel 70 % à 2 968,67 $ ; fermeture forcée Revolut sous 50 %, 2 120,48 $)."
+      ],
+      "libelle": "Exposition CFD du 29/12/2026 19 h 37 : marge 91 %, nominal long 18155.2 $, short 7864.1 $.",
+      "note": "Relevé Revolut du 29/12/2026 à 19 h 37 (Europe/Paris), lecture seule : 18 instruments (22 lignes au livre, MSTR en 4 lots et NVDA en 2 lots), nouveau short REGN 0,87 @ 1 043,40 $, renforts BIPC, DIS et MSI du 24/12 pris en compte. Valeur du compte 3 872,87 $, marge réservée 4 240,96 $, disponible pour investir 0 $, P&L −2 756,79 $. Niveau de marge 91 % (104,66 % au relevé précédent du livre, le 23/12).",
+      "seuil_70_usd": 2968.67,
+      "n_positions_revolut": 18
     }
   ]
 }
