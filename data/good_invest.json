@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 14,
+  "n": 15,
   "liste": [
     {
       "tv": "EURONEXT:EMBH",
@@ -162,6 +162,60 @@
       ]
     },
     {
+      "tv": "NYSE:UBER",
+      "yahoo": "UBER",
+      "nom": "Uber Technologies, Inc.",
+      "note": 149.0,
+      "display": "149",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 4.3,
+      "section": "USA – XLI",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 39,5",
+        "CCI D 9,14",
+        "Fibonacci 103,7 % (dernier mouvement)",
+        "MM40 -12,8 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "XETR:8PSG",
+      "yahoo": "8PSG.DE",
+      "nom": "Invesco Physical Gold ETC",
+      "note": 147.0,
+      "display": "147",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 11.3,
+      "section": "Métaux – Or",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": false
+      },
+      "scale": 250,
+      "tab": "metaux",
+      "signaux": [
+        "Fibonacci 65,4 % (dernier mouvement)",
+        "MM40 -9,5 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
       "tv": "FX:EURAUD",
       "yahoo": "EURAUD=X",
       "nom": "Dollar australien",
@@ -185,34 +239,6 @@
       ],
       "signaux_retournement": [
         "CCI 20 hebdo revenu au-dessus de 0"
-      ]
-    },
-    {
-      "tv": "NYSE:UBER",
-      "yahoo": "UBER",
-      "nom": "Uber Technologies, Inc.",
-      "note": 139.0,
-      "display": "139",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 4.3,
-      "section": "USA – XLI",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 39,5",
-        "CCI D 9,14",
-        "Fibonacci 103,7 % (dernier mouvement)",
-        "MM40 -12,8 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
       ]
     },
     {
@@ -269,26 +295,28 @@
       ]
     },
     {
-      "tv": "XETR:8PSG",
-      "yahoo": "8PSG.DE",
-      "nom": "Invesco Physical Gold ETC",
+      "tv": "NYSE:MS",
+      "yahoo": "MS",
+      "nom": "Morgan Stanley",
       "note": 137.0,
       "display": "137",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 11.3,
-      "section": "Métaux – Or",
+      "av": -43.6,
+      "section": "USA – XLF",
       "montant": 500,
       "brokers": {
-        "revolut": true,
-        "xtb": false
+        "revolut": null,
+        "xtb": true
       },
       "scale": 250,
-      "tab": "metaux",
+      "tab": "autres",
       "signaux": [
-        "Fibonacci 65,4 % (dernier mouvement)",
-        "MM40 -9,5 %"
+        "RSI hebdo 38,5",
+        "CCI D 14,5",
+        "Fibonacci 66,2 % (dernier mouvement)",
+        "MM40 -13,5 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -456,6 +484,28 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -85.8
+    },
+    "NYSE:MS": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 38,5",
+        "CCI D 14,5",
+        "Fibonacci 66,2 % (dernier mouvement)",
+        "MM40 -13,5 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 38.5,
+      "cci": 14.46,
+      "mm40_pct": -13.48,
+      "fib_mvt": 0.6625,
+      "fib_mvt_pct": 66.2,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -91.0
     },
     "NYSE:UBER": {
       "ok": true,
@@ -723,6 +773,26 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -88.7
+    },
+    "NYSE:CLS": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 60,1 % (dernier mouvement)",
+        "MM40 -27,7 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 42.3,
+      "cci": 32.79,
+      "mm40_pct": -27.67,
+      "fib_mvt": 0.6006,
+      "fib_mvt_pct": 60.1,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -59.9
     },
     "SIX:VACN": {
       "ok": true,
