@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 15,
+  "n": 16,
   "liste": [
     {
       "tv": "EURONEXT:EMBH",
@@ -26,6 +26,33 @@
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
+      ]
+    },
+    {
+      "tv": "NYSE:FCX",
+      "yahoo": "FCX",
+      "nom": "Freeport-McMoRan Inc.",
+      "note": 161.0,
+      "display": "161",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -35.3,
+      "section": "USA – XLB",
+      "montant": 600,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 38,7",
+        "Fibonacci 63,8 % (dernier mouvement)",
+        "MM40 -19,3 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
       ]
     },
     {
@@ -162,34 +189,6 @@
       ]
     },
     {
-      "tv": "NYSE:UBER",
-      "yahoo": "UBER",
-      "nom": "Uber Technologies, Inc.",
-      "note": 149.0,
-      "display": "149",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 4.3,
-      "section": "USA – XLI",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 39,5",
-        "CCI D 9,14",
-        "Fibonacci 103,7 % (dernier mouvement)",
-        "MM40 -12,8 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "XETR:8PSG",
       "yahoo": "8PSG.DE",
       "nom": "Invesco Physical Gold ETC",
@@ -210,6 +209,58 @@
       "signaux": [
         "Fibonacci 65,4 % (dernier mouvement)",
         "MM40 -9,5 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NYSE:CF",
+      "yahoo": "CF",
+      "nom": "CF Industries Holdings, Inc.",
+      "note": 146.0,
+      "display": "146",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -28.3,
+      "section": "USA – XLB",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "CCI D 18,3",
+        "Fibonacci 41,3 % (dernier mouvement)",
+        "MM40 -7,0 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NYSE:NEM",
+      "yahoo": "NEM",
+      "nom": "Newmont Corporation",
+      "note": 145.0,
+      "display": "145",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -19.1,
+      "section": "USA – XLB",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "Fibonacci 42,3 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -239,6 +290,34 @@
       ],
       "signaux_retournement": [
         "CCI 20 hebdo revenu au-dessus de 0"
+      ]
+    },
+    {
+      "tv": "NYSE:UBER",
+      "yahoo": "UBER",
+      "nom": "Uber Technologies, Inc.",
+      "note": 139.0,
+      "display": "139",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 4.3,
+      "section": "USA – XLI",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 39,5",
+        "CCI D 9,14",
+        "Fibonacci 103,7 % (dernier mouvement)",
+        "MM40 -12,8 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
       ]
     },
     {
@@ -317,58 +396,6 @@
         "CCI D 14,5",
         "Fibonacci 66,2 % (dernier mouvement)",
         "MM40 -13,5 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:CF",
-      "yahoo": "CF",
-      "nom": "CF Industries Holdings, Inc.",
-      "note": 136.0,
-      "display": "136",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -28.3,
-      "section": "USA – XLB",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "CCI D 18,3",
-        "Fibonacci 41,3 % (dernier mouvement)",
-        "MM40 -7,0 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:NEM",
-      "yahoo": "NEM",
-      "nom": "Newmont Corporation",
-      "note": 135.0,
-      "display": "135",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -19.1,
-      "section": "USA – XLB",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 42,3 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -528,6 +555,27 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -127.0
+    },
+    "NYSE:FCX": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 38,7",
+        "Fibonacci 63,8 % (dernier mouvement)",
+        "MM40 -19,3 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 38.7,
+      "cci": 24.33,
+      "mm40_pct": -19.31,
+      "fib_mvt": 0.6381,
+      "fib_mvt_pct": 63.8,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -102.3
     },
     "NYSE:NEM": {
       "ok": true,
@@ -754,6 +802,26 @@
       "macd_x_signal": false,
       "cci20": -87.4
     },
+    "NYSE:B": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 46,5 % (dernier mouvement)",
+        "MM40 -10,5 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 44.8,
+      "cci": 37.58,
+      "mm40_pct": -10.48,
+      "fib_mvt": 0.4646,
+      "fib_mvt_pct": 46.5,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -96.6
+    },
     "NYSE:HBM": {
       "ok": true,
       "surachat": false,
@@ -773,6 +841,26 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -88.7
+    },
+    "AMEX:EQX": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 74,2 % (dernier mouvement)",
+        "MM40 -20,4 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 42.0,
+      "cci": 50.27,
+      "mm40_pct": -20.38,
+      "fib_mvt": 0.7415,
+      "fib_mvt_pct": 74.2,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -107.3
     },
     "NYSE:CLS": {
       "ok": true,
