@@ -987,6 +987,8 @@ def compute_kpis(trades):
     perte_moy = (sum(x[0] for x in losses) / len(losses)) if losses else None
     pnl_reel = sum(x[0] for x in reels)
     pnl_estime = sum(x[0] for x in estimes)
+    confirmes = [x for x in with_pnl if x[1] == 'calcule_apex' and (x[2].get('sortie') or {}).get('pnl_confirme_inclus')]
+    pnl_confirme = sum(x[0] for x in confirmes)
     return {
         "n_trades": len(trades),
         "n_clos": len(clos),
@@ -1003,7 +1005,7 @@ def compute_kpis(trades):
         "taux_reussite_pct": None if taux is None else round(taux * 100, 1),
         "pnl_realise_reel_usd": round(pnl_reel, 2),
         "pnl_realise_estime_usd": round(pnl_estime, 2),
-        "pnl_realise_total_usd": round(pnl_reel + pnl_estime, 2),
+        "pnl_realise_total_usd": round(pnl_reel + pnl_estime + pnl_confirme, 2),
         "gain_moyen_usd": None if gain_moy is None else round(gain_moy, 2),
         "perte_moyenne_usd": None if perte_moy is None else round(perte_moy, 2),
         "note_pnl": (

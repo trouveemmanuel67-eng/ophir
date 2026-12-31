@@ -865,6 +865,60 @@
     "cfd_compte_usd": 4216.17
    },
    "marge_lignes_livre_usd": 4113.27
+  },
+  {
+   "date": "2026-12-31",
+   "zone": "Europe/Paris",
+   "genere_le": "2026-12-31T18:02:07+01:00",
+   "marge_reservee_compte_usd": 4460.12,
+   "marge_reservee_source": "relevé",
+   "valeur_compte_marge_usd": 4472.42,
+   "niveau_marge_pct": 100,
+   "niveau_marge_affiche_pct": 100,
+   "marge_releve_le": "2026-12-31T17:46:00+01:00",
+   "seuil_fermeture_usd": 2230.06,
+   "niveau_marge_estime": false,
+   "palier_marge_franchi_pct": null,
+   "prochain_palier_marge_pct": 90,
+   "cfd_cash_usd": 12.3,
+   "n_lignes": 18,
+   "n_long": 5,
+   "n_short": 13,
+   "nominal_long_usd": 18042.39,
+   "nominal_short_usd": 9290.14,
+   "nominal_total_usd": 27332.53,
+   "net_usd": 8752.25,
+   "plus_grosse_ligne": {
+    "id": "CFD-XPD",
+    "ticker": "XPD",
+    "sens": "long",
+    "nominal_usd": 9008.66,
+    "pct_nominal": 32.96
+   },
+   "marge_utilisee_usd": 4460.12,
+   "marge_n_lignes": 18,
+   "marge_sans_relecture": [],
+   "ordres_en_attente_exclus": [],
+   "cours_maj": {
+    "at": "2026-12-31T17:46:00+01:00",
+    "source": "Revolut",
+    "label": "31/12/2026 17:46 Europe/Paris"
+   },
+   "cfd_compte_usd": 4472.42,
+   "alertes": [
+    "XPD : 32,96 % du nominal CFD, au-dessus du seuil de 25 %.",
+    "MARGE : niveau de marge 100 % (valeur 4 472,42 $ ÷ marge réservée 4 460,12 $ ; marge libre 12,30 $ ; repère 70 % à 3 122,08 $ ; fermeture forcée sous 50 %, 2 230,06 $)."
+   ],
+   "libelle": "Exposition CFD du 31/12/2026 17 h 46 : marge 100 %, nominal long 18 042,39 $, short 9 290,14 $.",
+   "note": "Relevé Revolut web du 31/12/2026 à 17 h 46 (Europe/Paris), lecture seule. 43 lots, 18 instruments et 22 lignes au livre. Exposition recalculée à partir des positions réelles : quantité × cours du relevé. Valeur 4 472,42 $, marge réservée 4 460,12 $, marge libre 12,30 $, P&L −2 224,64 $, niveau 100 %. Fermeture forcée sous 2 230,06 $. Somme des P&L latents par lot −2 229,79 $. Aucun frais overnight le 31/12/2026.",
+   "seuil_70_usd": 3122.08,
+   "n_positions_revolut": 18,
+   "pnl_latent_usd": -2224.64,
+   "pnl_lignes_usd": -2229.79,
+   "marge_libre_usd": 12.3,
+   "n_lots_revolut": 43,
+   "n_lignes_livre": 22,
+   "marge_lignes_livre_usd": 4427.14
   }
  ]
 }
