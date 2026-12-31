@@ -27,13 +27,13 @@
   ],
   "kpis": {
     "n_trades": 104,
-    "n_clos": 67,
-    "n_ouverts": 37,
+    "n_clos": 68,
+    "n_ouverts": 36,
     "n_en_attente": 0,
     "n_avec_pnl": 53,
     "n_pnl_reel": 25,
     "n_pnl_estime": 10,
-    "n_pnl_approx_exclus": 1,
+    "n_pnl_approx_exclus": 2,
     "n_gains": 36,
     "n_pertes": 16,
     "n_nuls": 1,
@@ -62,7 +62,7 @@
       {
         "cle": "2026-12",
         "n": 78,
-        "n_clos": 53,
+        "n_clos": 54,
         "n_avec_pnl": 40,
         "taux_reussite_pct": 79.5,
         "pnl_usd": 719.3,
@@ -82,7 +82,7 @@
       {
         "cle": "Meilleures entrées (n°4) ; capture Revolut",
         "n": 1,
-        "n_clos": 0,
+        "n_clos": 1,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
@@ -219,7 +219,7 @@
       {
         "cle": "CFD",
         "n": 55,
-        "n_clos": 39,
+        "n_clos": 40,
         "n_avec_pnl": 33,
         "taux_reussite_pct": 81.2,
         "pnl_usd": -1466.19,
@@ -311,7 +311,7 @@
       {
         "cle": "Meilleures entrées n°4, 175/250 : RSI hebdo 38,4 · CCI D 14,0 · Fibonacci 64,1 % · MM40 −19,7 % · histogramme MACD hebdo en hausse",
         "n": 1,
-        "n_clos": 0,
+        "n_clos": 1,
         "n_avec_pnl": 0,
         "taux_reussite_pct": null,
         "pnl_usd": null,
@@ -483,6 +483,83 @@
     "avertissement": "L'échantillon est encore trop petit pour conclure tant qu'il y a moins de 30 trades par catégorie."
   },
   "trades": [
+    {
+      "id": "cfd-fcx-2026-12-15",
+      "date": "2026-12-15",
+      "heure": "15:54",
+      "heure_libelle": "15 h 54",
+      "zone": "Europe/Paris",
+      "actif": "Freeport-McMoRan CFD",
+      "ticker": "FCX",
+      "tv": "NYSE:FCX",
+      "sens": "long",
+      "support": "CFD",
+      "compte": "CFD Revolut",
+      "quantite": 10.1,
+      "prix": 49.19,
+      "frais": null,
+      "montant": 496.82,
+      "levier": 5,
+      "stop": null,
+      "objectif": null,
+      "r_prevu": null,
+      "risque_usd": null,
+      "risque_pct_patrimoine": null,
+      "r_realise": null,
+      "raison_entree": {
+        "note_apex": 175,
+        "note_apex_date": "2026-12-15",
+        "signaux": "Meilleures entrées n°4, 175/250 : RSI hebdo 38,4 · CCI D 14,0 · Fibonacci 64,1 % · MM40 −19,7 % · histogramme MACD hebdo en hausse",
+        "source": "Meilleures entrées (n°4) ; capture Revolut"
+      },
+      "sortie": {
+        "date": "2026-12-31",
+        "heure": "07:10",
+        "heure_libelle": "vers 7 h 10",
+        "prix": null,
+        "quantite_fermee": 10.1,
+        "quantite_restante": 0,
+        "frais": null,
+        "marge_liberee_usd": null,
+        "montant_credite_usd": null,
+        "pnl_brut_usd": null,
+        "pnl_usd": 80,
+        "pnl_eur": null,
+        "pnl_pct": null,
+        "pnl_qualite": "approx",
+        "pnl_libelle": "environ +80 $, annoncé par le titulaire, à confirmer au relevé Revolut du soir",
+        "r_realise": null,
+        "r_realise_note": "non calculable (aucun stop défini à l'entrée, règle du titulaire du 14/12)",
+        "raison_sortie": "Le gain paie les frais de financement overnight de décembre ; l'action était en vague A, donc un rebond temporaire selon le titulaire.",
+        "a_confirmer": true,
+        "repere_avant_cloture": {
+          "at": "2026-12-31T06:44:00+01:00",
+          "source": "Revolut",
+          "cours": 56.49,
+          "pnl_latent_usd": 73.72,
+          "note": "Simple repère avant la clôture, pas le prix de sortie."
+        },
+        "note": "Message du titulaire du 31/12/2026 vers 7 h 10 (Europe/Paris) : il a fermé lui-même le CFD long Freeport (FCX:CFD) sur Revolut. Gain : environ +80 $, annoncé par le titulaire, à confirmer au relevé Revolut du soir. Raison de sortie : Le gain paie les frais de financement overnight de décembre ; l'action était en vague A, donc un rebond temporaire selon le titulaire. Prix exact de clôture inconnu, non inventé. Repère uniquement : au relevé Revolut du 31/12/2026 à 6 h 44 (Europe/Paris), avant la clôture, le cours était à 56,49 $ et le P&L latent à +73,72 $."
+      },
+      "duree": "15 j 15 h",
+      "lecon": "non renseigné",
+      "statut": "cloture",
+      "evenements": [
+        {
+          "type": "cloture",
+          "date": "2026-12-31",
+          "heure": "vers 07:10",
+          "quantite": 10.1,
+          "note": "Gain : environ +80 $, annoncé par le titulaire, à confirmer au relevé Revolut du soir. Raison de sortie : Le gain paie les frais de financement overnight de décembre ; l'action était en vague A, donc un rebond temporaire selon le titulaire. Prix exact de clôture inconnu, non inventé. Repère uniquement : au relevé Revolut du 31/12/2026 à 6 h 44 (Europe/Paris), avant la clôture, le cours était à 56,49 $ et le P&L latent à +73,72 $."
+        }
+      ],
+      "sources_donnees": [
+        "Onglet Transactions Revolut relu le 15/12/2026 à 16 h 07 (Europe/Paris), lecture seule. « Buy Freeport » CFD Exécuté 15 h 54 : 10,1 FCX:CFD @ 49,19 $, débit −99,36 $ (marge, levier ×5). Prix réel, définitif.",
+        "Stop : aucun (règle du titulaire du 14/12/2026). Objectif non renseigné : R prévu non calculable.",
+        "Message du titulaire du 31/12/2026 vers 7 h 10 (Europe/Paris) : il a fermé lui-même le CFD long Freeport (FCX:CFD) sur Revolut."
+      ],
+      "devise": "USD"
+    },
     {
       "id": "rx-sol-2026-12-16",
       "date": "2026-12-16",
@@ -676,46 +753,6 @@
       "marge_initiale_usd": 99.58,
       "cout_total_estime_usd": 100.82,
       "financement_overnight_usd": 0.01
-    },
-    {
-      "id": "cfd-fcx-2026-12-15",
-      "date": "2026-12-15",
-      "heure": "15:54",
-      "heure_libelle": "15 h 54",
-      "zone": "Europe/Paris",
-      "actif": "Freeport-McMoRan CFD",
-      "ticker": "FCX",
-      "tv": "NYSE:FCX",
-      "sens": "long",
-      "support": "CFD",
-      "compte": "CFD Revolut",
-      "quantite": 10.1,
-      "prix": 49.19,
-      "frais": null,
-      "montant": 496.82,
-      "levier": 5,
-      "stop": null,
-      "objectif": null,
-      "r_prevu": null,
-      "risque_usd": null,
-      "risque_pct_patrimoine": null,
-      "r_realise": null,
-      "raison_entree": {
-        "note_apex": 175,
-        "note_apex_date": "2026-12-15",
-        "signaux": "Meilleures entrées n°4, 175/250 : RSI hebdo 38,4 · CCI D 14,0 · Fibonacci 64,1 % · MM40 −19,7 % · histogramme MACD hebdo en hausse",
-        "source": "Meilleures entrées (n°4) ; capture Revolut"
-      },
-      "sortie": null,
-      "duree": "non renseigné",
-      "lecon": "non renseigné",
-      "statut": "ouvert",
-      "evenements": [],
-      "sources_donnees": [
-        "Onglet Transactions Revolut relu le 15/12/2026 à 16 h 07 (Europe/Paris), lecture seule. « Buy Freeport » CFD Exécuté 15 h 54 : 10,1 FCX:CFD @ 49,19 $, débit −99,36 $ (marge, levier ×5). Prix réel, définitif.",
-        "Stop : aucun (règle du titulaire du 14/12/2026). Objectif non renseigné : R prévu non calculable."
-      ],
-      "devise": "USD"
     },
     {
       "id": "cfd-xag-2026-12-15",
