@@ -1,14 +1,14 @@
 {
  "stats": {
-  "atr": 2942,
-  "bonus_calcule": 2900,
-  "modifiees": 289,
-  "bonus_positif": 349,
+  "atr": 3002,
+  "bonus_calcule": 2960,
+  "modifiees": 295,
+  "bonus_positif": 357,
   "hors_perimetre": 397,
   "sans_serie": 29,
   "etf_oblig_saute": 158
  },
- "titres_modifies": 53,
+ "titres_modifies": 55,
  "changes": [
   {
    "tv": "NYSE:RDDT",
@@ -995,6 +995,30 @@
    "baisse_atr": 3.96
   },
   {
+   "tv": "NASDAQ:MSFT",
+   "nom": "Microsoft Corporation",
+   "fichier": "apex_achat_v2_pilot.json",
+   "avant": 94,
+   "apres": 99,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 7,
+   "volume_rel": 0.7,
+   "baisse_atr": 3.26
+  },
+  {
+   "tv": "NASDAQ:MSFT",
+   "nom": "Microsoft Corporation",
+   "fichier": "apex_achat_v2_pilot.json",
+   "avant": 94,
+   "apres": 99,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 7,
+   "volume_rel": 0.7,
+   "baisse_atr": 3.26
+  },
+  {
    "tv": "NYSE:RDDT",
    "nom": "Reddit, Inc.",
    "fichier": "apex_achat_v2_scores_full.json",
@@ -2433,6 +2457,30 @@
    "barres_rouges": 9,
    "volume_rel": 0.55,
    "baisse_atr": 3.96
+  },
+  {
+   "tv": "NASDAQ:MSFT",
+   "nom": "Microsoft Corporation",
+   "fichier": "apex_achat_v2_scores_full.json",
+   "avant": 94,
+   "apres": 99,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 7,
+   "volume_rel": 0.7,
+   "baisse_atr": 3.26
+  },
+  {
+   "tv": "NASDAQ:MSFT",
+   "nom": "Microsoft Corporation",
+   "fichier": "apex_achat_v2_scores_full.json",
+   "avant": 94,
+   "apres": 99,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 7,
+   "volume_rel": 0.7,
+   "baisse_atr": 3.26
   },
   {
    "tv": "NYSE:RDDT",
@@ -3429,6 +3477,30 @@
    "barres_rouges": 12,
    "volume_rel": 1.21,
    "baisse_atr": 2.66
+  },
+  {
+   "tv": "NASDAQ:MSFT",
+   "nom": "NASDAQ:MSFT",
+   "fichier": "apex_bars.json",
+   "avant": 94,
+   "apres": 99,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 7,
+   "volume_rel": 0.7,
+   "baisse_atr": 3.26
+  },
+  {
+   "tv": "NYSE:SWX",
+   "nom": "NYSE:SWX",
+   "fichier": "apex_bars.json",
+   "avant": 100,
+   "apres": 105,
+   "bonus": 5,
+   "plafonne": false,
+   "barres_rouges": 4,
+   "volume_rel": 0.87,
+   "baisse_atr": 3.31
   },
   {
    "tv": "LSE:CRUD",

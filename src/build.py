@@ -187,6 +187,15 @@ def _slim_pilot(raw):
         pass
     # t506u : tête de marché France (ETF CAC 40) notée sur 250 par src/harmonise250.py
     keep_tv|={tv for tv,r in (d.get('by_tv') or {}).items() if (r or {}).get('tete_pays') in KEEP_PAYS}
+    # 01/01/2027 : actions ajoutées à l'univers sur demande (config/exceptions_actions.json, ajout_univers)
+    try:
+        import sys as _sys
+        if str(_P(B+'src')) not in _sys.path:
+            _sys.path.insert(0, str(_P(B+'src')))
+        import exceptions_actions as _EXA
+        keep_tv|={a['tv'] for a in _EXA.ajouts_univers()}
+    except Exception as _e:
+        print('ajouts univers non ajoutés aux notes publiées', _e)
     by={tv:rec(r) for tv,r in (d.get('by_tv') or {}).items() if tv in keep_tv}
     # alias TradingView des positions (fiche_tv vs tv_note) vers la même note
     try:
@@ -218,6 +227,14 @@ def _slim_pilot(raw):
                         pinned[tv]=rec(src[tv])
                     else:
                         pinned[tv]=published[tv]
+                # 01/01/2027 : les actions ajoutées à l'univers sur demande restent publiées même absentes du site précédent
+                try:
+                    import exceptions_actions as _EXA2
+                    for a in _EXA2.ajouts_univers():
+                        if a['tv'] in by and a['tv'] not in pinned:
+                            pinned[a['tv']]=by[a['tv']]
+                except Exception as _e:
+                    print('ajouts univers non conservés', _e)
                 by=pinned
     except Exception:
         pass

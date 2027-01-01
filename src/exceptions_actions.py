@@ -124,3 +124,13 @@ def inject_site_by_tv(held_compact):
     doc = json.loads(path.read_text(encoding='utf-8'))
     doc.setdefault('by_tv', {}).update(held_compact)
     path.write_text(json.dumps(doc, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
+def ajouts_univers():
+    """01/01/2027 : actions ajoutées à l'univers APEX sur demande (ajout_univers=true).
+
+    Elles sont notées comme les exceptions (note APEX achat), affichées dans leur secteur,
+    et entrent aussi dans l'univers SHORT et dans apex_bars (Meilleures entrées possibles).
+    SpaceX (exception simple) n'est pas concernée.
+    """
+    return [a for a in load() if a.get('ajout_univers') is True]

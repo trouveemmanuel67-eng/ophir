@@ -111,6 +111,13 @@ def collect():
     for s in OB.get('segments') or []:
         for r in s.get('list') or []:
             add('ob', r.get('tv'), r.get('yahoo'), r.get('yahoo'), r.get('name'), '^GSPC', seg=s.get('key'))
+    # 01/01/2027 : actions ajoutées à l'univers sur demande (config/exceptions_actions.json, ajout_univers)
+    try:
+        import exceptions_actions as _EX
+        for a in _EX.ajouts_univers():
+            add('ajout_univers', a.get('tv'), a.get('yahoo') or a.get('ticker'), a.get('ticker'), a.get('nom') or a.get('name'), '^GSPC', basket=a.get('secteur_etf'))
+    except Exception as e:
+        print('ajouts univers non ajoutés aux barres', e)
     # unique by tv (fallback yahoo/name)
     seen, uniq = set(), []
     for it in items:

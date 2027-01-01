@@ -349,6 +349,38 @@ def main():
     rang = {'RSI > 70': 0, 'RSI 65–70': 1, 'RSI 60–65': 2, 'complément sous seuil': 3}
     elig.sort(key=lambda c: (rang.get(c['palier'], 9), -c['degradation']['score'], -c['rsi']))
     retenus = elig[:N]
+    # 01/01/2027 : actions ajoutées à l'univers sur demande (config/exceptions_actions.json, ajout_univers),
+    # notées SHORT même si leur RSI hebdo est sous le seuil ; elles peuvent entrer dans Meilleurs SHORT.
+    try:
+        import exceptions_actions as _EX
+        _ajouts = _EX.ajouts_univers()
+    except Exception as e:
+        print('ajouts univers illisibles', e)
+        _ajouts = []
+    _deja = {ysym(c['ticker']) for c in retenus}
+    for a in _ajouts:
+        y = ysym(a.get('yahoo') or a['ticker'])
+        if y in _deja:
+            continue
+        w = weekly_info(y)
+        if not w:
+            fetch_chart(y)
+            w = weekly_info(y)
+        if not w:
+            print('ajout univers sans série hebdo', y)
+            continue
+        try:
+            f = fondamentaux(y)
+        except Exception as e:
+            print('fond ERR ajout', y, e)
+            continue
+        r = w['rsi'] or 0
+        c = {'ticker': a['ticker'], 'origine': 'ajout univers 01/01/2027 (CFD Revolut)', **w, **f}
+        c['palier'] = 'RSI > 70' if r > RSI_SUR else ('RSI 65–70' if r >= 65 else ('RSI 60–65' if r >= RSI_MIN else 'ajout univers sous seuil RSI'))
+        c['ajout_univers'] = True
+        retenus.append(c)
+        _deja.add(y)
+        print('ajout univers SHORT', y, 'RSI', r, flush=True)
     for c in retenus:
         t = c['ticker']
         c['tv'] = tv_of(t, c.get('exchange'))
@@ -373,7 +405,7 @@ def main():
                   'cfd_confirmes': sum(1 for c in retenus if c['cfd_revolut'] == 'confirmé')},
         'rsi_seuil': RSI_SUR, 'rsi_min_complement': RSI_MIN, 'n': len(retenus),
         'actions': [{k: c.get(k) for k in ('tv', 'ticker', 'yahoo', 'nom', 'origine', 'country', 'canada', 'sector', 'industry', 'is_bank',
-                                            'market_cap', 'rsi', 'rsi_sem_sup70', 'palier', 'date_cloture', 'close', 'degradation', 'metrics', 'cfd_revolut')}
+                                            'market_cap', 'rsi', 'rsi_sem_sup70', 'palier', 'date_cloture', 'close', 'degradation', 'metrics', 'cfd_revolut', 'ajout_univers')}
                     for c in retenus],
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

@@ -1,6 +1,6 @@
 {
  "regle": "NYSE + NASDAQ (S&P 500, canadiennes NYSE, CFD Revolut actions), RSI hebdo ≥ 60 (santé saine acceptée, dégradation au tri) ; crypto (XRP…) exclue ; la liste Meilleurs short retient les notes ≥ 70 (orange, vert ou cyan), jusqu'à 10 titres, hors positions déjà ouvertes",
- "genere": "2027-01-01 17:48",
+ "genere": "2027-01-01 19:35",
  "zone": "Europe/Paris",
  "script": "src/build_univers_short.py",
  "sources": {
@@ -16,17 +16,17 @@
   "rsi_sup_65": 27,
   "rsi_sup_min": 84,
   "eligibles_degradation": 84,
-  "retenus": 84,
+  "retenus": 94,
   "retenus_rsi_sup_70": 8,
   "retenus_rsi_65_70": 19,
   "retenus_rsi_60_65": 57,
-  "retenus_complement_sous_65": 57,
-  "rsi_min_retenu": 60.0,
-  "cfd_confirmes": 15
+  "retenus_complement_sous_65": 67,
+  "rsi_min_retenu": 39.8,
+  "cfd_confirmes": 25
  },
  "rsi_seuil": 70.0,
  "rsi_min_complement": 60.0,
- "n": 84,
+ "n": 94,
  "actions": [
   {
    "tv": "NASDAQ:BIIB",
@@ -66,7 +66,8 @@
     "rev_0y": 6.91,
     "rev_1y": 2.21
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:BIP",
@@ -104,7 +105,8 @@
     "rev_0y": 2.35,
     "rev_1y": -23.67
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:MCK",
@@ -141,7 +143,8 @@
     "rev_0y": 8.01,
     "rev_1y": 6.85
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:MSI",
@@ -178,7 +181,8 @@
     "rev_0y": 11.7,
     "rev_1y": 9.21
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:LH",
@@ -213,7 +217,8 @@
     "rev_0y": 6.28,
     "rev_1y": 5.57
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:BUG",
@@ -248,7 +253,8 @@
     "rev_0y": null,
     "rev_1y": null
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:DGX",
@@ -283,7 +289,8 @@
     "rev_0y": 9.51,
     "rev_1y": 4.57
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:VRSN",
@@ -318,7 +325,8 @@
     "rev_0y": 6.2,
     "rev_1y": 10.4
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:PTC",
@@ -358,7 +366,8 @@
     "rev_0y": 6.11,
     "rev_1y": 8.15
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:PANW",
@@ -397,7 +406,8 @@
     "rev_0y": 26.87,
     "rev_1y": 15.18
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:MRNA",
@@ -435,7 +445,8 @@
     "rev_0y": 24.5,
     "rev_1y": 12.24
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:RBLX",
@@ -472,7 +483,8 @@
     "rev_0y": 3.05,
     "rev_1y": 12.56
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:ABBV",
@@ -509,7 +521,8 @@
     "rev_0y": 10.85,
     "rev_1y": 9.25
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:BRK.B",
@@ -546,7 +559,8 @@
     "rev_0y": 12.94,
     "rev_1y": 0.83
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:ADP",
@@ -583,7 +597,8 @@
     "rev_0y": 6.09,
     "rev_1y": 5.71
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:V",
@@ -620,7 +635,8 @@
     "rev_0y": 11.33,
     "rev_1y": 11.15
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:DPZ",
@@ -657,7 +673,8 @@
     "rev_0y": 5.01,
     "rev_1y": 1.62
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:DIS",
@@ -692,7 +709,8 @@
     "rev_0y": 4.54,
     "rev_1y": 4.43
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:NDAQ",
@@ -727,7 +745,8 @@
     "rev_0y": 12.86,
     "rev_1y": 8.78
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:REGN",
@@ -762,7 +781,8 @@
     "rev_0y": 31.15,
     "rev_1y": 8.36
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:IDXX",
@@ -797,7 +817,8 @@
     "rev_0y": 10.49,
     "rev_1y": 8.81
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:CSCO",
@@ -832,7 +853,8 @@
     "rev_0y": 18.75,
     "rev_1y": 8.52
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:PG",
@@ -867,7 +889,8 @@
     "rev_0y": 3.05,
     "rev_1y": 3.2
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:GEN",
@@ -902,7 +925,8 @@
     "rev_0y": 9.77,
     "rev_1y": 6.81
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:FTNT",
@@ -937,7 +961,8 @@
     "rev_0y": 20.22,
     "rev_1y": 11.71
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:CAH",
@@ -972,7 +997,8 @@
     "rev_0y": 4.61,
     "rev_1y": 6.05
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:OKTA",
@@ -1007,7 +1033,8 @@
     "rev_0y": 11.14,
     "rev_1y": 11.11
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:AKAM",
@@ -1050,7 +1077,8 @@
     "rev_0y": 5.86,
     "rev_1y": 19.74
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:CHTR",
@@ -1091,7 +1119,8 @@
     "rev_0y": 6.78,
     "rev_1y": 10.39
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:TSN",
@@ -1131,7 +1160,8 @@
     "rev_0y": -5.68,
     "rev_1y": 1.53
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:TAC",
@@ -1172,7 +1202,8 @@
     "rev_0y": -14.32,
     "rev_1y": -2.14
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:FOXA",
@@ -1212,7 +1243,8 @@
     "rev_0y": 30.73,
     "rev_1y": 9.04
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:RCI",
@@ -1252,7 +1284,8 @@
     "rev_0y": 4.11,
     "rev_1y": 0.95
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:BEP",
@@ -1292,7 +1325,8 @@
     "rev_0y": 3.87,
     "rev_1y": 8.57
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:AER",
@@ -1332,7 +1366,8 @@
     "rev_0y": 6.11,
     "rev_1y": -6.08
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:WELL",
@@ -1372,7 +1407,8 @@
     "rev_0y": 33.68,
     "rev_1y": 17.47
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:WAT",
@@ -1411,7 +1447,8 @@
     "rev_0y": 105.06,
     "rev_1y": 10.4
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:FFIV",
@@ -1450,7 +1487,8 @@
     "rev_0y": 9.34,
     "rev_1y": 7.71
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:DUOL",
@@ -1489,7 +1527,8 @@
     "rev_0y": 17.76,
     "rev_1y": 14.26
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:HUM",
@@ -1528,7 +1567,8 @@
     "rev_0y": 25.68,
     "rev_1y": 9.86
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:CRL",
@@ -1567,7 +1607,8 @@
     "rev_0y": -1.56,
     "rev_1y": 2.82
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:HMC",
@@ -1606,7 +1647,8 @@
     "rev_0y": 443.57,
     "rev_1y": 1.85
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:A",
@@ -1644,7 +1686,8 @@
     "rev_0y": 7.03,
     "rev_1y": 6.73
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:DLTR",
@@ -1682,7 +1725,8 @@
     "rev_0y": 6.74,
     "rev_1y": 6.08
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:HCA",
@@ -1720,7 +1764,8 @@
     "rev_0y": 4.74,
     "rev_1y": 3.14
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:CPAY",
@@ -1758,7 +1803,8 @@
     "rev_0y": 18.32,
     "rev_1y": 8.21
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:SPOT",
@@ -1796,7 +1842,8 @@
     "rev_0y": 13.52,
     "rev_1y": 15.08
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:CAE",
@@ -1834,7 +1881,8 @@
     "rev_0y": 1.44,
     "rev_1y": 2.63
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:AWK",
@@ -1872,7 +1920,8 @@
     "rev_0y": 5.02,
     "rev_1y": 7.81
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:IQV",
@@ -1910,7 +1959,8 @@
     "rev_0y": 7.15,
     "rev_1y": 6.65
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:VLTO",
@@ -1947,7 +1997,8 @@
     "rev_0y": 7.95,
     "rev_1y": 6.11
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:TMO",
@@ -1984,7 +2035,8 @@
     "rev_0y": 7.73,
     "rev_1y": 5.26
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:BDX",
@@ -2021,7 +2073,8 @@
     "rev_0y": 1.57,
     "rev_1y": 4.27
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:CDW",
@@ -2058,7 +2111,8 @@
     "rev_0y": 12.74,
     "rev_1y": 5.63
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:VZ",
@@ -2095,7 +2149,8 @@
     "rev_0y": 1.41,
     "rev_1y": 1.96
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:COR",
@@ -2132,7 +2187,8 @@
     "rev_0y": 4.1,
     "rev_1y": 4.19
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:MA",
@@ -2169,7 +2225,8 @@
     "rev_0y": 13.97,
     "rev_1y": 12.55
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:ICE",
@@ -2206,7 +2263,8 @@
     "rev_0y": 12.12,
     "rev_1y": 5.98
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:TKO",
@@ -2243,7 +2301,8 @@
     "rev_0y": 23.0,
     "rev_1y": 1.49
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:MCD",
@@ -2280,7 +2339,8 @@
     "rev_0y": 3.67,
     "rev_1y": 0.45
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:AMGN",
@@ -2317,7 +2377,8 @@
     "rev_0y": 7.47,
     "rev_1y": 4.62
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:TYL",
@@ -2354,7 +2415,8 @@
     "rev_0y": 9.39,
     "rev_1y": 9.91
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:FOX",
@@ -2391,7 +2453,8 @@
     "rev_0y": null,
     "rev_1y": null
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:WTW",
@@ -2428,7 +2491,8 @@
     "rev_0y": 7.69,
     "rev_1y": 5.33
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:ROIV",
@@ -2465,7 +2529,8 @@
     "rev_0y": 2184.22,
     "rev_1y": 263.68
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:AJG",
@@ -2502,7 +2567,8 @@
     "rev_0y": 20.23,
     "rev_1y": 7.44
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:ZS",
@@ -2537,7 +2603,8 @@
     "rev_0y": 17.71,
     "rev_1y": 16.45
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:DRI",
@@ -2572,7 +2639,8 @@
     "rev_0y": 4.03,
     "rev_1y": 6.46
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:SNY",
@@ -2607,7 +2675,8 @@
     "rev_0y": 13.73,
     "rev_1y": 7.37
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:CME",
@@ -2642,7 +2711,8 @@
     "rev_0y": 8.89,
     "rev_1y": 5.15
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:SN",
@@ -2677,7 +2747,8 @@
     "rev_0y": 19.43,
     "rev_1y": 14.63
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:RSG",
@@ -2712,7 +2783,8 @@
     "rev_0y": 5.36,
     "rev_1y": 5.0
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:RVTY",
@@ -2747,7 +2819,8 @@
     "rev_0y": 0.54,
     "rev_1y": 5.78
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:EXPD",
@@ -2782,7 +2855,8 @@
     "rev_0y": 30.18,
     "rev_1y": 3.73
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:GIB",
@@ -2817,7 +2891,8 @@
     "rev_0y": 3.03,
     "rev_1y": 3.28
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:MRSH",
@@ -2852,7 +2927,8 @@
     "rev_0y": 6.59,
     "rev_1y": 4.87
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:ANET",
@@ -2887,7 +2963,8 @@
     "rev_0y": 48.59,
     "rev_1y": 40.03
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:CTAS",
@@ -2917,12 +2994,13 @@
     "roe": 44.549,
     "roa": 16.878,
     "current": 1.369,
-    "eps_0y": 13.54,
-    "eps_1y": 11.5,
+    "eps_0y": 13.53,
+    "eps_1y": 11.55,
     "rev_0y": 9.1,
     "rev_1y": 7.68
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:EW",
@@ -2957,7 +3035,8 @@
     "rev_0y": 12.34,
     "rev_1y": 8.61
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:PLTR",
@@ -2992,7 +3071,8 @@
     "rev_0y": 91.08,
     "rev_1y": 55.07
    },
-   "cfd_revolut": "confirmé"
+   "cfd_revolut": "confirmé",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:MTD",
@@ -3027,7 +3107,8 @@
     "rev_0y": 5.87,
     "rev_1y": 4.41
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NYSE:DG",
@@ -3062,7 +3143,8 @@
     "rev_0y": 4.26,
     "rev_1y": 4.13
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:APP",
@@ -3097,7 +3179,8 @@
     "rev_0y": 52.18,
     "rev_1y": 26.51
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
   },
   {
    "tv": "NASDAQ:VRSK",
@@ -3132,7 +3215,399 @@
     "rev_0y": 4.73,
     "rev_1y": 6.78
    },
-   "cfd_revolut": "à vérifier"
+   "cfd_revolut": "à vérifier",
+   "ajout_univers": null
+  },
+  {
+   "tv": "NASDAQ:MSFT",
+   "ticker": "MSFT",
+   "yahoo": "MSFT",
+   "nom": "Microsoft Corporation",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "is_bank": false,
+   "market_cap": 3396072898560,
+   "rsi": 45.7,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 457.30999755859375,
+   "degradation": {
+    "score": 0.0,
+    "signes": []
+   },
+   "metrics": {
+    "nd_ebitda": 0.338,
+    "op_margin": 47.104,
+    "fcf_margin": 0.864,
+    "roe": 34.221,
+    "roa": 14.408,
+    "current": 1.225,
+    "eps_0y": 16.21,
+    "eps_1y": 20.89,
+    "rev_0y": 19.36,
+    "rev_1y": 20.78
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NASDAQ:AMZN",
+   "ticker": "AMZN",
+   "yahoo": "AMZN",
+   "nom": "Amazon.com, Inc.",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Consumer Cyclical",
+   "industry": "Internet Retail",
+   "is_bank": false,
+   "market_cap": 2919763279872,
+   "rsi": 56.9,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 270.0199890136719,
+   "degradation": {
+    "score": 3.0,
+    "signes": [
+     "BPA attendu -16 % l'an prochain",
+     "dette +103 % sur 1 an",
+     "FCF -77 % sur l'exercice"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 1.038,
+    "op_margin": 13.087,
+    "fcf_margin": -4.355,
+    "roe": 27.416,
+    "roa": 6.618,
+    "current": 0.989,
+    "eps_0y": 78.49,
+    "eps_1y": -16.4,
+    "rev_0y": 15.67,
+    "rev_1y": 15.89
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:MO",
+   "ticker": "MO",
+   "yahoo": "MO",
+   "nom": "Altria Group, Inc.",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Consumer Defensive",
+   "industry": "Tobacco",
+   "is_bank": false,
+   "market_cap": 127435907072,
+   "rsi": 55.9,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 76.61000061035156,
+   "degradation": {
+    "score": 0.0,
+    "signes": []
+   },
+   "metrics": {
+    "nd_ebitda": 1.661,
+    "op_margin": 61.244,
+    "fcf_margin": 34.202,
+    "roe": null,
+    "roa": 22.733,
+    "current": 0.579,
+    "eps_0y": 5.14,
+    "eps_1y": 4.36,
+    "rev_0y": 3.41,
+    "rev_1y": 1.63
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:JNJ",
+   "ticker": "JNJ",
+   "yahoo": "JNJ",
+   "nom": "Johnson & Johnson",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Healthcare",
+   "industry": "Drug Manufacturers - General",
+   "is_bank": false,
+   "market_cap": 618895376384,
+   "rsi": 48.4,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 257.0899963378906,
+   "degradation": {
+    "score": 5.0,
+    "signes": [
+     "révision BPA an -5 % sur 90 j",
+     "révision BPA an+1 -7 % sur 90 j",
+     "BPA attendu -2 % cette année",
+     "bénéfice trim. -96 % a/a",
+     "marge op. 30 → 25 % (trim. a/a)"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 0.795,
+    "op_margin": 26.588,
+    "fcf_margin": 18.626,
+    "roe": 20.018,
+    "roa": 8.46,
+    "current": 1.016,
+    "eps_0y": -2.19,
+    "eps_1y": 6.56,
+    "rev_0y": 7.42,
+    "rev_1y": 5.72
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NASDAQ:PYPL",
+   "ticker": "PYPL",
+   "yahoo": "PYPL",
+   "nom": "PayPal Holdings, Inc.",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "is_bank": false,
+   "market_cap": 45254262784,
+   "rsi": 48.9,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 54.47999954223633,
+   "degradation": {
+    "score": 3.0,
+    "signes": [
+     "bénéfice trim. -14 % a/a",
+     "dette +19 % sur 1 an",
+     "FCF -18 % sur l'exercice"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 0.609,
+    "op_margin": 17.696,
+    "fcf_margin": 13.085,
+    "roe": 23.825,
+    "roa": 4.7,
+    "current": 1.264,
+    "eps_0y": 5.15,
+    "eps_1y": 5.63,
+    "rev_0y": 4.08,
+    "rev_1y": 3.96
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:LMT",
+   "ticker": "LMT",
+   "yahoo": "LMT",
+   "nom": "Lockheed Martin Corporation",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "is_bank": false,
+   "market_cap": 145271881728,
+   "rsi": 58.2,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 628.8699951171875,
+   "degradation": {
+    "score": 0.0,
+    "signes": []
+   },
+   "metrics": {
+    "nd_ebitda": 1.475,
+    "op_margin": 10.826,
+    "fcf_margin": 7.136,
+    "roe": 80.19,
+    "roa": 8.58,
+    "current": 1.263,
+    "eps_0y": 42.37,
+    "eps_1y": 8.82,
+    "rev_0y": 8.43,
+    "rev_1y": 7.26
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:MPC",
+   "ticker": "MPC",
+   "yahoo": "MPC",
+   "nom": "Marathon Petroleum Corporation",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "is_bank": false,
+   "market_cap": 103227654144,
+   "rsi": 53.3,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 379.1199951171875,
+   "degradation": {
+    "score": 2.0,
+    "signes": [
+     "BPA attendu -20 % l'an prochain",
+     "FCF -22 % sur l'exercice"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 0.878,
+    "op_margin": 11.652,
+    "fcf_margin": 9.261,
+    "roe": 60.46,
+    "roa": 13.753,
+    "current": 1.446,
+    "eps_0y": 505.69,
+    "eps_1y": -20.35,
+    "rev_0y": 37.02,
+    "rev_1y": -18.29
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:APD",
+   "ticker": "APD",
+   "yahoo": "APD",
+   "nom": "Air Products and Chemicals, Inc.",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Basic Materials",
+   "industry": "Specialty Chemicals",
+   "is_bank": false,
+   "market_cap": 64376434688,
+   "rsi": 46.6,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 289.0799865722656,
+   "degradation": {
+    "score": 1.0,
+    "signes": [
+     "marge op. 26 → 24 % (trim. a/a)"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 3.658,
+    "op_margin": 24.329,
+    "fcf_margin": -2.21,
+    "roe": 3.191,
+    "roa": 4.802,
+    "current": 1.065,
+    "eps_0y": 6.79,
+    "eps_1y": 8.05,
+    "rev_0y": 4.15,
+    "rev_1y": 7.02
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:CCI",
+   "ticker": "CCI",
+   "yahoo": "CCI",
+   "nom": "Crown Castle Inc.",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Real Estate",
+   "industry": "REIT - Specialty",
+   "is_bank": false,
+   "market_cap": 37804003328,
+   "rsi": 56.4,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 88.8499984741211,
+   "degradation": {
+    "score": 4.0,
+    "signes": [
+     "CA attendu -5 % cette année",
+     "bénéfice trim. -12 % a/a",
+     "CA trim. -7 % a/a",
+     "marge op. 49 → 47 % (trim. a/a)",
+     "dette nette/EBITDA 8.6"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 8.613,
+    "op_margin": 47.821,
+    "fcf_margin": 24.021,
+    "roe": null,
+    "roa": 4.685,
+    "current": 0.231,
+    "eps_0y": 0.01,
+    "eps_1y": 16.9,
+    "rev_0y": -5.44,
+    "rev_1y": 1.67
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
+  },
+  {
+   "tv": "NYSE:SWX",
+   "ticker": "SWX",
+   "yahoo": "SWX",
+   "nom": "Southwest Gas Holdings, Inc.",
+   "origine": "ajout univers 01/01/2027 (CFD Revolut)",
+   "country": "United States",
+   "canada": false,
+   "sector": "Utilities",
+   "industry": "Utilities - Regulated Gas",
+   "is_bank": false,
+   "market_cap": 5864650752,
+   "rsi": 39.8,
+   "rsi_sem_sup70": 0,
+   "palier": "ajout univers sous seuil RSI",
+   "date_cloture": "2027-01-01",
+   "close": 80.88999938964844,
+   "degradation": {
+    "score": 4.0,
+    "signes": [
+     "CA attendu -47 % cette année",
+     "bénéfice trim. -95 % a/a",
+     "CA trim. -6 % a/a",
+     "FCF annuel négatif",
+     "dette nette/EBITDA 4.1"
+    ]
+   },
+   "metrics": {
+    "nd_ebitda": 4.062,
+    "op_margin": 29.547,
+    "fcf_margin": -40.544,
+    "roe": 7.427,
+    "roa": 3.044,
+    "current": 0.886,
+    "eps_0y": 16.65,
+    "eps_1y": 17.13,
+    "rev_0y": -47.15,
+    "rev_1y": 7.67
+   },
+   "cfd_revolut": "confirmé",
+   "ajout_univers": true
   }
  ]
 }

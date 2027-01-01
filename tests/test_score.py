@@ -212,4 +212,4 @@ def test_actifs_a_suivre_exclut_hors():
     assert all(a.get('univers') != 'hors' for a in suivis)
     tvs = {a['tv'] for a in pos}
     assert 'TSE:6954' in tvs and 'NYSE:PKX' in tvs
-    assert len(suivis) == 449  # 447 visibles + 2 positions seulement
+    assert len(suivis) == 459  # 447 visibles + 2 positions seulement + 10 ajouts univers du 01/01/2027
