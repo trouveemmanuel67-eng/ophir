@@ -1,60 +1,7 @@
 {
   "seuil": 75.0,
-  "n": 16,
+  "n": 12,
   "liste": [
-    {
-      "tv": "EURONEXT:EMBH",
-      "yahoo": "EMBH.PA",
-      "nom": "BNP Paribas Easy JPM ESG EMBI Global Diversified UCITS ETF EUR Hedged",
-      "note": 162.0,
-      "display": "162",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -19.8,
-      "section": "Obligations – Dette émergente",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": false
-      },
-      "scale": 250,
-      "tab": "obligations",
-      "signaux": [
-        "MACD hebdo : 24 barres rouges",
-        "Fibonacci 27,3 % (base → plus haut)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
-      ]
-    },
-    {
-      "tv": "NYSE:FCX",
-      "yahoo": "FCX",
-      "nom": "Freeport-McMoRan Inc.",
-      "note": 161.0,
-      "display": "161",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -35.3,
-      "section": "USA – XLB",
-      "montant": 600,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 38,7",
-        "Fibonacci 63,8 % (dernier mouvement)",
-        "MM40 -19,3 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
     {
       "tv": "NYSE:SBSW",
       "yahoo": "SBSW",
@@ -64,7 +11,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 22.7,
+      "av": 22.9,
       "section": "Métaux – Platine",
       "montant": 600,
       "brokers": {
@@ -74,36 +21,8 @@
       "scale": 250,
       "tab": "metaux",
       "signaux": [
-        "Fibonacci 71,7 % (dernier mouvement)",
-        "MM40 -23,2 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "EURONEXT:MAU",
-      "yahoo": "MAU.PA",
-      "nom": "Etablissements Maurel & Prom S.A.",
-      "note": 155.0,
-      "display": "155",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 22.4,
-      "section": "France – Énergie",
-      "montant": 600,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 37,7",
-        "CCI D 11,1",
-        "Fibonacci 64,6 % (dernier mouvement)",
-        "MM40 -21,6 %"
+        "Fibonacci 71,9 % (dernier mouvement)",
+        "MM40 -22,9 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -113,12 +32,12 @@
       "tv": "XETR:XEMB",
       "yahoo": "XEMB.DE",
       "nom": "Xtrackers II J.P. Morgan USD Emerging Markets Bond UCITS ETF 1C - EUR Hedged",
-      "note": 155.0,
-      "display": "155",
+      "note": 154.0,
+      "display": "154",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -8.3,
+      "av": -12.9,
       "section": "Obligations – Dette émergente",
       "montant": 600,
       "brokers": {
@@ -128,8 +47,8 @@
       "scale": 250,
       "tab": "obligations",
       "signaux": [
-        "MACD hebdo : 25 barres rouges",
-        "Fibonacci 21,4 % (base → plus haut)"
+        "MACD hebdo : 26 barres rouges",
+        "Fibonacci 19,8 % (base → plus haut)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
@@ -139,14 +58,14 @@
       "tv": "XETR:CBU1",
       "yahoo": "CBU1.DE",
       "nom": "iShares Broad $ High Yield Corp Bond UCITS ETF EUR Hedged (Acc)",
-      "note": 154.0,
-      "display": "154",
+      "note": 153.0,
+      "display": "153",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 8.1,
+      "av": 6.2,
       "section": "Obligations – High yield (haut rendement)",
-      "montant": 600,
+      "montant": 500,
       "brokers": {
         "revolut": true,
         "xtb": false
@@ -154,61 +73,33 @@
       "scale": 250,
       "tab": "obligations",
       "signaux": [
-        "MACD hebdo : 16 barres rouges",
-        "Fibonacci 14,5 % (base → plus haut)"
+        "MACD hebdo : 17 barres rouges",
+        "Fibonacci 13,4 % (base → plus haut)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
       ]
     },
     {
-      "tv": "LSE:IPLT",
-      "yahoo": "IPLT.L",
-      "nom": "iShares Physical Platinum ETC",
-      "note": 150.0,
-      "display": "150",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 24.3,
-      "section": "Métaux – Platine",
-      "montant": 500,
-      "brokers": {
-        "revolut": false,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "metaux",
-      "signaux": [
-        "RSI hebdo 37,9",
-        "Fibonacci 76,7 % (dernier mouvement)",
-        "MM40 -19,1 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:8PSG",
-      "yahoo": "8PSG.DE",
-      "nom": "Invesco Physical Gold ETC",
+      "tv": "NYSE:NEM",
+      "yahoo": "NEM",
+      "nom": "Newmont Corporation",
       "note": 147.0,
       "display": "147",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 11.3,
-      "section": "Métaux – Or",
+      "av": -20.0,
+      "section": "USA – XLB",
       "montant": 500,
       "brokers": {
         "revolut": true,
-        "xtb": false
+        "xtb": true
       },
       "scale": 250,
-      "tab": "metaux",
+      "tab": "autres",
       "signaux": [
-        "Fibonacci 65,4 % (dernier mouvement)",
-        "MM40 -9,5 %"
+        "Fibonacci 47,0 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -223,7 +114,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -28.3,
+      "av": -29.5,
       "section": "USA – XLB",
       "montant": 500,
       "brokers": {
@@ -233,130 +124,52 @@
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "CCI D 18,3",
-        "Fibonacci 41,3 % (dernier mouvement)",
-        "MM40 -7,0 %"
+        "CCI D 13,2",
+        "Fibonacci 42,4 % (dernier mouvement)",
+        "MM40 -7,1 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ]
     },
     {
-      "tv": "NYSE:NEM",
-      "yahoo": "NEM",
-      "nom": "Newmont Corporation",
-      "note": 145.0,
-      "display": "145",
+      "tv": "XETR:8PSG",
+      "yahoo": "8PSG.DE",
+      "nom": "Invesco Physical Gold ETC",
+      "note": 143.0,
+      "display": "143",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -19.1,
-      "section": "USA – XLB",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 42,3 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "FX:EURAUD",
-      "yahoo": "EURAUD=X",
-      "nom": "Dollar australien",
-      "note": 140.0,
-      "display": "140",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -31.4,
-      "section": "Liquidités – devises",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": null
-      },
-      "scale": 250,
-      "tab": "liquidites",
-      "signaux": [
-        "CCI D 17,6",
-        "Fibonacci 101,3 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "CCI 20 hebdo revenu au-dessus de 0"
-      ]
-    },
-    {
-      "tv": "NYSE:UBER",
-      "yahoo": "UBER",
-      "nom": "Uber Technologies, Inc.",
-      "note": 139.0,
-      "display": "139",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": 4.3,
-      "section": "USA – XLI",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 39,5",
-        "CCI D 9,14",
-        "Fibonacci 103,7 % (dernier mouvement)",
-        "MM40 -12,8 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "XETR:ENDH",
-      "yahoo": "ENDH.DE",
-      "nom": "L&G Emerging Markets Government Bond (USD) 0-5 Year Screened UCITS ETF EUR Hedged Accumulation",
-      "note": 139.0,
-      "display": "139",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -21.3,
-      "section": "Obligations – Dette émergente",
+      "av": 12.2,
+      "section": "Métaux – Or",
       "montant": 500,
       "brokers": {
         "revolut": true,
         "xtb": false
       },
       "scale": 250,
-      "tab": "obligations",
+      "tab": "metaux",
       "signaux": [
-        "MACD hebdo : 14 barres rouges",
-        "Fibonacci 6,1 % (base → plus haut)"
+        "RSI hebdo 38,8",
+        "Fibonacci 67,2 % (dernier mouvement)",
+        "MM40 -10,1 %"
       ],
       "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
+        "Histogramme MACD hebdo en hausse"
       ]
     },
     {
-      "tv": "NYSE:OXY",
-      "yahoo": "OXY",
-      "nom": "Occidental Petroleum Corporation",
-      "note": 138.0,
-      "display": "138",
+      "tv": "NYSE:FCX",
+      "yahoo": "FCX",
+      "nom": "Freeport-McMoRan Inc.",
+      "note": 141.0,
+      "display": "141",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -7.7,
-      "section": "USA – XLE",
+      "av": -31.5,
+      "section": "USA – XLB",
       "montant": 500,
       "brokers": {
         "revolut": true,
@@ -365,9 +178,8 @@
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "CCI D 6,27",
-        "Fibonacci 46,8 % (dernier mouvement)",
-        "MM40 -7,9 %"
+        "Fibonacci 51,8 % (dernier mouvement)",
+        "MM40 -11,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -377,12 +189,12 @@
       "tv": "NYSE:MS",
       "yahoo": "MS",
       "nom": "Morgan Stanley",
-      "note": 137.0,
-      "display": "137",
+      "note": 139.0,
+      "display": "139",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -43.6,
+      "av": -36.6,
       "section": "USA – XLF",
       "montant": 500,
       "brokers": {
@@ -392,10 +204,63 @@
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "RSI hebdo 38,5",
-        "CCI D 14,5",
-        "Fibonacci 66,2 % (dernier mouvement)",
-        "MM40 -13,5 %"
+        "RSI hebdo 36,0",
+        "CCI D 17,8",
+        "Fibonacci 72,2 % (dernier mouvement)",
+        "MM40 -16,2 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NYSE:OXY",
+      "yahoo": "OXY",
+      "nom": "Occidental Petroleum Corporation",
+      "note": 137.0,
+      "display": "137",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 1.9,
+      "section": "USA – XLE",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "CCI D 10,5",
+        "Fibonacci 44,7 % (dernier mouvement)",
+        "MM40 -6,3 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "LSE:IPLT",
+      "yahoo": "IPLT.L",
+      "nom": "iShares Physical Platinum ETC",
+      "note": 132.0,
+      "display": "132",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 22.6,
+      "section": "Métaux – Platine",
+      "montant": 500,
+      "brokers": {
+        "revolut": false,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "metaux",
+      "signaux": [
+        "Fibonacci 73,7 % (dernier mouvement)",
+        "MM40 -15,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -405,12 +270,12 @@
       "tv": "NYSE:DVN",
       "yahoo": "DVN",
       "nom": "Devon Energy Corporation",
-      "note": 132.0,
-      "display": "132",
+      "note": 131.0,
+      "display": "131",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 17.9,
+      "av": 8.8,
       "section": "USA – XLE",
       "montant": 500,
       "brokers": {
@@ -420,9 +285,36 @@
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "CCI D 10,9",
-        "Fibonacci 43,5 % (dernier mouvement)",
-        "MM40 -5,3 %"
+        "CCI D 13,6",
+        "Fibonacci 41,3 % (dernier mouvement)"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NASDAQ:ROST",
+      "yahoo": "ROST",
+      "nom": "Ross Stores, Inc.",
+      "note": 131.0,
+      "display": "131",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -34.3,
+      "section": "USA – XLY",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 39,4",
+        "CCI D 14,8",
+        "Fibonacci 55,1 % (dernier mouvement)",
+        "MM40 -13,4 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -430,540 +322,494 @@
     }
   ],
   "timing_by_tv": {
+    "NASDAQ:BKNG": {
+      "ok": false,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 38,1",
+        "CCI D 12,4",
+        "Fibonacci 140,6 % (dernier mouvement)",
+        "MM40 -14,9 %"
+      ],
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 38.1,
+      "cci": 12.42,
+      "mm40_pct": -14.9,
+      "fib_mvt": 1.4061,
+      "fib_mvt_pct": 140.6,
+      "histo_up": false,
+      "macd_x_signal": false,
+      "cci20": -82.2
+    },
     "NASDAQ:EBAY": {
       "ok": false,
       "surachat": false,
       "signaux": [
-        "RSI hebdo 37,5",
-        "CCI D 1,42",
-        "Fibonacci 57,2 % (dernier mouvement)",
-        "MM40 -9,5 %"
+        "RSI hebdo 35,1",
+        "CCI D 0,00",
+        "Fibonacci 64,4 % (dernier mouvement)",
+        "MM40 -12,4 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
-      "rsi": 37.5,
-      "cci": 1.42,
-      "mm40_pct": -9.54,
-      "fib_mvt": 0.5721,
-      "fib_mvt_pct": 57.2,
+      "rsi": 35.1,
+      "cci": 0.0,
+      "mm40_pct": -12.44,
+      "fib_mvt": 0.6443,
+      "fib_mvt_pct": 64.4,
       "histo_up": false,
       "macd_x_signal": false,
-      "cci20": -127.4
+      "cci20": -144.7
     },
     "NASDAQ:ROST": {
-      "ok": false,
+      "ok": true,
       "surachat": false,
       "signaux": [
-        "RSI hebdo 38,4",
-        "CCI D 10,1",
-        "Fibonacci 56,7 % (dernier mouvement)",
-        "MM40 -14,3 %"
+        "RSI hebdo 39,4",
+        "CCI D 14,8",
+        "Fibonacci 55,1 % (dernier mouvement)",
+        "MM40 -13,4 %"
       ],
-      "signaux_retournement": [],
-      "retournement_ok": false,
-      "rsi": 38.4,
-      "cci": 10.08,
-      "mm40_pct": -14.31,
-      "fib_mvt": 0.5671,
-      "fib_mvt_pct": 56.7,
-      "histo_up": false,
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 39.4,
+      "cci": 14.81,
+      "mm40_pct": -13.38,
+      "fib_mvt": 0.5513,
+      "fib_mvt_pct": 55.1,
+      "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -180.6
+      "cci20": -150.8
     },
     "NYSE:OXY": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "CCI D 6,27",
-        "Fibonacci 46,8 % (dernier mouvement)",
-        "MM40 -7,9 %"
+        "CCI D 10,5",
+        "Fibonacci 44,7 % (dernier mouvement)",
+        "MM40 -6,3 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 44.2,
-      "cci": 6.27,
-      "mm40_pct": -7.88,
-      "fib_mvt": 0.468,
-      "fib_mvt_pct": 46.8,
+      "rsi": 45.3,
+      "cci": 10.47,
+      "mm40_pct": -6.35,
+      "fib_mvt": 0.4469,
+      "fib_mvt_pct": 44.7,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -132.4
+      "cci20": -92.4
     },
     "NYSE:DVN": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "CCI D 10,9",
-        "Fibonacci 43,5 % (dernier mouvement)",
-        "MM40 -5,3 %"
+        "CCI D 13,6",
+        "Fibonacci 41,3 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 47.5,
-      "cci": 10.93,
-      "mm40_pct": -5.3,
-      "fib_mvt": 0.4345,
-      "fib_mvt_pct": 43.5,
+      "rsi": 48.3,
+      "cci": 13.58,
+      "mm40_pct": -3.94,
+      "fib_mvt": 0.4127,
+      "fib_mvt_pct": 41.3,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -85.8
+      "cci20": -57.0
     },
     "NYSE:MS": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "RSI hebdo 38,5",
-        "CCI D 14,5",
-        "Fibonacci 66,2 % (dernier mouvement)",
-        "MM40 -13,5 %"
+        "RSI hebdo 36,0",
+        "CCI D 17,8",
+        "Fibonacci 72,2 % (dernier mouvement)",
+        "MM40 -16,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 38.5,
-      "cci": 14.46,
-      "mm40_pct": -13.48,
-      "fib_mvt": 0.6625,
-      "fib_mvt_pct": 66.2,
+      "rsi": 36.0,
+      "cci": 17.84,
+      "mm40_pct": -16.19,
+      "fib_mvt": 0.7218,
+      "fib_mvt_pct": 72.2,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -91.0
+      "cci20": -100.1
     },
-    "NYSE:UBER": {
-      "ok": true,
+    "NYSE:TT": {
+      "ok": false,
       "surachat": false,
       "signaux": [
-        "RSI hebdo 39,5",
-        "CCI D 9,14",
-        "Fibonacci 103,7 % (dernier mouvement)",
-        "MM40 -12,8 %"
+        "RSI hebdo 37,5",
+        "Fibonacci 99,6 % (dernier mouvement)",
+        "MM40 -15,1 %"
       ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 39.5,
-      "cci": 9.14,
-      "mm40_pct": -12.81,
-      "fib_mvt": 1.0371,
-      "fib_mvt_pct": 103.7,
-      "histo_up": true,
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 37.5,
+      "cci": 34.14,
+      "mm40_pct": -15.08,
+      "fib_mvt": 0.9955,
+      "fib_mvt_pct": 99.6,
+      "histo_up": false,
       "macd_x_signal": false,
-      "cci20": -127.0
+      "cci20": -119.5
+    },
+    "NYSE:UBER": {
+      "ok": false,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 35,8",
+        "CCI D 8,00",
+        "Fibonacci 118,1 % (dernier mouvement)",
+        "MM40 -17,2 %"
+      ],
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 35.8,
+      "cci": 8.0,
+      "mm40_pct": -17.16,
+      "fib_mvt": 1.1811,
+      "fib_mvt_pct": 118.1,
+      "histo_up": false,
+      "macd_x_signal": false,
+      "cci20": -141.1
     },
     "NYSE:FCX": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "RSI hebdo 38,7",
-        "Fibonacci 63,8 % (dernier mouvement)",
-        "MM40 -19,3 %"
+        "Fibonacci 51,8 % (dernier mouvement)",
+        "MM40 -11,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 38.7,
-      "cci": 24.33,
-      "mm40_pct": -19.31,
-      "fib_mvt": 0.6381,
-      "fib_mvt_pct": 63.8,
+      "rsi": 45.7,
+      "cci": 27.31,
+      "mm40_pct": -11.24,
+      "fib_mvt": 0.5181,
+      "fib_mvt_pct": 51.8,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -102.3
+      "cci20": -68.2
     },
     "NYSE:NEM": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 42,3 % (dernier mouvement)"
+        "Fibonacci 47,0 % (dernier mouvement)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 48.8,
-      "cci": 48.71,
-      "mm40_pct": -1.75,
-      "fib_mvt": 0.4229,
-      "fib_mvt_pct": 42.3,
+      "rsi": 47.3,
+      "cci": 46.34,
+      "mm40_pct": -4.31,
+      "fib_mvt": 0.4698,
+      "fib_mvt_pct": 47.0,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -81.5
+      "cci20": -83.4
     },
     "NYSE:CF": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "CCI D 18,3",
-        "Fibonacci 41,3 % (dernier mouvement)",
-        "MM40 -7,0 %"
+        "CCI D 13,2",
+        "Fibonacci 42,4 % (dernier mouvement)",
+        "MM40 -7,1 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 45.4,
-      "cci": 18.32,
-      "mm40_pct": -7.03,
-      "fib_mvt": 0.4132,
-      "fib_mvt_pct": 41.3,
+      "rsi": 44.9,
+      "cci": 13.17,
+      "mm40_pct": -7.1,
+      "fib_mvt": 0.4237,
+      "fib_mvt_pct": 42.4,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -127.9
-    },
-    "EURONEXT:MAU": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 37,7",
-        "CCI D 11,1",
-        "Fibonacci 64,6 % (dernier mouvement)",
-        "MM40 -21,6 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 37.7,
-      "cci": 11.1,
-      "mm40_pct": -21.65,
-      "fib_mvt": 0.6465,
-      "fib_mvt_pct": 64.6,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -111.3
+      "cci20": -111.6
     },
     "XETR:CBK": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "CCI D 9,70",
-        "Fibonacci 69,9 % (dernier mouvement)",
-        "MM40 -9,2 %"
+        "CCI D 19,1",
+        "Fibonacci 62,3 % (dernier mouvement)",
+        "MM40 -6,7 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 42.4,
-      "cci": 9.7,
-      "mm40_pct": -9.23,
-      "fib_mvt": 0.6988,
-      "fib_mvt_pct": 69.9,
+      "rsi": 45.5,
+      "cci": 19.1,
+      "mm40_pct": -6.74,
+      "fib_mvt": 0.6227,
+      "fib_mvt_pct": 62.3,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -111.7
-    },
-    "XETR:AIXA": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 18,1",
-        "Fibonacci 63,6 % (dernier mouvement)",
-        "MM40 -24,6 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 43.9,
-      "cci": 18.09,
-      "mm40_pct": -24.56,
-      "fib_mvt": 0.636,
-      "fib_mvt_pct": 63.6,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -53.9
-    },
-    "XETR:NEM": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 10,6",
-        "Fibonacci 1053,4 % (dernier mouvement)",
-        "MM40 -11,0 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 41.2,
-      "cci": 10.6,
-      "mm40_pct": -11.02,
-      "fib_mvt": 10.5342,
-      "fib_mvt_pct": 1053.4,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -99.1
+      "cci20": -73.9
     },
     "XETR:ELG": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 64,0 % (dernier mouvement)",
-        "MM40 -22,1 %"
+        "Fibonacci 62,9 % (dernier mouvement)",
+        "MM40 -20,7 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 42.0,
-      "cci": 24.21,
-      "mm40_pct": -22.1,
-      "fib_mvt": 0.6405,
-      "fib_mvt_pct": 64.0,
+      "rsi": 43.1,
+      "cci": 30.35,
+      "mm40_pct": -20.7,
+      "fib_mvt": 0.629,
+      "fib_mvt_pct": 62.9,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -54.0
+      "cci20": -48.7
     },
     "NASDAQ:AUPH": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "CCI D 6,55",
-        "MM40 -6,2 %"
+        "RSI hebdo 38,9",
+        "CCI D 9,25",
+        "MM40 -8,9 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 42.4,
-      "cci": 6.55,
-      "mm40_pct": -6.18,
-      "fib_mvt": 0.2632,
-      "fib_mvt_pct": 26.3,
+      "rsi": 38.9,
+      "cci": 9.25,
+      "mm40_pct": -8.92,
+      "fib_mvt": 0.3069,
+      "fib_mvt_pct": 30.7,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -106.9
+      "cci20": -119.1
     },
     "NYSE:FSM": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 61,4 % (dernier mouvement)",
-        "MM40 -14,9 %"
+        "RSI hebdo 39,8",
+        "Fibonacci 65,4 % (dernier mouvement)",
+        "MM40 -18,3 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 41.8,
-      "cci": 26.7,
-      "mm40_pct": -14.92,
-      "fib_mvt": 0.6142,
-      "fib_mvt_pct": 61.4,
+      "rsi": 39.8,
+      "cci": 25.06,
+      "mm40_pct": -18.28,
+      "fib_mvt": 0.6541,
+      "fib_mvt_pct": 65.4,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -87.0
+      "cci20": -88.9
     },
     "NASDAQ:SSRM": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 76,5 % (dernier mouvement)",
-        "MM40 -19,8 %"
+        "RSI hebdo 39,8",
+        "Fibonacci 81,3 % (dernier mouvement)",
+        "MM40 -22,6 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 41.3,
-      "cci": 21.8,
-      "mm40_pct": -19.83,
-      "fib_mvt": 0.7651,
-      "fib_mvt_pct": 76.5,
+      "rsi": 39.8,
+      "cci": 21.34,
+      "mm40_pct": -22.59,
+      "fib_mvt": 0.8129,
+      "fib_mvt_pct": 81.3,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -92.2
+      "cci20": -92.7
     },
     "NYSE:AGI": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 86,6 % (dernier mouvement)",
-        "MM40 -19,7 %"
+        "Fibonacci 89,3 % (dernier mouvement)",
+        "MM40 -21,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 42.9,
-      "cci": 58.28,
-      "mm40_pct": -19.68,
-      "fib_mvt": 0.8658,
-      "fib_mvt_pct": 86.6,
+      "rsi": 41.6,
+      "cci": 55.76,
+      "mm40_pct": -21.25,
+      "fib_mvt": 0.8929,
+      "fib_mvt_pct": 89.3,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -87.4
+      "cci20": -89.9
     },
     "NYSE:B": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 46,5 % (dernier mouvement)",
-        "MM40 -10,5 %"
+        "Fibonacci 48,7 % (dernier mouvement)",
+        "MM40 -12,3 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 44.8,
-      "cci": 37.58,
-      "mm40_pct": -10.48,
-      "fib_mvt": 0.4646,
-      "fib_mvt_pct": 46.5,
+      "rsi": 43.6,
+      "cci": 36.42,
+      "mm40_pct": -12.33,
+      "fib_mvt": 0.4874,
+      "fib_mvt_pct": 48.7,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -96.6
-    },
-    "NYSE:HBM": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "Fibonacci 63,4 % (dernier mouvement)",
-        "MM40 -21,6 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 40.4,
-      "cci": 27.16,
-      "mm40_pct": -21.57,
-      "fib_mvt": 0.6336,
-      "fib_mvt_pct": 63.4,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -88.7
+      "cci20": -92.3
     },
     "AMEX:EQX": {
+      "ok": false,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 75,9 % (dernier mouvement)",
+        "MM40 -21,7 %"
+      ],
+      "signaux_retournement": [],
+      "retournement_ok": false,
+      "rsi": 41.0,
+      "cci": 47.99,
+      "mm40_pct": -21.69,
+      "fib_mvt": 0.7592,
+      "fib_mvt_pct": 75.9,
+      "histo_up": false,
+      "macd_x_signal": false,
+      "cci20": -104.6
+    },
+    "NYSE:CLS": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 74,2 % (dernier mouvement)",
-        "MM40 -20,4 %"
+        "Fibonacci 61,5 % (dernier mouvement)",
+        "MM40 -28,8 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 41.7,
+      "cci": 40.41,
+      "mm40_pct": -28.77,
+      "fib_mvt": 0.6145,
+      "fib_mvt_pct": 61.5,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -67.2
+    },
+    "SIX:VACN": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 36,5",
+        "CCI D 17,4",
+        "Fibonacci 52,6 % (dernier mouvement)",
+        "MM40 -20,0 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 36.5,
+      "cci": 17.4,
+      "mm40_pct": -20.0,
+      "fib_mvt": 0.5261,
+      "fib_mvt_pct": 52.6,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -98.5
+    },
+    "XETR:8PSG": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 38,8",
+        "Fibonacci 67,2 % (dernier mouvement)",
+        "MM40 -10,1 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 38.8,
+      "cci": 53.23,
+      "mm40_pct": -10.08,
+      "fib_mvt": 0.6722,
+      "fib_mvt_pct": 67.2,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -103.5
+    },
+    "LSE:IPLT": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 73,7 % (dernier mouvement)",
+        "MM40 -15,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
       "rsi": 42.0,
-      "cci": 50.27,
-      "mm40_pct": -20.38,
-      "fib_mvt": 0.7415,
-      "fib_mvt_pct": 74.2,
+      "cci": 36.63,
+      "mm40_pct": -15.23,
+      "fib_mvt": 0.7374,
+      "fib_mvt_pct": 73.7,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -107.3
-    },
-    "NYSE:CLS": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "Fibonacci 60,1 % (dernier mouvement)",
-        "MM40 -27,7 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 42.3,
-      "cci": 32.79,
-      "mm40_pct": -27.67,
-      "fib_mvt": 0.6006,
-      "fib_mvt_pct": 60.1,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -59.9
-    },
-    "SIX:VACN": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 36,2",
-        "CCI D 12,9",
-        "Fibonacci 53,0 % (dernier mouvement)",
-        "MM40 -20,3 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 36.2,
-      "cci": 12.92,
-      "mm40_pct": -20.34,
-      "fib_mvt": 0.5299,
-      "fib_mvt_pct": 53.0,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -106.0
-    },
-    "XETR:8PSG": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "Fibonacci 65,4 % (dernier mouvement)",
-        "MM40 -9,5 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 40.0,
-      "cci": 51.87,
-      "mm40_pct": -9.49,
-      "fib_mvt": 0.6539,
-      "fib_mvt_pct": 65.4,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -100.6
-    },
-    "LSE:IPLT": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "RSI hebdo 37,9",
-        "Fibonacci 76,7 % (dernier mouvement)",
-        "MM40 -19,1 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ],
-      "retournement_ok": true,
-      "rsi": 37.9,
-      "cci": 25.98,
-      "mm40_pct": -19.12,
-      "fib_mvt": 0.7666,
-      "fib_mvt_pct": 76.7,
-      "histo_up": true,
-      "macd_x_signal": false,
-      "cci20": -84.2
+      "cci20": -57.6
     },
     "NYSE:SBSW": {
       "ok": true,
       "surachat": false,
       "signaux": [
-        "Fibonacci 71,7 % (dernier mouvement)",
-        "MM40 -23,2 %"
+        "Fibonacci 71,9 % (dernier mouvement)",
+        "MM40 -22,9 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
       ],
       "retournement_ok": true,
-      "rsi": 40.9,
-      "cci": 29.65,
-      "mm40_pct": -23.17,
-      "fib_mvt": 0.7169,
-      "fib_mvt_pct": 71.7,
+      "rsi": 40.7,
+      "cci": 28.0,
+      "mm40_pct": -22.88,
+      "fib_mvt": 0.7193,
+      "fib_mvt_pct": 71.9,
       "histo_up": true,
       "macd_x_signal": false,
-      "cci20": -98.7
+      "cci20": -87.7
     },
     "XETR:TRD3": {
       "ok": false,
@@ -974,8 +820,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.6031,
-      "fib_mvt_pct": 60.3,
+      "fib_mvt": 0.5706,
+      "fib_mvt_pct": 57.1,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -989,8 +835,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.9183,
-      "fib_mvt_pct": 91.8,
+      "fib_mvt": 0.9162,
+      "fib_mvt_pct": 91.6,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1004,8 +850,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.652,
-      "fib_mvt_pct": 65.2,
+      "fib_mvt": 0.6476,
+      "fib_mvt_pct": 64.8,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1019,8 +865,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.6818,
-      "fib_mvt_pct": 68.2,
+      "fib_mvt": 0.6892,
+      "fib_mvt_pct": 68.9,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1034,8 +880,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.6862,
-      "fib_mvt_pct": 68.6,
+      "fib_mvt": 0.6923,
+      "fib_mvt_pct": 69.2,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1049,9 +895,9 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.8461,
-      "fib_mvt_pct": 84.6,
-      "histo_up": false,
+      "fib_mvt": 0.8306,
+      "fib_mvt_pct": 83.1,
+      "histo_up": true,
       "macd_x_signal": null,
       "cci20": null
     },
@@ -1064,8 +910,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.8572,
-      "fib_mvt_pct": 85.7,
+      "fib_mvt": 0.8509,
+      "fib_mvt_pct": 85.1,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1079,7 +925,7 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.7042,
+      "fib_mvt": 0.7039,
       "fib_mvt_pct": 70.4,
       "histo_up": false,
       "macd_x_signal": null,
@@ -1094,7 +940,7 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.6382,
+      "fib_mvt": 0.6385,
       "fib_mvt_pct": 63.8,
       "histo_up": false,
       "macd_x_signal": null,
@@ -1109,8 +955,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.6695,
-      "fib_mvt_pct": 67.0,
+      "fib_mvt": 0.6686,
+      "fib_mvt_pct": 66.9,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1119,8 +965,8 @@
       "ok": true,
       "surachat": false,
       "signaux": [
-        "MACD hebdo : 16 barres rouges",
-        "Fibonacci 14,5 % (base → plus haut)"
+        "MACD hebdo : 17 barres rouges",
+        "Fibonacci 13,4 % (base → plus haut)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
@@ -1129,8 +975,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.1455,
-      "fib_mvt_pct": 14.5,
+      "fib_mvt": 0.134,
+      "fib_mvt_pct": 13.4,
       "histo_up": true,
       "macd_x_signal": null,
       "cci20": null
@@ -1144,7 +990,7 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.9813,
+      "fib_mvt": 0.9812,
       "fib_mvt_pct": 98.1,
       "histo_up": false,
       "macd_x_signal": null,
@@ -1159,8 +1005,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.7929,
-      "fib_mvt_pct": 79.3,
+      "fib_mvt": 0.7834,
+      "fib_mvt_pct": 78.3,
       "histo_up": true,
       "macd_x_signal": null,
       "cci20": null
@@ -1169,8 +1015,8 @@
       "ok": true,
       "surachat": false,
       "signaux": [
-        "MACD hebdo : 25 barres rouges",
-        "Fibonacci 21,4 % (base → plus haut)"
+        "MACD hebdo : 26 barres rouges",
+        "Fibonacci 19,8 % (base → plus haut)"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
@@ -1179,49 +1025,24 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.2137,
-      "fib_mvt_pct": 21.4,
-      "histo_up": true,
-      "macd_x_signal": null,
-      "cci20": null
-    },
-    "XETR:ENDH": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "MACD hebdo : 14 barres rouges",
-        "Fibonacci 6,1 % (base → plus haut)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
-      ],
-      "retournement_ok": true,
-      "rsi": null,
-      "cci": null,
-      "mm40_pct": null,
-      "fib_mvt": 0.0606,
-      "fib_mvt_pct": 6.1,
+      "fib_mvt": 0.1981,
+      "fib_mvt_pct": 19.8,
       "histo_up": true,
       "macd_x_signal": null,
       "cci20": null
     },
     "EURONEXT:EMBH": {
-      "ok": true,
+      "ok": false,
       "surachat": false,
-      "signaux": [
-        "MACD hebdo : 24 barres rouges",
-        "Fibonacci 27,3 % (base → plus haut)"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse (barres rouges qui raccourcissent)"
-      ],
-      "retournement_ok": true,
+      "signaux": [],
+      "signaux_retournement": [],
+      "retournement_ok": false,
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.2732,
-      "fib_mvt_pct": 27.3,
-      "histo_up": true,
+      "fib_mvt": 0.2905,
+      "fib_mvt_pct": 29.0,
+      "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
     },
@@ -1234,8 +1055,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.8164,
-      "fib_mvt_pct": 81.6,
+      "fib_mvt": 0.8206,
+      "fib_mvt_pct": 82.1,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1249,8 +1070,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.8115,
-      "fib_mvt_pct": 81.2,
+      "fib_mvt": 0.8157,
+      "fib_mvt_pct": 81.6,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1264,8 +1085,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.8793,
-      "fib_mvt_pct": 87.9,
+      "fib_mvt": 0.881,
+      "fib_mvt_pct": 88.1,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1279,8 +1100,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.8256,
-      "fib_mvt_pct": 82.6,
+      "fib_mvt": 0.8304,
+      "fib_mvt_pct": 83.0,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1294,8 +1115,8 @@
       "rsi": null,
       "cci": null,
       "mm40_pct": null,
-      "fib_mvt": 0.963,
-      "fib_mvt_pct": 96.3,
+      "fib_mvt": 0.9695,
+      "fib_mvt_pct": 97.0,
       "histo_up": false,
       "macd_x_signal": null,
       "cci20": null
@@ -1304,13 +1125,13 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -14,2 %"
+        "MM40 -15,2 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -14.25,
+      "mm40_pct": -15.16,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
@@ -1321,38 +1142,18 @@
       "ok": false,
       "surachat": false,
       "signaux": [
-        "MM40 -19,1 %"
+        "MM40 -14,4 %"
       ],
       "signaux_retournement": [],
       "retournement_ok": false,
       "rsi": null,
       "cci": null,
-      "mm40_pct": -19.12,
+      "mm40_pct": -14.37,
       "fib_mvt": null,
       "fib_mvt_pct": null,
       "histo_up": null,
       "macd_x_signal": null,
       "cci20": null
-    },
-    "FX:EURAUD": {
-      "ok": true,
-      "surachat": false,
-      "signaux": [
-        "CCI D 17,6",
-        "Fibonacci 101,3 % (dernier mouvement)"
-      ],
-      "signaux_retournement": [
-        "CCI 20 hebdo revenu au-dessus de 0"
-      ],
-      "retournement_ok": true,
-      "rsi": 47.2,
-      "cci": 17.61,
-      "mm40_pct": -0.6,
-      "fib_mvt": 1.0126,
-      "fib_mvt_pct": 101.3,
-      "histo_up": false,
-      "macd_x_signal": false,
-      "cci20": 91.5
     }
   }
 }
