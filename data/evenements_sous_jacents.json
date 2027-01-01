@@ -1,8 +1,8 @@
 {
   "titre": "Détection d'événements SOUS-JACENTS non médiatisés",
-  "maj": "2026-12-31T06:50:00+01:00",
-  "maj_label": "31 décembre 2026, 6 h 50 (heure de Paris)",
-  "horizon": "90 jours (jusqu'au 31 mars 2027)",
+  "maj": "2027-01-01T06:55:00+01:00",
+  "maj_label": "1er janvier 2027, 6 h 55 (heure de Paris)",
+  "horizon": "90 jours (jusqu'au 1er avril 2027)",
   "avertissement": "estimations à partir de signaux faibles, pas des prévisions ; aucun conseil d'achat ou de vente",
   "methode": [
     "Veille du 23 décembre 2026 : lectures publiques X (comptages sur 7 jours, 16 décembre au 23 décembre 6 h 06, heure de Paris ; recherche de posts depuis le 21 décembre), recherche web (dont Reddit), FRED (BAMLH0A0HYM2 à 3,57 % au 21 décembre), AltsWire / Bloomberg / Reuters (Apollo Debt Solutions BDC et Oaktree, 21 décembre), ministère taïwanais de la Défense via l'université Sun Yat-sen (relevé du 23 décembre : 114 sorties aériennes et 152 navires PLAN depuis le 1er décembre), USDA APHIS (page Current Status mise à jour le 22 décembre) et KSAT (316 cas au Texas dont 116 actifs, 3e cas dans le comté de Bexar, 22 décembre), OMS / presse internationale (MERS en Chine, écarté car fortement médiatisé : 18 214 posts X en 7 jours).",
@@ -10,7 +10,8 @@
     "Probabilités subjectives sur 90 jours : non calibrées, sans modèle prédictif ni backtest ; ce ne sont pas des fréquences observées ou des probabilités de marché. La confiance porte sur le scénario, pas seulement sur l'existence des faits. Les événements sont indépendants : leurs pourcentages ne doivent pas totaliser 100 %.",
     "Médiatisation : échantillon exploratoire de requêtes X (16 décembre au 23 décembre 6 h 06, heure de Paris), complété par recherche web. Les comptes dépendent fortement des mots-clés ; la comparaison à « Fed hike » (8 085 posts) est indicative, pas un indicateur normalisé ni une preuve de faible couverture mondiale. Aucun recensement exhaustif des grands médias n'est disponible.",
     "Trois fenêtres de surveillance par scénario, reliées à des échéances connues ou à un précédent daté. Il n'existe pas de base vérifiable pour désigner les trois dates de déclenchement les plus probables. Une échéance est un point de contrôle, pas une prédiction ; aucune probabilité n'est attribuée aux dates.",
-    "Veille du 30 décembre 2026 : recherches X depuis le 23 décembre, lecture des posts des dernières 24 h et comptages X sur 7 jours, recherche web dont Reddit, SEC (via les suivis de fonds), CrowdfundedWealth, AltsWire, USDA APHIS, GAO, OMS, ProMED, ISW, Taiwan News, Federal Register et FRED. Marchés au 29 décembre (Yahoo) : S&P 500 à 7 393,40 (−0,34 % sur la séance), VIX à 15,55, MOVE à 89,14 ; spread high yield à 3,52 % le 28 décembre."
+    "Veille du 30 décembre 2026 : recherches X depuis le 23 décembre, lecture des posts des dernières 24 h et comptages X sur 7 jours, recherche web dont Reddit, SEC (via les suivis de fonds), CrowdfundedWealth, AltsWire, USDA APHIS, GAO, OMS, ProMED, ISW, Taiwan News, Federal Register et FRED. Marchés au 29 décembre (Yahoo) : S&P 500 à 7 393,40 (−0,34 % sur la séance), VIX à 15,55, MOVE à 89,14 ; spread high yield à 3,52 % le 28 décembre.",
+    "Veille du 1er janvier 2027 : Taiwan Strait Watch (relevé du 1er janvier), Taiwan News (31 décembre), Al Jazeera/AP (discours de Xi, 31 décembre), CrowdfundedWealth (mis à jour le 31 décembre), USDA APHIS (page modifiée le 31 décembre), TPR, OMS Disease Outbreak News (dernier avis le 20 décembre), comptages X sur 7 jours et FRED (spread high yield à 3,56 % le 30 décembre). Bourses fermées le 1er janvier."
   ],
   "evenements": [
     {
@@ -20,10 +21,10 @@
       "titre_court": "Blocus ou quarantaine de Taïwan",
       "categorie": "Géopolitique / guerre",
       "score": 81,
-      "probabilite": 37,
+      "probabilite": 36,
       "confiance": "faible",
-      "resume": "Le 29 décembre, les garde-côtes taïwanais ont repoussé quatre navires des garde-côtes chinois des eaux réglementées de Kinmen ; ils sont partis sans qu'une inspection de navire marchand soit rapportée. Dans les 24 h précédant le 30 décembre 6 h (heure de Taïwan), Taïwan relève 5 aéronefs chinois, 5 navires de guerre et 1 navire officiel. La Chine envisagerait de nouveaux contrôles sur les terres rares après le vote américain sur les contrôles à l'exportation.",
-      "resume_court": "Retour de quatre garde-côtes chinois à Kinmen le 29 décembre ; ils sont repartis après avertissements.",
+      "resume": "Dans les 24 h précédant le 1er janvier 6 h (heure de Taïwan), Taïwan n'a relevé aucun aéronef chinois, mais 5 navires de guerre. Le 31 décembre, Xi Jinping a appelé les Taïwanais à soutenir la « réunification », sur un ton plus doux qu'il y a un an. Aucune nouvelle inspection de navire marchand n'a été trouvée.",
+      "resume_court": "Aucun avion chinois autour de Taïwan au 1er janvier, mais 5 navires de guerre ; ton plus doux de Xi.",
       "evenement_mesure": "Un exercice militaire chinois nommé simulant un blocus, ou une inspection/quarantaine effective de navires à destination de Taïwan, d'ici le 1er mars 2027.",
       "actifs": [
         "Semi-conducteurs (TSM, ASML, NVDA, AMD, SOXX)",
@@ -35,37 +36,37 @@
       ],
       "mediatisation": {
         "niveau": "partielle / non établie",
-        "mesure": "66 posts X sur 7 jours, du 24 décembre 2026 au 31 décembre 2026 6 h 38 (heure de Paris), sur « Taiwan (blockade OR quarantine) coast guard » : 2 le 24, 2 le 25, 4 le 26, 15 le 27, 14 le 28, 6 le 29, 16 le 30, 7 le 31 (31 partiel), jours UTC de décembre, contre 9328 pour « Fed hike ».",
+        "mesure": "73 posts X sur 7 jours, du 25 décembre 2026 6 h 41 au 1er janvier 2027 6 h 41 (heure de Paris), sur « Taiwan (blockade OR quarantine) coast guard » : 2 (25 déc., partiel), 4 le 26, 15 le 27, 14 le 28, 6 le 29, 16 le 30, 14 le 31, 2 le 1er janv. (partiel), jours UTC, contre 1595 pour « Fed hike ».",
         "pourquoi": "La pression des garde-côtes est un angle spécialisé suivi par CSIS, ISW et le Taiwan Security Monitor. Le risque Taïwan est largement connu et les élections ont été couvertes par AP et Reuters : le faible comptage porte sur cet angle précis, pas sur Taïwan en général.",
         "requete_x": "Taiwan (blockade OR quarantine) coast guard"
       },
       "signaux": [
-        "Le 29 décembre 2026, vers 15 h à Taïwan (8 h à Paris), quatre navires des garde-côtes chinois sont entrés dans les eaux réglementées de Kinmen ; les garde-côtes taïwanais les ont suivis et avertis par radio, et ils sont repartis peu après 17 h, heure de Taïwan (Taiwan News, 29 décembre 2026). Selon Taiwan Monitor, c'était la quatrième incursion de ce type en décembre.",
-        "Le ministère taïwanais de la Défense relève, dans les 24 h précédant le 30 décembre 2026 à 6 h (heure de Taïwan, soit 29 décembre 23 h à Paris), 5 aéronefs de l'APL dont 4 ayant franchi la ligne médiane ou pénétré dans l'ADIZ, 5 navires de guerre et 1 navire officiel (Taiwan Strait Watch, 30 décembre 2026).",
-        "La Chine aurait annoncé envisager de nouveaux contrôles étendus à l'exportation de terres rares, en représailles à la loi américaine sur les contrôles à l'exportation votée le 21 décembre (ISW d'après Reuters, 29 décembre 2026).",
-        "Taipei condamne le 27 décembre l'opération chinoise du 23 au 26 décembre à l'est de Taïwan : selon le Taipei Times, du personnel chinois aurait dans certains cas abordé et inspecté des navires de passage ; la CGA a envoyé 5 patrouilleurs et demandé aux navires marchands d'ignorer les ordres chinois (Taipei Times, 28 décembre 2026).",
-        "Contre-signal : l'activité aérienne du 30 décembre (5 aéronefs) est inférieure à celle du 29 décembre (7) et à la moyenne des sept jours précédents (7,9). Les navires chinois de Kinmen sont repartis le 29 décembre ; aucune nouvelle inspection de navire marchand n'est rapportée dans ces relevés (Taiwan Strait Watch ; Taiwan News).",
-        "Contre-signal : les États-Unis et la Chine ont prolongé leur trêve commerciale de six mois, jusqu'au 10 juillet 2027 ; Pékin l'a confirmé le 24 décembre 2026 (Skillings, 28 décembre 2026)."
+        "Dans les 24 h précédant le 1er janvier 2027 à 6 h (heure de Taïwan, soit 31 décembre 23 h à Paris), le ministère taïwanais de la Défense n'a relevé aucun aéronef de l'APL, mais 5 navires de guerre et aucun navire officiel ; la moyenne des 7 jours précédents était de 3,0 sorties par jour (Taiwan Strait Watch, 1er janvier 2027).",
+        "Le 31 décembre 2026, dans les 24 h précédant 6 h (heure de Taïwan), Taïwan avait relevé 1 drone militaire chinois entré dans l'ADIZ sud-ouest, 7 navires de guerre et 5 navires des garde-côtes (Taiwan News, 31 décembre 2026).",
+        "Le 31 décembre 2026, dans son discours du Nouvel An, Xi Jinping a appelé « plus de compatriotes de Taïwan » à soutenir la « réunification », sans calendrier, sur un ton plus doux que l'an dernier où il la disait « inarrêtable » (Al Jazeera et AP, 31 décembre 2026).",
+        "Le 29 décembre 2026, quatre navires des garde-côtes chinois étaient entrés dans les eaux réglementées de Kinmen avant d'être repoussés ; Taipei avait condamné le 27 décembre l'opération chinoise du 23 au 26 décembre à l'est de Taïwan, où des inspections de navires ont été rapportées (Taiwan News, 29 décembre ; Taipei Times, 28 décembre 2026).",
+        "Contre-signal : aucun aéronef chinois le 1er janvier, contre 5 navires de guerre seulement ; aucune nouvelle inspection de navire marchand ni exercice de blocus nommé n'a été trouvé depuis le 29 décembre (Taiwan Strait Watch).",
+        "Contre-signal : le ton du discours de Xi le 31 décembre est plus doux que celui de l'année précédente (Al Jazeera, 31 décembre 2026)."
       ],
       "sources": [
         {
-          "nom": "Taiwan Strait Watch (relevé MND du 30 décembre : 5 aéronefs, 5 navires APL, 1 navire officiel)",
+          "nom": "Taiwan Strait Watch (relevé MND du 1er janvier : 0 aéronef, 5 navires APL)",
           "url": "https://taiwanstraitwatch.org/today/",
-          "date": "2026-12-30"
+          "date": "2027-01-01"
+        },
+        {
+          "nom": "Taiwan News (1 drone, 7 navires de guerre et 5 garde-côtes au relevé du 31 décembre)",
+          "url": "https://www.taiwannews.com.tw/news/6494886",
+          "date": "2026-12-31"
+        },
+        {
+          "nom": "Al Jazeera / AP (discours du Nouvel An de Xi Jinping sur Taïwan)",
+          "url": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address",
+          "date": "2026-12-31"
         },
         {
           "nom": "Taiwan News (quatre garde-côtes chinois repoussés de Kinmen)",
           "url": "https://www.taiwannews.com.tw/news/6494304",
-          "date": "2026-12-29"
-        },
-        {
-          "nom": "Taipei Times (Taipei condamne l'opération chinoise ; inspections de navires rapportées)",
-          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/28/2003870208",
-          "date": "2026-12-27"
-        },
-        {
-          "nom": "ISW (China & Taiwan Update : contrôles à l'exportation et terres rares)",
-          "url": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-29-2026/",
           "date": "2026-12-29"
         }
       ],
@@ -126,8 +127,8 @@
       "score": 81,
       "probabilite": 27,
       "confiance": "faible",
-      "resume": "Ares Strategic Income Fund a reçu des demandes de retrait pour 11,9 % de ses parts (13,1 % en septembre) et Apollo plafonne toujours ses rachats. Le spread high yield américain (FRED BAMLH0A0HYM2) recule légèrement à 3,52 % le 28 décembre, et la BDC non cotée de Goldman Sachs a finalisé un financement de 500,5 M$. Le stress sur les prêts reste élevé : 2,93 Md$ de prêts ont basculé en paiement en nature selon Octus.",
-      "resume_court": "Les retraits restent rationnés chez Ares et Apollo, mais le financement du crédit privé demeure accessible.",
+      "resume": "Les offres de rachat de KKR (30 décembre) et de Blue Owl et Barings (31 décembre) sont closes, mais aucun résultat n'était publié au 31 décembre. Le spread high yield américain (FRED BAMLH0A0HYM2) remonte à 3,56 % le 30 décembre, après 3,51 % le 29. Cinq des dix fonds suivis ont réduit les demandes de retrait en décembre, en payant environ 38 % à 55 % de chaque demande.",
+      "resume_court": "Offres de décembre closes sans résultat publié ; le spread high yield remonte légèrement à 3,56 %.",
       "evenement_mesure": "Au moins un fonds de crédit privé non coté de plus de 5 Md$ suspend ses rachats, n'honore pas son offre trimestrielle ou annonce une baisse marquée de sa valeur liquidative, d'ici le 1er mars 2027.",
       "actifs": [
         "BDC cotées (ARCC, BXSL, OBDC, GSBD)",
@@ -137,23 +138,23 @@
       ],
       "mediatisation": {
         "niveau": "angle spécialisé, couverture partielle",
-        "mesure": "160 posts X sur 7 jours, du 24 décembre 2026 au 31 décembre 2026 6 h 38 (heure de Paris), sur « (private credit) (redemptions OR gated OR prorated) » : 31 le 24, 11 le 25, 15 le 26, 11 le 27, 35 le 28, 36 le 29, 18 le 30, 3 le 31 (31 partiel), jours UTC de décembre, contre 9328 pour « Fed hike ».",
+        "mesure": "144 posts X sur 7 jours, du 25 décembre 2026 6 h 41 au 1er janvier 2027 6 h 41 (heure de Paris), sur « (private credit) (redemptions OR gated OR prorated) » : 8 (25 déc., partiel), 15 le 26, 11 le 27, 35 le 28, 36 le 29, 18 le 30, 20 le 31, 1 le 1er janv. (partiel), jours UTC, contre 1595 pour « Fed hike ».",
         "pourquoi": "Le crédit privé est connu des grands médias. L'angle retenu est le calendrier des offres de rachat, le rationnement et la décote sur le marché secondaire ; l'attention X reste faible par rapport au témoin « Fed hike », avec 35 posts le 28 décembre et 36 le 29 autour de la publication d'Ares.",
         "requete_x": "(private credit) (redemptions OR gated OR prorated)"
       },
       "signaux": [
-        "Ares Strategic Income Fund (ASIF), formulaire SEC déposé le 28 décembre 2026 : demandes de rachat préliminaires de 11,9 % des parts, contre 13,1 % en septembre ; part servie estimée à 42,1 %, contre 38,2 % au trimestre précédent (SEC ; CrowdfundedWealth, 28 décembre 2026).",
-        "Bilan fin 2026 : Octus recense 50 emprunteurs ayant basculé 2,93 Md$ de prêts en paiement en nature (PIK), et Morningstar DBRS anticipe fusions de BDC, cessions d'actifs et baisses de dividendes en 2027 (Reuters, 24 décembre 2026).",
-        "Apollo Debt Solutions BDC a encore plafonné ses rachats du 4e trimestre (13,3 % demandés, 5 % servis, ~700 M$ rachetés) après les plafonnements de Blue Owl au 3e trimestre (Reuters, 21 et 24 décembre 2026).",
-        "Contre-signal : Reuters (24 décembre 2026) note qu'en fin d'année les demandes de rachat se calment, même si le stress sur les prêts augmente ; BCRED à environ 9 % de demandes au T4 contre 10 % au T3 (Bankers by Day, 26 décembre).",
-        "Contre-signal : le spread high yield américain (FRED BAMLH0A0HYM2) recule encore à 3,51 % le 29 décembre 2026, contre 3,52 % le 28 décembre et 3,91 % le 15 décembre ; le marché du crédit coté ne montre pas de tension.",
-        "Contre-signal : Goldman Sachs Private Credit Corp., BDC non cotée, a clôturé un financement titrisé (CLO) de 500,5 M$ à 1,30 point au-dessus du SOFR, signe que l'accès au financement reste ouvert (AltsWire, 29 décembre 2026)."
+        "Au 31 décembre 2026, les offres de rachat de KKR (K-FIT et K-FITS, closes le 30 décembre) et de Blue Owl (OCIC et OTIC) et Barings (BPCC), closes le 31 décembre, n'avaient encore aucun résultat publié ; seule celle de Carlyle reste ouverte, jusqu'au 5 janvier 2027 (CrowdfundedWealth, mis à jour le 31 décembre 2026).",
+        "En décembre 2026, cinq des dix fonds de crédit privé suivis ont réduit les demandes de retrait, en payant environ 38 % à 55 % de chaque demande ; Ares Strategic Income Fund a servi 42,1 % (résultat final déposé le 29 décembre) (CrowdfundedWealth, 31 décembre 2026).",
+        "Apollo Debt Solutions BDC a encore plafonné ses rachats du 4e trimestre (13,3 % demandés, 5 % servis) ; Octus recense 2,93 Md$ de prêts basculés en paiement en nature (Reuters, 21 et 24 décembre 2026).",
+        "Contre-signal : Reuters (24 décembre 2026) note qu'en fin d'année les demandes de rachat se calment, même si le stress sur les prêts augmente.",
+        "Signal à surveiller : le spread high yield américain (FRED BAMLH0A0HYM2) remonte à 3,56 % le 30 décembre 2026, contre 3,51 % le 29 décembre, mais reste loin des 3,91 % du 15 décembre ; le marché du crédit coté ne montre pas de tension forte.",
+        "Contre-signal : Goldman Sachs Private Credit Corp. a clôturé un financement titrisé de 500,5 M$, signe que l'accès au financement restait ouvert (AltsWire, 29 décembre 2026)."
       ],
       "sources": [
         {
-          "nom": "CrowdfundedWealth (suivi des rachats du crédit privé, maj 28 décembre)",
+          "nom": "CrowdfundedWealth (suivi des rachats du crédit privé, maj 31 décembre)",
           "url": "https://www.crowdfundedwealth.com/articles/private-credit-fund-redemptions-tracker-2026",
-          "date": "2026-12-28"
+          "date": "2026-12-31"
         },
         {
           "nom": "Reuters (bilan crédit privé, PIK 2,93 Md$ et BDC 2027)",
@@ -173,12 +174,12 @@
       ],
       "dates": [
         {
-          "fenetre": "30 – 31 déc. 2026",
-          "debut": "2026-12-30",
-          "fin": "2026-12-31",
-          "fait": "Clôture de l'offre de KKR FS Income Trust (30 décembre, 23 h 59 heure de New York, environ 5 % des parts, Schedule TO-I du 1er décembre) puis des deux fonds Blue Owl (31 décembre ; 12,8 % et 29,8 % servis au 3e trimestre).",
+          "fenetre": "5 janv. 2027",
+          "debut": "2027-01-05",
+          "fin": "2027-01-05",
+          "fait": "Clôture de l'offre de rachat de Carlyle, la dernière offre de décembre encore ouverte ; les résultats de KKR, Blue Owl et Barings, attendus début janvier, diront quelle part des demandes a été servie. Point de contrôle, pas une prédiction.",
           "source": "https://www.crowdfundedwealth.com/articles/private-credit-fund-redemptions-tracker-2026",
-          "label": "rachats Blue Owl"
+          "label": "Carlyle"
         },
         {
           "fenetre": "14 janv. 2027",
@@ -229,11 +230,11 @@
       "titre": "Lucilie bouchère (screwworm) : flambée au sud des États-Unis, risque de nouvelle fermeture aux bovins mexicains",
       "titre_court": "Lucilie bouchère au sud des États-Unis",
       "categorie": "Épizootie / réglementation",
-      "score": 68,
+      "score": 67,
       "probabilite": 48,
       "confiance": "faible",
-      "resume": "Les derniers bilans consultés restent à 329 animaux infestés aux États-Unis, la dernière infestation ayant été confirmée le 24 décembre chez des bovins du comté texan de Jim Hogg. Les infestations actives sont passées de 116 le 19 décembre à 95 le 28 décembre. Les restrictions de déplacement s'appliquent aussi aux animaux de concours à l'approche de la saison. Aucune nouvelle suspension des importations de bovins mexicains n'a été trouvée ; la réouverture de Del Rio reste prévue le 25 janvier.",
-      "resume_court": "329 cas aux États-Unis, sans nouveau cas depuis le 24 décembre ; les cas actifs reculent.",
+      "resume": "Le bilan consulté reste à 329 animaux infestés aux États-Unis, sans nouveau cas confirmé trouvé après le 24 décembre. Des messages citant l'USDA font état de 93 cas actifs au 30 décembre, contre 95 le 28 décembre. La page USDA a été mise à jour le 31 décembre, sans nouveau chiffre lisible dans le texte. Aucune nouvelle suspension des importations de bovins mexicains ; Del Rio reste prévu le 25 janvier.",
+      "resume_court": "329 cas aux États-Unis, sans nouveau cas trouvé depuis le 24 décembre ; les cas actifs restent autour de 93.",
       "evenement_mesure": "L'USDA suspend de nouveau des importations de bovins mexicains, ou des cas apparaissent dans les grandes zones d'engraissement du Texas, d'ici le 1er mars 2027.",
       "actifs": [
         "Futures bovins (Live Cattle LE, Feeder Cattle GF)",
@@ -243,18 +244,17 @@
       ],
       "mediatisation": {
         "niveau": "couvert par AP, Reuters, Bloomberg et la presse agricole",
-        "mesure": "455 posts X sur 7 jours, du 24 décembre 2026 au 31 décembre 2026 6 h 38 (heure de Paris), sur « screwworm » : 99 le 24, 27 le 25, 31 le 26, 17 le 27, 31 le 28, 110 le 29, 132 le 30, 8 le 31 (31 partiel), jours UTC de décembre, contre 9328 pour « Fed hike ».",
+        "mesure": "586 posts X sur 7 jours, du 25 décembre 2026 6 h 41 au 1er janvier 2027 6 h 41 (heure de Paris), sur « screwworm » : 20 (25 déc., partiel), 31 le 26, 17 le 27, 31 le 28, 110 le 29, 132 le 30, 221 le 31, 24 le 1er janv. (partiel), jours UTC, contre 1595 pour « Fed hike ».",
         "pourquoi": "AP (15 décembre), Bloomberg (12 décembre), Reuters et la presse texane suivent les cas : ce n'est pas un événement caché. L'attention X est remontée le 29 décembre, avec des articles sur la faune sauvage, les déplacements d'animaux et le manque de personnel à l'USDA. Le sujet reste dans le Top 3 faute de candidat moins médiatisé de score équivalent ; le risque d'une nouvelle pause des importations reste une hypothèse sectorielle.",
         "requete_x": "screwworm"
       },
       "signaux": [
-        "Wilson, Karnes et Bexar sont des zones infestées à l'approche de la saison des concours d'élevage ; les animaux d'exposition venant d'une zone infestée doivent obtenir un laissez-passer d'inspection de 14 jours avant de quitter leur site (Wilson County News, 29 décembre 2026).",
-        "Un rapport du GAO publié le 22 décembre 2026 indique que les effectifs de l'APHIS ont baissé de 21 %, de 8 637 fin 2024 à 6 856 au 30 juin 2026, ce qui pourrait gêner la réponse aux épidémies animales (GAO ; Feed & Grain, 28 décembre 2026).",
-        "La Texas Animal Health Commission maintient des restrictions aux déplacements d'animaux dans certaines zones du Texas, dont une partie de la région de San Antonio (TPR, 28 décembre 2026).",
-        "L'USDA APHIS publie le 28 décembre 2026 au Federal Register une demande de renouvellement de la collecte d'informations sur l'inspection et la surveillance des sites pour la lucilie bouchère ; il s'agit d'une démarche administrative (Federal Register / GovInfo, 28 décembre 2026).",
-        "Accélération confirmée : 329 cas animaux aux États-Unis au 24 décembre (273 au Texas, 47 au Nouveau-Mexique, 9 en Arizona), dont 128 en 23 jours de décembre — déjà au-dessus des 112 de tout novembre ; 66 % chez les bovins (GenomicEpi / USDA APHIS, 24 décembre 2026).",
-        "Contre-signal : aucun nouveau cas confirmé après le 24 décembre et baisse des cas actifs ; l'USDA développe aussi ses capacités de mouches stériles en Arizona et au Texas (TPR, 28 décembre 2026 ; Capital Press, 24 décembre 2026).",
-        "Extension vers l'intérieur du Texas : un cas sur un porc dans le comté de Wilson le 10 décembre a conduit à une zone infestée n° 56 (ordre corrigé de la Texas Animal Health Commission daté du 11 décembre, rapporté le 30 décembre par UH.app)."
+        "La page USDA APHIS « Current Status » indique une dernière modification au 31 décembre 2026 ; le texte ne donne pas de nouveau total, et le dernier bilan consulté reste de 329 animaux infestés, le dernier cas confirmé datant du 24 décembre dans le comté de Jim Hogg (USDA APHIS ; TPR, 28 décembre 2026).",
+        "Des messages publiés sur X le 1er janvier 2027 citent des chiffres USDA du 30 décembre : 93 cas actifs, tous au Texas (publications X non officielles, à confirmer auprès de l'USDA).",
+        "Selon un message relayant la Texas Animal Health Commission le 31 décembre 2026, 225 sites texans sont concernés (220 le 27 décembre), dans 43 comtés, avec des limites de déplacement dans une partie de 59 comtés (publication X, à confirmer).",
+        "L'USDA annonce une nouvelle installation de lutte en Arizona qui relâchera plus de 50 millions de mouches stériles par semaine (FarmsNews sur X, 31 décembre 2026).",
+        "Contre-signal : aucun nouveau cas confirmé trouvé après le 24 décembre, et les cas actifs reculent depuis le pic de 116-118 (TPR, 28 décembre 2026).",
+        "Contre-signal : la réouverture du port de Del Rio aux bovins mexicains reste prévue le 25 janvier 2027 (USDA APHIS)."
       ],
       "sources": [
         {
@@ -280,10 +280,10 @@
       ],
       "dates": [
         {
-          "fenetre": "31 déc. 2026",
-          "debut": "2026-12-31",
-          "fin": "2026-12-31",
-          "fait": "Prochaine mise à jour bi-hebdomadaire de la carte USDA APHIS (jeudi 31 décembre à 17 h heure de l'Est, soit 23 h à Paris), pour suivre l'évolution des 329 cas américains (dont 273 au Texas). Point de contrôle, pas une prédiction.",
+          "fenetre": "5 janv. 2027",
+          "debut": "2027-01-05",
+          "fin": "2027-01-05",
+          "fait": "Prochaine mise à jour du mardi de la carte USDA APHIS (mardi et jeudi à 17 h heure de l'Est, soit 23 h à Paris), pour suivre l'évolution des 329 cas américains. Point de contrôle, pas une prédiction.",
           "source": "https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/current-status",
           "label": "carte USDA"
         },
@@ -307,7 +307,7 @@
       "decomposition_score": {
         "intensite": 24,
         "corroboration": 25,
-        "sous_exposition": 3,
+        "sous_exposition": 2,
         "impact": 16
       },
       "impacts": [
@@ -432,6 +432,7 @@
     "28 décembre : Top 3 inchangé. Crédit privé 29 % (score 83) : rien de nouveau pendant les fêtes, spread HY 3,55 % le 23 déc. (FRED). Taïwan 36 % (+4, score 80) : Taipei rapporte des inspections de navires lors de l'opération chinoise du 23 au 26 déc., et un drone sous-marin présumé aux Penghu. Lucilie 50 % (score 70) : cas actifs à Webb et Zapata. Marchés US fermés le 25 déc. ; X : 213, 37 et 407 posts en 7 jours.",
     "29 décembre : Top 3 inchangé. Crédit privé 28 % (score 82) après la publication d'Ares ; Taïwan 36 % (score 80), avec correction de l'échéance du 10 janvier car la trêve commerciale est prolongée jusqu'en juillet 2027 ; lucilie 48 % (score 69), les cas actifs reculant. Les inspections de navires signalées autour de Taïwan restent rapportées sans confirmation qu'elles visaient des navires à destination de Taïwan : l'événement n'est pas considéré comme survenu. Les recherches Reddit ont donné peu de discussions récentes et pertinentes.",
     "30 décembre : Top 3 inchangé dans sa composition. Crédit privé 27 % (−1, score 81) : spread high yield à 3,52 % le 28 déc. et nouveau financement de la BDC de Goldman Sachs. Taïwan 37 % (+1, score 81) : retour de quatre garde-côtes chinois à Kinmen le 29 déc. ; les inspections de navires signalées autour de Taïwan restent rapportées sans confirmation qu'elles visaient des navires à destination de Taïwan. Lucilie 48 % (score 68) : attention X en hausse, sans nouveau bilan de cas trouvé ; une partie de la hausse vient d'articles régionaux. Aucun candidat n'a remplacé ces trois événements. Aucun nouvel avis OMS Disease Outbreak News depuis le 20 décembre. Les recherches Reddit ont donné peu de discussions récentes et pertinentes. Taïwan passe devant le crédit privé à égalité de score (81), car moins discuté sur X.",
-    "31 décembre : Top 3 inchangé (Taïwan 37 %, score 81 ; crédit privé 27 %, score 81 ; lucilie 48 %, score 68). Spread high yield à 3,51 % le 29 déc. (FRED). Lucilie : zone infestée n° 56 dans le comté de Wilson après un cas sur un porc. X : 66, 160 et 455 posts en 7 jours, contre 9328 pour « Fed hike ». Les nouvelles frappes possibles sur l'Iran sont écartées car déjà très médiatisées."
+    "31 décembre : Top 3 inchangé (Taïwan 37 %, score 81 ; crédit privé 27 %, score 81 ; lucilie 48 %, score 68). Spread high yield à 3,51 % le 29 déc. (FRED). Lucilie : zone infestée n° 56 dans le comté de Wilson après un cas sur un porc. X : 66, 160 et 455 posts en 7 jours, contre 9328 pour « Fed hike ». Les nouvelles frappes possibles sur l'Iran sont écartées car déjà très médiatisées.",
+    "1er janvier 2027 : les chiffres de cas actifs de lucilie (93) et de sites texans (225) viennent de publications X, pas d'un tableau officiel lu directement. Le quota quotidien du connecteur TradingView a été atteint pendant ce passage."
   ]
 }
