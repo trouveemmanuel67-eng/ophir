@@ -1,7 +1,7 @@
 {
   "objectif_eur_mois": 20,
   "devise_frais": "USD",
-  "mode_emploi": "Ajouter une entrée dans « jours » pour chaque nuit où le frais overnight (OVN) CFD est lu dans Revolut (date, heure, montant_usd signé, source). Ne pas inventer un jour manquant. Le site recalcule la projection mensuelle à partir des observations.",
+  "mode_emploi": "Ajouter une entrée dans « jours » pour chaque nuit où le frais overnight (OVN) CFD est lu dans Revolut (date, heure, montant_usd signé, source). Ne pas inventer un jour manquant. Le site calcule la projection mensuelle à partir de la moyenne calendaire des frais réels, sur 14 jours au maximum.",
   "facturation": {
     "source": "Conditions Revolut « Contract for Difference Trading Terms » et page d'aide « Fees for trading CFDs » (consultées le 25/11/2026).",
     "resume": "L'OVN est calculé sur la valeur notionnelle (exposition) de chaque position, chaque jour où elle reste ouverte après la clôture, y compris week-ends et jours fériés. Formule publique : (taille de la position × (taux interbancaire applicable + majoration Revolut)) / nombre de jours dans l'année. Majoration standard : 3 % l'an (1 % pour les CFD FX, or et argent). Le taux indicatif exact n'est affiché que dans l'application, avant l'ordre : il n'est pas repris ici. Un triple peut s'appliquer une fois par semaine (souvent le mercredi ou le vendredi selon la classe d'actifs) pour couvrir le week-end.",
@@ -10,7 +10,17 @@
   },
   "projection": {
     "jours_calendaires": 30,
-    "hypothese": "Dernier frais overnight réel prélevé le 01/01/2027 à 00 h 12 (Europe/Paris) : 11,80 $ pour l'ensemble du portefeuille CFD. Projection = 11,80 $ × 30 jours calendaires = 354,00 $ (323,46 € au taux EUR/USD 1,0944 conservé pour cet encart). Le relevé ne précise pas si ce prélèvement couvre une ou plusieurs journées. Les anciens ajustements de tickets du 01/12/2026 (BKNG et WAT) sont archivés et ne sont plus ajoutés : le prélèvement réel du 01/01/2027 porte déjà sur tout le portefeuille. Jours non renseignés : aucune valeur inventée. Objectif : rester sous 20 € par mois."
+    "hypothese": "Projection = 17,81 $ de frais overnight connus du 24/12/2026 au 01/01/2027 ÷ 9 jours calendaires × 30 = 59,37 $ (historique incomplet : 3 prélèvements connus, aucun historique complet sur 14 jours).",
+    "fenetre": {
+      "debut": "2026-12-24",
+      "fin": "2027-01-01",
+      "debut_disponible": "2026-12-24",
+      "jours_demandes": 14,
+      "jours_couverts": 9,
+      "total_usd": 17.81,
+      "n_prelevements": 3,
+      "historique_complet": false
+    }
   },
   "jours": [
     {
@@ -22,12 +32,29 @@
       "source": "Capture Revolut (transactions) du 25/11/2026 vers 10 h 11–10 h 14 (Europe/Paris)."
     },
     {
+      "date": "2026-12-30",
+      "heure": "00:00",
+      "zone": "Europe/Paris",
+      "montant_usd": -3.01,
+      "libelle": "Frais overnight CFD",
+      "source": "Relevé Revolut du 30/12/2026 à 6 h 56 (Europe/Paris), consigné dans les données APEX."
+    },
+    {
+      "date": "2026-12-30",
+      "heure": "23:41",
+      "zone": "Europe/Paris",
+      "montant_usd": -3.0,
+      "libelle": "Frais overnight CFD",
+      "source": "Relevé Revolut du 31/12/2026 au matin : frais overnight −3 $ ; heure exacte 23 h 41 confirmée par le titulaire le 01/01/2027."
+    },
+    {
       "date": "2027-01-01",
       "heure": "00:12",
       "zone": "Europe/Paris",
       "montant_usd": -11.8,
       "libelle": "Frais overnight CFD",
-      "source": "Relevé Revolut CFD (historique des transactions) du 01/01/2027 à 7 h 16 (Europe/Paris), lecture seule."
+      "source": "Relevé Revolut CFD (historique des transactions) du 01/01/2027 à 7 h 16 (Europe/Paris), lecture seule.",
+      "note": "Prélèvement couvrant très probablement plusieurs jours (jour férié, débit groupé) ; nombre exact de jours non précisé par le relevé."
     }
   ],
   "ajouts_journaliers": [],

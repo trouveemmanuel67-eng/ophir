@@ -313,6 +313,7 @@ function bdgCourtHtml(b){
   const obj=o.objectif_eur_mois!=null?o.objectif_eur_mois:20;
   const over=bdgOvnOver(o);
   const detail=(jour==null||!Number.isFinite(Number(jour)))?'—':(bdgAmt(jour,'USD')+'/j');
+  const detailOvn=(o.projection&&o.projection.fenetre&&o.projection.hypothese)?detail+'<div class="bdg-det">'+bdgEsc(o.projection.hypothese)+'</div>':detail;
   const objTxt='&lt; '+String(obj).replace('.', ',')+'\u00a0€';
   const pending=!!(t.a_relever||t.projection_note==='à relever'||!(t.lignes_mois||t.ordres||[]).length);
   const trDet=pending?'à relever':'—';
@@ -402,7 +403,7 @@ function bdgCourtHtml(b){
     <div class="home-table-scroll">
       <div class="home-table bdg-table" id="bdg-table">
         ${bdgHead()}
-        ${bdgRow({id:'bdg-ovn',cls:over?['is-over']:['is-ok'],poste:'OVN',detail:detail,obsUsd:bdgAmt(o.total_mois_usd,'USD'),obsEur:bdgAmt(o.total_mois_eur,'EUR'),projUsd:bdgAmt(o.projection_usd,'USD'),projEur:bdgAmt(o.projection_eur,'EUR'),objectif:objTxt})}
+        ${bdgRow({id:'bdg-ovn',cls:over?['is-over']:['is-ok'],poste:'OVN',detail:detailOvn,obsUsd:bdgAmt(o.total_mois_usd,'USD'),obsEur:bdgAmt(o.total_mois_eur,'EUR'),projUsd:bdgAmt(o.projection_usd,'USD'),projEur:bdgAmt(o.projection_eur,'EUR'),objectif:objTxt})}
         ${novTradingRow}
         ${octRows}
         ${bdgRow({id:'bdg-tv',cls:tvOk?['is-ok']:[],poste:'Abonnement TradingView',detailsHtml:`<div class="bdg-det">${bdgEsc(tvDet)}</div>`,obsUsd:bdgAmt(tv.total_mois_usd,'USD'),obsEur:bdgAmt(tv.total_mois_eur,'EUR'),projUsd:bdgAmt(tv.projection_usd,'USD'),projEur:bdgAmt(tv.projection_eur,'EUR'),objectif:bdgTvObjectif(tv)})}

@@ -949,6 +949,22 @@ def build_frais_cfd(fx):
     else:
         base_usd = None
     proj_usd = r2(base_usd * jours_n) if base_usd is not None else None
+    fen = (raw.get("projection") or {}).get("fenetre")
+    if fen and jours:
+        from datetime import date, timedelta
+        fin = max([date.fromisoformat(fen["fin"])] + [date.fromisoformat(j["date"]) for j in jours])
+        debut = max(date.fromisoformat(fen["debut_disponible"]), date.fromisoformat(fen["debut"]))
+        debut = min(debut, fin)
+        debut = max(debut, fin - timedelta(days=13))
+        selected = [j for j in jours if debut <= date.fromisoformat(j["date"]) <= fin and j.get("montant_usd") is not None]
+        total = r2(-sum(float(j["montant_usd"]) for j in selected))
+        couverts = (fin - debut).days + 1
+        from decimal import Decimal, ROUND_HALF_UP
+        def arr(x):
+            return float(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+        moyenne = Decimal(str(total)) / Decimal(couverts) + Decimal(str(ajout_net if has_ajout else 0))
+        base_usd = arr(moyenne)
+        proj_usd = arr(moyenne * jours_n)
     proj_eur = r2(proj_usd / fx) if proj_usd is not None else None
     last_eur = r2(last_usd / fx) if last_usd is not None else None
     out = dict(raw)

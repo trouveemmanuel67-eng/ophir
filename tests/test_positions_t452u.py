@@ -241,9 +241,12 @@ def test_ordres_traites_comme_positions_actives_dans_le_js():
     bud = POS["budget"]
     assert bud["mois"] == "2026-11"
     assert bud["ovn"]["total_mois_usd"] == 2.34
-    # Projection fondée sur le dernier frais overnight réellement prélevé.
-    dernier_ovn = bud["ovn"]["jours"][-1]
-    assert bud["ovn"]["projection_usd"] == round(abs(float(dernier_ovn["montant_usd"])) * bud["ovn"]["projection_jours"], 2)
+    # Projection fondée sur la moyenne calendaire des frais overnight réels connus.
+    fenetre_ovn = bud["ovn"]["projection"]["fenetre"]
+    frais_ovn = -sum(float(j["montant_usd"]) for j in bud["ovn"]["jours"] if fenetre_ovn["debut"] <= j["date"] <= fenetre_ovn["fin"])
+    assert fenetre_ovn["jours_couverts"] == 9
+    assert round(frais_ovn, 2) == 17.81
+    assert bud["ovn"]["projection_usd"] == round(frais_ovn / fenetre_ovn["jours_couverts"] * bud["ovn"]["projection_jours"], 2)
     assert POS["frais_cfd"]["projection_usd"] == bud["ovn"]["projection_usd"]
     assert any(abs(float(j["montant_usd"])) == 2.34 for j in bud["ovn"]["lignes_mois"])
     assert bud["trading"]["a_relever"] is False
@@ -412,7 +415,7 @@ def test_ordres_traites_comme_positions_actives_dans_le_js():
     assert "Entrée" in BDG and "Sortie" in BDG and "OVN octobre" in BDG
     assert "Total frais octobre" in BDG
     assert "function bdgOctOf" in BDG
-    assert bud["projection_usd"] == 384.36 and bud["projection_eur"] == 351.20
+    assert bud["projection_usd"] == 89.73 and bud["projection_eur"] == 81.99
 
 
 def test_source_dashboard_presente():
