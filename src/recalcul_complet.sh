@@ -137,6 +137,9 @@ p = os.path.join(os.environ['APEX_ROOT'], 'data', 'maj.json')
 open(p, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
 print('maj.json :', doc['label'])
 PY
+# 01/01/2027 : signal double cyan / double violet (APEX Kijun + APEX CMA, hebdo), avant le build du site
+echo "---- signal_double_kijun_cma.py $(date +%H:%M:%S) ----"
+python3 -u signal_double_kijun_cma.py || echo "AVERTISSEMENT : signal double cyan/violet non recalculé (dernier fichier conservé)"
 step build.py
 # 14/12/2026 : build.py vient d'écrire apex_achat_v2_site.json (notes publiées) ; resynchroniser les pastilles
 # des récits et scénarios sur ces notes, puis reconstruire index.html.

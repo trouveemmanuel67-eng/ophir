@@ -2348,6 +2348,31 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
   html,body{overflow-x:hidden;max-width:100vw}
   .apx-s{max-width:100%}
 }
+
+/* Signal double cyan / double violet (01/01/2027) */
+.sd-badge{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.5;white-space:nowrap;vertical-align:middle;border:1px solid transparent}
+.sd-badge.sd-achat{color:#00e5ff;border-color:rgba(0,229,255,.55);background:rgba(0,229,255,.10)}
+.sd-badge.sd-vente{color:#c9a3ff;border-color:rgba(157,84,255,.65);background:rgba(157,84,255,.14)}
+.pos-row-c > .sd-badge{grid-column:2/-1;justify-self:start;margin:0 0 2px}
+.gi-row .sd-badge{margin-left:4px;padding:0 5px;font-size:9.5px}
+.sd-badge.sd-neutre{color:var(--mut,#9aa4b2);border-color:rgba(154,164,178,.35);background:transparent;font-weight:500}
+.sd-detail{flex-basis:100%;width:100%;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11.5px;color:var(--mut,#9aa4b2)}
+.sd-z{font-style:normal;font-weight:700}
+.sd-z-cyan{color:#00e5ff}.sd-z-cyan-vert{color:#11d4ae}.sd-z-vert{color:#22c55e}.sd-z-vert-jaune{color:#8fcc31}.sd-z-jaune{color:#ffd400}.sd-z-orange{color:#ff8c1a}.sd-z-rouge{color:#ff2d2d}.sd-z-violet{color:#9d54ff}
+.sd-card summary{cursor:pointer;list-style:none}
+.sd-card summary::-webkit-details-marker{display:none}
+.sd-sum{display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer}
+.sd-title{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.sd-count{display:flex;gap:4px}
+.sd-count .sd-badge{margin-left:0}
+.sd-legende{font-size:12px;line-height:1.45;margin:8px 0 4px}
+.sd-meta{font-size:11px}
+.sd-h{font-size:12.5px;margin:10px 0 4px}
+.sd-h-achat{color:#00e5ff}.sd-h-vente{color:#c9a3ff}
+.sd-list{list-style:none;margin:0;padding:0}
+.sd-li{display:grid;grid-template-columns:minmax(48px,auto) 1fr;gap:1px 8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:11.5px}
+.sd-li .sd-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut,#9aa4b2)}
+.sd-li .sd-depuis,.sd-li .sd-cours,.sd-li .sd-zones{grid-column:2;color:var(--mut,#9aa4b2);font-size:10.5px}
 </style>
 </head>
 <body class="bg-accueil">
@@ -2393,6 +2418,7 @@ body.home-on:not(.bdg-on) a.home-more-card:nth-child(12){animation-delay:.66s}
 <script id="data16" type="application/json">__DATA16__</script>
 <script id="data17" type="application/json">__DATA17__</script>
 <script id="data18" type="application/json">__DATA18__</script>
+<script id="dataSignalDouble" type="application/json">__DATA_SIGNAL_DOUBLE__</script>
 <script id="dataRegles" type="application/json">__DATA19__</script>
 <script type="application/json" id="dataBuild">{"version":"__BUILD__"}</script>
 <script>
@@ -2706,6 +2732,7 @@ function chartTrends(){
 /*__CHARTISTE_JS__*/
 /*__SCENARIOS_JS__*/
 /*__SCAN_INVEST_JS__*/
+/*__SIGNAL_DOUBLE_JS__*/
 /*__SEARCHJS__*/
 buildTabs();
 if(typeof ttInit==='function') ttInit();

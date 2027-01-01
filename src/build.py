@@ -121,6 +121,12 @@ scn=_scn.read_text() if _scn.exists() else ''
 t=t.replace('__DATA_SCENARIOS__', esc(scn) if scn else 'null')
 _scnjs=_P(B+'src/scenarios.js')
 t=t.replace('/*__SCENARIOS_JS__*/', _scnjs.read_text() if _scnjs.exists() else '')
+# 01/01/2027 : signal double cyan / double violet (APEX Kijun + APEX CMA, hebdo)
+_sd=_P(B+'data/signal_double_kijun_cma.json')
+t=t.replace('__DATA_SIGNAL_DOUBLE__', esc(_sd.read_text(encoding='utf-8')) if _sd.exists() else 'null')
+_sdjs=_P(B+'src/signal_double.js')
+t=t.replace('/*__SIGNAL_DOUBLE_JS__*/', _sdjs.read_text(encoding='utf-8') if _sdjs.exists() else '')
+
 _si=_P(B+'data/scan_invest.json')
 si=_si.read_text() if _si.exists() else ''
 t=t.replace('__DATA_SCAN_INVEST__', esc(si) if si else 'null')
