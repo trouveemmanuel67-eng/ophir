@@ -1,6 +1,6 @@
 {
   "seuil": 75.0,
-  "n": 12,
+  "n": 14,
   "liste": [
     {
       "tv": "NYSE:SBSW",
@@ -37,7 +37,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -12.9,
+      "av": 16.1,
       "section": "Obligations – Dette émergente",
       "montant": 600,
       "brokers": {
@@ -63,7 +63,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 6.2,
+      "av": -12.8,
       "section": "Obligations – High yield (haut rendement)",
       "montant": 500,
       "brokers": {
@@ -89,7 +89,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -20.0,
+      "av": -22.6,
       "section": "USA – XLB",
       "montant": 500,
       "brokers": {
@@ -106,6 +106,32 @@
       ]
     },
     {
+      "tv": "NYSE:FCX",
+      "yahoo": "FCX",
+      "nom": "Freeport-McMoRan Inc.",
+      "note": 146.0,
+      "display": "146",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -6.5,
+      "section": "USA – XLB",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "Fibonacci 51,8 % (dernier mouvement)",
+        "MM40 -11,2 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
       "tv": "NYSE:CF",
       "yahoo": "CF",
       "nom": "CF Industries Holdings, Inc.",
@@ -114,7 +140,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -29.5,
+      "av": -16.7,
       "section": "USA – XLB",
       "montant": 500,
       "brokers": {
@@ -127,6 +153,34 @@
         "CCI D 13,2",
         "Fibonacci 42,4 % (dernier mouvement)",
         "MM40 -7,1 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NYSE:MS",
+      "yahoo": "MS",
+      "nom": "Morgan Stanley",
+      "note": 144.0,
+      "display": "144",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -4.4,
+      "section": "USA – XLF",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 36,0",
+        "CCI D 17,8",
+        "Fibonacci 72,2 % (dernier mouvement)",
+        "MM40 -16,2 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -160,60 +214,6 @@
       ]
     },
     {
-      "tv": "NYSE:FCX",
-      "yahoo": "FCX",
-      "nom": "Freeport-McMoRan Inc.",
-      "note": 141.0,
-      "display": "141",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -31.5,
-      "section": "USA – XLB",
-      "montant": 500,
-      "brokers": {
-        "revolut": true,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "Fibonacci 51,8 % (dernier mouvement)",
-        "MM40 -11,2 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
-      "tv": "NYSE:MS",
-      "yahoo": "MS",
-      "nom": "Morgan Stanley",
-      "note": 139.0,
-      "display": "139",
-      "hex": "#22c55e",
-      "flag": "green",
-      "bande": "vert",
-      "av": -36.6,
-      "section": "USA – XLF",
-      "montant": 500,
-      "brokers": {
-        "revolut": null,
-        "xtb": true
-      },
-      "scale": 250,
-      "tab": "autres",
-      "signaux": [
-        "RSI hebdo 36,0",
-        "CCI D 17,8",
-        "Fibonacci 72,2 % (dernier mouvement)",
-        "MM40 -16,2 %"
-      ],
-      "signaux_retournement": [
-        "Histogramme MACD hebdo en hausse"
-      ]
-    },
-    {
       "tv": "NYSE:OXY",
       "yahoo": "OXY",
       "nom": "Occidental Petroleum Corporation",
@@ -222,7 +222,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 1.9,
+      "av": 28.5,
       "section": "USA – XLE",
       "montant": 500,
       "brokers": {
@@ -235,6 +235,34 @@
         "CCI D 10,5",
         "Fibonacci 44,7 % (dernier mouvement)",
         "MM40 -6,3 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
+      "tv": "NASDAQ:ROST",
+      "yahoo": "ROST",
+      "nom": "Ross Stores, Inc.",
+      "note": 136.0,
+      "display": "136",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": -23.0,
+      "section": "USA – XLY",
+      "montant": 500,
+      "brokers": {
+        "revolut": null,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 39,4",
+        "CCI D 14,8",
+        "Fibonacci 55,1 % (dernier mouvement)",
+        "MM40 -13,4 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -267,6 +295,33 @@
       ]
     },
     {
+      "tv": "EURONEXT:KER",
+      "yahoo": "KER.PA",
+      "nom": "Kering SA",
+      "note": 132.0,
+      "display": "132",
+      "hex": "#22c55e",
+      "flag": "green",
+      "bande": "vert",
+      "av": 1.4,
+      "section": "France – Consommation discrétionnaire",
+      "montant": 500,
+      "brokers": {
+        "revolut": true,
+        "xtb": true
+      },
+      "scale": 250,
+      "tab": "autres",
+      "signaux": [
+        "RSI hebdo 26,5",
+        "Fibonacci 106,8 % (dernier mouvement)",
+        "MM40 -36,0 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ]
+    },
+    {
       "tv": "NYSE:DVN",
       "yahoo": "DVN",
       "nom": "Devon Energy Corporation",
@@ -275,7 +330,7 @@
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": 8.8,
+      "av": 33.6,
       "section": "USA – XLE",
       "montant": 500,
       "brokers": {
@@ -293,28 +348,26 @@
       ]
     },
     {
-      "tv": "NASDAQ:ROST",
-      "yahoo": "ROST",
-      "nom": "Ross Stores, Inc.",
-      "note": 131.0,
-      "display": "131",
+      "tv": "EURONEXT:MAU",
+      "yahoo": "MAU.PA",
+      "nom": "Etablissements Maurel & Prom S.A.",
+      "note": 130.0,
+      "display": "130",
       "hex": "#22c55e",
       "flag": "green",
       "bande": "vert",
-      "av": -34.3,
-      "section": "USA – XLY",
+      "av": 13.3,
+      "section": "France – Énergie",
       "montant": 500,
       "brokers": {
-        "revolut": null,
+        "revolut": false,
         "xtb": true
       },
       "scale": 250,
       "tab": "autres",
       "signaux": [
-        "RSI hebdo 39,4",
-        "CCI D 14,8",
-        "Fibonacci 55,1 % (dernier mouvement)",
-        "MM40 -13,4 %"
+        "Fibonacci 61,2 % (dernier mouvement)",
+        "MM40 -17,9 %"
       ],
       "signaux_retournement": [
         "Histogramme MACD hebdo en hausse"
@@ -545,6 +598,47 @@
       "histo_up": true,
       "macd_x_signal": false,
       "cci20": -111.6
+    },
+    "EURONEXT:KER": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "RSI hebdo 26,5",
+        "Fibonacci 106,8 % (dernier mouvement)",
+        "MM40 -36,0 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 26.5,
+      "cci": 33.45,
+      "mm40_pct": -36.02,
+      "fib_mvt": 1.0681,
+      "fib_mvt_pct": 106.8,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -114.2
+    },
+    "EURONEXT:MAU": {
+      "ok": true,
+      "surachat": false,
+      "signaux": [
+        "Fibonacci 61,2 % (dernier mouvement)",
+        "MM40 -17,9 %"
+      ],
+      "signaux_retournement": [
+        "Histogramme MACD hebdo en hausse"
+      ],
+      "retournement_ok": true,
+      "rsi": 41.3,
+      "cci": 22.82,
+      "mm40_pct": -17.86,
+      "fib_mvt": 0.6118,
+      "fib_mvt_pct": 61.2,
+      "histo_up": true,
+      "macd_x_signal": false,
+      "cci20": -80.4
     },
     "XETR:CBK": {
       "ok": true,

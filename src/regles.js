@@ -165,6 +165,7 @@ function rgRuleOf(id, fallback){
   return fallback||'';
 }
 function rgElliottRule(){
+  return "Depuis le 01/01/2027, la lecture automatique des vagues ne compte plus dans les notes, les couleurs ni les listes. Seul un comptage manuel reste pris en compte.";
   const el=(RG&&RG.elliott)||{};
   const vertes=(el.vagues_vertes||[]).join(', ');
   const rouges=(el.vagues_rouges||[]).join(', ');

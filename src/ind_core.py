@@ -379,6 +379,13 @@ def compute(w,BEN,BN,opens=None,fsym=None,fpre=None,hl=None,syms=None,fibo_adjus
             hole=float(W_EL)
             comps=[x for x in comps if not is_elliott_comp(x)]
         return av_agrege(comps, hole)
+    # 01/01/2027 : la lecture AUTOMATIQUE des vagues d'Elliott ne compte plus dans le signal
+    # Achat/Vente (composante 15 % retirée sans redistribution, plus de plafond « au mieux Neutre »
+    # en zone rouge). Seul un comptage manuel du titulaire reste pris en compte.
+    _ell_last = ell(n-1) if n else None
+    elliott_manuel_ok = bool(isinstance(_ell_last, dict) and (_ell_last.get('manuel') or _ell_last.get('override') or _ell_last.get('source') == 'manuel'))
+    if not elliott_manuel_ok:
+        sans_elliott = True
     last=n-1; ss=[]; avh=[]
     for i in range(n-52,n):
         sv,_=sent_at(i); ss.append([ds[i],round(sv,1)]); a,_=av_at(i,sv); avh.append([ds[i],a])

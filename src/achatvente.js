@@ -33,7 +33,7 @@ function apex10Compute(av,fond,ell,divergence){
   if(fond!=null&&fond!==''&&Number(fond)<40){n=n-20*(40-Number(fond))/40;cap.push('fondamental');}
   const key=apex10EllKey(ell);
   const fiable=apex10EllFiable(ell);
-  if(key&&APEX10_ROUGE[key]){n=Math.min(n,40);cap.push('elliott');}
+  if(fiable&&key&&APEX10_ROUGE[key]){n=Math.min(n,40);cap.push('elliott');}
   if(fiable){
     if(key&&APEX10_BONUS05[key]){n=n+5;cap.push('bonus');}
     else if(key&&APEX10_BONUS10[key]){n=n+10;cap.push('bonus');}

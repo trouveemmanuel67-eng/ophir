@@ -45,7 +45,7 @@ function renderChartiste(el){
     +'<p class="ch-p">C\'est pour ça que, chez APEX, on croise Elliott avec des indicateurs de sentiment comme le RSI, les divergences et le Fear &amp; Greed : une vague 5 sans euphorie ni divergence est suspecte. À l\'inverse, un C qui finit sur une forte survente et en pleine peur est un bon signal d\'entrée.</p>'
     +'<h3 class="ch-sous">Les deux indicateurs Elliott d\'APEX</h3>'
     +'<ul class="ch-list ch-ind">'
-    +'<li><b>« APEX EW » :</b> comptage automatique 5-3-5-3 ;</li>'
+    +'<li><b>« APEX EW » :</b> comptage automatique 5-3-5-3 (ne compte plus dans les notes ni dans les listes depuis le 01/01/2027) ;</li>'
     +'<li><b>« APEX EW Manuel » :</b> 9 points posés à la main, avec vérification des règles d\'Elliott.</li>'
     +'</ul>'
     +'<p class="ch-avert">Outil d\'analyse, pas un conseil d\'investissement.</p>'

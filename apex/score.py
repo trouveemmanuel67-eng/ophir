@@ -406,6 +406,9 @@ def compute(av, fond=None, elliott=None, divergence=None, parts=None, classe=Non
                 continue
             w_frac = weights[key] * scale
             score = parts.get(key)
+            # 01/01/2027 : seul un comptage Elliott manuel compte encore (poids non redistribué).
+            if key == 'elliott' and not elliott_fiable(elliott):
+                continue
             pts = pts_from_score(score, w_frac, amp_scale)
             poids = int(round(w_frac * 100))
             sc = None if score is None else round(_as_score(score), 1)

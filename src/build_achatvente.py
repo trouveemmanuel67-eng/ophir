@@ -44,8 +44,12 @@ def r_dd_crypto(dd): return clip((-dd-30)/30*80)                # record → −
 def r_contra(fg): return clip((50-fg)*2)                        # contrarien : peur extrême = +, euphorie = −
 def r_pct_inv(p): return clip((50-p)*2)                         # percentile élevé = cher = négatif
 def score(comps):
+    # 01/01/2027 : la lecture automatique des vagues d'Elliott ne compte plus ; son poids reste
+    # dans le dénominateur (pas de redistribution), comme pour les métaux.
+    hole=sum(c['poids'] for c in comps if c.get('elliott') is not None and not c.get('manuel'))
+    comps[:]=[c for c in comps if not (c.get('elliott') is not None and not c.get('manuel'))]
     av=[c for c in comps if c['note'] is not None]
-    w=sum(c['poids'] for c in av)
+    w=sum(c['poids'] for c in av)+hole
     for c in comps: c['contrib']=round(c['poids']*c['note']/w,1) if c['note'] is not None and w else None
     return round(sum(c['poids']*c['note'] for c in av)/w,1) if w else None, [c['nom'] for c in comps if c['note'] is None and not c.get('facultatif')]
 IND=json.load(open(B+'indicateur.json'))

@@ -119,7 +119,11 @@ for sym,fr,gics in SECT:
         for x in comps[2:]: x['poids']=round(x['poids']*K.SC,4)
         comps[2:2]=[CH.comp(cha(i),K.W_CH),CH.comp_div(cha(i),K.W_DV)]
         K.add_cci(comps,cci[i])
-        av=[x for x in comps if x['note'] is not None]; tw=sum(x['poids'] for x in av)
+        # 01/01/2027 : Elliott automatique retiré, poids non redistribué ; un comptage manuel reste.
+        _ell_auto=[x for x in comps if x.get('elliott') is not None and not x.get('manuel')]
+        _ell_hole=sum(x['poids'] for x in _ell_auto)
+        comps[:]=[x for x in comps if not (x.get('elliott') is not None and not x.get('manuel'))]
+        av=[x for x in comps if x['note'] is not None]; tw=sum(x['poids'] for x in av)+_ell_hole
         for x in comps: x['contrib']=round(x['poids']*x['note']/tw,1) if x['note'] is not None else None
         return round(sum(x['poids']*x['note'] for x in av)/tw,1), comps
     last=n-1; ss=[]; avh=[]

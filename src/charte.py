@@ -307,9 +307,12 @@ def analyse(c,ds,o=None,hl=None,r=None,syms=None,manual=True):
         if 'structure' in v: st=v['structure']
         if 'figure' in v: fg=v['figure']
         if 'divergence' in v: dv=v['divergence']
-    parts=[(x,w) for x,w in ((st,.6),(fg,.4)) if x and x.get('note') is not None]
+    # 01/01/2027 : la structure d'Elliott AUTOMATIQUE ne compte plus dans la charte graphique ;
+    # seule une structure issue d'une lecture manuelle du titulaire reste comptée. Les figures chartistes restent.
+    st_compte = st if (m and 'structure' in m[1]) else None
+    parts=[(x,w) for x,w in ((st_compte,.6),(fg,.4)) if x and x.get('note') is not None]
     note=round(sum(x['note']*w for x,w in parts)/sum(w for _,w in parts),1) if parts else 0.0
-    txt=' · '.join(x['texte'] for x,_ in parts) if parts else "Ni structure d'Elliott marquée ni figure chartiste validée : critère à 0"
+    txt=' · '.join(x['texte'] for x,_ in parts) if parts else ("Aucune figure chartiste validée : critère à 0" if src != 'manuel' else "Ni structure d'Elliott marquée ni figure chartiste validée : critère à 0")
     if m:
         k,v=m; txt=f"Lecture manuelle du titulaire du {v.get('date','')} ({k}) : "+txt+(' · '+v['commentaire'] if v.get('commentaire') else '')
     else: txt+=' · lecture automatique, à confirmer sur TradingView'

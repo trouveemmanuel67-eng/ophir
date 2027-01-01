@@ -187,7 +187,11 @@ def av_tab(d,sv):
     ccis=[P[s]['cci'][at(P[s],d)] for s in BASK]
     ccis=[x for x in ccis if x is not None]
     K.add_cci_toujours(c, (sum(ccis)/len(ccis) if ccis else None))
-    av=[x for x in c if x['note'] is not None]; tw=sum(x['poids'] for x in av)
+    # 01/01/2027 : Elliott automatique retiré, poids non redistribué ; un comptage manuel reste.
+    _ell_auto=[x for x in c if x.get('elliott') is not None and not x.get('manuel')]
+    _ell_hole=sum(x['poids'] for x in _ell_auto)
+    c[:]=[x for x in c if not (x.get('elliott') is not None and not x.get('manuel'))]
+    av=[x for x in c if x['note'] is not None]; tw=sum(x['poids'] for x in av)+_ell_hole
     for x in c: x['contrib']=round(x['poids']*x['note']/tw,1) if x['note'] is not None else None
     return round(sum(x['poids']*x['note'] for x in av)/tw,1),c
 hist=[]
@@ -314,7 +318,11 @@ def seg_build(k,cfg):
         for x in comps[2:]: x['poids']=round(x['poids']*SC,4)
         comps[2:2]=[CH.comp(cha(p,i),W_CH),CH.comp_div(cha(p,i),W_DV)]
         K.add_cci_toujours(comps, p['cci'][i])
-        av=[x for x in comps if x['note'] is not None]; tw=sum(x['poids'] for x in av)
+        # 01/01/2027 : Elliott automatique retiré, poids non redistribué ; un comptage manuel reste.
+        _ell_auto=[x for x in comps if x.get('elliott') is not None and not x.get('manuel')]
+        _ell_hole=sum(x['poids'] for x in _ell_auto)
+        comps[:]=[x for x in comps if not (x.get('elliott') is not None and not x.get('manuel'))]
+        av=[x for x in comps if x['note'] is not None]; tw=sum(x['poids'] for x in av)+_ell_hole
         for x in comps: x['contrib']=round(x['poids']*x['note']/tw,1) if x['note'] is not None else None
         return round(sum(x['poids']*x['note'] for x in av)/tw,1),comps
     ss=[];avh=[]

@@ -90,6 +90,6 @@ def test_notes_metaux_json_sentiment_maison():
                 extra = int(pts.get("fondamental") or 0)
             elif it.get("kind") == "etc":
                 extra = int((((ia.get("decomp") or {}).get("qualite_etc") or {}).get("points")) or 0)
-            brut = int(pts.get("rsi") or 0) + int(pts.get("macd") or 0) + int(pts.get("fibonacci") or 0) + int(pts.get("cci") or 0) + extra + int(pts.get("fear_greed") or 0) + int(pts.get("hype") or 0) + int(pts.get("mm40") or 0)
+            brut = int(pts.get("rsi") or 0) + int(pts.get("macd") or 0) + int(pts.get("fibonacci") or 0) + int(pts.get("cci") or 0) + extra + int(pts.get("fear_greed") or 0) + int(pts.get("hype") or 0) + int(pts.get("mm40") or 0) + int(pts.get("double_cyan") or 0)  # 01/01/2027 : bonus double cyan des actions minières
             assert ia["note"] == max(-50, min(250, brut))
         assert a["note"] == int(round_half(sum(notes) / len(notes)))

@@ -119,6 +119,13 @@ step apply_fusion.py
 # apply_mm40 modifie les notes des membres sans recalculer les moyennes de segment (pays, secteurs, obligations…) :
 # second passage idempotent d'apply_sentiment pour les recalculer (sinon ex. France 59 au lieu de 57, garde-fou publication en échec).
 step apply_sentiment.py
+# 01/01/2027 : bonus +5 « double cyan » (APEX Kijun + APEX CMA) sur la note Actions, sans condition de vague.
+# Le signal est recalculé ici (il l'est aussi avant le build) pour que le bonus utilise le signal du jour ; idempotent.
+echo "---- signal_double_kijun_cma.py (avant bonus) $(date +%H:%M:%S) ----"
+python3 -u signal_double_kijun_cma.py || echo "AVERTISSEMENT : signal double cyan/violet non recalculé (dernier fichier conservé)"
+step apply_double_cyan.py
+# moyennes de segment recalculées après le bonus (idempotent)
+step apply_sentiment.py
 # 6. Meilleurs SHORT (à neuf) puis Meilleures entrées
 step_tolerant fetch_valo_short.py
 step build_univers_short.py --force

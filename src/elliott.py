@@ -233,7 +233,10 @@ def valeur(e):
     return f"{e['texte']} · confiance {round(e['conf']*100):d} % · lecture automatique, à confirmer sur TradingView"
 
 def comp(e,poids=.25):
-    return {'nom':"Vagues d'Elliott (ta règle : fin de 2, fin de 4 ou vague C)",'poids':poids,'valeur':valeur(e),'note':e['note'],'regle':RULE_TXT,'elliott':{'phase':e['phase'],'key':e['key'],'conf':e['conf']}}
+    out={'nom':"Vagues d'Elliott (ta règle : fin de 2, fin de 4 ou vague C)",'poids':poids,'valeur':valeur(e),'note':e['note'],'regle':RULE_TXT,'elliott':{'phase':e['phase'],'key':e['key'],'conf':e['conf']}}
+    if e.get('manuel') or e.get('override') or e.get('source') == 'manuel':
+        out['manuel']=True
+    return out
 
 SHORT={'fin_c_conf':'fin de C confirmée','fin_2_conf':'fin de 2 confirmée','fin_4_conf':'fin de 4 confirmée','fin_c':'fin de C proche','fin_4':'fin de 4 proche','fin_2':'fin de 2 proche',
        'deb_5':'début de 5','w4':'vague 4','w1':'vague 1','w2':'vague 2','w3':'vague 3','indet':'indéterminé','c_mid':'vague C avancée','bear_24':'rebond baissier',

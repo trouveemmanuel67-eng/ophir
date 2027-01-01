@@ -46,6 +46,8 @@ def _held():
 
 def _zone_rouge(ell, tv=None, bars=None):
     """True si le titre est en vague rouge (aucune entrée)."""
+    # 01/01/2027 : la lecture automatique des vagues d'Elliott ne filtre plus les Meilleures entrées.
+    return False
     cfg = (regles().get('elliott') or {})
     if cfg.get('interdire_entree_zone_rouge', True) is False:
         return False
