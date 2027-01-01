@@ -919,6 +919,60 @@
    "n_lots_revolut": 43,
    "n_lignes_livre": 22,
    "marge_lignes_livre_usd": 4427.14
+  },
+  {
+   "date": "2027-01-01",
+   "zone": "Europe/Paris",
+   "genere_le": "2027-01-01T07:19:47+01:00",
+   "marge_reservee_compte_usd": 4477.13,
+   "marge_reservee_source": "relevé",
+   "valeur_compte_marge_usd": 4394.59,
+   "niveau_marge_pct": 98,
+   "niveau_marge_affiche_pct": 98,
+   "marge_releve_le": "2027-01-01T07:16:00+01:00",
+   "seuil_fermeture_usd": 2238.57,
+   "niveau_marge_estime": false,
+   "palier_marge_franchi_pct": null,
+   "prochain_palier_marge_pct": 90,
+   "cfd_cash_usd": 0.0,
+   "n_lignes": 18,
+   "n_long": 5,
+   "n_short": 13,
+   "nominal_long_usd": 18060.68,
+   "nominal_short_usd": 9369.12,
+   "nominal_total_usd": 27429.8,
+   "net_usd": 8691.56,
+   "plus_grosse_ligne": {
+    "id": "CFD-XPD",
+    "ticker": "XPD",
+    "sens": "long",
+    "nominal_usd": 8959.26,
+    "pct_nominal": 32.66
+   },
+   "marge_utilisee_usd": 4477.13,
+   "marge_n_lignes": 18,
+   "marge_sans_relecture": [],
+   "ordres_en_attente_exclus": [],
+   "cours_maj": {
+    "at": "2027-01-01T07:16:00+01:00",
+    "source": "Revolut",
+    "label": "01/01/2027 07:16 Europe/Paris"
+   },
+   "cfd_compte_usd": 4394.59,
+   "alertes": [
+    "XPD : 32,66 % du nominal CFD, au-dessus du seuil de 25 %.",
+    "MARGE : niveau de marge 98 % (valeur 4 394,59 $ ÷ marge réservée 4 477,13 $ ; marge libre 0 $ ; sous 100 % ; prochain palier d'alerte 90 % ; repère 70 % à 3 133,99 $ ; fermeture forcée sous 50 %, 2 238,57 $)."
+   ],
+   "libelle": "Exposition CFD du 01/01/2027 7 h 16 : marge 98 %, nominal long 18 060,68 $, short 9 369,12 $.",
+   "note": "Relevé Revolut web du 01/01/2027 à 7 h 16 (Europe/Paris), lecture seule. 43 lots, 18 instruments et 22 lignes au livre. Exposition recalculée à partir des positions réelles : quantité × cours du relevé. valeur du compte 4 394,59 $, marge réservée 4 477,13 $, marge libre 0 $, niveau de marge 98 %, fermeture forcée sous 2 238,57 $ (50 %), repère personnel 70 % à 3 133,99 $, P&L −2 290,67 $. Aucune ouverture ni clôture, aucun ordre refusé depuis le 31/12/2026 à 17 h 46 : 43 lots inchangés sur 18 instruments. Frais overnight −11,80 $ prélevés le 01/01/2027 à 00 h 12 (Europe/Paris). Somme des P&L latents des 18 instruments : −2 290,67 $, identique au P&L du compte affiché par Revolut.",
+   "seuil_70_usd": 3133.99,
+   "n_positions_revolut": 18,
+   "pnl_latent_usd": -2290.67,
+   "pnl_lignes_usd": -2290.67,
+   "marge_libre_usd": 0.0,
+   "n_lots_revolut": 43,
+   "n_lignes_livre": 22,
+   "marge_lignes_livre_usd": 4427.14
   }
  ]
 }
